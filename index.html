@@ -31,7 +31,7 @@ h1{font:800 clamp(30px,4.6vw,46px)/1.05 Cairo,sans-serif;margin:0}
 .snd{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
 .snd:hover{background:rgba(255,255,255,.22)}.snd svg{width:22px;height:22px}
 .snd .x{display:none}.snd[aria-pressed=true] .w{display:none}.snd[aria-pressed=true] .x{display:inline}
-.vc .x{display:none}.vc[aria-pressed=false] .x{display:inline}.vc[aria-pressed=false]{opacity:.6}.vc:disabled{opacity:.35;cursor:default}
+.vc[aria-pressed=true] .x{display:none}.vc[aria-pressed=false] .x{display:inline}.vc[aria-pressed=false]{opacity:.6}.vc:disabled{opacity:.35;cursor:default}
 .rd{margin-inline-start:6px;width:30px;height:30px;padding:0;border-radius:50%;border:0;background:var(--soft);color:var(--teal);display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}
 .rd svg{width:15px;height:15px}.rd.on{background:var(--acc);color:#1d1a16}.law .rd{background:rgba(255,255,255,.15);color:#fff}
 .no-ar-voice .rd{display:none}
@@ -195,7 +195,7 @@ const SFX=(()=>{
  let ctx=null,out=null,noise=null,muted=false;
  try{muted=localStorage.getItem('nc-mute')==='1'}catch{}
  const init=()=>{if(!AC)return;
-  if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=muted?0:.9;const comp=ctx.createDynamicsCompressor();out.connect(comp);comp.connect(ctx.destination);
+  if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ctx=new AC();out=ctx.createGain();out.gain.value=muted?0:.9;const comp=ctx.createDynamicsCompressor();out.connect(comp);comp.connect(ctx.destination);
    const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=w*.6+l*3}noise=b}
   if(ctx.state!=='running')ctx.resume()};
  /* browsers (iOS especially) only allow audio after a tap or key press */
@@ -235,7 +235,7 @@ const SFX=(()=>{
    to(fan.g.gain,air?.07:0,.25);to(hg.gain,air?.035:0,.25)};
   return L}
  return{
-  live,bus:()=>live()?bus():null,puck:()=>live()?puck():null,
+  live,get ctx(){return ctx},get out(){return out},bus:()=>live()?bus():null,puck:()=>live()?puck():null,
   get muted(){return muted},
   toggle(){muted=!muted;try{localStorage.setItem('nc-mute',muted?'1':'0')}catch{}init();if(out)to(out.gain,muted?0:.9,.03);return muted},
   click(){burst(0,.03,{f:3200,q:2,vol:.12})},
@@ -254,39 +254,63 @@ const SFX=(()=>{
 document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#snd,.rd'))SFX.click()});
 {const b=document.getElementById('snd');const sync=()=>{b.setAttribute('aria-pressed',SFX.muted);b.setAttribute('aria-label',SFX.muted?'شغّل الصوت':'كتم الصوت')};sync();b.onclick=()=>{if(SFX.toggle())TTS.stop();sync()}}
 
-/* ================= voice: reads every character message aloud (browser's built-in Web Speech API) ================= */
+/* ================= voice: every character message is read aloud =================
+   1) pre-recorded Egyptian-Arabic voice: audio/<voiceKey>.mp3, made by tools/gen-voice.mjs
+   2) fallback: the device's own Arabic voice (Web Speech API) for any message without a recording */
 const TTS=(()=>{
  const SS=window.speechSynthesis,U=window.SpeechSynthesisUtterance,btn=document.getElementById('vc');
- let on=true,ready=false,voices=[],last=null,gen=0,cur=null;
+ const REC=!!(window.AudioContext||window.webkitAudioContext)&&!!window.fetch;
+ let on=true,ready=false,voices=[],last=null,gen=0,cur=null,src=null;
  try{on=localStorage.getItem('nc-voice')!=='0'}catch{}
- const has=()=>!!SS&&voices.length>0;
+ /* same key function as tools/gen-voice.mjs */
+ const voiceKey=(w,x)=>{let h=0x811c9dc5;const s=w+'|'+x;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+ const devHas=()=>!!SS&&voices.length>0;
+ const has=()=>REC||devHas();
  const sync=()=>{document.documentElement.classList.toggle('no-ar-voice',!has());
-  if(!SS)btn.hidden=true;btn.disabled=!has();btn.setAttribute('aria-pressed',on&&has());
-  const t=!has()?'الجهاز ده مفيهوش صوت عربي للقراءة':on?'وقّف قراءة الرسايل':'شغّل قراءة الرسايل';btn.title=t;btn.setAttribute('aria-label',t)};
+  btn.disabled=!has();btn.setAttribute('aria-pressed',on&&has());
+  const t=!has()?'الجهاز ده مش بيدعم قراءة الرسايل':on?'وقّف قراءة الرسايل':'شغّل قراءة الرسايل';btn.title=t;btn.setAttribute('aria-label',t)};
  const pick=()=>{if(!SS)return;voices=SS.getVoices().filter(v=>/^ar\b|^ar[-_]/i.test(v.lang));
   const score=v=>(/EG/i.test(v.lang)?4:0)+(v.localService?1:0)+(/google|natural|neural|premium|enhanced/i.test(v.name)?2:0);voices.sort((a,b)=>score(b)-score(a));sync()};
  if(SS){pick();SS.addEventListener?SS.addEventListener('voiceschanged',pick):(SS.onvoiceschanged=pick)}else sync();
- /* two characters: different voices when the device has two, otherwise a different pitch */
- const P={y:{pitch:1.2,rate:1,vi:0},n:{pitch:.92,rate:.96,vi:1}};
- const clean=x=>x.replace(/<\/(h\d|p|div|span)>/g,'. ').replace(/<[^>]+>/g,' ').replace(/[«»"]/g,'').replace(/…/g,'، ').replace(/(\s*\.\s*){2,}/g,'. ').replace(/\s+/g,' ').trim();
  const mark=b=>{if(cur)cur.classList.remove('on');cur=b||null;if(cur)cur.classList.add('on')};
- function stop(){gen++;mark();if(SS)SS.cancel()}
- function speak(w,x,b,force){
-  last={w,x,b};
-  if(!has()||!ready||SFX.muted||!(on||force))return Promise.resolve();
-  SS.cancel();const my=++gen,t=clean(x),parts=t.match(/[^.؟?!:]+[.؟?!:]*/g)||[t],c=P[w]||P.n,v=voices[Math.min(c.vi,voices.length-1)];
-  mark(b);
+ /* recordings: fetched early (while the typing dots show), decoded when played */
+ const cache=new Map();
+ const prep=(w,x)=>{if(!REC)return Promise.resolve(null);const k=voiceKey(w,x);
+  if(!cache.has(k))cache.set(k,fetch('audio/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));return cache.get(k)};
+ async function playRec(ab,my){const C=SFX.ctx;if(!C||!SFX.out)return false;
+  if(C.state!=='running')try{await C.resume()}catch{}
+  if(C.state!=='running')return false;
+  let buf;try{buf=await C.decodeAudioData(ab.slice(0))}catch{return false}
+  if(my!==gen)return true;
+  return new Promise(res=>{const s=C.createBufferSource();s.buffer=buf;s.connect(SFX.out);src=s;
+   const done=()=>{clearTimeout(tm);if(src===s)src=null;res(true)},tm=setTimeout(done,(buf.duration+1.5)*1000);s.onended=done;s.start()})}
+ /* device voice fallback */
+ const P={y:{pitch:1.2,rate:1,vi:0},n:{pitch:.92,rate:.96,vi:1}};
+ const clean=x=>x.replace(/<br\s*\/?>/g,'. ').replace(/<\/(h\d|p|div|span)>/g,'. ').replace(/<[^>]+>/g,' ').replace(/[«»"]/g,'').replace(/…/g,'، ').replace(/(\s*\.\s*){2,}/g,'. ').replace(/\s+/g,' ').trim();
+ function devSpeak(w,x,my){
+  const t=clean(x),parts=t.match(/[^.؟?!:]+[.؟?!:]*/g)||[t],c=P[w]||P.n,v=voices[Math.min(c.vi,voices.length-1)];
   return new Promise(res=>{let left=parts.length,done=false;
-   /* safety net: some browsers never fire onend */
-   const tm=setTimeout(()=>fin(),2000+t.length*120);
-   const fin=()=>{if(done)return;done=true;clearTimeout(tm);if(my===gen)mark();res()};
-   parts.forEach(p=>{const u=new U(p.trim());u.voice=v;u.lang=v.lang;u.pitch=c.pitch;u.rate=c.rate;u.onend=u.onerror=()=>{if(--left<=0||my!==gen)fin()};SS.speak(u)})})
+   const tm=setTimeout(()=>fin(),2000+t.length*120); /* safety net: some browsers never fire onend */
+   const fin=()=>{if(done)return;done=true;clearTimeout(tm);res()};
+   parts.forEach(p=>{const u=new U(p.trim());u.voice=v;u.lang=v.lang;u.pitch=c.pitch;u.rate=c.rate;u.onend=u.onerror=()=>{if(--left<=0||my!==gen)fin()};SS.speak(u)})})}
+ function halt(){if(src){try{src.onended=null;src.stop()}catch{}src=null}if(SS)SS.cancel()}
+ function stop(){gen++;halt();mark()}
+ async function speak(w,x,b,force){
+  last={w,x,b};
+  if(!has()||!ready||SFX.muted||!(on||force))return;
+  halt();const my=++gen;mark(b);
+  const ab=await prep(w,x);
+  let ok=false;
+  if(ab&&my===gen)ok=await playRec(ab,my);
+  if(!ok&&my===gen&&devHas())await devSpeak(w,x,my);
+  if(my===gen)mark();
  }
- /* phones and Chrome only allow speech after a tap: unlock on the first one and read the latest message */
- const unlock=()=>{if(ready||!SS)return;ready=true;const u=new U(' ');u.volume=0;SS.speak(u);if(last&&on)speak(last.w,last.x,last.b)};
+ /* phones and browsers only allow sound after a tap: unlock on the first one and read the latest message */
+ const unlock=()=>{if(ready)return;ready=true;if(SS){const u=new U(' ');u.volume=0;SS.speak(u)}if(last&&on)speak(last.w,last.x,last.b)};
  addEventListener('pointerdown',unlock,{capture:true,passive:true});addEventListener('keydown',unlock,{capture:true});
  btn.onclick=()=>{on=!on;try{localStorage.setItem('nc-voice',on?'1':'0')}catch{}if(!on)stop();else if(last)speak(last.w,last.x,last.b);sync()};
- return{speak,stop,has,get ok(){return!!SS}}
+ sync();
+ return{speak,prep,stop,has,get ok(){return has()}}
 })();
 
 /* ================= lesson ================= */
@@ -361,8 +385,8 @@ function progress(){
 }
 function typing(w){const r=el('div','row typing',`<div class="av">${AV[w].svg}</div><div class="b" aria-label="بيكتب"><i></i><i></i><i></i></div>`);chat.append(r);scroll();return r}
 async function say(w,x,cls=''){
- if(!instant){const t=typing(w);await sleep(RM?120:Math.min(1300,380+x.replace(/<[^>]+>/g,'').length*13));t.remove()}
- const r=el('div','row',`<div class="av">${AV[w].svg}</div><div class="b ${cls}"><span class="who">${AV[w].n}${TTS.ok?'<button type="button" class="rd" aria-label="اسمع الرسالة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>':''}</span>${x}</div>`);
+ if(!instant){TTS.prep(w,x);const t=typing(w);await sleep(RM?120:Math.min(1300,380+x.replace(/<[^>]+>/g,'').length*13));t.remove()}
+ const r=el('div','row',`<div class="av">${AV[w].svg}</div><div class="b ${cls}"><span class="who">${AV[w].n}${(window.AudioContext||window.webkitAudioContext||window.speechSynthesis)?'<button type="button" class="rd" aria-label="اسمع الرسالة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>':''}</span>${x}</div>`);
  const rb=r.querySelector('.rd');if(rb)rb.onclick=()=>TTS.speak(w,x,rb,true);
  chat.append(r);scroll();if(!instant){SFX.msg();await TTS.speak(w,x,rb)}return r;
 }
