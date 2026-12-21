@@ -27,6 +27,10 @@ h1{font:800 clamp(30px,4.6vw,46px)/1.05 Cairo,sans-serif;margin:0}
 .xp{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 16px 6px 8px;font:700 17px Cairo,sans-serif}
 .xp svg{width:30px;height:30px;flex:none}
 .xp small{font:500 13px "IBM Plex Sans Arabic",sans-serif;opacity:.8}
+.tools{display:flex;align-items:center;gap:10px}
+.snd{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer}
+.snd:hover{background:rgba(255,255,255,.22)}.snd svg{width:22px;height:22px}
+.snd .x{display:none}.snd[aria-pressed=true] .w{display:none}.snd[aria-pressed=true] .x{display:inline}
 .bar{max-width:1180px;margin:16px auto 0;height:8px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
 main{max-width:1180px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;padding:28px max(16px,4vw) 90px}
@@ -146,9 +150,12 @@ input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
       <h1>القصور الذاتي</h1>
       <p class="sub">فيزياء · الحركة · قانون نيوتن الأول — درس على شكل حوار</p>
     </div>
+    <div class="tools">
     <div class="xp" aria-live="polite">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ff6b1a"/><path d="M18 5 9 18h6l-2 9 10-14h-6z" fill="#fff"/></svg>
       <div><span id="xp">٠</span> XP<br><small id="pct">٠٪ من الدرس</small></div>
+    </div>
+    <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="كتم الصوت" title="الصوت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </div>
   <div class="bar"><i id="bar"></i></div>
@@ -176,6 +183,71 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const LOW=MOB&&((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4);
 const Q={dpr:LOW?1:Math.min(devicePixelRatio||1,MOB?1.5:1.75),sh:MOB?1024:2048};
+
+/* ================= sound: everything is synthesized with Web Audio, no audio files ================= */
+const SFX=(()=>{
+ const AC=window.AudioContext||window.webkitAudioContext;
+ let ctx=null,out=null,noise=null,muted=false;
+ try{muted=localStorage.getItem('nc-mute')==='1'}catch{}
+ const init=()=>{if(!AC)return;
+  if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=muted?0:.9;const comp=ctx.createDynamicsCompressor();out.connect(comp);comp.connect(ctx.destination);
+   const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=w*.6+l*3}noise=b}
+  if(ctx.state!=='running')ctx.resume()};
+ /* browsers (iOS especially) only allow audio after a tap or key press */
+ ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,init,{capture:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!ctx)return;document.hidden?ctx.suspend():ctx.resume()});
+ const live=()=>!!ctx&&ctx.state==='running'&&!muted;
+ const now=()=>ctx.currentTime;
+ const env=(g,t0,vol,att,dur)=>{g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+att);g.gain.exponentialRampToValueAtTime(.0001,t0+dur)};
+ function tone(f,dt,dur,{type='sine',vol=.2,f2=0,att=.006}={}){if(!live())return;const t0=now()+dt,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);env(g,t0,vol,att,dur);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.05)}
+ function burst(dt,dur,{type='bandpass',f=1000,f2=0,q=1,vol=.3,att=.003}={}){if(!live())return;const t0=now()+dt,s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;fl.type=type;fl.frequency.setValueAtTime(f,t0);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t0+dur);fl.Q.value=q;env(g,t0,vol,att,dur);s.connect(fl);fl.connect(g);g.connect(out);s.start(t0,Math.random()*1.5);s.stop(t0+dur+.05)}
+ /* continuous layers for the simulations */
+ const nz=(type,f,q)=>{const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;s.loop=true;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(out);s.start(0,Math.random()*1.5);return{s,fl,g}};
+ const os=(type,f,dest)=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=f;o.connect(dest);o.start();return o};
+ const to=(p,v,tc=.06)=>p.setTargetAtTime(v,now(),tc);
+ const layer=(gains,srcs)=>({quiet(){if(ctx)gains.forEach(g=>to(g.gain,0,.08))},stop(){this.quiet();setTimeout(()=>srcs.forEach(x=>{try{x.stop()}catch{}}),400)}});
+ function bus(){
+  /* diesel engine: saw + square through a resonant low-pass, with a chug LFO */
+  const eng=ctx.createGain();eng.gain.value=0;const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;lp.Q.value=3;lp.connect(eng);eng.connect(out);
+  const o1=os('sawtooth',34,lp),g2=ctx.createGain();g2.gain.value=.45;g2.connect(lp);const o2=os('square',68.5,g2);
+  const chug=ctx.createGain();chug.gain.value=0;chug.connect(eng.gain);const lfo=os('sine',14,chug);
+  const road=nz('lowpass',260,.8),squeal=nz('bandpass',2700,22),slide=nz('bandpass',650,1.4);
+  const sq=ctx.createGain();sq.gain.value=0;sq.connect(out);const so=os('triangle',2700,sq),vib=ctx.createGain();vib.gain.value=35;vib.connect(so.frequency);const vl=os('sine',7,vib);
+  const L=layer([eng,road.g,squeal.g,slide.g,sq],[o1,o2,lfo,so,vl,road.s,squeal.s,slide.s]);
+  L.update=({run,v,brake,slideV})=>{const k=Math.min(1,v/11),gear=v<5?v/5:.45+(v-5)/12;
+   const f=32+gear*40;to(o1.frequency,f,.12);to(o2.frequency,f*2.01,.12);to(lfo.frequency,f/2.4,.12);to(lp.frequency,240+gear*520,.12);
+   to(eng.gain,run?.11+.06*k:0,run?.08:.45);to(chug.gain,run?.05:0,.1);
+   to(road.g.gain,.22*k,.08);to(road.fl.frequency,180+v*45,.1);
+   to(squeal.g.gain,brake&&v>1.2?.5*Math.min(1,v/6):0,.03);to(sq.gain,brake&&v>1.2?.022:0,.03);
+   to(slide.g.gain,Math.min(.55,slideV*.28),.03)};
+  return L}
+ const PS={carpet:['lowpass',420,.7,.5],parquet:['bandpass',1000,1.3,.45],ice:['highpass',3800,.7,.16],air:['highpass',5500,.7,.05]};
+ function puck(){
+  const rub=nz('lowpass',500,.7),fan=nz('bandpass',900,.6),hg=ctx.createGain();hg.gain.value=0;hg.connect(out);const hum=os('sine',100,hg);
+  const L=layer([rub.g,fan.g,hg],[rub.s,fan.s,hum]);let cur='';
+  L.update=({v,surf,air})=>{const c=PS[surf]||PS.parquet;if(cur!==surf){cur=surf;rub.fl.type=c[0];to(rub.fl.frequency,c[1],.02);rub.fl.Q.value=c[2]}
+   const k=Math.min(1,v/4);to(rub.g.gain,c[3]*k*(.75+.25*Math.random()),.03);to(rub.fl.frequency,c[1]*(.85+.3*k),.05);
+   to(fan.g.gain,air?.07:0,.25);to(hg.gain,air?.035:0,.25)};
+  return L}
+ return{
+  live,bus:()=>live()?bus():null,puck:()=>live()?puck():null,
+  get muted(){return muted},
+  toggle(){muted=!muted;try{localStorage.setItem('nc-mute',muted?'1':'0')}catch{}init();if(out)to(out.gain,muted?0:.9,.03);return muted},
+  click(){burst(0,.03,{f:3200,q:2,vol:.12})},
+  msg(){tone(540,0,.09,{vol:.05,f2:820})},
+  ok(){tone(660,0,.32,{type:'triangle',vol:.16});tone(990,.09,.45,{type:'triangle',vol:.15});tone(1320,.09,.45,{vol:.05})},
+  tick(){tone(880,0,.14,{type:'triangle',vol:.1})},
+  no(){tone(233,0,.16,{type:'triangle',vol:.2,f2:200});tone(185,.13,.26,{type:'triangle',vol:.2,f2:150})},
+  coin(){tone(1046,.22,.1,{type:'square',vol:.045});tone(1568,.29,.32,{type:'square',vol:.045})},
+  win(){[523,659,784,1046].forEach((f,i)=>tone(f,i*.11,.5,{type:'triangle',vol:.14}));[523,659,784].forEach(f=>tone(f,.5,1.2,{vol:.06}))},
+  gear(){tone(130,0,.14,{type:'triangle',vol:.22,f2:70});burst(0,.08,{type:'lowpass',f:500,vol:.25})},
+  thud(x){const k=Math.min(1,.25+x/45);tone(95,0,.32,{vol:.75*k,f2:38});burst(0,.16,{type:'lowpass',f:700,f2:150,vol:.6*k});burst(.01,.09,{f:320,q:1.5,vol:.35*k})},
+  hiss(){burst(.05,1.1,{type:'highpass',f:3800,f2:1800,vol:.13,att:.04})},
+  clack(p){const k=Math.min(1,.4+p/8);burst(0,.05,{f:2400,q:3,vol:.55*k});tone(760,0,.07,{type:'triangle',vol:.25*k,f2:320})}
+ }
+})();
+document.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('#snd'))SFX.click()});
+{const b=document.getElementById('snd');const sync=()=>{b.setAttribute('aria-pressed',SFX.muted);b.setAttribute('aria-label',SFX.muted?'شغّل الصوت':'كتم الصوت')};sync();b.onclick=()=>{SFX.toggle();sync()}}
 
 /* ================= lesson ================= */
 const AV={
@@ -231,7 +303,7 @@ const chat=$('#chat'),REF={};
 window.claude?.hot?.snapshot?.(()=>S);
 
 function scroll(){const l=chat.lastElementChild;if(l)l.scrollIntoView({block:'end',behavior:(instant||RM)?'auto':'smooth'})}
-function gain(n){if(instant||!n)return;S.xp+=n;progress();const p=el('div','pop','+'+f(n,0)+' XP');document.body.append(p);setTimeout(()=>p.remove(),1200)}
+function gain(n){if(instant||!n)return;SFX.coin();S.xp+=n;progress();const p=el('div','pop','+'+f(n,0)+' XP');document.body.append(p);setTimeout(()=>p.remove(),1200)}
 function levels(){
  return Object.keys(CON).map(c=>{
   const qs=steps.filter(s=>s.c===c),done=qs.filter(s=>s.id in S.first),ok=done.filter(s=>S.first[s.id]).length;
@@ -251,9 +323,9 @@ function typing(w){const r=el('div','row typing',`<div class="av">${AV[w].svg}</
 async function say(w,x,cls=''){
  if(!instant){const t=typing(w);await sleep(RM?120:Math.min(1300,380+x.replace(/<[^>]+>/g,'').length*13));t.remove()}
  const r=el('div','row',`<div class="av">${AV[w].svg}</div><div class="b ${cls}"><span class="who">${AV[w].n}</span>${x}</div>`);
- chat.append(r);scroll();return r;
+ chat.append(r);scroll();if(!instant)SFX.msg();return r;
 }
-function me(x,cls=''){chat.append(el('div','row me',`<div class="b ${cls}">${x}</div>`));scroll()}
+function me(x,cls=''){if(!instant){if(cls==='ok')SFX.ok();else if(cls==='no')SFX.no()}chat.append(el('div','row me',`<div class="b ${cls}">${x}</div>`));scroll()}
 function choose(s,used){return new Promise(res=>{
  const box=el('div','opts'+(s.quiz?' quiz':''));
  s.o.forEach((o,k)=>{const b=el('button','opt',(s.quiz?`<b>${'أبجد'[k]}</b>`:'')+o.x);b.type='button';b.disabled=used.has(k);b.onclick=()=>{box.remove();res(k)};box.append(b)});
@@ -287,7 +359,7 @@ WG.hot=s=>new Promise(res=>{
  let tries=0;
  const pick=k=>{tries++;
   if(k===s.ok){o.pick=null;o.banner('');alt.remove();res({ok:tries===1,sum:'اخترت '+NM[k]});return}
-  o.flash(k);o.banner(s.no[k]);const b=alt.querySelector(`[data-k=${k}]`);if(b)b.disabled=true};
+  SFX.no();o.flash(k);o.banner(s.no[k]);const b=alt.querySelector(`[data-k=${k}]`);if(b)b.disabled=true};
  o.pick=pick;alt.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k));
 });
 function gsvg(tr,cr){
@@ -303,7 +375,7 @@ WG.graph=s=>new Promise(res=>{
  let tries=0;
  c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{tries++;const g=G[+b.dataset.g];
   if(g.ok){c.querySelectorAll('button').forEach(x=>x.disabled=x!==b);b.style.borderColor='var(--ok)';res({ok:tries===1,sum:'اخترت الرسم '+b.textContent.trim()[0]});}
-  else{b.disabled=true;const fb=c.querySelector('.fb');fb.className='fb no';fb.textContent=+b.dataset.g===1?'لو الاتنين وقفوا مع بعض، الكرتونة ما كانتش هتتحرك جوه الميكروباص.':'سرعة الكرتونة ما زادتش، مفيش قوة زقّتها لقدام.'}});
+  else{b.disabled=true;const fb=c.querySelector('.fb');fb.className=(SFX.no(),'fb no');fb.textContent=+b.dataset.g===1?'لو الاتنين وقفوا مع بعض، الكرتونة ما كانتش هتتحرك جوه الميكروباص.':'سرعة الكرتونة ما زادتش، مفيش قوة زقّتها لقدام.'}});
 });
 WG.est=s=>new Promise(res=>{
  const c=card(`<div class="est"><label for="estv">قدّر بالسلايدر:</label><div class="big"><output id="esto">×١٫٠٠</output></div><input type="range" id="estv" min="0.5" max="4" step="0.25" value="1"><button type="button" class="go">ثبّت تقديري</button></div>`);
@@ -321,7 +393,7 @@ WG.blanks=s=>new Promise(res=>{
  go.onclick=()=>{tries++;let bad=0;slots.forEach((b,i)=>{const ok=bank[fill[i]]===s.ans[i];b.classList.toggle('good',ok);b.classList.toggle('bad',!ok);if(!ok){bad++;fill[i]=null}});
   draw();
   if(!bad){c.querySelectorAll('button').forEach(b=>b.disabled=true);fb.className='fb ok';fb.textContent='كله صح.';res({ok:tries===1,sum:'كمّلت القانون'+(tries>1?` في ${f(tries,0)} محاولات`:' من أول مرة')})}
-  else{fb.className='fb no';fb.textContent=`فيه ${f(bad,0)} غلط. الكلمات رجعت، جرّب تاني.`}};
+  else{fb.className=(SFX.no(),'fb no');fb.textContent=`فيه ${f(bad,0)} غلط. الكلمات رجعت، جرّب تاني.`}};
  draw();
 });
 WG.match=s=>new Promise(res=>{
@@ -331,9 +403,9 @@ WG.match=s=>new Promise(res=>{
  const L=[...c.querySelectorAll('[data-l]')],Rb=[...c.querySelectorAll('[data-r]')];
  const tryPair=(l,r)=>{
   const lb=L[l],rb=Rb.find(b=>+b.dataset.r===r);
-  if(l===r){[lb,rb].forEach(b=>{b.classList.add('done');b.disabled=true;b.setAttribute('aria-pressed','false')});done++;fb.className='fb ok';fb.textContent='صح.';
+  if(l===r){[lb,rb].forEach(b=>{b.classList.add('done');b.disabled=true;b.setAttribute('aria-pressed','false')});done++;fb.className=(SFX.tick(),'fb ok');fb.textContent='صح.';
    if(done===s.pairs.length)res({ok:miss===0,sum:`وصّلت الـ${f(done,0)} مواقف`+(miss?` (${f(miss,0)} محاولة غلط)`:' من غير غلط')})}
-  else{miss++;[lb,rb].forEach(b=>{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700);b.setAttribute('aria-pressed','false')});fb.className='fb no';fb.textContent='مش ده التفسير. جرّب تاني.'}
+  else{miss++;[lb,rb].forEach(b=>{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700);b.setAttribute('aria-pressed','false')});fb.className=(SFX.no(),'fb no');fb.textContent='مش ده التفسير. جرّب تاني.'}
   sel=null};
  L.forEach(b=>b.onclick=()=>{L.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');sel=+b.dataset.l});
  Rb.forEach(b=>b.onclick=()=>{if(sel==null){fb.className='fb';fb.textContent='اختار الموقف الأول.';return}tryPair(sel,+b.dataset.r)});
@@ -352,7 +424,7 @@ WG.sort=s=>new Promise(res=>{
  c.querySelector('.go').onclick=()=>{tries++;const cur=[...ol.children].map(li=>li.dataset.t);let bad=0;
   [...ol.children].forEach((li,i)=>{const ok=cur[i]===s.ans[i];li.classList.toggle('good',ok);li.classList.toggle('bad',!ok);if(!ok)bad++});
   if(!bad){c.querySelectorAll('button').forEach(b=>b.disabled=true);fb.className='fb ok';fb.textContent='ترتيب صح: كل ما الكتلة تزيد، القصور الذاتي يزيد.';res({ok:tries===1,sum:'رتّبتهم'+(tries>1?` في ${f(tries,0)} محاولات`:' من أول مرة')})}
-  else{fb.className='fb no';fb.textContent=`فيه ${f(bad,0)} في مكان غلط. فكّر في الكتلة.`}};
+  else{fb.className=(SFX.no(),'fb no');fb.textContent=`فيه ${f(bad,0)} في مكان غلط. فكّر في الكتلة.`}};
 });
 
 async function step(s,i){
@@ -380,7 +452,7 @@ async function step(s,i){
   await say('n','خلّصت الدرس. ده مستواك في كل مفهوم:');
   const L=levels();
   const e=el('div','end',`<h3>عاش يا بطل</h3><div class="big">${f(S.xp,0)} XP</div><ul>${L.map(l=>`<li><b>${l.name}</b><span class="lv">${dots(l)}<span>${l.t}</span></span></li>`).join('')}</ul><button type="button" id="again">أعيد الدرس من الأول</button>`);
-  chat.append(e);scroll();
+  chat.append(e);scroll();SFX.win();
   e.querySelector('#again').onclick=()=>{S=fresh();boot()};
  }
 }
@@ -396,7 +468,7 @@ async function run(){
  instant=false;
 }
 function boot(){
- SIMS.splice(0).forEach(s=>{s.ro.disconnect();s.io.disconnect();s.R.dispose();s.R.forceContextLoss?.()});
+ SIMS.splice(0).forEach(s=>{s.snd?.stop();s.ro.disconnect();s.io.disconnect();s.R.dispose();s.R.forceContextLoss?.()});
  for(const k in REF)delete REF[k];
  chat.innerHTML='';progress();run();
 }
@@ -501,7 +573,7 @@ function sunLight(o,dir,int,size){
 }
 function contact(w,d,op){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,4,64,64,64);q.addColorStop(0,`rgba(0,0,0,${op})`);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,128,128);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;return m}
 let last=performance.now();
-function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;for(const s of SIMS)if(s.on&&!s.lost){s.tick(dt);s.R.render(s.sc,s.cam);s.fr++;s.ft+=dt;if(s.ft>2.5){if(s.fr/s.ft<26&&!document.hidden)s.lowerQ();s.fr=0;s.ft=0}}requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min(.1,(t-last)/1000);last=t;for(const s of SIMS)if(s.on&&!s.lost){s.tick(dt);s.R.render(s.sc,s.cam);s.fr++;s.ft+=dt;if(s.ft>2.5){if(s.fr/s.ft<26&&!document.hidden)s.lowerQ();s.fr=0;s.ft=0}}else s.snd?.quiet();requestAnimationFrame(loop)}
 
 /* ---- person (seated) ---- */
 function person(shirt,pants,skin,hair){
@@ -665,7 +737,7 @@ function busSim(wrap,s,id){
  if(s.predict){const pi=q(`#${id}-p`),po=q('[data-po]');
   const upd=()=>{pred=+pi.value;po.textContent='هي'+' '+desc(pred).replace('ترجع','هترجع').replace('تفضل','هتفضل').replace('تتحرك','هتتحرك')};pi.oninput=upd;upd();
   q('[data-lock]').onclick=()=>{locked=true;pi.disabled=true;q('[data-lock]').disabled=true;q('[data-lock]').textContent='توقّعك اتثبّت';ui()}}
- B.go.onclick=()=>{r=r0;rv=0;slide=false;contactF=false;imp=0;q('[data-h]').style.width='0';q('[data-hn]').textContent='—';st='go';ui()};
+ B.go.onclick=()=>{SFX.gear();r=r0;rv=0;slide=false;contactF=false;imp=0;q('[data-h]').style.width='0';q('[data-hn]').textContent='—';st='go';ui()};
  B.br.onclick=()=>{st='brake';ui()};
  B.rs.onclick=()=>{st='idle';v=0;r=r0;rv=0;slide=false;contactF=false;ui()};
  q('[data-slow]').onclick=e=>{ts=ts===1?.25:1;e.currentTarget.setAttribute('aria-pressed',ts<1)};
@@ -673,7 +745,7 @@ function busSim(wrap,s,id){
  q(`#${id}-s`).oninput=e=>{vT=e.target.value/3.6;q('[data-so]').textContent=f(e.target.value,0)};
  q(`#${id}-m`).oninput=e=>{m=+e.target.value;q('[data-mo]').textContent=f(m,0);size();r=Math.min(Math.max(r,r0),rF)};
  const bb=q(`#${id}-b`);if(bb)bb.onchange=e=>{belt=e.target.checked};
- const hit=x=>{if(x<.05||imp)return;imp=x;q('[data-h]').style.width=Math.min(100,x/50*100)+'%';q('[data-hn]').textContent=f(x,0)+' كجم·م/ث';if(!RM)o.shake=.12;tw=Math.min(.5,x*.012)};
+ const hit=x=>{if(x<.05||imp)return;imp=x;SFX.thud(x);q('[data-h]').style.width=Math.min(100,x/50*100)+'%';q('[data-hn]').textContent=f(x,0)+' كجم·م/ث';if(!RM)o.shake=.12;tw=Math.min(.5,x*.012)};
  const finish=()=>{const moved=r-r0;
   let t=`${belt?'بحزام':'من غير حزام'} · ${f(m,0)} كجم · ${f(vT*3.6,0)} كم/س ← `+(belt?'الكرتونة والراكب وقفوا مع الميكروباص':imp?'شدة الخبطة '+f(imp,0):'اتزحلقت '+f(moved,2)+' م ووقفت');
   if(s.predict&&pred!=null&&!firstDone)t+=` · توقّعت إنها ${desc(pred)}، وهي ${past(moved)}`;
@@ -685,7 +757,7 @@ function busSim(wrap,s,id){
  o.tick=dt0=>{const dt=dt0*ts;
   let a=0;
   if(st==='go'||st==='cruise'){const d=vT-v;if(Math.abs(d)>.02){a=Math.sign(d)*3;v+=a*dt;if((d>0&&v>vT)||(d<0&&v<vT))v=vT}else{v=vT;if(st==='go'){st='cruise';ui()}}}
-  else if(st==='brake'){if(v>0){a=-7;v=Math.max(0,v-7*dt)}if(v===0&&!slide){st='stopped';ui();finish()}}
+  else if(st==='brake'){if(v>0){a=-7;v=Math.max(0,v-7*dt)}if(v===0&&!slide){st='stopped';SFX.hiss();ui();finish()}}
   dist+=v*dt;
   const pf=-a;
   if(belt){r+=((r0+(pf>0?pf*.006:0))-r)*Math.min(1,dt*12);rv=0;slide=false}
@@ -714,6 +786,7 @@ function busSim(wrap,s,id){
   asp.offset.x=aspB.offset.x=(dist/9)%1;dashT.offset.x=(dist/6)%1;edgeT.offset.x=(dist/4)%1;curbT.offset.x=(dist/2)%1;curbS.offset.x=-(dist/2)%1;tileT.offset.x=(dist/4)%1;
   o.place();if(o.shake>0){o.shake=Math.max(0,o.shake-dt0);o.cam.position.x+=(Math.random()-.5)*o.shake;o.cam.position.y+=(Math.random()-.5)*o.shake}
   q('[data-v]').textContent=f(v*3.6,0);q('[data-r]').textContent=f(r-r0,2);
+  if(SFX.live()){o.snd??=SFX.bus();o.snd?.update({run:st==='go'||st==='cruise'||(st==='brake'&&v>0),v,brake:st==='brake'&&v>0,slideV:slide?Math.abs(rv):0})}
  };
  if(s.ref)REF[s.ref]=o;
  ui();return done;
@@ -760,7 +833,7 @@ function puckSim(wrap,s,id){
  const log=t=>{const lg=q('[data-log]');lg.prepend(el('li',null,t));while(lg.children.length>4)lg.lastChild.remove()};
  const setS=i=>{sf=i;lane.material=surf[i].m;wrap.querySelectorAll('[data-sf]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.sf===i))};
  wrap.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>setS(+b.dataset.sf));
- const launch=v0=>{dist=0;v=v0;st='move';tm=0;q('[data-st]').textContent=SF[sf][1]===0?'الهوا بيرفع القرص… الاحتكاك تقريباً صفر':'بيتحرك…'};
+ const launch=v0=>{SFX.clack(v0);dist=0;v=v0;st='move';tm=0;q('[data-st]').textContent=SF[sf][1]===0?'الهوا بيرفع القرص… الاحتكاك تقريباً صفر':'بيتحرك…'};
  q('[data-go]').onclick=()=>launch(4);
  q('[data-rs]').onclick=()=>{dist=0;v=0;st='idle';q('[data-st]').textContent='اسحب القرص لورا وسيبه'};
  q('[data-cam]').onclick=()=>{o.ci=(o.ci+1)%o.cams.length;o.yaw=0;o.pit=0;o.place()};
@@ -782,6 +855,7 @@ function puckSim(wrap,s,id){
   par.offset.x=parB.offset.x=(dist/2.5)%1;hall.offset.x=(dist/10)%1;woodT.offset.x=(dist/2)%1;tk.offset.x=dist%1;tk5.offset.x=(dist/5)%1;startL.position.x=-dist;
   o.place();
   q('[data-v]').textContent=f(v,1);q('[data-d]').textContent=f(dist,1);
+  if(SFX.live()){o.snd??=SFX.puck();o.snd?.update({v:st==='move'?v:0,surf:SF[sf][2],air:SF[sf][1]===0})}
  };
  return done;
 }
