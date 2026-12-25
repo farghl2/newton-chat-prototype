@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d4d5b">
+<title>الدرس ١-١ — متجهات السرعة والسرعة النسبية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--ink:#1d1a16;--panel:#fff;--soft:#f2e8d8;--line:#e4d6bf;--teal:#0f5e6e;--band:#0d4d5b;--acc:#ff6b1a;--accd:#c94f0b;--mut:#6c6254;
+ --ok:#2b8a3e;--okd:#1e6b2f;--okbg:#e3f6e7;--no:#d9480f;--nod:#a8380b;--nobg:#fde7dc;--info:#1971c2;--infod:#145a9c;--infobg:#e3efff;--yb:#dff0f2;--grid:#ece3d4}
+@media(prefers-color-scheme:dark){:root{--bg:#11171b;--ink:#f2ece2;--panel:#1a2228;--soft:#22303a;--line:#2d3a43;--teal:#62c3d3;--mut:#a59c8f;--okbg:#16301f;--nobg:#3a1f14;--infobg:#132a40;--yb:#173640;--grid:#24313a}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{height:100vh;height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+@media(min-width:600px){#app{border-inline:1px solid var(--line)}}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 6px}
+.top[hidden]{display:none}
+.ib{width:42px;height:42px;flex:none;border:0;background:none;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.ib:hover{background:var(--soft)}.ib svg{width:24px;height:24px}
+.prog{flex:1;height:14px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .45s cubic-bezier(.3,.7,.4,1.2)}
+.pill{display:flex;align-items:center;gap:3px;font:800 15px Cairo,sans-serif;flex:none}
+.pill.combo{color:var(--acc)}.pill.combo[hidden]{display:none}
+.pill svg{width:20px;height:20px}
+.snd .x{display:none}.snd[aria-pressed=true] .w{display:none}.snd[aria-pressed=true] .x{display:inline}
+.mute{align-self:center;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--mut);font:700 14px Cairo,sans-serif;cursor:pointer;padding:8px}.mute svg{width:20px;height:20px}
+
+/* screen */
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:6px 16px 10px;overflow-y:auto;animation:in .38s cubic-bezier(.2,.8,.3,1)}
+@keyframes in{from{opacity:0;transform:translateX(-28px)}}
+.chat{display:flex;flex-direction:column;gap:8px;flex:none}
+.msg{display:flex;align-items:flex-end;gap:8px;max-width:94%;animation:pop .35s both}
+.msg.n{align-self:flex-start}
+.msg.y{align-self:flex-end;flex-direction:row-reverse}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.av{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden}
+.av svg{display:block;width:100%;height:100%}
+.b{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:7px 13px 8px;font-size:15.5px;line-height:1.65}
+.n .b{border-end-start-radius:5px}
+.y .b{background:var(--yb);border-color:transparent;border-end-end-radius:5px}
+.who{display:block;font:700 12px/1.5 Cairo,sans-serif;color:var(--teal)}
+.task{margin:2px 0 0;font:700 17px/1.5 Cairo,sans-serif;flex:none}
+.hint{margin:-4px 0 0;font-size:14px;color:var(--mut);flex:none}
+sub{font-size:.7em}
+
+/* option cards */
+.opts{display:grid;gap:9px;flex:none}
+.opts.g2{grid-template-columns:1fr 1fr}
+.opt{min-height:54px;padding:9px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--panel);font:600 16px/1.45 "IBM Plex Sans Arabic",sans-serif;text-align:start;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .08s}
+.opt:active{transform:translateY(2px)}
+.opt .k{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:700 13px Cairo,sans-serif;color:var(--mut)}
+.opt[aria-pressed=true]{border-color:var(--info);background:var(--infobg)}
+.opt[aria-pressed=true] .k{border-color:var(--info);color:var(--info)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--no);background:var(--nobg)}
+.opt:disabled{cursor:default}
+.g2 .opt{justify-content:center;text-align:center;font:700 18px Cairo,sans-serif}
+.g2 .opt .k{display:none}
+
+/* sim area */
+.play{flex:1 1 0;min-height:150px;border-radius:18px;background:var(--panel);border:2px solid var(--line);overflow:hidden;position:relative;touch-action:none}
+.play svg{display:block;width:100%;height:100%;direction:ltr;user-select:none;-webkit-user-select:none}
+.fig{flex:0 1 150px;min-height:84px;touch-action:auto}
+.toast{position:absolute;bottom:8px;inset-inline:8px;background:var(--ok);color:#fff;font:700 14px/1.5 Cairo,sans-serif;border-radius:12px;padding:5px 12px;text-align:center;animation:pop .3s both,fade .5s 4s forwards;pointer-events:none}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+.ctrl{display:flex;flex-direction:column;gap:8px;flex:none}
+.row{display:flex;gap:8px;align-items:center}
+.lbl{font:700 14px/1.3 Cairo,sans-serif;color:var(--mut);flex:none;text-align:center}
+.seg{display:flex;gap:6px;flex:1}
+.seg button,.sec{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font:700 15px Cairo,sans-serif;cursor:pointer;padding:0 8px}
+.seg button[aria-pressed=true]{border-color:var(--info);background:var(--infobg);color:var(--info)}
+.seg button.done::after{content:" ✓";color:var(--ok)}
+.sec{flex:none;background:var(--teal);border-color:var(--band);color:#fff;padding:0 18px}
+.sec:disabled{opacity:.45;cursor:default}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--acc);touch-action:pan-y}
+.read{display:flex;gap:6px;flex-wrap:wrap}
+.read span{background:var(--soft);border-radius:10px;padding:2px 10px;font-size:14px}
+.read b{font:800 15px Cairo,sans-serif}
+.read .hit{background:var(--okbg);color:var(--ok)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center;flex:none}
+.tbl th{font:700 12.5px Cairo,sans-serif;color:var(--mut);padding:2px}
+.tbl td{border-top:1px solid var(--line);padding:3px 2px;font:700 14px Cairo,sans-serif}
+.tbl td.c{color:var(--ok)}
+
+/* order / fill */
+.ans{min-height:58px;border-bottom:2px solid var(--line);display:flex;flex-direction:column;gap:6px;padding-bottom:8px;flex:none}
+.bank{display:flex;flex-direction:column;gap:7px;flex:none}
+.tok{min-height:46px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font:600 15.5px/1.4 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-align:start;display:flex;gap:8px;align-items:center}
+.tok i{font:800 14px Cairo,sans-serif;font-style:normal;color:var(--info);width:18px}
+.tok.used{visibility:hidden}
+.tok.good{border-color:var(--ok);background:var(--okbg)}.tok.bad{border-color:var(--no);background:var(--nobg)}
+.eq{display:flex;align-items:center;justify-content:center;gap:8px;direction:ltr;font:700 26px/1 "Segoe UI",Tahoma,sans-serif;flex:none;padding:18px 0;flex-wrap:wrap}
+.slot{min-width:64px;height:54px;border-radius:12px;border:2px dashed var(--info);background:var(--infobg);display:grid;place-items:center;font:inherit;font-size:24px;cursor:pointer;padding:0 8px}
+.slot.full{border-style:solid;background:var(--panel)}
+.slot.good{border-color:var(--ok);background:var(--okbg)}.slot.bad{border-color:var(--no);background:var(--nobg)}
+.chips{display:flex;gap:8px;justify-content:center;direction:ltr;flex-wrap:wrap;flex:none}
+.chips .tok{font:700 22px "Segoe UI",Tahoma,sans-serif;min-width:64px;justify-content:center}
+
+/* cards */
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px;flex:none}
+.card h3{margin:0 0 4px;font:800 16px Cairo,sans-serif;color:var(--teal)}
+.card p,.card li{margin:0;font-size:15px}
+.card ul{margin:0;padding-inline-start:18px}
+.card.q{background:#fff8dc;border-color:#f0d77a;color:#3d3420}
+@media(prefers-color-scheme:dark){.card.q{background:#2f2a16;border-color:#6b5a1f;color:var(--ink)}}
+.yes{color:var(--ok);font-weight:700}.nop{color:var(--no);font-weight:700}
+
+/* footer: action button + feedback sheet */
+.foot{flex:none;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg);transition:background .2s}
+.foot[hidden]{display:none}
+.fb{display:none;margin-bottom:10px;animation:up .3s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.fb b{display:flex;align-items:center;gap:8px;font:800 20px Cairo,sans-serif}
+.fb b svg{width:28px;height:28px;flex:none}
+.fb p{margin:4px 0 0;font-size:15px;line-height:1.6}
+.foot.ok,.foot.no,.foot.info{position:absolute;inset-inline:0;bottom:0;z-index:5;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);max-height:78%;overflow-y:auto}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.ok .fb{display:block;color:var(--ok)}.foot.ok .fb p{color:var(--ink)}
+.foot.no{background:var(--nobg);border-color:transparent}.foot.no .fb{display:block;color:var(--no)}.foot.no .fb p{color:var(--ink)}
+.foot.info{background:var(--infobg);border-color:transparent}.foot.info .fb{display:block;color:var(--info)}.foot.info .fb p{color:var(--ink)}
+.go{width:100%;min-height:52px;border-radius:16px;border:0;border-bottom:4px solid var(--accd);background:var(--acc);color:#1d1a16;font:800 18px Cairo,sans-serif;cursor:pointer;transition:transform .08s}
+.go:active{transform:translateY(2px);border-bottom-width:2px}
+.go:disabled{background:var(--soft);border-color:var(--line);color:var(--mut);cursor:default;transform:none}
+.foot.ok .go{background:var(--ok);border-color:var(--okd);color:#fff}
+.foot.no .go{background:var(--no);border-color:var(--nod);color:#fff}
+.foot.info .go{background:var(--info);border-color:var(--infod);color:#fff}
+
+/* start / end */
+.hero{display:flex;flex-direction:column;gap:12px;justify-content:center;flex:1;padding:8px 0}
+.badge{align-self:flex-start;background:var(--band);color:#fff;border-radius:999px;padding:2px 14px;font:700 14px Cairo,sans-serif}
+.hero h1{margin:0;font:800 clamp(28px,8vw,36px)/1.2 Cairo,sans-serif}
+.duo{display:flex;justify-content:space-between;align-items:center}
+.duo .av{width:76px;height:76px}
+.duo span{font:700 14px Cairo,sans-serif;color:var(--mut)}
+.big{font:800 54px/1 Cairo,sans-serif;color:var(--acc)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat small{display:block;font:700 13px Cairo,sans-serif;color:var(--mut)}
+.stat b{font:800 28px Cairo,sans-serif}
+.mast li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+.mast li:last-child{border:0}
+.stars{color:var(--acc);letter-spacing:2px;flex:none}
+.link{background:none;border:0;color:var(--teal);font:700 15px Cairo,sans-serif;cursor:pointer;padding:8px;align-self:center}
+@media(max-height:620px){.b{font-size:14.5px;padding:5px 11px 6px}.av{width:32px;height:32px}.task{font-size:16px}.opt{min-height:48px;padding:6px 12px;font-size:15px}.go{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top" id="top" hidden>
+    <button class="ib" id="quit" type="button" aria-label="اقفل الدرس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <div class="prog" role="progressbar" aria-label="تقدمك في الدرس" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+    <span class="pill combo" id="combo" hidden title="إجابات صح ورا بعض"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="currentColor"/></svg><span id="cn">٠</span></span>
+    <button class="ib snd" id="snd" type="button" aria-pressed="false" aria-label="كتم الأصوات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <span class="pill" title="نقاط الخبرة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff6b1a"/><path d="M13 4 7 13h4l-1.5 7L16 11h-4z" fill="#fff"/></svg><span id="xp">٠</span></span>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+  <div class="foot" id="foot" hidden>
+    <div class="fb" id="fb" role="status"></div>
+    <button class="go" id="go" type="button">كمّل</button>
+  </div>
+</div>
+<script async id="three-js" src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="this.dataset.failed=1"></script>
+<script>
+{
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const f=(n,d=1)=>Number(n).toLocaleString('ar-EG',{minimumFractionDigits:d,maximumFractionDigits:d});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+const V=(n,u='م/ث',d=1)=>`${f(n,d)} ${u}`;
+
+const AV={
+ y:{n:'يوسف',svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#cfe7ea"/><path d="M12 64c2-13 10-19 20-19s18 6 20 19z" fill="#0f5e6e"/><path d="M26 45h12l-6 7z" fill="#fff"/><circle cx="32" cy="30" r="14" fill="#e6b285"/><path d="M17 29c-1-12 7-17 15-17s17 5 15 17c-2-5-6-8-10-8 1 2 0 3-2 3-3-3-9-3-12-1-3 1-5 3-6 6z" fill="#2b1d16"/><circle cx="26.5" cy="31" r="1.9" fill="#2b1d16"/><circle cx="37.5" cy="31" r="1.9" fill="#2b1d16"/><path d="M27 37.5q5 4 10 0" stroke="#2b1d16" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'},
+ n:{n:'نوري',svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe1cb"/><ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="#0f5e6e" stroke-width="2.2" transform="rotate(-28 32 32)"/><circle cx="32" cy="32" r="15" fill="#ff6b1a"/><circle cx="26.5" cy="30" r="3" fill="#fff"/><circle cx="37.5" cy="30" r="3" fill="#fff"/><circle cx="27.3" cy="30.6" r="1.5" fill="#1d1a16"/><circle cx="38.3" cy="30.6" r="1.5" fill="#1d1a16"/><path d="M27 37q5 3.5 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="#0f5e6e" stroke-width="2.2" transform="rotate(28 32 32)" stroke-dasharray="44 200"/><circle cx="55" cy="19" r="3.4" fill="#0f5e6e"/></svg>'}
+};
+
+/* ============ game sounds: synthesized with Web Audio, no audio files. The chat itself stays silent. ============ */
+const SFX=(()=>{
+ const AC=window.AudioContext||window.webkitAudioContext;
+ let ctx=null,out=null,noise=null,muted=false,lastTick=0;const loops=new Set();
+ try{muted=localStorage.getItem('lesson-sfx-mute')==='1'}catch{}
+ const init=()=>{if(!AC)return;
+  if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=muted?0:.8;const c=ctx.createDynamicsCompressor();out.connect(c);c.connect(ctx.destination);
+   const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;noise=b}
+  if(ctx.state!=='running')ctx.resume()};
+ /* phones only allow sound after a tap */
+ ['pointerdown','keydown'].forEach(t=>addEventListener(t,init,{capture:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend():ctx.resume()});
+ const live=()=>!!ctx&&ctx.state==='running'&&!muted;
+ const env=(g,t,v,a,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
+ function tone(fr,dt,dur,{type='sine',vol=.2,f2=0,att=.005}={}){if(!live())return;const t=ctx.currentTime+dt,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);env(g,t,vol,att,dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05)}
+ function burst(dt,dur,{type='bandpass',fr=1000,f2=0,q=1,vol=.3,att=.003}={}){if(!live())return;const t=ctx.currentTime+dt,s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;fl.type=type;fl.frequency.setValueAtTime(fr,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;env(g,t,vol,att,dur);s.connect(fl);fl.connect(g);g.connect(out);s.start(t,Math.random()*1.5);s.stop(t+dur+.05)}
+ const st=(n,semi)=>n*Math.pow(2,semi/12);
+ /* continuous sounds for the simulations; all stop when the screen changes */
+ function loop(parts){if(!ctx||ctx.state!=='running')return null; /* built even while muted: the master volume handles mute */const g=ctx.createGain();g.gain.value=0;g.connect(out);const srcs=[],nodes={};
+  for(const [k,p] of Object.entries(parts)){let src;if(p.osc){src=ctx.createOscillator();src.type=p.osc;src.frequency.value=p.fr}else{src=ctx.createBufferSource();src.buffer=noise;src.loop=true}
+   const fl=ctx.createBiquadFilter();fl.type=p.ft||'lowpass';fl.frequency.value=p.ff||1000;fl.Q.value=p.q||.7;const pg=ctx.createGain();pg.gain.value=p.vol;src.connect(fl);fl.connect(pg);pg.connect(g);src.start();srcs.push(src);nodes[k]={src,fl,g:pg}}
+  const h={nodes,level(v,tc=.08){g.gain.setTargetAtTime(v,ctx.currentTime,tc)},stop(){g.gain.setTargetAtTime(0,ctx.currentTime,.06);loops.delete(h);setTimeout(()=>srcs.forEach(x=>{try{x.stop()}catch{}}),400)}};
+  loops.add(h);return h}
+ const buzz=p=>{try{if(!muted&&navigator.vibrate)navigator.vibrate(p)}catch{}};
+ return{
+  get muted(){return muted},
+  toggle(){muted=!muted;try{localStorage.setItem('lesson-sfx-mute',muted?'1':'0')}catch{}init();if(out)out.gain.setTargetAtTime(muted?0:.8,ctx.currentTime,.03);return muted},
+  stopAll(){[...loops].forEach(l=>l.stop())},
+  tap(){burst(0,.035,{fr:2600,q:2,vol:.14});tone(420,0,.05,{vol:.06})},
+  sel(){tone(520,0,.09,{type:'triangle',vol:.14,f2:780})},
+  tok(i){tone(st(523,[0,2,4,7,9,12][i%6]),0,.12,{type:'triangle',vol:.15});burst(0,.02,{fr:3000,q:3,vol:.08})},
+  ok(combo){const k=Math.min(combo,8)-1;tone(st(784,k),0,.16,{type:'triangle',vol:.17});tone(st(1175,k),.1,.38,{type:'triangle',vol:.17});tone(st(2350,k),.1,.3,{vol:.04});buzz(18)},
+  no(){tone(220,0,.16,{type:'square',vol:.06,f2:185});tone(165,.12,.3,{type:'triangle',vol:.2,f2:120});buzz([40,60,40])},
+  info(){tone(659,0,.18,{vol:.12});tone(988,.09,.32,{vol:.11})},
+  next(){burst(0,.2,{fr:700,f2:2600,q:1.2,vol:.07,att:.04})},
+  coin(){tone(988,0,.08,{type:'square',vol:.05});tone(1319,.07,.32,{type:'square',vol:.05});burst(.07,.25,{type:'highpass',fr:6000,vol:.05});buzz(12)},
+  streak(n){[523,659,784,1047,1319].slice(0,n>=5?5:4).forEach((fr,i)=>tone(fr,i*.07,.22,{type:'triangle',vol:.13}));burst(0,.4,{fr:400,f2:3000,vol:.08,att:.1})},
+  win(){[523,659,784,1047].forEach((fr,i)=>tone(fr,i*.12,.5,{type:'triangle',vol:.15}));[523,659,784,1047].forEach(fr=>tone(fr,.55,1.3,{vol:.06}));burst(.5,1,{type:'highpass',fr:7000,vol:.05,att:.05});buzz([30,50,30,50,80])},
+  tick(){const n=performance.now();if(n-lastTick<45)return;lastTick=n;burst(0,.012,{fr:4200,q:4,vol:.12})},
+  pick(){tone(440,0,.07,{type:'triangle',vol:.13,f2:660})},
+  snap(){burst(0,.03,{fr:2200,q:3,vol:.3});tone(880,.02,.25,{type:'triangle',vol:.14});tone(1320,.06,.35,{type:'triangle',vol:.12});buzz(20)},
+  thunk(){tone(130,0,.18,{vol:.35,f2:60});burst(0,.08,{type:'lowpass',fr:500,vol:.2})},
+  motor:()=>loop({eng:{osc:'sawtooth',fr:62,ft:'lowpass',ff:380,q:3,vol:.12},water:{ft:'lowpass',ff:520,vol:.18}}),
+  scratch:()=>loop({pen:{ft:'bandpass',ff:3600,q:1.6,vol:.22}}),
+  rain:()=>loop({hiss:{ft:'highpass',ff:1500,vol:.12},patter:{ft:'bandpass',ff:5200,q:.9,vol:.1}}),
+  jet:()=>loop({roar:{ft:'lowpass',ff:700,vol:.16},whine:{ft:'bandpass',ff:2400,q:6,vol:.05}})
+ }
+})();
+{const b=document.getElementById('snd'),sync=()=>{b.setAttribute('aria-pressed',SFX.muted);b.setAttribute('aria-label',SFX.muted?'شغّل الأصوات':'كتم الأصوات')};sync();b.onclick=()=>{SFX.toggle();sync()}}
+
+/* ============ lesson content (الدرس ١-١ من كتاب الفيزياء، الصف الثاني الثانوي) ============
+   o: learning objective  1 = تركيب سرعتين لسرعة محصلة   2 = المركبتان المتعامدتان   3 = السرعة النسبية */
+const OBJ={1:'تركيب سرعتين لسرعة محصلة واحدة',2:'تحليل السرعة لمركبتين متعامدتين',3:'السرعة كما يراها مراقب متحرك'};
+const SC=[
+ {k:'card',chat:[['y','نوري! النهارده ركبت عبّارة النيل، وكانت موجّهة لقدام على طول ناحية الرصيف اللي قصادنا…'],['y','بس رسينا بعيد عنه ناحية مصب النيل! وفي الأتوبيس المطر نازل رأسي، بس على الشباك عامل خطوط مايلة.'],['n','سؤالين حلوين، ووراهم فكرة واحدة. يلا نكتشفها سوا.']],
+  card:'<div class="card q"><h3>❓ سؤال الدرس</h3><ul><li>لماذا ترسو عبّارة موجّهة مباشرة عبر النيل عند نقطة في اتجاه مصب النيل بمسافة؟</li><li>لماذا يترك المطر خطوطًا مائلة على نافذة حافلة متحركة؟</li></ul></div>',btn:'يلا بينا'},
+ {k:'predict',pid:'a',chat:[['n','قبل ما أشرح أي حاجة: توقّع. مفيش صح وغلط هنا.']],q:'لو تيار النيل بقى أسرع، والعبّارة موجّهة لقدام بنفس المحرك… زمن العبور هيبقى؟',opts:['أطول','أقصر','زي ما هو']},
+ {k:'predict',pid:'b',chat:[['n','وتوقّع كمان واحد.']],q:'وإنت قاعد جوه الأتوبيس الماشي، خطوط المطر على الشباك بتميل ناحية؟',opts:['قدام الأتوبيس','ورا الأتوبيس','مش بتميل خالص'],fig:'bus'},
+ {k:'river',o:1,chat:[['n','ده نيل صغير عرضه ٦٠ م. العبّارة سرعتها ٤ م/ث في المية الساكنة، ومقدمتها دايماً لقدام.']]},
+ {k:'mcq',id:'time',o:1,chat:[['n','بص على الأرقام اللي طلعت معاك.']],q:'لما التيار بقى أسرع، زمن العبور…؟',opts:['زاد','قلّ','فضل زي ما هو'],a:2,pred:'a',why:'زمن العبور بيحدده المحرك بس: ٦٠ ÷ ٤ = ١٥ ث. التيار بيزقّ العبّارة جنب، فبيزوّد الانحراف بس.'},
+ {k:'paper',o:1,chat:[['n','تجربة الكتاب: زميلك بيحرّك القلم على المسطرة (عبور)، وإنت بتسحب الورقة لتحت في نفس الوقت (سحب).']]},
+ {k:'mcq',id:'pyth',o:1,chat:[['y','الخط المايل دايماً أقصر من مجموع الحركتين!']],q:'طول المسار المايل c بيساوي إيه؟',opts:['a + b','√(a² + b²)','b − a'],ltr:1,a:1,why:'الحركتين متعامدتين، فبيتركّبوا زي ضلعين في مثلث قائم: c² = a² + b².'},
+ {k:'mcq',id:'vec',o:1,chat:[['n','السرعة كمية متجهة: ليها مقدار واتجاه، وبنرسمها بسهم.'],['y','يعني «٥ م/ث» لوحدها ناقصة؟']],q:'أنهي واحدة سرعة متجهة كاملة؟',opts:['٥ م/ث','٥ م/ث ناحية الشمال','٥ م ناحية الشمال'],a:1,why:'السرعة المتجهة = مقدار (٥ م/ث) + اتجاه (الشمال). «٥ م» دي مسافة مش سرعة.'},
+ {k:'vecadd',o:1,chat:[['n','عشان نجمع سرعتين بنحط ذيل السهم التاني عند راس الأول. اسمها طريقة «الراس للديل».']]},
+ {k:'mcq',id:'boat',o:1,fig:'tri',chat:[['n','ده مثال الكتاب المحلول. احسبه إنت.']],q:'قارب ٤٫٠ م/ث مقدمته عمودية على الضفة، والتيار ٣٫٠ م/ث. سرعته بالنسبة للضفة؟',opts:['٧٫٠ م/ث','٥٫٠ م/ث','١٫٠ م/ث','١٢ م/ث'],grid:1,a:1,why:'v = √(٣٫٠² + ٤٫٠²) = √٢٥ = ٥٫٠ م/ث.'},
+ {k:'mcq',id:'why5',o:1,chat:[['y','بس ٤ + ٣ = ٧… ليه طلعت ٥؟']],q:'ليه المحصلة ٥ م/ث مش ٧ م/ث؟',opts:['لأن السهمين متعامدين، فبنجمعهم هندسياً مش جبرياً','لأن التيار بيطرح من سرعة القارب','لأننا قرّبنا الرقم'],a:0,why:'الجمع العادي بيصح بس لو السهمين على نفس الخط. والمحصلة أكبر من أي مركبة لوحدها، بس أصغر من مجموعهم. (٣-٤-٥ مثلث قائم مشهور.)'},
+ {k:'order',id:'steps',o:1,chat:[['n','أي مسألة زي دي ليها نفس الخطوات.']],q:'رتّب خطوات الحل',items:['اكتب المعطيات والمطلوب','ارسم مثلث المتجهات','حلّل لمركبتين على x و y','احسب v = √(vx² + vy²)']},
+ {k:'comp',o:2,chat:[['n','والعكس: أي سرعة نقدر نفكّها لمركبتين متعامدتين: vx = v cos θ و vy = v sin θ.']]},
+ {k:'mcq',id:'vx',o:2,chat:[['n','عند الزاوية دي…']],q:'السرعة ١٠ م/ث بزاوية ٣٠°. المركبة الأفقية vx = ؟',opts:['٥٫٠ م/ث','٨٫٧ م/ث','١٠ م/ث','١٥ م/ث'],grid:1,a:1,why:'vx = ١٠ × cos ٣٠° ≈ ١٠ × ٠٫٨٧ = ٨٫٧ م/ث.'},
+ {k:'mcq',id:'tcross',o:2,chat:[['n','حاول دي من الكتاب.']],q:'قارب ٦٫٠ م/ث مقدمته عمودية على ضفة نهر عرضه ٦٠ م، والتيار ٣٫٠ م/ث. زمن العبور؟',opts:['١٠ ث','٢٠ ث','٦٫٧ ث','٨٫٩ ث'],grid:1,a:0,why:'مركبة العبور بس هي اللي بتحدد الزمن: ٦٠ ÷ ٦٫٠ = ١٠ ث. التيار بيأثر على الانحراف بس.'},
+ {k:'rain',o:3,chat:[['n','نرجع للأتوبيس. إنت بتشوف سرعة المطر بالنسبة لك: سرعة المطر ناقص سرعة الأتوبيس.']]},
+ {k:'mcq',id:'rain',o:3,chat:[['y','شُفت الخطوط!']],q:'وإنت جوه الأتوبيس، خطوط المطر بتميل ناحية؟',opts:['قدام','ورا','مش بتميل'],a:1,pred:'b',why:'V(مطر بالنسبة لك) = V(مطر) − V(أتوبيس). طرح سرعة الأتوبيس بيضيف سهم لورا، فالمحصلة بتميل لورا.'},
+ {k:'fill',id:'rel',o:3,chat:[['n','السرعة النسبية لجسم B زي ما يشوفه مراقب A: سرعة اللي بتبص عليه ناقص سرعتك إنت.']],q:'كمّل المعادلة'},
+ {k:'mcq',id:'train',o:3,chat:[['n','من تمرين الكتاب.']],q:'راكب في قطار ماشي ١٠ م/ث شايف المطر نازل بزاوية ٤٥° على الرأسي. سرعة المطر كام؟',opts:['١٠ م/ث','٥٫٠ م/ث','١٤ م/ث','صفر'],grid:1,a:0,why:'ظا ٤٥° = ١، يعني سرعة المطر الرأسية = سرعة القطار = ١٠ م/ث.'},
+ {k:'mcq',id:'cars',o:3,fig:'cars',chat:[['n','عربيتين في تقاطع.']],q:'عربية A رايحة شرق ٢٠ م/ث، وB رايحة شمال ٢٠ م/ث. سرعة B بالنسبة لـ A؟',opts:['صفر','٤٠ م/ث شمال شرق','≈ ٢٨ م/ث شمال غرب','≈ ٢٨ م/ث شمال شرق'],a:2,why:'V(BA) = V(B) − V(A) = ٢٠ شمال + ٢٠ غرب ← √(٢٠² + ٢٠²) ≈ ٢٨ م/ث ناحية الشمال الغربي.'},
+ {k:'plane',o:3,chat:[['n','سياق جديد: طيارة بتهبط والرياح جاية من الجنب ٤٠ كم/س. سرعتها في الجو ٢٢٠ كم/س.']]},
+ {k:'mcq',id:'pilot',o:3,chat:[['y','الطيارة كانت ماشية بالعرض كده!']],q:'ليه الطيار بيوجّه المقدمة بعيد عن اتجاه المدرج؟',opts:['عشان مركبة من سرعته تلغي الرياح الجانبية، فالمحصلة تيجي على المدرج','عشان يبطّأ الطيارة قبل الهبوط','عشان يشوف المدرج أوضح'],a:0,why:'نفس العبّارة بالظبط: سرعة الطيارة في الجو + سرعة الرياح = المحصلة على الأرض. الميل بيخلي المحصلة على خط المدرج.'},
+ {k:'mcq',id:'galileo',o:3,chat:[['n','سنة ١٦٣٢ جاليليو تخيّل كابينة مقفولة في سفينة ماشية بسرعة ثابتة: مية بتنقط، سمك في حوض، فراشات طايرة…']],q:'تقدر من جوه الكابينة تعرف السفينة ماشية ولا واقفة؟',opts:['أيوه، النقط هتقع ورا','لأ، كل حاجة بتحصل كأن السفينة واقفة','أيوه، السمك هيتجمع ورا'],a:1,why:'السرعة مالهاش معنى غير بالنسبة لإطار مرجعي. ده نفس درس المطر على شباك الأتوبيس.'},
+ {k:'answer',chat:[['n','نرجع لسؤالينك يا يوسف.']]},
+ {k:'mcq',id:'swim',o:1,chat:[['n','آخر حاجة: أسئلة بشكل الامتحان.']],q:'نهر سرعته ١٫٢ م/ث، وسبّاح سرعته في المية الساكنة ٠٫٩ م/ث متجه عبر النهر. سرعة السبّاح بالنسبة للضفة؟',opts:['٢٫١ م/ث','١٫٥ م/ث','٠٫٣ م/ث','١٫٠٨ م/ث'],grid:1,a:1,why:'√(٠٫٩² + ١٫٢²) = √٢٫٢٥ = ١٫٥ م/ث.'},
+ {k:'mcq',id:'climb',o:2,chat:[['n','واحدة كمان.']],q:'طيارة بتطلع بسرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي. الارتفاع اللي بتكسبه في ١٠ ث؟',opts:['٥٠٠ م','٤٣٣ م','٢٥٠ م','٢٥ م'],grid:1,a:2,why:'vy = ٥٠ × sin ٣٠° = ٢٥ م/ث، والارتفاع = ٢٥ × ١٠ = ٢٥٠ م.'},
+ {k:'mcq',id:'ex1',o:1,chat:[['n','والأخيرة!']],q:'قارب ٢٫٠ م/ث مقدمته عمودية على الضفة، والتيار ١٫٥ م/ث. سرعته بالنسبة للضفة؟',opts:['٣٫٥ م/ث','٠٫٥ م/ث','٢٫٥ م/ث','١٫٣ م/ث'],grid:1,a:2,why:'√(٢٫٠² + ١٫٥²) = √٦٫٢٥ = ٢٫٥ م/ث.'}
+];
+
+/* ============ state ============ */
+const KEY='lesson-1-1-v1';
+const fresh=()=>({pos:0,order:SC.map((_,i)=>i),xp:0,combo:0,best:0,res:{},pred:{},again:{},started:false});
+let S=fresh();
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.order))S=Object.assign(fresh(),j)}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+
+const stage=$('#stage'),top=$('#top'),foot=$('#foot'),fb=$('#fb'),go=$('#go');
+let mode='',curBtn=null;
+function hud(){
+ const p=S.order.length?S.pos/S.order.length:0;$('#bar').style.width=(p*100)+'%';
+ $('.prog').setAttribute('aria-valuenow',Math.round(p*100));
+ $('#xp').textContent=f(S.xp,0);$('#cn').textContent=f(S.combo,0);$('#combo').hidden=S.combo<2;
+}
+function button(label,fn,on=true){foot.className='foot';fb.innerHTML='';go.textContent=label;go.disabled=!on;go.onclick=fn}
+const ICON={ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.5 12.5 3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ no:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>',
+ info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 7v1M12 11v6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>'};
+function sheet(m,title,text){foot.className='foot '+m;fb.innerHTML=`<b>${ICON[m]}${title}</b>${text?`<p>${text}</p>`:''}`;go.textContent='كمّل';go.disabled=false;go.onclick=next;go.focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.key==='Enter'&&!foot.hidden&&!go.disabled&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();go.click()}});
+
+const PRAISE=['برافو!','عاش!','ممتاز!','تمام كده!','جامد!'];
+function grade(s,ok,why,right){
+ const first=!(s.id in S.res);
+ if(ok){S.combo++;S.best=Math.max(S.best,S.combo);const g=(first?10:5)+(S.combo>=3?2:0);S.xp+=g;if(first)S.res[s.id]=true}
+ else{S.combo=0;if(first)S.res[s.id]=false;if(!S.again[s.id]){S.again[s.id]=1;S.order.push(S.order[S.pos])}}
+ hud();
+ const pr=s.pred&&S.pred[s.pred]!=null?` <br>توقعك كان: «${SC.find(x=>x.pid===s.pred).opts[S.pred[s.pred]]}» ${S.pred[s.pred]===s.a?'<span class="yes">وطلع صح</span>':'<span class="nop">ومطلعش كده</span>'}.`:'';
+ if(ok){SFX.ok(S.combo);if([3,5,8,12].includes(S.combo))setTimeout(()=>SFX.streak(S.combo),380)}else SFX.no();
+ if(ok)sheet('ok',PRAISE[Math.floor(Math.random()*PRAISE.length)],why+pr);
+ else sheet('no','مش بالظبط',(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+pr+(S.again[s.id]===1&&S.order.lastIndexOf(S.order[S.pos])>S.pos?'<br><small>هترجعلك السؤال ده في آخر الدرس.</small>':''));
+}
+function next(){SFX.next();S.pos++;save();S.pos>=S.order.length?end():show()}
+
+/* ============ screen builder ============ */
+function show(){
+ SFX.stopAll();const s=SC[S.order[S.pos]];top.hidden=false;foot.hidden=false;hud();
+ const sc=el('section','screen');
+ if(s.chat){const c=el('div','chat');s.chat.forEach(([w,x],i)=>{const m=el('div','msg '+w,`<div class="av">${AV[w].svg}</div><div class="b"><span class="who">${AV[w].n}</span>${x}</div>`);m.style.animationDelay=(RM?0:i*.28)+'s';c.append(m)});sc.append(c)}
+ const ui={sc,task:(t,h)=>{sc.append(el('p','task',t));if(h)sc.append(el('p','hint',h))},
+  play:(svg,cls='')=>{const p=el('div','play '+cls,svg);sc.append(p);return p},
+  add:n=>(sc.append(n),n),
+  done:(msg)=>{if(ui._d)return;ui._d=1;SFX.coin();S.xp+=5;hud();if(msg){const t=el('div','toast',msg);(sc.querySelector('.play')||sc).append(t)}button('كمّل',next,true)}};
+ stage.replaceChildren(sc);
+ K[s.k](s,ui);
+}
+
+/* ============ figures ============ */
+const ARW=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
+const FIG={
+ bus:`<svg viewBox="0 0 320 130"><defs>${ARW('fa','#ff6b1a')}</defs><rect x="40" y="8" width="240" height="96" rx="14" fill="#1f4e79"/><rect x="52" y="18" width="216" height="76" rx="8" fill="#b9d3e3"/>${[70,110,150,190,230].map(x=>`<line x1="${x}" y1="26" x2="${x}" y2="44" stroke="#5c7f96" stroke-width="2.5" stroke-linecap="round"/><line x1="${x+18}" y1="56" x2="${x+18}" y2="74" stroke="#5c7f96" stroke-width="2.5" stroke-linecap="round"/>`).join('')}<text x="160" y="62" text-anchor="middle" font-size="26" fill="#1f4e79">؟</text><line x1="120" y1="120" x2="210" y2="120" stroke="#ff6b1a" stroke-width="4" marker-end="url(#fa)"/><text x="112" y="125" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">حركة الأتوبيس</text></svg>`,
+ tri:`<svg viewBox="0 0 320 150"><defs>${ARW('t1','#2b8a3e')}${ARW('t2','#d9480f')}${ARW('t3','#1971c2')}</defs><line x1="110" y1="135" x2="110" y2="30" stroke="#2b8a3e" stroke-width="5" marker-end="url(#t1)"/><line x1="110" y1="22" x2="185" y2="22" stroke="#d9480f" stroke-width="5" marker-end="url(#t2)"/><line x1="110" y1="135" x2="186" y2="28" stroke="#1971c2" stroke-width="5" stroke-dasharray="7 5" marker-end="url(#t3)"/><text x="100" y="85" text-anchor="end" font-size="15" font-weight="700" fill="#2b8a3e">4.0</text><text x="148" y="14" text-anchor="middle" font-size="15" font-weight="700" fill="#d9480f">3.0</text><text x="168" y="92" font-size="20" font-weight="700" fill="#1971c2">v = ?</text></svg>`,
+ cars:`<svg viewBox="0 0 320 150"><defs>${ARW('c1','#d9480f')}${ARW('c2','#1971c2')}</defs><rect x="0" y="62" width="320" height="34" fill="#cfc6b8" opacity=".55"/><rect x="143" y="0" width="34" height="150" fill="#cfc6b8" opacity=".55"/><line x1="60" y1="79" x2="125" y2="79" stroke="#d9480f" stroke-width="5" marker-end="url(#c1)"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#d9480f">A</text><line x1="160" y1="140" x2="160" y2="105" stroke="#1971c2" stroke-width="5" marker-end="url(#c2)"/><text x="160" y="148" text-anchor="middle" font-size="0">.</text><text x="180" y="132" font-size="16" font-weight="800" fill="#1971c2">B</text><text x="300" y="20" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">N ↑</text></svg>`
+};
+
+/* ============ screen kinds ============ */
+const K={};
+K.card=(s,ui)=>{ui.add(el('div','',s.card)).style.flex='none';button(s.btn||'كمّل',next)};
+
+K.predict=(s,ui)=>{
+ ui.task(s.q);if(s.fig)ui.play(FIG[s.fig],'fig');
+ const box=ui.add(el('div','opts'));let sel=null;
+ s.opts.forEach((o,i)=>{const b=el('button','opt',`<span class="k">${f(i+1,0)}</span><span>${o}</span>`);b.type='button';b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+ button('سجّل توقعي',()=>{SFX.info();S.pred[s.pid]=sel;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);sheet('info','توقعك اتسجّل','هنختبره بنفسك دلوقتي، ونرجعله بعدين.')},false);
+};
+
+K.mcq=(s,ui)=>{
+ ui.task(s.q);if(s.fig)ui.play(FIG[s.fig],'fig');
+ const box=ui.add(el('div','opts'+(s.grid?' g2':'')));let sel=null;
+ const idx=S.again[s.id]?shuffle(s.opts.map((_,i)=>i)):s.opts.map((_,i)=>i);
+ idx.forEach((i,n)=>{const b=el('button','opt',`<span class="k">${f(n+1,0)}</span><span${s.ltr?' dir="ltr"':''}>${s.opts[i]}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+ button('تحقّق',()=>{const ok=sel===s.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===s.a)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});grade(s,ok,s.why,s.opts[s.a])},false);
+};
+
+K.order=(s,ui)=>{
+ ui.task(s.q,'دوس على الخطوات بالترتيب. دوس على خطوة اخترتها عشان ترجّعها.');
+ const ans=ui.add(el('div','ans')),bank=ui.add(el('div','bank'));let pick=[];
+ const toks=shuffle(s.items.map((t,i)=>({t,i})));
+ const draw=()=>{ans.replaceChildren(...pick.map((p,n)=>{const b=el('button','tok',`<i>${f(n+1,0)}</i>${p.t}`);b.type='button';b.onclick=()=>{SFX.tap();pick.splice(n,1);draw()};return b}));
+  bank.querySelectorAll('.tok').forEach(b=>b.classList.toggle('used',pick.some(p=>p.i===+b.dataset.i)));go.disabled=pick.length<s.items.length};
+ toks.forEach(p=>{const b=el('button','tok',p.t);b.type='button';b.dataset.i=p.i;b.onclick=()=>{if(!pick.some(q=>q.i===p.i)){SFX.tok(pick.length);pick.push(p);draw()}};bank.append(b)});
+ button('تحقّق',()=>{const ok=pick.every((p,n)=>p.i===n);ans.querySelectorAll('.tok').forEach((b,n)=>{b.disabled=true;b.classList.add(pick[n].i===n?'good':'bad')});
+  grade(s,ok,'الأول المعطيات، بعدين الرسم، بعدين التحليل لمركبات، وفي الآخر فيثاغورث.',ok?'':s.items.map((t,n)=>f(n+1,0)+'. '+t).join('، '))},false);
+};
+
+K.fill=(s,ui)=>{
+ ui.task(s.q,'دوس على الرموز عشان تملا الفراغات.');
+ const T=['V<sub>B</sub>','−','V<sub>A</sub>'],bankT=shuffle(['V<sub>A</sub>','V<sub>B</sub>','−','+']);
+ const eq=ui.add(el('div','eq','<span>V<sub>AB</sub></span><span>=</span>'));const slots=T.map(()=>{const b=el('button','slot','');b.type='button';eq.append(b);return b});
+ const chips=ui.add(el('div','chips'));const fill=[null,null,null];
+ const draw=()=>{slots.forEach((b,i)=>{b.innerHTML=fill[i]==null?'':bankT[fill[i]];b.classList.toggle('full',fill[i]!=null)});
+  chips.querySelectorAll('.tok').forEach((c,i)=>c.classList.toggle('used',fill.includes(i)));go.disabled=fill.includes(null)};
+ bankT.forEach((t,i)=>{const c=el('button','tok',t);c.type='button';c.onclick=()=>{const k=fill.indexOf(null);if(k>=0&&!fill.includes(i)){SFX.tok(k);fill[k]=i;draw()}};chips.append(c)});
+ slots.forEach((b,i)=>b.onclick=()=>{if(fill[i]!=null)SFX.tap();fill[i]=null;draw()});
+ button('تحقّق',()=>{const ok=fill.every((v,i)=>bankT[v]===T[i]);slots.forEach((b,i)=>{b.disabled=true;b.classList.add(bankT[fill[i]]===T[i]?'good':'bad')});chips.querySelectorAll('.tok').forEach(c=>c.disabled=true);
+  grade(s,ok,'سرعة الجسم المرصود (B) مطروح منها سرعة المراقب (A).','V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub>')},false);
+};
+
+K.answer=(s,ui)=>{
+ const pa=S.pred.a,pb=S.pred.b,ra=SC.find(x=>x.pid==='a'),rb=SC.find(x=>x.pid==='b');
+ const tag=(p,r,ok)=>p==null?'':`<br><small>توقعك: «${r.opts[p]}» ${p===ok?'<span class="yes">✓ صح</span>':'<span class="nop">✗</span>'}</small>`;
+ ui.add(el('div','card',`<h3>العبّارة</h3><p>سرعتها بالنسبة للأرض = سرعتها في المية + سرعة التيار. فمسارها بيميل مع النهر رغم إن مقدمتها مش بتنحرف أبداً، وزمن العبور مش بيتغير.${tag(pa,ra,2)}</p>`));
+ ui.add(el('div','card',`<h3>المطر على الشباك</h3><p>سرعة المطر بالنسبة لك = سرعة المطر − سرعة الأتوبيس. المطر الرأسي في إطار الأرض بيبان مايل لورا من جوه الأتوبيس.${tag(pb,rb,1)}</p>`));
+ button('كمّل',next);
+};
+
+/* ---------- sim: Nile crossing ---------- */
+const river2=(s,ui)=>{
+ ui.task('اختار سرعة التيار ودوس «انطلق»','جرّب سرعتين مختلفتين على الأقل.');
+ const W=60,PX=2.8,Y0=212,X0=70,vb=4;
+ const p=ui.play(`<svg viewBox="0 0 360 240"><defs>${ARW('ra','#fff')}${ARW('rh','#ff6b1a')}</defs>
+  <rect width="360" height="240" fill="#d9c79f"/><rect width="360" height="36" fill="#7fa65a"/><rect y="204" width="360" height="36" fill="#7fa65a"/>
+  <rect y="36" width="360" height="168" fill="#3f8fb8"/><g id="wv" opacity=".35">${Array.from({length:7},(_,i)=>`<path d="M-40 ${56+i*22} q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+  <g id="cur"><line x1="250" y1="120" x2="320" y2="120" stroke="#fff" stroke-width="4" marker-end="url(#ra)"/><text x="285" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">التيار</text></g>
+  <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="26" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>
+  <g transform="translate(${X0} 24)"><line y1="0" y2="-16" stroke="#333" stroke-width="2"/><path d="M0 -16h14l-4 4 4 4H0z" fill="#e03131"/></g><text x="${X0+18}" y="18" font-size="12" font-weight="700" fill="#1d1a16">الهدف</text>
+  <path id="trail" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <g id="boat" transform="translate(${X0} ${Y0})"><path d="M0 -18 9 -6 9 14 -9 14 -9 -6z" fill="#8d5a2b" stroke="#5c3a1a" stroke-width="2"/><rect x="-5" y="-4" width="10" height="9" rx="2" fill="#f1e2c4"/><line x1="0" y1="-20" x2="0" y2="-40" stroke="#ff6b1a" stroke-width="3" marker-end="url(#rh)"/></g>
+ </svg>`);
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">التيار<br>م/ث</span><div class="seg">${[1,2,3].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===1}" aria-label="${f(c,0)} م/ث">${f(c,0)}</button>`).join('')}</div><button type="button" class="sec" data-go>انطلق</button></div><div class="read"><span>الزمن <b data-t>٠٫٠</b> ث</span><span>الانحراف <b data-d>٠</b> م</span><span>سرعة العبّارة ${f(4,0)} م/ث لقدام</span></div>`));
+ const q=x=>p.querySelector(x),boat=q('#boat'),trail=q('#trail');let c=1,run=false,tried=new Set();
+ ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(run)return;SFX.tap();c=+b.dataset.c;ctl.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+ const reset=()=>{boat.setAttribute('transform',`translate(${X0} ${Y0})`);trail.setAttribute('d','');ctl.querySelector('[data-t]').textContent=f(0);ctl.querySelector('[data-d]').textContent=f(0,0)};
+ let wo=0;const wv=q('#wv');(function wave(){wo=(wo+c*.6)%40;wv.setAttribute('transform',`translate(${wo} 0)`);if(document.body.contains(p))requestAnimationFrame(wave)})();
+ ctl.querySelector('[data-go]').onclick=e=>{if(run)return;run=true;e.currentTarget.disabled=true;reset();const T=W/vb,t0=performance.now(),spd=RM?50:3;let d='';const mo=SFX.motor();if(mo){mo.level(1,.15);mo.nodes.water.g.gain.value=.08+c*.07;mo.nodes.eng.src.frequency.value=58+c*3}
+  (function step(now){const t=Math.min(T,(now-t0)/1000*spd),x=X0+c*t*PX,y=Y0-vb*t*PX;boat.setAttribute('transform',`translate(${x} ${y})`);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);trail.setAttribute('d',d);
+   ctl.querySelector('[data-t]').textContent=f(t);ctl.querySelector('[data-d]').textContent=f(c*t,0);
+   if(t<T)requestAnimationFrame(step);else{if(mo)mo.stop();SFX.thunk();run=false;e.target.disabled=false;tried.add(c);ctl.querySelector(`[data-c="${c}"]`).classList.add('done');if(tried.size>=2)ui.done('الزمن ١٥ ث في كل مرة، والانحراف بس اللي بيكبر!')}})(t0)};
+ button('كمّل',next,false);
+};
+
+/* ---------- sim: pen on ruler + pulled paper (book activity) ---------- */
+K.paper=(s,ui)=>{
+ ui.task('شغّل المحاولات وقارن c بـ a + b','جرّب محاولتين على الأقل.');
+ const TR=[{a:6,b:8,n:'محاولة ١'},{a:6,b:11,n:'الورقة أسرع'},{a:10,b:8,n:'القلم أسرع'}],K=13,X0=60,Y0=48;
+ const p=ui.play(`<svg viewBox="0 0 360 230"><defs>${ARW('pa','#1971c2')}</defs>
+  <rect x="30" y="40" width="300" height="186" fill="#fff" stroke="#d6cbb8"/><g id="lines" opacity=".5">${Array.from({length:12},(_,i)=>`<line x1="30" x2="330" y1="${52+i*16}" y2="${52+i*16}" stroke="#e3ecf5"/>`).join('')}</g>
+  <rect x="20" y="22" width="320" height="22" rx="4" fill="#e7c98f" stroke="#b08a4a"/>${Array.from({length:31},(_,i)=>`<line x1="${30+i*10}" x2="${30+i*10}" y1="22" y2="${i%5?30:34}" stroke="#7a5b26"/>`).join('')}
+  <path id="tr" fill="none" stroke="#1d1a16" stroke-width="3" stroke-linecap="round"/>
+  <g id="dims" opacity="0"><line id="da" stroke="#e8590c" stroke-width="2.5"/><line id="db" stroke="#2b8a3e" stroke-width="2.5"/><text id="ta" font-size="15" font-weight="800" fill="#e8590c">a</text><text id="tb" font-size="15" font-weight="800" fill="#2b8a3e">b</text><text id="tc" font-size="15" font-weight="800" fill="#1d1a16">c</text></g>
+  <g id="pen"><path d="M0 0 -5 -14h10z" fill="#1d1a16"/><rect x="-5" y="-40" width="10" height="26" rx="2" fill="#1971c2"/></g>
+  <line x1="345" y1="70" x2="345" y2="200" stroke="#1971c2" stroke-width="3" marker-end="url(#pa)"/><text x="338" y="215" text-anchor="end" font-size="12" font-weight="700" fill="#1971c2">سحب</text>
+ </svg>`);
+ const ctl=ui.add(el('div','ctrl',`<div class="seg">${TR.map((t,i)=>`<button type="button" data-i="${i}">${t.n}</button>`).join('')}</div>`));
+ const tbl=ui.add(el('table','tbl','<thead><tr><th>المحاولة</th><th>عبور a</th><th>سحب b</th><th>المسار c</th><th>a + b</th></tr></thead><tbody></tbody>'));
+ const q=x=>p.querySelector(x),pen=q('#pen'),tr=q('#tr'),lines=q('#lines'),done=new Set();let run=false;
+ pen.setAttribute('transform',`translate(${X0} ${Y0})`);
+ ctl.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(run)return;run=true;const t=TR[+b.dataset.i],t0=performance.now(),D=RM?10:2200;const pn=SFX.scratch();if(pn)pn.level(1,.03);q('#dims').setAttribute('opacity',0);
+  (function step(now){const k=Math.min(1,(now-t0)/D),x=X0+t.a*K*k,y=Y0+t.b*K*k;pen.setAttribute('transform',`translate(${x} ${Y0})`);lines.setAttribute('transform',`translate(0 ${(t.b*K*k)%16})`);tr.setAttribute('d',`M${X0} ${Y0}L${x} ${y}`);
+   if(pn)pn.nodes.pen.fl.frequency.value=3000+Math.random()*1400;
+   if(k<1)return requestAnimationFrame(step);
+   if(pn)pn.stop();SFX.tick();
+   const xe=X0+t.a*K,ye=Y0+t.b*K,set=(id,o)=>{const e=q(id);for(const a in o)e.setAttribute(a,o[a])};
+   set('#da',{x1:X0,y1:ye+8,x2:xe,y2:ye+8});set('#db',{x1:xe+8,y1:Y0,x2:xe+8,y2:ye});set('#ta',{x:(X0+xe)/2,y:ye+24});set('#tb',{x:xe+14,y:(Y0+ye)/2});set('#tc',{x:(X0+xe)/2-16,y:(Y0+ye)/2});q('#dims').setAttribute('opacity',1);
+   const c=Math.hypot(t.a,t.b);if(!done.has(t.n)){done.add(t.n);tbl.tBodies[0].append(el('tr','',`<td>${t.n}</td><td>${f(t.a,0)}</td><td>${f(t.b,0)}</td><td class="c">${f(c)}</td><td>${f(t.a+t.b,0)}</td>`))}
+   b.classList.add('done');run=false;if(done.size>=2)ui.done('c دايماً أصغر من a + b!')})(t0)});
+ button('كمّل',next,false);
+};
+
+/* ---------- sim: drag a vector head-to-tail ---------- */
+K.vecadd=(s,ui)=>{
+ ui.task('اسحب السهم الأحمر وحط ذيله عند راس الأخضر','الأخضر: القارب ٤ م/ث • الأحمر: التيار ٣ م/ث');
+ const U=30,O={x:80,y:206},H={x:80,y:206-4*U};
+ const p=ui.play(`<svg viewBox="0 0 360 230"><defs>${ARW('g','#2b8a3e')}${ARW('r','#d9480f')}${ARW('bl','#1971c2')}</defs>
+  <g stroke="var(--grid)">${Array.from({length:13},(_,i)=>`<line x1="${20+i*U}" x2="${20+i*U}" y1="0" y2="230"/>`).join('')}${Array.from({length:8},(_,i)=>`<line y1="${26+i*U}" y2="${26+i*U}" x1="0" x2="360"/>`).join('')}</g>
+  <line id="res" x1="${O.x}" y1="${O.y}" x2="${O.x}" y2="${O.y}" stroke="#1971c2" stroke-width="5" opacity="0" marker-end="url(#bl)"/>
+  <line x1="${O.x}" y1="${O.y}" x2="${H.x}" y2="${H.y+8}" stroke="#2b8a3e" stroke-width="6" marker-end="url(#g)"/><text x="${O.x-10}" y="${(O.y+H.y)/2}" text-anchor="end" font-size="14" font-weight="800" fill="#2b8a3e">4</text>
+  <circle cx="${H.x}" cy="${H.y}" r="16" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="4 4" id="tgt"/>
+  <g id="red" style="cursor:grab"><line x1="0" y1="0" x2="${3*U-8}" y2="0" stroke="#d9480f" stroke-width="6" marker-end="url(#r)"/><line x1="0" y1="0" x2="${3*U}" y2="0" stroke="transparent" stroke-width="44"/><circle r="7" fill="#d9480f"/><text x="${1.5*U}" y="-12" text-anchor="middle" font-size="14" font-weight="800" fill="#d9480f">3</text></g>
+  <text id="rl" x="0" y="0" font-size="16" font-weight="800" fill="#1971c2" opacity="0">v = 5</text>
+ </svg>`);
+ const help=ui.add(el('button','link','ركّبهم أوتوماتيك'));const svg=p.querySelector('svg'),red=p.querySelector('#red'),res=p.querySelector('#res');let pos={x:200,y:190},drag=null,ok=false;
+ const put=()=>red.setAttribute('transform',`translate(${pos.x} ${pos.y})`);put();
+ const pt=e=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return{x:q.x,y:q.y}};
+ const near=q=>q.x>pos.x-24&&q.x<pos.x+3*U+16&&Math.abs(q.y-pos.y)<26;
+ svg.addEventListener('pointerdown',e=>{if(ok)return;const q=pt(e);if(!near(q))return;drag={dx:q.x-pos.x,dy:q.y-pos.y};SFX.pick();svg.setPointerCapture(e.pointerId);red.style.cursor='grabbing'});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;const q=pt(e);pos={x:Math.max(10,Math.min(260,q.x-drag.dx)),y:Math.max(14,Math.min(222,q.y-drag.dy))};put()});
+ const up=()=>{if(!drag)return;drag=null;red.style.cursor='grab';if(Math.hypot(pos.x-H.x,pos.y-H.y)<26)snap();else SFX.tap()};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ const snap=()=>{ok=true;SFX.snap();help.remove();pos={x:H.x,y:H.y};put();p.querySelector('#tgt').remove();const E={x:H.x+3*U,y:H.y},t0=performance.now();
+  (function step(now){const k=Math.min(1,(now-t0)/(RM?1:600)),x=O.x+(E.x-O.x)*k,y=O.y+(E.y-O.y)*k,L=Math.hypot(x-O.x,y-O.y),sh=L>10?(L-8)/L:1;res.setAttribute('opacity',1);res.setAttribute('x2',O.x+(x-O.x)*sh);res.setAttribute('y2',O.y+(y-O.y)*sh);
+   if(k<1)return requestAnimationFrame(step);const rl=p.querySelector('#rl');rl.setAttribute('x',(O.x+E.x)/2+14);rl.setAttribute('y',(O.y+E.y)/2+12);rl.setAttribute('opacity',1);ui.done('السهم الأزرق هو المحصلة: من ذيل الأول لراس التاني.')})(t0)};
+ help.type='button';help.onclick=()=>{if(!ok)snap()};
+ button('كمّل',next,false);
+};
+
+/* ---------- sim: components ---------- */
+K.comp=(s,ui)=>{
+ ui.task('خلّي المركبة الرأسية vy = ٥٫٠ م/ث بالظبط','السرعة v = ١٠ م/ث. حرّك الزاوية θ.');
+ const O={x:70,y:200},Sx=16;
+ const p=ui.play(`<svg viewBox="0 0 360 230"><defs>${ARW('cv','#ff6b1a')}${ARW('cx','#1971c2')}${ARW('cy','#2b8a3e')}</defs>
+  <line x1="40" y1="${O.y}" x2="340" y2="${O.y}" stroke="var(--mut)" stroke-width="1.5"/><line x1="${O.x}" y1="215" x2="${O.x}" y2="14" stroke="var(--mut)" stroke-width="1.5"/><text x="342" y="${O.y+16}" font-size="13" fill="var(--mut)" text-anchor="end">x</text><text x="${O.x-8}" y="22" font-size="13" fill="var(--mut)" text-anchor="end">y</text>
+  <line id="lx" stroke="#1971c2" stroke-width="5" marker-end="url(#cx)"/><line id="ly" stroke="#2b8a3e" stroke-width="5" marker-end="url(#cy)"/>
+  <line id="gx" stroke="#1971c2" stroke-width="1.5" stroke-dasharray="4 4"/><line id="gy" stroke="#2b8a3e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line id="lv" x1="${O.x}" y1="${O.y}" stroke="#ff6b1a" stroke-width="6" marker-end="url(#cv)"/>
+  <path id="arc" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text id="th" font-size="13" font-weight="700" fill="currentColor"></text>
+  <text id="tx" font-size="14" font-weight="800" fill="#1971c2" text-anchor="middle"></text><text id="ty" font-size="14" font-weight="800" fill="#2b8a3e"></text>
+ </svg>`);
+ const ctl=ui.add(el('div','ctrl',`<input type="range" min="0" max="90" step="1" value="60" aria-label="الزاوية θ"><div class="read"><span>θ = <b data-a></b>°</span><span>v<sub>x</sub> = v cos θ = <b data-x></b></span><span data-yb>v<sub>y</sub> = v sin θ = <b data-y></b></span></div>`));
+ const q=x=>p.querySelector(x),set=(id,o)=>{const e=q(id);for(const a in o)e.setAttribute(a,o[a])},r=ctl.querySelector('input');
+ const draw=()=>{const a=+r.value,vx=10*Math.cos(rad(a)),vy=10*Math.sin(rad(a)),X=O.x+vx*Sx,Y=O.y-vy*Sx,sh=n=>Math.max(0,n-8);
+  set('#lv',{x2:O.x+Math.cos(rad(a))*sh(10*Sx),y2:O.y-Math.sin(rad(a))*sh(10*Sx)});set('#lx',{x1:O.x,y1:O.y,x2:O.x+Math.max(0,vx*Sx-8),y2:O.y,opacity:vx>.6?1:0});set('#ly',{x1:O.x,y1:O.y,x2:O.x,y2:O.y-Math.max(0,vy*Sx-8),opacity:vy>.6?1:0});
+  set('#gx',{x1:O.x,y1:Y,x2:X,y2:Y});set('#gy',{x1:X,y1:O.y,x2:X,y2:Y});
+  const R=34;set('#arc',{d:`M${O.x+R} ${O.y}A${R} ${R} 0 0 0 ${O.x+R*Math.cos(rad(a))} ${O.y-R*Math.sin(rad(a))}`});set('#th',{x:O.x+R+6,y:O.y-8});q('#th').textContent='θ';
+  set('#tx',{x:O.x+vx*Sx/2,y:O.y+18});q('#tx').textContent=f(vx);set('#ty',{x:O.x-38,y:O.y-vy*Sx/2+5});q('#ty').textContent=f(vy);
+  ctl.querySelector('[data-a]').textContent=f(a,0);ctl.querySelector('[data-x]').textContent=f(vx);ctl.querySelector('[data-y]').textContent=f(vy);
+  const hit=Math.abs(vy-5)<.05;ctl.querySelector('[data-yb]').classList.toggle('hit',hit);if(hit)ui.done('بالظبط! عند θ = ٣٠°: vy = ١٠ × sin ٣٠° = ٥٫٠ م/ث')};
+ r.oninput=()=>{SFX.tick();draw()};draw();
+ button('كمّل',next,false);
+};
+
+/* ---------- sim: rain seen from a moving bus ---------- */
+const rain2=(s,ui)=>{
+ ui.task('زوّد سرعة الأتوبيس وبص على المطر','المطر نازل رأسي بسرعة ٨ م/ث بالنسبة للأرض.');
+ const VR=8;
+ const p=ui.play(`<svg viewBox="0 0 360 230"><defs>${ARW('m1','#1971c2')}${ARW('m2','#d9480f')}${ARW('m3','#2b8a3e')}<clipPath id="win"><rect x="22" y="16" width="316" height="160" rx="10"/></clipPath></defs>
+  <rect x="10" y="6" width="340" height="180" rx="16" fill="#1f4e79"/><rect x="22" y="16" width="316" height="160" rx="10" fill="#9fc0d6"/>
+  <rect x="22" y="130" width="316" height="46" fill="#7d9aa9" clip-path="url(#win)"/><g id="drops" clip-path="url(#win)"></g>
+  <g transform="translate(316 36)"><rect x="-70" y="-12" width="84" height="66" rx="10" fill="rgba(255,255,255,.88)"/><line id="v1" x1="0" y1="0" x2="0" y2="40" stroke="#1971c2" stroke-width="3" marker-end="url(#m1)"/><line id="v2" stroke="#d9480f" stroke-width="3" marker-end="url(#m2)"/><line id="v3" x1="0" y1="0" stroke="#2b8a3e" stroke-width="3" marker-end="url(#m3)"/></g>
+  <line x1="130" y1="206" x2="230" y2="206" stroke="#ff6b1a" stroke-width="5" marker-end="url(#m2)"/><text x="122" y="211" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">حركة الأتوبيس</text>
+ </svg>`);
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">سرعة الأتوبيس</span><input type="range" min="0" max="12" step="1" value="0" aria-label="سرعة الأتوبيس"></div><div class="read"><span><b data-b>٠</b> م/ث</span><span>ميل الخطوط <b data-a>٠</b>° لورا</span><span style="color:#2b8a3e">● المطر بالنسبة لك</span></div>`));
+ const q=x=>p.querySelector(x),g=q('#drops'),r=ctl.querySelector('input');
+ const D=Array.from({length:46},()=>({x:22+Math.random()*316,y:16+Math.random()*160}));const L=D.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke','#41627a');l.setAttribute('stroke-width','2.2');l.setAttribute('stroke-linecap','round');g.append(l);return l});
+ let vb=0,max=0,last=performance.now();
+ const upd=()=>{vb=+r.value;max=Math.max(max,vb);const a=deg(Math.atan2(vb,VR)),k=5;if(typeof rs!=='undefined'&&rs){rs.level(.55+vb*.06,.15);rs.nodes.patter.fl.frequency.value=4200+vb*160}ctl.querySelector('[data-b]').textContent=f(vb,0);ctl.querySelector('[data-a]').textContent=f(a,0);
+  const sh=Math.max(0,1-6/Math.hypot(vb*k,VR*k));q('#v2').setAttribute('x1',0);q('#v2').setAttribute('y1',VR*k);q('#v2').setAttribute('x2',-vb*k+(vb?5:0));q('#v2').setAttribute('y2',VR*k);q('#v2').setAttribute('opacity',vb>1?1:0);
+  q('#v3').setAttribute('x2',-vb*k*sh);q('#v3').setAttribute('y2',VR*k*sh);
+  if(vb>=6)ui.done('من جوه الأتوبيس، المطر بيميل لورا وبيبان أسرع كمان!')};
+ const rs=SFX.rain();r.oninput=()=>{SFX.tick();upd()};upd();
+ (function anim(now){const dt=Math.min(.05,(now-last)/1000);last=now;const sp=RM?0:14;
+  D.forEach((d,i)=>{d.x-=vb*sp*dt;d.y+=VR*sp*dt;if(d.y>176){d.y-=160;d.x=22+Math.random()*316}if(d.x<22)d.x+=316;const s=1.9;L[i].setAttribute('x1',d.x);L[i].setAttribute('y1',d.y);L[i].setAttribute('x2',d.x+vb*s);L[i].setAttribute('y2',d.y-VR*s)});
+  if(document.body.contains(p))requestAnimationFrame(anim)})(last);
+ button('كمّل',next,false);
+};
+
+/* ---------- sim: landing in a crosswind ---------- */
+const plane2=(s,ui)=>{
+ const jt=SFX.jet();if(jt)jt.level(.7,.5);ui.task('لفّ مقدمة الطيارة لحد ما مسارها يبقى على المدرج','الخط الأخضر = المسار الحقيقي على الأرض.');
+ const VA=220,VW=40,P0={x:46,y:115},Kp=.62;
+ const p=ui.play(`<svg viewBox="0 0 360 230"><defs>${ARW('w','#74c0fc')}${ARW('pg','#2b8a3e')}</defs>
+  <rect width="360" height="230" fill="#7a9a5a"/><rect x="150" y="92" width="210" height="46" fill="#4a4f55"/><line x1="150" y1="115" x2="360" y2="115" stroke="#fff" stroke-width="2.5" stroke-dasharray="14 10"/>
+  ${[0,1,2,3,4,5].map(i=>`<rect x="156" y="${96+i*7}" width="16" height="4" fill="#fff"/>`).join('')}
+  <line x1="0" y1="115" x2="150" y2="115" stroke="#fff" stroke-width="1" stroke-dasharray="4 6" opacity=".6"/>
+  ${[60,140,220,300].map(x=>`<line x1="${x}" y1="222" x2="${x}" y2="190" stroke="#74c0fc" stroke-width="3" marker-end="url(#w)"/>`).join('')}<text x="352" y="182" text-anchor="end" font-size="12" font-weight="700" fill="#fff">رياح جانبية ٤٠ كم/س</text>
+  <line id="trk" stroke="#2b8a3e" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#pg)"/>
+  <g id="pl"><path d="M22 0 10 -3 2 -18 -3 -18 1 -3 -12 -2 -17 -8 -20 -8 -18 0 -20 8 -17 8 -12 2 1 3 -3 18 2 18 10 3z" fill="#f1f3f5" stroke="#495057" stroke-width="1.5"/></g>
+ </svg>`);
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">ميل المقدمة</span><input type="range" min="-6" max="20" step="0.5" value="0" aria-label="ميل مقدمة الطيارة"></div><div class="read"><span>ميل المقدمة <b data-h>٠</b>°</span><span data-ob>انحراف المسار <b data-e>٠</b>°</span></div>`));
+ const q=x=>p.querySelector(x),r=ctl.querySelector('input');
+ const draw=()=>{const h=+r.value,vx=VA*Math.cos(rad(h)),vy=VA*Math.sin(rad(h))-VW,e=deg(Math.atan2(vy,vx));
+  q('#pl').setAttribute('transform',`translate(${P0.x} ${P0.y}) rotate(${h})`);
+  const L=290;q('#trk').setAttribute('x1',P0.x+24);q('#trk').setAttribute('y1',P0.y);q('#trk').setAttribute('x2',P0.x+24+L*Math.cos(rad(e)));q('#trk').setAttribute('y2',P0.y+L*Math.sin(rad(e)));
+  ctl.querySelector('[data-h]').textContent=f(h);ctl.querySelector('[data-e]').textContent=f(Math.abs(e));const hit=Math.abs(e)<.35;ctl.querySelector('[data-ob]').classList.toggle('hit',hit);
+  if(hit)ui.done('هبوط مظبوط! ميل حوالي ١٠° بيلغي الرياح الجانبية.')};
+ r.oninput=()=>{SFX.tick();draw()};draw();
+ button('كمّل',next,false);
+};
+
+/* ============ 3D (Three.js) for the key experiments; the 2D versions above stay as a fallback ============ */
+const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const glOK=(()=>{let v;return()=>{if(v!=null)return v;try{const c=document.createElement('canvas');v=!!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch{v=false}return v}})();
+const threeReady=ms=>new Promise(res=>{const t0=performance.now();(function w(){if(window.THREE)return res(true);if(performance.now()-t0>ms||document.getElementById('three-js')?.dataset.failed)return res(false);setTimeout(w,100)})()});
+function with3D(f3,f2){return(s,ui)=>{
+ const run=ok=>{const n0=ui.sc.children.length;if(ok&&glOK()){try{return f3(s,ui)}catch(e){console.error(e);SFX.stopAll();while(ui.sc.children.length>n0)ui.sc.lastChild.remove()}}f2(s,ui)};
+ if(window.THREE)return run(true);
+ button('كمّل',next,false);const w=ui.add(el('p','hint','بيحمّل التجربة ثلاثية الأبعاد…'));
+ threeReady(4000).then(ok=>{w.remove();if(document.body.contains(ui.sc))run(ok)})}}
+const C3=c=>new THREE.Color(c).convertSRGBToLinear();
+const M3=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:C3(c),roughness:.85,metalness:0},o||{}));
+function mesh3(g,m,par,x=0,y=0,z=0,shadow=true){const e=new THREE.Mesh(g,m);e.position.set(x,y,z);e.castShadow=shadow;e.receiveShadow=true;if(par)par.add(e);return e}
+const box3=(w,h,d,m,par,x,y,z,sh)=>mesh3(new THREE.BoxGeometry(w,h,d),m,par,x,y,z,sh);
+function world3(play,{bg,cam,look,fov=42,fog,shadow=8,onfit}){
+ const R=new THREE.WebGLRenderer({antialias:!MOB,powerPreference:'default'});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
+ const sc=new THREE.Scene();sc.background=C3(bg);if(fog)sc.fog=new THREE.Fog(C3(bg),fog[0],fog[1]);
+ const c=new THREE.PerspectiveCamera(fov,1,.1,300);c.position.set(...cam);c.lookAt(...look);
+ sc.add(new THREE.HemisphereLight(C3('#ffffff'),C3('#6b5a40'),.8));
+ const sun=new THREE.DirectionalLight(C3('#fff6e0'),1);sun.position.set(6,12,8);sun.castShadow=true;sun.shadow.mapSize.set(MOB?512:1024,MOB?512:1024);
+ Object.assign(sun.shadow.camera,{left:-shadow,right:shadow,top:shadow,bottom:-shadow,near:1,far:40});sun.shadow.bias=-.001;sc.add(sun);
+ const cv=R.domElement;cv.style.cssText='display:block;width:100%;height:100%';play.prepend(cv);
+ const fit=()=>{const w=play.clientWidth,h=play.clientHeight;if(!w||!h)return;R.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix();onfit&&onfit(w/h,c)};
+ const ro=new ResizeObserver(fit);ro.observe(play);fit();
+ const fns=[];let last=performance.now();
+ cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+ (function loop(now){
+  /* screen left: free the GPU (phones allow only a few WebGL contexts) */
+  if(!document.body.contains(play)){ro.disconnect();sc.traverse(o=>{if(o.geometry)o.geometry.dispose();[].concat(o.material||[]).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})});R.dispose();if(R.forceContextLoss)R.forceContextLoss();return}
+  const dt=Math.min(.1,(now-last)/1000);last=now;fns.forEach(f=>f(dt,now));R.render(sc,c);requestAnimationFrame(loop)})(last);
+ return{sc,cam:c,each:f=>fns.push(f)};
+}
+function tex3(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function line3(pts,mat,par){const g=new THREE.BufferGeometry().setFromPoints(pts);const l=new THREE.Line(g,mat);if(par)par.add(l);return l}
+const overlay=(play,html,css)=>{const d=el('div','',html);d.style.cssText='position:absolute;pointer-events:none;'+css;play.append(d);return d};
+
+/* ---------- 3D: Nile crossing (1 unit = 10 m) ---------- */
+const river3=(s,ui)=>{
+ ui.task('اختار سرعة التيار ودوس «انطلق»','جرّب سرعتين مختلفتين على الأقل. تقدر تلف الكاميرا بصباعك.');
+ const W=60,vb=4,X0=-2.6,Z0=3,Z1=-3;
+ const p=ui.play('');
+ const w=world3(p,{bg:'#bfe0f0',cam:[-.2,6.4,8.2],look:[-.2,0,-.4],fog:[18,40],onfit:(a,c)=>{const k=a<1.3?1.35:1;c.position.set(-.2,6.4*k,8.2*k);c.lookAt(-.2,0,-.4)}});
+ const sc=w.sc;
+ /* water with moving ripples */
+ const wt=tex3(256,256,(g,W2,H)=>{g.fillStyle='#3f8fb8';g.fillRect(0,0,W2,H);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=3;for(let i=0;i<14;i++){const y=Math.random()*H,x=Math.random()*W2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+20,y-6,x+44,y);g.stroke()}},8,1.6);
+ const water=mesh3(new THREE.PlaneGeometry(40,6.2),M3('#ffffff',{map:wt,roughness:.25,metalness:.1}),sc,0,0,0,false);water.rotation.x=-Math.PI/2;
+ const grass=M3('#7fa65a'),sand=M3('#d9c79f');
+ for(const z of[-5.1,5.1]){box3(40,.5,4,grass,sc,0,.05,z,false);box3(40,.3,.4,sand,sc,0,.05,z>0?3.2:-3.2,false)}
+ /* trees on the far bank */
+ const trunk=M3('#7a5230'),leaf=M3('#3d7a3a');[-9,-6.5,-4,-1.2,1.5,4.2,7,9.5].forEach((x,i)=>{const z=-4.4-(i%3)*.5;mesh3(new THREE.CylinderGeometry(.07,.09,.6,6),trunk,sc,x,.55,z);mesh3(new THREE.ConeGeometry(.42,1.1,8),leaf,sc,x,1.3,z)});
+ [-8,-3,3,8].forEach(x=>mesh3(new THREE.ConeGeometry(.3,.8,8),leaf,sc,x,.7,5.2));
+ /* target flag + dashed planned line */
+ mesh3(new THREE.CylinderGeometry(.03,.03,.9,6),M3('#333'),sc,X0,.75,Z1-.35);const fl=mesh3(new THREE.PlaneGeometry(.45,.28),M3('#e03131',{side:THREE.DoubleSide}),sc,X0+.23,1.05,Z1-.35);
+ const plan=line3([new THREE.Vector3(X0,.03,Z0),new THREE.Vector3(X0,.03,Z1-.2)],new THREE.LineDashedMaterial({color:0xffffff,dashSize:.25,gapSize:.2,transparent:true,opacity:.85}),sc);plan.computeLineDistances();
+ /* ferry: hull, cabin, heading arrow (always points straight across) */
+ const boat=new THREE.Group();sc.add(boat);
+ const hullM=M3('#8d5a2b'),capM=M3('#f1e2c4');box3(.42,.16,.78,hullM,boat,0,.08,0);mesh3(new THREE.ConeGeometry(.21,.3,4),hullM,boat,0,.08,-.52).rotation.set(-Math.PI/2,Math.PI/4,0);
+ box3(.3,.2,.32,capM,boat,0,.26,.08);box3(.34,.04,.38,M3('#c0392b'),boat,0,.38,.08);
+ const arrM=M3('#ff6b1a',{emissive:C3('#ff6b1a'),emissiveIntensity:.35});mesh3(new THREE.CylinderGeometry(.03,.03,.7,8),arrM,boat,0,.62,-.45).rotation.x=Math.PI/2;mesh3(new THREE.ConeGeometry(.09,.22,10),arrM,boat,0,.62,-.9).rotation.x=-Math.PI/2;
+ /* trail */
+ const TN=400,tp=new Float32Array(TN*3),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setDrawRange(0,0);
+ sc.add(new THREE.Line(tg,new THREE.LineBasicMaterial({color:C3('#ffd43b')})));
+ /* floating current arrows */
+ const curM=M3('#ffffff',{transparent:true,opacity:.75});const arrows=[-6,0,6].map(x=>{const g=new THREE.Group();mesh3(new THREE.CylinderGeometry(.04,.04,.8,6),curM,g,0,0,0,false).rotation.z=Math.PI/2;mesh3(new THREE.ConeGeometry(.1,.25,8),curM,g,.5,0,0,false).rotation.z=-Math.PI/2;g.position.set(x,.06,1.2);sc.add(g);return g});
+ /* drag to orbit a little */
+ let yaw=0,drag=null;const cv=p.querySelector('canvas');cv.style.touchAction='pan-y';
+ cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag==null)return;yaw=Math.max(-.6,Math.min(.6,yaw+(e.clientX-drag)*.006));drag=e.clientX});
+ ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">التيار<br>م/ث</span><div class="seg">${[1,2,3].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===1}" aria-label="${f(c,0)} م/ث">${f(c,0)}</button>`).join('')}</div><button type="button" class="sec" data-go>انطلق</button></div><div class="read"><span>الزمن <b data-t>٠٫٠</b> ث</span><span>الانحراف <b data-d>٠</b> م</span><span>سرعة العبّارة ${f(4,0)} م/ث لقدام</span></div>`));
+ let c=1,run=false,t=0,tried=new Set(),n=0,mo=null;
+ const put=()=>{boat.position.set(X0+c*t/10,0,Z0-vb*t/10)};put();
+ const reset=()=>{t=0;n=0;tg.setDrawRange(0,0);put();ctl.querySelector('[data-t]').textContent=f(0);ctl.querySelector('[data-d]').textContent=f(0,0)};
+ ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(run)return;SFX.tap();c=+b.dataset.c;ctl.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+ const goB=ctl.querySelector('[data-go]');
+ goB.onclick=()=>{if(run)return;run=true;goB.disabled=true;reset();mo=SFX.motor();if(mo){mo.level(1,.15);mo.nodes.water.g.gain.value=.08+c*.07;mo.nodes.eng.src.frequency.value=58+c*3}};
+ const T=W/vb,spd=RM?50:3;
+ w.each((dt,now)=>{
+  wt.offset.x-=c*dt*.05;arrows.forEach(a=>{a.position.x+=c*dt*.6;if(a.position.x>9)a.position.x-=18});
+  fl.rotation.y=Math.sin(now/300)*.25;
+  const cx=-.2+Math.sin(yaw)*9,cz=Math.cos(yaw)*8.2,k=w.cam.aspect<1.3?1.35:1;w.cam.position.set(cx*k,6.4*k,cz*k);w.cam.lookAt(-.2,0,-.4);
+  boat.position.y=Math.sin(now/400)*.02;boat.rotation.z=Math.sin(now/530)*.03;
+  if(!run)return;
+  t=Math.min(T,t+dt*spd);put();
+  if(n<TN){tp.set([boat.position.x,.04,boat.position.z],n*3);n++;tg.setDrawRange(0,n);tg.attributes.position.needsUpdate=true}
+  ctl.querySelector('[data-t]').textContent=f(t);ctl.querySelector('[data-d]').textContent=f(c*t,0);
+  if(t>=T){run=false;goB.disabled=false;if(mo)mo.stop();SFX.thunk();tried.add(c);ctl.querySelector(`[data-c="${c}"]`).classList.add('done');if(tried.size>=2)ui.done('الزمن ١٥ ث في كل مرة، والانحراف بس اللي بيكبر!')}
+ });
+ button('كمّل',next,false);
+};
+
+/* ---------- 3D: rain seen from inside a moving bus (1 unit = 1 m) ---------- */
+const rain3=(s,ui)=>{
+ ui.task('زوّد سرعة الأتوبيس وبص على المطر','المطر نازل رأسي بسرعة ٨ م/ث بالنسبة للأرض.');
+ const VR=8,p=ui.play('');
+ const w=world3(p,{bg:'#9aa7b0',cam:[0,1.35,1.6],look:[0,1.25,-5],fov:58,fog:[8,34],shadow:14});const sc=w.sc;
+ /* street outside */
+ const ground=mesh3(new THREE.PlaneGeometry(120,60),M3('#6f7d72'),sc,0,0,-20,false);ground.rotation.x=-Math.PI/2;
+ const road=mesh3(new THREE.PlaneGeometry(120,5),M3('#3f454c',{roughness:.4}),sc,0,.01,-5.2,false);road.rotation.x=-Math.PI/2;
+ const walk=mesh3(new THREE.PlaneGeometry(120,2.5),M3('#a7a39a'),sc,0,.02,-9,false);walk.rotation.x=-Math.PI/2;
+ const city=new THREE.Group();sc.add(city);const cols=['#c9a27e','#a8b5bf','#d8c3a5','#8f9aa3','#bfa58a','#9fb0a0'];
+ for(let i=0;i<18;i++){const h=3+((i*37)%7),x=-36+i*4.2,m=M3(cols[i%cols.length]);const b=box3(3.6,h,3,m,city,x,h/2,-13.5);
+  for(let r=1;r<h-.5;r+=1.3)box3(3.62,.35,.02,M3('#5b6b78',{roughness:.3}),b,0,r-h/2,1.51,false)}
+ for(let i=0;i<9;i++){const x=-36+i*8.4;mesh3(new THREE.CylinderGeometry(.06,.06,3.2,6),M3('#4a4f55'),city,x,1.6,-7.6);box3(.5,.12,.2,M3('#ffe8a3',{emissive:C3('#ffe8a3'),emissiveIntensity:.6}),city,x+.2,3.2,-7.6)}
+ /* bus interior: frame around the window */
+ const wall=M3('#1f4e79',{roughness:.6}),trim=M3('#163a5a');
+ box3(14,3,.12,wall,sc,0,2.2+1.5,-.6,false);box3(14,3,.12,wall,sc,0,.75-1.5,-.6,false);box3(5,1.6,.12,wall,sc,-2.1-2.5,1.48,-.6,false);box3(5,1.6,.12,wall,sc,2.1+2.5,1.48,-.6,false);
+ box3(4.3,.08,.25,trim,sc,0,.72,-.5,false);box3(4.3,.08,.2,trim,sc,0,2.22,-.55,false);
+ const glass=mesh3(new THREE.PlaneGeometry(4.2,1.5),new THREE.MeshStandardMaterial({color:C3('#cfe3ee'),transparent:true,opacity:.12,roughness:.1,depthWrite:false}),sc,0,1.47,-.62,false);
+ box3(1.1,.9,.15,M3('#2b2f36'),sc,-1.6,.55,.6,false);box3(1.1,.9,.15,M3('#2b2f36'),sc,1.6,.55,.6,false);
+ /* rain streaks: velocity relative to the bus = V(rain) − V(bus) */
+ const N=MOB?260:420,D=[];for(let i=0;i<N;i++)D.push([(Math.random()-.5)*16,Math.random()*6,-1.1-Math.random()*7]);
+ const drops=new THREE.InstancedMesh(new THREE.PlaneGeometry(.022,1),new THREE.MeshBasicMaterial({color:C3('#eef5fb'),transparent:true,opacity:.85,depthWrite:false}),N);drops.frustumCulled=false;drops.renderOrder=2;sc.add(drops);const dm=new THREE.Object3D();
+ /* overlay: vector triangle + motion label (2D on top of the 3D view) */
+ const ov=overlay(p,`<svg viewBox="0 0 90 64" width="96" height="68" style="direction:ltr"><defs>${ARW('o1','#1971c2')}${ARW('o2','#d9480f')}${ARW('o3','#2b8a3e')}</defs><rect width="90" height="64" rx="10" fill="rgba(255,255,255,.9)"/><line x1="72" y1="8" x2="72" y2="48" stroke="#1971c2" stroke-width="3" marker-end="url(#o1)"/><line id="q2" x1="72" y1="52" x2="72" y2="52" stroke="#d9480f" stroke-width="3" marker-end="url(#o2)"/><line id="q3" x1="72" y1="8" x2="72" y2="48" stroke="#2b8a3e" stroke-width="3" marker-end="url(#o3)"/></svg>`,'top:8px;left:8px');
+ overlay(p,'<span style="background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:2px 8px;font:700 12px Cairo,sans-serif">حركة الأتوبيس ←</span>','bottom:8px;left:50%;transform:translateX(-50%)');
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">سرعة الأتوبيس</span><input type="range" min="0" max="12" step="1" value="0" aria-label="سرعة الأتوبيس"></div><div class="read"><span><b data-b>٠</b> م/ث</span><span>ميل الخطوط <b data-a>٠</b>° لورا</span><span style="color:#2b8a3e">● المطر بالنسبة لك</span></div>`));
+ const r=ctl.querySelector('input'),rs=SFX.rain();let vb=0;
+ /* the bus drives toward screen-left, so the outside world slides right */
+ const upd=()=>{vb=+r.value;const a=deg(Math.atan2(vb,VR));ctl.querySelector('[data-b]').textContent=f(vb,0);ctl.querySelector('[data-a]').textContent=f(a,0);
+  const k=5,q2=ov.querySelector('#q2'),q3=ov.querySelector('#q3');q2.setAttribute('x1',72);q2.setAttribute('y1',52);q2.setAttribute('x2',72+vb*k*.8);q2.setAttribute('y2',52);q2.setAttribute('opacity',vb>1?1:0);
+  const L=Math.hypot(vb*k*.8,40),sh=(L-6)/L;q3.setAttribute('x2',72+vb*k*.8*sh);q3.setAttribute('y2',8+40*sh);
+  if(rs){rs.level(.55+vb*.06,.15);rs.nodes.patter.fl.frequency.value=4200+vb*160}
+  if(vb>=6)ui.done('من جوه الأتوبيس، المطر بيميل لورا وبيبان أسرع كمان!')};
+ r.oninput=()=>{SFX.tick();upd()};upd();
+ let sway=0;
+ w.each((dt,now)=>{const sp=RM?0:1;city.position.x+=vb*dt*sp;if(city.position.x>8.4)city.position.x-=8.4;
+  sway+=dt;w.cam.position.y=1.35+(vb?Math.sin(sway*7)*.006*vb/6:0);
+  /* each streak points along the rain's velocity relative to the bus */
+  const ang=Math.atan2(vb,VR),len=Math.hypot(vb,VR)*.055;
+  for(let i=0;i<N;i++){const d=D[i];d[0]+=vb*dt*sp;d[1]-=VR*dt*sp;if(d[1]<0){d[1]+=6;d[0]=(Math.random()-.5)*16}if(d[0]>8)d[0]-=16;
+   dm.position.set(d[0],d[1],d[2]);dm.rotation.set(0,0,ang);dm.scale.set(1,len,1);dm.updateMatrix();drops.setMatrixAt(i,dm.matrix)}
+  drops.instanceMatrix.needsUpdate=true});
+ button('كمّل',next,false);
+};
+
+/* ---------- 3D: landing in a crosswind (1 unit ≈ 25 m) ---------- */
+const plane3=(s,ui)=>{
+ const jt=SFX.jet();if(jt)jt.level(.7,.5);
+ ui.task('لفّ مقدمة الطيارة لحد ما مسارها يبقى على المدرج','الخط الأخضر = المسار الحقيقي على الأرض.');
+ const VA=220,VW=40,P0=new THREE.Vector3(-6,1.4,0),p=ui.play('');
+ const w=world3(p,{bg:'#a9d3ee',cam:[-10.5,5.2,7.5],look:[1.5,0,0],fog:[22,60],shadow:12,onfit:(a,c)=>{if(a<1.3){c.position.set(-13.5,8.5,9.5);c.lookAt(-.5,0,0)}else{c.position.set(-10.5,5.2,7.5);c.lookAt(1.5,0,0)}}});const sc=w.sc;
+ const g=mesh3(new THREE.PlaneGeometry(120,80),M3('#7a9a5a'),sc,0,0,0,false);g.rotation.x=-Math.PI/2;
+ const rw=box3(34,.04,3,M3('#4a4f55',{roughness:.6}),sc,17,.02,0,false);
+ for(let x=1.5;x<34;x+=2.2)box3(1.1,.05,.1,M3('#ffffff'),sc,x,.04,0,false);
+ for(let i=0;i<6;i++)box3(.9,.05,.16,M3('#ffffff'),sc,.7,.04,-1.15+i*.46,false);
+ /* approach lights */
+ for(let x=-6;x<0;x+=1.2)box3(.12,.12,.12,M3('#ffe066',{emissive:C3('#ffe066'),emissiveIntensity:.8}),sc,x,.06,0,false);
+ /* windsock */
+ mesh3(new THREE.CylinderGeometry(.04,.04,1.4,6),M3('#888'),sc,4,.7,-2.6);const sock=mesh3(new THREE.ConeGeometry(.16,.8,10,1,true),M3('#ff6b1a',{side:THREE.DoubleSide}),sc,4,1.35,-2.95);sock.rotation.x=-Math.PI/2;
+ /* airliner */
+ const pl=new THREE.Group();sc.add(pl);const wht=M3('#f1f3f5',{roughness:.5}),blu=M3('#1c7ed6',{roughness:.5});
+ mesh3(new THREE.CylinderGeometry(.17,.15,2.1,14),wht,pl,0,0,0).rotation.z=Math.PI/2;mesh3(new THREE.SphereGeometry(.17,14,10),wht,pl,1.05,0,0).scale.set(1.5,1,1);
+ mesh3(new THREE.ConeGeometry(.15,.5,12),wht,pl,-1.28,.05,0).rotation.z=Math.PI/2;
+ box3(.55,.04,2.6,wht,pl,.05,-.05,0);box3(.3,.03,.9,wht,pl,-1.15,.05,0);box3(.35,.5,.04,blu,pl,-1.2,.3,0);box3(2.1,.05,.02,blu,pl,0,0,.172,false);box3(2.1,.05,.02,blu,pl,0,0,-.172,false);
+ [-.7,.7].forEach(z=>mesh3(new THREE.CylinderGeometry(.08,.08,.35,10),M3('#adb5bd'),pl,.15,-.15,z).rotation.z=Math.PI/2);
+ pl.position.copy(P0);
+ const shadow=mesh3(new THREE.CircleGeometry(.9,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}),sc,P0.x,.03,0,false);shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.3,.6,1);
+ /* predicted track down to the ground */
+ const trk=line3([P0.clone(),P0.clone()],new THREE.LineDashedMaterial({color:C3('#2fd25a'),dashSize:.4,gapSize:.25}),sc);
+ const dot=mesh3(new THREE.SphereGeometry(.14,12,10),M3('#2fd25a',{emissive:C3('#2fd25a'),emissiveIntensity:.6}),sc,0,.05,0,false);
+ /* crosswind streaks */
+ const WN=MOB?40:70,wp=new Float32Array(WN*6),wd=[];for(let i=0;i<WN;i++)wd.push([-12+Math.random()*30,.3+Math.random()*3,-8+Math.random()*16]);
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wp,3));sc.add(new THREE.LineSegments(wg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.6})));
+ overlay(p,'<span style="background:rgba(0,0,0,.5);color:#fff;border-radius:8px;padding:2px 8px;font:700 12px Cairo,sans-serif">رياح جانبية ٤٠ كم/س</span>','top:8px;right:8px');
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">ميل المقدمة</span><input type="range" min="-6" max="20" step="0.5" value="0" aria-label="ميل مقدمة الطيارة"></div><div class="read"><span>ميل المقدمة <b data-h>٠</b>°</span><span data-ob>انحراف المسار <b data-e>٠</b>°</span></div>`));
+ const r=ctl.querySelector('input');let h=0,e=0,land=0;
+ const draw=()=>{h=+r.value;const vx=VA*Math.cos(rad(h)),vz=VA*Math.sin(rad(h))-VW;e=deg(Math.atan2(vz,vx));
+  ctl.querySelector('[data-h]').textContent=f(h);ctl.querySelector('[data-e]').textContent=f(Math.abs(e));const hit=Math.abs(e)<.35;ctl.querySelector('[data-ob]').classList.toggle('hit',hit);
+  if(hit&&!land){land=1;ui.done('هبوط مظبوط! ميل حوالي ١٠° بيلغي الرياح الجانبية.')}};
+ r.oninput=()=>{SFX.tick();draw()};draw();
+ let fly=0;
+ w.each((dt,now)=>{
+  /* wind blows toward −z (the plane's left); heading +h turns the nose into it */
+  for(let i=0;i<WN;i++){const d=wd[i];d[2]-=dt*4.5;if(d[2]<-8)d[2]+=16;const o=i*6;wp[o]=d[0];wp[o+1]=d[1];wp[o+2]=d[2];wp[o+3]=d[0];wp[o+4]=d[1];wp[o+5]=d[2]+.6}wg.attributes.position.needsUpdate=true;
+  sock.rotation.z=Math.sin(now/400)*.08;
+  if(land===1&&!RM){fly=Math.min(1,fly+dt*.35);if(fly>=1){fly=0;land=2}}
+  const L=14*(land===1?1-fly*.0:1),d=new THREE.Vector3(Math.cos(rad(e)),0,Math.sin(rad(e)));
+  const base=P0.clone().addScaledVector(d,land===1?fly*12.5:0);base.y=P0.y*(land===1?1-fly:1)+(land===2?0:0);if(land===2){base.copy(P0)}
+  pl.position.copy(base);pl.position.y+=Math.sin(now/600)*.03;pl.rotation.set(0,-rad(h),Math.sin(now/700)*.03);
+  shadow.position.set(base.x,.03,base.z);shadow.rotation.z=-rad(h);
+  const end=P0.clone().addScaledVector(d,L);end.y=.05;const a=trk.geometry.attributes.position;a.setXYZ(0,P0.x+.9*d.x,P0.y-.05,P0.z+.9*d.z);a.setXYZ(1,end.x,end.y,end.z);a.needsUpdate=true;trk.computeLineDistances();dot.position.copy(end)});
+ button('كمّل',next,false);
+};
+K.river=with3D(river3,river2);K.rain=with3D(rain3,rain2);K.plane=with3D(plane3,plane2);
+
+/* ============ start / end ============ */
+function start(){
+ top.hidden=true;foot.hidden=false;const resume=S.started&&S.pos>0&&S.pos<S.order.length;
+ const sc=el('section','screen',`<div class="hero"><span class="badge">الفصل الأول • الميكانيكا</span><h1>الدرس ١-١<br>متجهات السرعة والسرعة النسبية</h1>
+  <div class="duo"><div class="av">${AV.n.svg}</div><span>درس على شكل حوار — شاشة ورا شاشة</span><div class="av">${AV.y.svg}</div></div>
+  <div class="card"><h3>هتتعلم إنك:</h3><ul><li>تشرح إزاي سرعتين بيتركّبوا لسرعة محصلة واحدة.</li><li>تحسب المركبتين المتعامدتين لسرعة وتعيد تركيبهم.</li><li>تحدد سرعة جسم زي ما يشوفها مراقب متحرك.</li></ul></div></div>`);
+ if(resume){const b=el('button','link','ابدأ من الأول');b.type='button';b.onclick=()=>{S=fresh();S.started=true;save();show()};sc.querySelector('.hero').append(b)}
+ stage.replaceChildren(sc);
+ button(resume?'كمّل من مكانك':'ابدأ الدرس',()=>{SFX.tap();if(!resume){S=fresh()}S.started=true;save();show()});
+}
+function end(){
+ top.hidden=false;hud();
+ const ids=SC.filter(s=>s.id),graded=ids.filter(s=>s.id in S.res),right=graded.filter(s=>S.res[s.id]).length,acc=graded.length?Math.round(right/graded.length*100):0;
+ const lv=o=>{const q=ids.filter(s=>s.o===o),r=q.filter(s=>S.res[s.id]).length/q.length;return r===1?3:r>=.6?2:1};
+ const sc=el('section','screen',`<div class="hero"><h1>خلّصت الدرس! 🎉</h1>
+  <div class="stat"><div><small>نقاط الخبرة</small><b style="color:var(--acc)">${f(S.xp,0)}</b></div><div><small>إجابات صح من أول مرة</small><b style="color:var(--ok)">${f(acc,0)}٪</b></div></div>
+  <div class="card"><h3>مستواك في كل هدف</h3><ul class="mast" style="list-style:none;padding:0">${[1,2,3].map(o=>`<li><span>${OBJ[o]}</span><span class="stars" aria-label="${lv(o)} من ٣">${'★'.repeat(lv(o))}${'☆'.repeat(3-lv(o))}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>صندوق المعادلات</h3><p dir="ltr" style="text-align:center">v = √(v<sub>x</sub>² + v<sub>y</sub>²) &nbsp;•&nbsp; v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ &nbsp;•&nbsp; V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub></p></div></div>`);
+ stage.replaceChildren(sc);$('#bar').style.width='100%';SFX.stopAll();SFX.win();
+ button('أعيد الدرس',()=>{S=fresh();S.started=true;save();show()});
+}
+$('#quit').onclick=()=>{save();start()};
+S.started&&S.pos>=S.order.length?end():start();
+}
+</script>
+</body>
+</html>

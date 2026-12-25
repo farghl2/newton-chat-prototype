@@ -17,3 +17,10 @@ node tools/gen-voice.mjs
 ```
 
 The script only generates new or changed messages and deletes recordings that are no longer used.
+
+## Lesson 1-1 — متجهات السرعة والسرعة النسبية
+
+`lesson-1-1/` is the first lesson of the grade-11 physics book as a one-screen-at-a-time
+chat (Duolingo-style): left/right chat, game sounds on interactions (no voice), 3D scenes
+for the Nile crossing, rain on a bus window and a crosswind landing (2D fallback), and
+2D for vector dragging, components and the pen-and-paper activity.
