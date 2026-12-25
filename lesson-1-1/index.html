@@ -233,6 +233,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
 #thm .sun{display:none}
 :root[data-theme=dark] #thm .sun{display:inline}:root[data-theme=dark] #thm .moon{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #thm .sun{display:inline}:root:not([data-theme=light]) #thm .moon{display:none}}
+.pill.tmr{font-size:14px;color:var(--info)}.pill.tmr.late{color:var(--no)}
+.revb{min-height:46px;border-radius:14px;border:2px dashed var(--line);background:var(--panel);color:var(--mut);font:800 15px Cairo,sans-serif;flex:none}
+.revb.due{border:0;border-bottom:4px solid #5f3dc4;background:#7048e8;color:#fff;cursor:pointer;animation:pulse 1.6s infinite}
 </style>
 </head>
 <body>
@@ -243,6 +246,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
     <span class="pill combo" id="combo" hidden title="إجابات صح ورا بعض"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="currentColor"/></svg><span id="cn">٠</span></span>
     <button class="ib" id="thm" type="button" aria-label="الوضع الفاتح/الغامق"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
     <button class="ib snd" id="snd" type="button" aria-pressed="false" aria-label="كتم الأصوات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <span class="pill tmr" id="tmr" hidden></span>
     <span class="pill" title="نقاط الخبرة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff6b1a"/><path d="M13 4 7 13h4l-1.5 7L16 11h-4z" fill="#fff"/></svg><span id="xp">٠</span></span>
   </div>
   <main id="stage" aria-live="polite"></main>
@@ -361,6 +365,7 @@ const LV=[
   {k:'ferry',mode:'drift',id:'drift',pk:'drift',chat:[['n','توقّع قبل ما تنطلق: العبّارة هتنزل بعيد عن العلم بكام متر؟']]},
   {k:'keypad',gen:'time'},
   {k:'fix',id:'fix1',chat:[['y','صاحبي حل مسألة كده. فيها غلطة؟']],q:'دوس على السطر الغلط',lines:['سرعة القارب ٦ م/ث عمودي على الضفة','سرعة التيار ٨ م/ث',{t:'v = 6 + 8 = 14 m/s',ltr:1,bad:1},'يبقى سرعته بالنسبة للضفة ١٤ م/ث'],why:'السرعتين متعامدتين: v = √(6² + 8²) = 10 م/ث مش ١٤.'},
+  {k:'keypad',gen:'res',pk:'res_p',paper:1,chat:[['n','زي الامتحان بالظبط: الحل على الورق.']]},
   {k:'ferry',mode:'aim',bonus:1,chat:[['n','⭐ تحدي اختياري: توصل للعلم بالظبط؟']]}
  ]},
  {t:'فكّ السرعة',sub:'المركبتين المتعامدتين',ico:'✈️',sc:[
@@ -375,6 +380,7 @@ const LV=[
   {k:'keypad',gen:'comp'},
   {k:'keypad',gen:'height'},
   {k:'fix',id:'fix2',chat:[['y','وده حل تاني…']],q:'دوس على السطر الغلط',lines:['السرعة ٤٠ م/ث بزاوية ٣٠° على الأفقي',{t:'vy = 40 × cos 30° ≈ 35 m/s',ltr:1,bad:1},{t:'vx = 40 × cos 30° ≈ 35 m/s',ltr:1}],why:'المركبة الرأسية بالـ sin: vy = 40 × sin 30° = 20 م/ث.'},
+  {k:'keypad',gen:'height',pk:'height_p',paper:1,chat:[['n','حلّها على الورق، زي الامتحان.']]},
   {k:'climb',bonus:1,chat:[['n','⭐ تحدي اختياري: عدّي الطيارة من الحلقة.']]}
  ]},
  {t:'مين اللي بيتحرك؟',sub:'السرعة النسبية',ico:'🌧️',sc:[
@@ -392,10 +398,12 @@ const LV=[
   {k:'decode',id:'d3',chat:[['n','وده من الامتحان: مين المراقب هنا؟']],text:'مراقب في قطار سرعته {١٠|م/ث} يرى المطر يسقط بزاوية {٤٥|°} على الرأسي. أوجد سرعة قطرات المطر.',slots:[{l:'سرعة المراقب (القطار)',v:0,why:'المراقب راكب القطار، فسرعته سرعة القطار.'},{l:'زاوية ميل المطر',v:1,why:'وحدته °، يبقى زاوية.'}],want:{opts:['سرعة المطر','سرعة القطار','زمن السقوط'],a:0,why:'«أوجد سرعة قطرات المطر».'},ok:'المراقب = القطار ١٠ م/ث، والمطر مايل ٤٥°، والمطلوب سرعة المطر.'},
   {k:'keypad',gen:'rain45'},
   {k:'mcq',id:'galileo',chat:[['n','جاليليو اتخيّل كابينة مقفولة في سفينة ماشية بسرعة ثابتة…']],q:'تقدر من جوه تعرف السفينة ماشية؟',opts:['أيوه، النقط هتقع ورا','لأ، كل حاجة بتحصل كأنها واقفة','أيوه، السمك هيتجمع ورا'],a:1,why:'السرعة مالهاش معنى غير بالنسبة لـ إطار مرجعي.'},
+  {k:'keypad',gen:'rain45',pk:'rain45_p',paper:1,chat:[['n','آخر واحدة على الورق.']]},
   {k:'land',bonus:1,chat:[['n','⭐ تحدي اختياري: اهبط بطيارة في رياح جانبية.']]}
  ]},
  {t:'بشكل الامتحان',sub:'أسئلة زي الوزارة',ico:'📝',exam:1,sc:[
-  {k:'mcq',id:'e1',chat:[['n','أسئلة بنفس شكل الامتحان. خد وقتك.']],q:'قارب سرعته ٢٫٠ م/ث في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره ١٫٥ م/ث. سرعة القارب بالنسبة للضفة:',opts:['٣٫٥ م/ث','٠٫٥ م/ث','٢٫٥ م/ث','١٫٣ م/ث'],grid:1,a:2,bl:'قارب بيمشي ٢٫٠ م/ث لو المية واقفة، وموجّه للناحية التانية على طول، والمية نفسها ماشية ١٫٥ م/ث. سرعته لواحد واقف على الشط كام؟',why:'√(٢٫٠² + ١٫٥²) = √٦٫٢٥ = ٢٫٥ م/ث.'},
+  {k:'examstart'},
+  {k:'mcq',id:'e1',q:'قارب سرعته ٢٫٠ م/ث في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره ١٫٥ م/ث. سرعة القارب بالنسبة للضفة:',opts:['٣٫٥ م/ث','٠٫٥ م/ث','٢٫٥ م/ث','١٫٣ م/ث'],grid:1,a:2,bl:'قارب بيمشي ٢٫٠ م/ث لو المية واقفة، وموجّه للناحية التانية على طول، والمية نفسها ماشية ١٫٥ م/ث. سرعته لواحد واقف على الشط كام؟',why:'√(٢٫٠² + ١٫٥²) = √٦٫٢٥ = ٢٫٥ م/ث.'},
   {k:'mcq',id:'e2',q:'طائرة تصعد بسرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي. الارتفاع الذي تكتسبه خلال ١٠ ث:',opts:['٥٠٠ م','٤٣٣ م','٢٥٠ م','٢٥ م'],grid:1,a:2,bl:'طيارة طالعة لفوق بسرعة ٥٠ م/ث ومايلة ٣٠° عن الأرض. هتعلى كام متر في ١٠ ث؟',why:'v<sub>y</sub> = ٥٠ × sin ٣٠° = ٢٥ م/ث، والارتفاع = ٢٥ × ١٠ = ٢٥٠ م.'},
   {k:'mcq',id:'e3',q:'مراقب في قطار سرعته ١٠ م/ث يرى المطر يسقط بزاوية ٤٥° على الرأسي. سرعة قطرات المطر:',opts:['١٠ م/ث','٥ م/ث','١٤ م/ث','صفر'],grid:1,a:0,bl:'واحد راكب قطر ماشي ١٠ م/ث، شايف المطر نازل مايل ٤٥° عن الخط الواقف. المطر بينزل بسرعة كام؟',why:'ظا ٤٥° = ١، يعني سرعة المطر = سرعة القطار = ١٠ م/ث.'},
   {k:'mcq',id:'e4',q:'نهر سرعته ١٫٢ م/ث، وسبّاح سرعته في الماء الساكن ٠٫٩ م/ث يتجه مباشرة عبر النهر. سرعة السبّاح بالنسبة للضفة:',opts:['٢٫١ م/ث','١٫٥ م/ث','٠٫٣ م/ث','١٫٠٨ م/ث'],grid:1,a:1,bl:'المية في النهر ماشية ١٫٢ م/ث، وسبّاح بيعوم ٠٫٩ م/ث لو المية واقفة، وموجّه للناحية التانية على طول. سرعته لواحد واقف على الشط كام؟',why:'√(٠٫٩² + ١٫٢²) = √٢٫٢٥ = ١٫٥ م/ث.'},
@@ -419,8 +427,8 @@ const GEN={
 const DIR=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'],ARR=['↑','↗','→','↘','↓','↙','←','↖'];
 const carsText=P=>`عربية A رايحة ${P.ax>0?'شرق':'غرب'} ${fn(P.a)} م/ث، وعربية B رايحة ${P.by>0?'شمال':'جنوب'} ${fn(P.b)} م/ث.`;
 const carsDir=P=>{const sx=-P.ax,sy=P.by;return({'0,1':0,'1,1':1,'1,0':2,'1,-1':3,'0,-1':4,'-1,-1':5,'-1,0':6,'-1,1':7})[sx+','+sy]};
-const param=k=>{if(!S.params[k]){S.params[k]=GEN[k]();save()}return S.params[k]};
-const prob=s=>{if(s.gen==='carsv'){const P=param('cars');return{q:carsText(P)+' مقدار سرعة B بالنسبة لـ A؟',ans:P.c,unit:'م/ث',help:`√(${P.a}² + ${P.b}²) = √(${P.a*P.a} + ${P.b*P.b})`,sol:`V(BA) = V(B) − V(A): ${fn(P.b)} ${P.by>0?'شمال':'جنوب'} + ${fn(P.a)} ${P.ax>0?'غرب':'شرق'} ← √(${P.a}² + ${P.b}²) = ${P.c} م/ث`}}return param(s.gen)};
+const param=(k,g=k)=>{if(!S.params[k]){S.params[k]=GEN[g]();save()}return S.params[k]};
+const prob=s=>{if(s.gen==='carsv'){const P=param('cars');return{q:carsText(P)+' مقدار سرعة B بالنسبة لـ A؟',ans:P.c,unit:'م/ث',help:`√(${P.a}² + ${P.b}²) = √(${P.a*P.a} + ${P.b*P.b})`,sol:`V(BA) = V(B) − V(A): ${fn(P.b)} ${P.by>0?'شمال':'جنوب'} + ${fn(P.a)} ${P.ax>0?'غرب':'شرق'} ← √(${P.a}² + ${P.b}²) = ${P.c} م/ث`}}return param(s.pk||s.gen,s.gen)};
 /* word-problem reading aids: phrases and units become tappable (first time each one appears) */
 const PHR=[['في الماء الساكن','ساكن'],['في المية الساكنة','ساكن'],['بالنسبة للضفة','ضفة'],['عمودية على الضفة','عمودي'],['عمودية على ضفة','عمودي'],['عمودي على الضفة','عمودي'],['يتجه مباشرة عبر النهر','عبر'],['سرعة تياره','تيار'],['والتيار','تيار'],['على الأفقي','أفقي'],['على الرأسي','رأسي'],['بالنسبة لـ','نسبة']];
 const deco=h=>{const seen=new Set();h=h.replace(/([0-9٠-٩][0-9٠-٩٫.,]*)\s*(م\/ث|كم\/س|م|ث|°)(?![\u0621-\u064A])/g,(m,n,u)=>`${n} <button type="button" class="term unit" data-g="u:${u}">${u}</button>`);
@@ -453,11 +461,11 @@ function grade(s,ok,why,right){
  if(ok)sheet('ok',pick(PRAISE),why);
  else sheet('no','مش بالظبط',(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+(c.again[idx]===1&&c.order.lastIndexOf(idx)>c.pos?'<br><small>هيرجعلك سؤال شبهه بأرقام تانية في آخر المستوى.</small>':''));
 }
-function next(){SFX.next();S.cur.pos++;save();S.cur.pos>=S.cur.order.length?levelEnd():show()}
+function next(){SFX.next();S.cur.pos++;save();S.cur.pos>=S.cur.order.length?(S.cur.l==='R'?reviewEnd():levelEnd()):show()}
 
 /* ============ screen builder ============ */
 function show(){
- SFX.stopAll();const c=S.cur,s=LV[c.l].sc[c.order[c.pos]];top.hidden=false;top.classList.remove('home');foot.hidden=false;hud();
+ SFX.stopAll();const c=S.cur,s=lvOf(c).sc[c.order[c.pos]];examTimer();top.hidden=false;top.classList.remove('home');foot.hidden=false;hud();
  const sc=el('section','screen');
  if(s.chat){const ch=el('div','chat');s.chat.forEach(([w,x],i)=>{const m=el('div','msg '+w,`<div class="av">${AV[w].svg}</div><div class="b"><span class="who">${AV[w].n}</span>${gloss(x)}</div>`);m.style.animationDelay=(RM?0:i*.25)+'s';ch.append(m)});sc.append(ch)}
  let fails=0;
@@ -485,7 +493,7 @@ const FIG={
 };
 const K={};
 K.mcq=(s,ui)=>{
- ui.task(deco(s.q));if(s.bl)bl(ui,s.q,s.bl);if(s.fig)ui.play(FIG[s.fig],'fig');
+ const real=S.cur&&S.cur.real;ui.task(real?s.q:deco(s.q));if(s.bl&&!real)bl(ui,s.q,s.bl);if(s.fig)ui.play(FIG[s.fig],'fig');
  const box=ui.add(el('div','opts'+(s.grid?' g2':'')));let sel=null;
  const idx=(S.cur&&S.cur.again[S.cur.order[S.cur.pos]])?shuffle(s.opts.map((_,i)=>i)):s.opts.map((_,i)=>i);
  idx.forEach((i,n)=>{const b=el('button','opt',`<span class="k">${f(n+1,0)}</span><span${s.ltr?' dir="ltr"':''}>${s.opts[i]}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
@@ -508,20 +516,21 @@ K.fill=(s,ui)=>{
 
 
 K.keypad=(s,ui)=>{
- const P=prob(s);
- ui.task(deco(P.q),P.hint);if(P.fig)ui.play(P.fig,'fig');
+ const P=prob(s),real=S.cur&&S.cur.real;
+ if(s.paper)ui.mission('حلّها في الكراسة الأول','اكتب المعطيات بوحداتها ← ارسم المسألة ← اكتب القانون وعوّض. وبعدين اكتب الناتج هنا بس.');
+ ui.task(s.paper||real?P.q:deco(P.q),s.paper?null:P.hint);if(P.fig&&!s.paper)ui.play(P.fig,'fig');
  const disp=ui.add(el('div','kd',`<span class="v"></span><small class="un"></small>`)),v=disp.querySelector('.v'),un=disp.querySelector('.un');let str='',locked=false,unit=null;
  const QTY={'م/ث':'سرعة','م':'مسافة','ث':'زمن'};
  const ready=()=>{go.disabled=!str||str==='.'||!unit};
  const ur=ui.add(el('div','row',`<span class="lbl">الوحدة</span><div class="seg units">${['م/ث','م','ث'].map(u=>`<button type="button" data-u="${u}" aria-pressed="false">${u}<small>${QTY[u]}</small></button>`).join('')}</div>`));
  ur.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(locked)return;SFX.sel();unit=b.dataset.u;un.textContent=unit;ur.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
- if(P.help){const h=el('button','link','💡 محتاج مساعدة؟');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();const p=el('p','hint help',`<span dir="ltr">${P.help}</span>`);h.replaceWith(p)};ui.add(h)}
+ if(P.help&&!s.paper){const h=el('button','link','💡 محتاج مساعدة؟');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();const p=el('p','hint help',`<span dir="ltr">${P.help}</span>`);h.replaceWith(p)};ui.add(h)}
  const AR=c=>c==='.'?'٫':String.fromCharCode(0x660+ +c);
  const press=c=>{if(locked)return;if(c==='⌫'){str=str.slice(0,-1);SFX.tap()}else{if(c==='.'&&str.includes('.'))return;if(str.length>=6)return;str+=c;SFX.tok(str.length)}v.textContent=[...str].map(AR).join('');ready()};
  const keys=ui.add(el('div','keys'));['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(c=>{const b=el('button','',c==='⌫'?'⌫':AR(c));b.type='button';b.setAttribute('aria-label',c==='⌫'?'امسح':c==='.'?'فاصلة':c);b.onclick=()=>press(c);keys.append(b)});
  const kb=e=>{if(!document.body.contains(disp))return removeEventListener('keydown',kb);if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='.'||e.key===',')press('.');else if(e.key==='Backspace')press('⌫')};addEventListener('keydown',kb);
  button('تحقّق',()=>{locked=true;const x=parseFloat(str),numOk=Math.abs(x-P.ans)<=Math.max(.051,Math.abs(P.ans)*.02),uOk=unit===P.unit,ok=numOk&&uOk;disp.classList.add(ok?'good':'bad');keys.querySelectorAll('button').forEach(b=>b.disabled=true);ur.querySelectorAll('button').forEach(b=>b.disabled=true);
-  const note=numOk&&!uOk?`<b>الرقم صح! بس الوحدة غلط:</b> إنت بتحسب ${QTY[P.unit]}، يبقى الوحدة ${P.unit} مش ${unit}.<br>`:!numOk&&uOk?'':(!uOk?`والوحدة: ${QTY[P.unit]} ← ${P.unit}.<br>`:'');grade(s,ok,note+P.sol,`${fn(P.ans)} ${P.unit}`)},false);
+  const note=numOk&&!uOk?`<b>الرقم صح! بس الوحدة غلط:</b> إنت بتحسب ${QTY[P.unit]}، يبقى الوحدة ${P.unit} مش ${unit}.<br>`:!numOk&&uOk?'':(!uOk?`والوحدة: ${QTY[P.unit]} ← ${P.unit}.<br>`:'');grade(s,ok,note+P.sol+(s.paper?'<br><small>📝 قارن بورقتك: كتبت المعطيات بوحداتها؟ رسمت المثلث؟ نفس القانون؟</small>':''),`${fn(P.ans)} ${P.unit}`)},false);
 };
 
 /* 'قولها بالبلدي': flip a formal question to plain Egyptian Arabic (numbers stay the same) */
@@ -584,6 +593,17 @@ K.sketch=(s,ui)=>{
   i++;phase='start';if(i<s.steps.length)say();else{steps.innerHTML=`<b style="color:var(--ok)">✓ الرسمة جاهزة</b><small>${s.done}</small>`;ui.done(null)}});
  say();button('كمّل',next,false);
 };
+
+/* exam level: choose practice (with helpers) or exactly like the real exam (timer, no helpers) */
+K.examstart=(s,ui)=>{
+ ui.add(el('div','chat',`<div class="msg n"><div class="av">${AV.n.svg}</div><div class="b"><span class="who">نوري</span>أسئلة بنفس شكل الامتحان. تحب تتدرّب إزاي؟</div></div>`));
+ const box=ui.add(el('div','opts'));let sel=null;
+ [['🎓 زي الامتحان بالظبط','١٠ دقايق، فصحى بس، من غير قاموس ولا «قولها بالبلدي»'],['🧩 تدريب','من غير وقت، وكل المساعدات موجودة']].forEach(([t,d],i)=>{const b=el('button','opt',`<span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span>`);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+ button('ابدأ',()=>{S.cur.real=sel===0;if(S.cur.real)S.cur.t0=Date.now();save();next()},false);
+};
+const EXAM_MIN=10;let tmrI=null;
+function examTimer(){clearInterval(tmrI);const t=$('#tmr'),c=S.cur;if(!c||!c.real||!c.t0){t.hidden=true;return}t.hidden=false;
+ const tick=()=>{const left=EXAM_MIN*60-Math.floor((Date.now()-c.t0)/1000);t.textContent=left>0?`⏱ ${f(Math.floor(left/60),0)}:${String(left%60).padStart(2,'0').replace(/\d/g,d=>String.fromCharCode(0x660+ +d))}`:'⏱ الوقت خلص';t.classList.toggle('late',left<=60)};tick();tmrI=setInterval(tick,1000)}
 
 /* the idea in one card, right after trying it */
 K.idea=(s,ui)=>{const c=ui.add(el('div','card idea',gloss(s.html)));if(s.fig==='tri43')ui.play(triFig(4,3).replace('v = ?','المحصلة'),'fig');button('فهمت',()=>{SFX.tap();next()})};
@@ -963,30 +983,45 @@ const rain3=(s,ui)=>{
 K.rain=with3D(rain3,rain2);
 
 
+/* ============ spaced review ============ */
+const DAY=864e5,GAPS=[1,3,7,14],REVGEN={0:['res','time'],1:['comp','height'],2:['rain45','carsv']};
+const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'٣ أسئلة بأرقام جديدة',ico:'🔁',sc:c.rsc}:LV[c.l];
+function startReview(){
+ const pool=Object.keys(REVGEN).filter(l=>S.lv[l]?.done).flatMap(l=>REVGEN[l]),picks=shuffle(pool).slice(0,3);
+ const rsc=picks.map((g,i)=>({k:'keypad',gen:g,pk:g==='carsv'?'cars':g,chat:i===0?[['n','مراجعة سريعة! ٣ أسئلة بأرقام جديدة عشان اللي اتعلمته يثبت.']]:null}));
+ S.cur={l:'R',pos:0,order:rsc.map((_,i)=>i),mist:0,again:{},rsc};S.params={};save();show()}
+function reviewEnd(){
+ SFX.stopAll();const c=S.cur,ok=c.order.length-c.mist;S.rev.step=Math.min(S.rev.step+1,GAPS.length-1);S.rev.due=Date.now()+GAPS[S.rev.step]*DAY;S.xp+=15;S.cur=null;save();
+ top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
+ stage.replaceChildren(el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div style="font-size:60px">🔁</div><h1>المراجعة خلصت!</h1><p style="margin:0;color:var(--mut)">${c.mist===0?'كله صح من أول مرة!':`${f(c.mist,0)} غلط اتصلّح.`} المراجعة الجاية بعد ${f(GAPS[S.rev.step],0)} ${GAPS[S.rev.step]===1?'يوم':'أيام'}.</p></div>`));
+ SFX.win();button('رجوع للخريطة',()=>{SFX.tap();home()})}
+
 /* ============ map / level end / finale ============ */
 const starTxt=n=>'★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;
 function home(){
- SFX.stopAll();top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
+ SFX.stopAll();examTimer();top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
  const open=l=>l===0||!!S.lv[l-1]?.done,nextL=LV.findIndex((_,l)=>!S.lv[l]?.done),all=nextL<0;
  const sc=el('section','screen',`<div class="hero" style="flex:none;gap:4px;padding:2px 0"><span class="badge">الفصل الأول • الميكانيكا</span><h1 style="font-size:23px">الدرس ١-١: متجهات السرعة والسرعة النسبية</h1></div>`);
  const map=el('div','map');
  LV.forEach((L,l)=>{const d=S.lv[l],lock=!open(l),now=!lock&&!d?.done&&l===(S.cur?S.cur.l:nextL);
   const box=el('div','lvl',`<button type="button" class="node${d?.done?' done':''}${lock?' lock':''}${now?' now':''}" aria-label="${L.t}${lock?' (مقفول)':''}">${lock?'🔒':L.ico}${d?.bonus?'<span class="medal" title="خلّصت التحدي">⭐</span>':''}</button><div><b>${f(l+1,0)}. ${L.t}</b><small>${L.sub}</small><span class="st" aria-label="${d?.stars||0} من ٣ نجوم">${starTxt(d?.stars||0)}</span></div>`);
   const b=box.querySelector('button');if(lock)b.disabled=true;else b.onclick=()=>{SFX.tap();startLevel(l)};map.append(box)});
+ if(S.rev&&!S.cur){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'🔁 مراجعة سريعة جاهزة: ٣ أسئلة':`🔁 المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.querySelector('.hero').after(rb)}
  sc.append(map);
+ const pt=el('a','link','📄 اختبار ورقي قبل وبعد الدرس');pt.href='paper-test.html';pt.target='_blank';pt.rel='noopener';pt.style.textAlign='center';sc.append(pt);
  const lite=el('button','link',`🪶 الوضع الخفيف (من غير 3D): <b>${S.lite?'شغال':'مقفول'}</b>`);lite.type='button';lite.onclick=()=>{S.lite=!S.lite;save();SFX.tap();home()};sc.append(lite);
  stage.replaceChildren(sc);
  const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
- if(S.cur)button(`كمّل «${LV[S.cur.l].t}»`,()=>{SFX.tap();show()});
+ if(S.cur)button(`كمّل «${lvOf(S.cur).t}»`,()=>{SFX.tap();show()});
  else if(all){const rs=el('button','link','ابدأ الدرس من الأول');rs.type='button';rs.onclick=()=>{const lt=S.lite;S=fresh();S.lite=lt;save();home()};sc.append(rs);button(`النتيجة: ${f(total,0)} من ${f(LV.length*3,0)} ★`,()=>{SFX.tap();finale()})}
  else button(`${nextL===0&&!S.lv[0]?'ابدأ':'المستوى الجاي'}: ${LV[nextL].t}`,()=>{SFX.tap();startLevel(nextL)});
 }
 function startLevel(l){if(!S.cur||S.cur.l!==l){S.cur={l,pos:0,order:LV[l].sc.map((_,i)=>i),mist:0,again:{}};S.params={}}save();show()}
 function levelEnd(){
- SFX.stopAll();const c=S.cur,L=LV[c.l],st=c.mist<=1?3:c.mist<=3?2:1,prev=S.lv[c.l]||{};S.lv[c.l]={stars:Math.max(prev.stars||0,st),done:true,bonus:!!(prev.bonus||c.bonus)};S.xp+=st*5;S.cur=null;save();
+ SFX.stopAll();const c=S.cur,L=LV[c.l],st=c.mist<=1?3:c.mist<=3?2:1,prev=S.lv[c.l]||{};if(!S.rev)S.rev={step:0,due:Date.now()+DAY};const used=c.real&&c.t0?Math.round((Date.now()-c.t0)/1000):null;S.lv[c.l]={stars:Math.max(prev.stars||0,st),done:true,bonus:!!(prev.bonus||c.bonus)};S.xp+=st*5;S.cur=null;save();
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
  const sc=el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div style="font-size:64px">${L.ico}</div><h1>خلّصت «${L.t}»!</h1><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}" style="animation-delay:${.2+i*.35}s">★</span>`).join('')}</div>
-  <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} إجابات غلط.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">⭐ وخلّصت التحدي الإضافي كمان!</p>':''}</div>`);
+  <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} إجابات غلط.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">⭐ وخلّصت التحدي الإضافي كمان!</p>':''}${used!=null?`<p style="margin:0;font-weight:700">⏱ خلّصت في ${f(Math.floor(used/60),0)} دقيقة و${f(used%60,0)} ثانية ${used<=EXAM_MIN*60?'— في الوقت!':`— الوقت كان ${f(EXAM_MIN,0)} دقايق`}</p>`:''}</div>`);
  stage.replaceChildren(sc);SFX.win();[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>SFX.tok(i*2),200+i*350)});
  const all=LV.every((_,l)=>S.lv[l]?.done);
  button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
