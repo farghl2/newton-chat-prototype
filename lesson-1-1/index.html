@@ -189,6 +189,23 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
 .cmp .c{display:grid;place-items:center;font:800 13px Cairo,sans-serif;color:var(--mut);border:2px dashed var(--line);border-radius:50%}
 .ln span[dir=ltr],.ln span{unicode-bidi:plaintext}
 .opt.wrongline{border-color:var(--no);background:var(--nobg)}
+.map{gap:10px}
+.lvl{flex-direction:row;align-items:center;gap:12px;width:auto;align-self:stretch!important}
+.lvl:nth-child(2),.lvl:nth-child(4){padding-inline-start:54px}
+.lvl>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lvl small{margin:0}
+.node{width:68px;height:68px;font-size:28px;flex:none}
+.medal{position:absolute;top:-6px;inset-inline-end:-6px;font-size:18px}
+.mis.bonus{background:linear-gradient(135deg,#f08c00,#e8590c)}
+.go2{min-height:48px;border-radius:14px;border:0;border-bottom:4px solid var(--band);background:var(--teal);color:#fff;font:800 17px Cairo,sans-serif;cursor:pointer;flex:none}
+.go2:disabled{opacity:.45}
+.term{background:none;border:0;border-bottom:2px dotted var(--teal);color:var(--teal);font:inherit;font-weight:700;padding:0;cursor:pointer}
+.gpop{position:absolute;inset-inline:14px;top:8px;z-index:7;background:var(--panel);border:2px solid var(--teal);border-radius:14px;padding:8px 12px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:pop .25s both}
+.card.worked ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.card.worked li{animation:pop .3s both;font-size:15px}
+.card.worked li.last{color:var(--info)}
+.card.idea p{margin:4px 0;font-size:15.5px}
+.hint.help{background:var(--infobg);color:var(--info);border-radius:10px;padding:4px 10px;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -277,55 +294,79 @@ const AV={
 };
 
 
-/* ============ the lesson: 3 short levels built around missions ============ */
+/* ============ the lesson: 4 short levels at the book's level ============
+   each idea: try it (free to fail) → the idea in one line → worked example → practice (easy → harder) → optional ⭐ challenge
+   terms written [[key|text]] become tappable glossary words */
+const GLOSS={
+ محصلة:'المحصلة: السرعة الواحدة اللي بتساوي مجموع سرعتين لما نجمعهم كأسهم.',
+ متجهة:'كمية متجهة: ليها مقدار واتجاه، زي «٥ م/ث ناحية الشمال».',
+ مركبة:'المركبة: جزء السرعة اللي على محور واحد بس (أفقي أو رأسي).',
+ إطار:'الإطار المرجعي: المكان اللي بتقيس منه الحركة، زي الأرض أو الأتوبيس.'
+};
 const LV=[
  {t:'عدّي النيل',sub:'تركيب سرعتين',ico:'⛴️',sc:[
-  {k:'ferry',mode:'straight',chat:[['y','عايز أعدّي النيل للعلم اللي قصادي بالظبط.'],['n','جرّب الأول والمقدمة لقدام على طول.']]},
-  {k:'vecadd',chat:[['n','التيار زقّها جنب: السرعتين بيتجمعوا. ذيل التاني عند راس الأول.']]},
-  {k:'keypad',gen:'res',chat:[['n','المحصلة هي الوتر. احسبها.']]},
-  {k:'ferry',mode:'aim',chat:[['n','دلوقتي بجد: ميّل المقدمة عكس التيار.']]},
-  {k:'ferry',mode:'fast',chat:[['y','ولو مستعجل؟ عايز أسرع عبور وخلاص.']]},
-  {k:'keypad',gen:'time',chat:[['n','زمن العبور بيحدده العبور بس.']]},
-  {k:'fix',id:'fix1',chat:[['y','صاحبي حل مسألة كده. فيها غلطة؟']],q:'دوس على السطر الغلط',lines:['سرعة القارب ٦ م/ث عمودي على الضفة','سرعة التيار ٨ م/ث',{t:'v = 6 + 8 = 14 m/s',ltr:1,bad:1},'يبقى سرعته بالنسبة للضفة ١٤ م/ث'],why:'السرعتين متعامدتين: v = √(6² + 8²) = 10 م/ث مش ١٤.'}
+  {k:'ferry',mode:'straight',chat:[['y','عايز أعدّي النيل للعلم اللي قصادي.'],['n','جرّب: المقدمة لقدام على طول. مفيش غلط هنا.']]},
+  {k:'idea',chat:[['n','التيار زقّ العبّارة جنب.']],html:'<h3>الفكرة</h3><p>سرعة العبّارة بالنسبة للأرض = سرعتها في المية + سرعة التيار. السرعة [[متجهة|متجهة]]، فبنجمعهم <b>كأسهم</b>: ذيل التاني عند راس الأول، والسهم من البداية للنهاية اسمه [[محصلة|المحصلة]].</p>',fig:'tri43'},
+  {k:'vecadd',chat:[['n','جرّب تركّبهم بإيدك.']]},
+  {k:'worked',id:'w1',chat:[['n','ده مثال الكتاب المحلول. اتفرّج على الخطوات، وكمّل إنت آخر خطوة.']],steps:['المعطيات: القارب ٤٫٠ م/ث عمودي على الضفة، والتيار ٣٫٠ م/ث.','الرسم: السرعتين متعامدتين، فبيعملوا مثلث قائم ضلعاه ٤٫٠ و ٣٫٠.','القانون (فيثاغورث): <span dir="ltr">v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span>'],last:'<span dir="ltr">v = √(3.0² + 4.0²) = √25 = ?</span>',chips:['٧٫٠ م/ث','٥٫٠ م/ث','٢٥ م/ث','١٫٠ م/ث'],a:1,why:'√٢٥ = ٥٫٠ م/ث. المحصلة أكبر من كل ضلع لوحده، بس أصغر من مجموعهم (٧).'},
+  {k:'keypad',gen:'res',chat:[['n','دورك. نفس الخطوات بأرقام تانية.']]},
+  {k:'ferry',mode:'drift',id:'drift',pk:'drift',chat:[['n','توقّع قبل ما تنطلق: العبّارة هتنزل بعيد عن العلم بكام متر؟']]},
+  {k:'keypad',gen:'time'},
+  {k:'fix',id:'fix1',chat:[['y','صاحبي حل مسألة كده. فيها غلطة؟']],q:'دوس على السطر الغلط',lines:['سرعة القارب ٦ م/ث عمودي على الضفة','سرعة التيار ٨ م/ث',{t:'v = 6 + 8 = 14 m/s',ltr:1,bad:1},'يبقى سرعته بالنسبة للضفة ١٤ م/ث'],why:'السرعتين متعامدتين: v = √(6² + 8²) = 10 م/ث مش ١٤.'},
+  {k:'ferry',mode:'aim',bonus:1,chat:[['n','⭐ تحدي اختياري: توصل للعلم بالظبط؟']]}
  ]},
  {t:'فكّ السرعة',sub:'المركبتين المتعامدتين',ico:'✈️',sc:[
-  {k:'comp',chat:[['n','أي سرعة مايلة = مركبة أفقية + مركبة رأسية.']]},
+  {k:'comp',chat:[['n','جرّب: حرّك الزاوية وبص السهمين الصغيرين بيتغيروا إزاي.']]},
+  {k:'idea',html:'<h3>الفكرة</h3><p>أي سرعة مايلة نقدر نفكّها لـ [[مركبة|مركبتين]] متعامدتين: أفقية ورأسية.</p><p dir="ltr" style="text-align:center;font-weight:700">v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ</p><table class="tbl" style="margin-top:6px"><tr><th>θ</th><th>sin θ</th><th>cos θ</th></tr><tr><td>٣٠°</td><td>٠٫٥</td><td>٠٫٨٧</td></tr><tr><td>٦٠°</td><td>٠٫٨٧</td><td>٠٫٥</td></tr></table>'},
+  {k:'worked',id:'w2',chat:[['n','مثال: طيارة بتطلع مايلة. هتعلى قد إيه؟']],steps:['المعطيات: السرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي، والزمن ١٠ ث.','المركبة الرأسية: <span dir="ltr">v<sub>y</sub> = 50 × sin 30° = 50 × 0.5 = 25 m/s</span>','الارتفاع = المركبة الرأسية × الزمن.'],last:'<span dir="ltr">25 × 10 = ?</span>',chips:['٢٥٠ م','٥٠٠ م','٣٥ م','٤٣٣ م'],a:0,why:'الارتفاع = ٢٥ × ١٠ = ٢٥٠ م. اللي بيرفع الطيارة هو المركبة الرأسية بس.'},
   {k:'keypad',gen:'comp'},
-  {k:'climb',chat:[['n','طيارة بتطلع بسرعة ٥٠ م/ث. عدّيها من الحلقة.']]},
   {k:'keypad',gen:'height'},
-  {k:'fix',id:'fix2',chat:[['y','وده حل تاني…']],q:'دوس على السطر الغلط',lines:['السرعة ٤٠ م/ث بزاوية ٣٠° على الأفقي',{t:'vy = 40 × cos 30° ≈ 35 m/s',ltr:1,bad:1},{t:'vx = 40 × cos 30° ≈ 35 m/s',ltr:1}],why:'المركبة الرأسية بالـ sin: vy = 40 × sin 30° = 20 م/ث.'}
+  {k:'fix',id:'fix2',chat:[['y','وده حل تاني…']],q:'دوس على السطر الغلط',lines:['السرعة ٤٠ م/ث بزاوية ٣٠° على الأفقي',{t:'vy = 40 × cos 30° ≈ 35 m/s',ltr:1,bad:1},{t:'vx = 40 × cos 30° ≈ 35 m/s',ltr:1}],why:'المركبة الرأسية بالـ sin: vy = 40 × sin 30° = 20 م/ث.'},
+  {k:'climb',bonus:1,chat:[['n','⭐ تحدي اختياري: عدّي الطيارة من الحلقة.']]}
  ]},
  {t:'مين اللي بيتحرك؟',sub:'السرعة النسبية',ico:'🌧️',sc:[
   {k:'rain',chat:[['y','ليه المطر بيبان مايل من شباك الأتوبيس؟'],['n','جرّب بنفسك.']]},
-  {k:'fill',id:'rel',chat:[['n','اللي بتشوفه = سرعته هو ناقص سرعتك إنت.']],q:'كمّل المعادلة'},
-  {k:'keypad',gen:'rain'},
-  {k:'land',chat:[['n','طيارة بتهبط والرياح جاية من الجنب.']]},
-  {k:'mcq',id:'galileo',chat:[['n','جاليليو اتخيّل كابينة مقفولة في سفينة ماشية بسرعة ثابتة…']],q:'تقدر من جوه تعرف السفينة ماشية؟',opts:['أيوه، النقط هتقع ورا','لأ، كل حاجة بتحصل كأنها واقفة','أيوه، السمك هيتجمع ورا'],a:1,why:'السرعة مالهاش معنى غير بالنسبة لإطار مرجعي.'},
-  {k:'compass',pk:'cars',boss:1,chat:[['n','🏆 المرحلة الأخيرة!']]},
-  {k:'keypad',gen:'carsv',pk:'cars',boss:1}
+  {k:'idea',html:'<h3>الفكرة</h3><p>السرعة اللي بتشوفها = سرعة الجسم ناقص سرعتك إنت. كل سرعة بتتقاس من [[إطار|إطار مرجعي]].</p><p dir="ltr" style="text-align:center;font-weight:700;font-size:20px">V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub></p><p>المطر نازل رأسي، بس إنت ماشي لقدام، فبتشوفه جاي من قدام ومايل لورا.</p>'},
+  {k:'fill',id:'rel',q:'كمّل المعادلة'},
+  {k:'worked',id:'w3',chat:[['n','مثال: عربيتين في تقاطع.']],steps:['A رايحة شرق ٣ م/ث، وB رايحة شمال ٤ م/ث.','<span dir="ltr">V(BA) = V(B) − V(A)</span>: يعني ٤ شمال + ٣ غرب (عكس A).','المقدار بفيثاغورث: <span dir="ltr">√(3² + 4²)</span>'],last:'<span dir="ltr">√(9 + 16) = ?</span>',chips:['٧ م/ث','٥ م/ث','١ م/ث','٢٥ م/ث'],a:1,why:'√٢٥ = ٥ م/ث، واتجاهها شمال غرب.'},
+  {k:'compass',pk:'cars'},
+  {k:'keypad',gen:'carsv',pk:'cars'},
+  {k:'keypad',gen:'rain45'},
+  {k:'mcq',id:'galileo',chat:[['n','جاليليو اتخيّل كابينة مقفولة في سفينة ماشية بسرعة ثابتة…']],q:'تقدر من جوه تعرف السفينة ماشية؟',opts:['أيوه، النقط هتقع ورا','لأ، كل حاجة بتحصل كأنها واقفة','أيوه، السمك هيتجمع ورا'],a:1,why:'السرعة مالهاش معنى غير بالنسبة لـ إطار مرجعي.'},
+  {k:'land',bonus:1,chat:[['n','⭐ تحدي اختياري: اهبط بطيارة في رياح جانبية.']]}
+ ]},
+ {t:'بشكل الامتحان',sub:'أسئلة زي الوزارة',ico:'📝',exam:1,sc:[
+  {k:'mcq',id:'e1',chat:[['n','أسئلة بنفس شكل الامتحان. خد وقتك.']],q:'قارب سرعته ٢٫٠ م/ث في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره ١٫٥ م/ث. سرعة القارب بالنسبة للضفة:',opts:['٣٫٥ م/ث','٠٫٥ م/ث','٢٫٥ م/ث','١٫٣ م/ث'],grid:1,a:2,why:'√(٢٫٠² + ١٫٥²) = √٦٫٢٥ = ٢٫٥ م/ث.'},
+  {k:'mcq',id:'e2',q:'طائرة تصعد بسرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي. الارتفاع الذي تكتسبه خلال ١٠ ث:',opts:['٥٠٠ م','٤٣٣ م','٢٥٠ م','٢٥ م'],grid:1,a:2,why:'v<sub>y</sub> = ٥٠ × sin ٣٠° = ٢٥ م/ث، والارتفاع = ٢٥ × ١٠ = ٢٥٠ م.'},
+  {k:'mcq',id:'e3',q:'مراقب في قطار سرعته ١٠ م/ث يرى المطر يسقط بزاوية ٤٥° على الرأسي. سرعة قطرات المطر:',opts:['١٠ م/ث','٥ م/ث','١٤ م/ث','صفر'],grid:1,a:0,why:'ظا ٤٥° = ١، يعني سرعة المطر = سرعة القطار = ١٠ م/ث.'},
+  {k:'mcq',id:'e4',q:'نهر سرعته ١٫٢ م/ث، وسبّاح سرعته في الماء الساكن ٠٫٩ م/ث يتجه مباشرة عبر النهر. سرعة السبّاح بالنسبة للضفة:',opts:['٢٫١ م/ث','١٫٥ م/ث','٠٫٣ م/ث','١٫٠٨ م/ث'],grid:1,a:1,why:'√(٠٫٩² + ١٫٢²) = √٢٫٢٥ = ١٫٥ م/ث.'},
+  {k:'mcq',id:'e5',fig:'cars',q:'تتحرك سيارة A شرقًا بسرعة ٢٠ م/ث، وسيارة B شمالًا بسرعة ٢٠ م/ث. سرعة B بالنسبة لـ A:',opts:['صفر','٤٠ م/ث شمال شرق','≈ ٢٨ م/ث شمال غرب','≈ ٢٨ م/ث شمال شرق'],a:2,why:'V(BA) = V(B) − V(A) = ٢٠ شمال + ٢٠ غرب ← √(٢٠² + ٢٠²) ≈ ٢٨ م/ث شمال غرب.'}
  ]}
 ];
 
-/* ============ number problems: new numbers every time ============ */
-const TRI=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[0.9,1.2,1.5],[1.5,2,2.5],[12,16,20]];
-const triFig=(a,b)=>`<svg viewBox="0 0 320 140"><defs>${ARW('k1','#2b8a3e')}${ARW('k2','#d9480f')}${ARW('k3','#1971c2')}</defs><line x1="120" y1="128" x2="120" y2="30" stroke="#2b8a3e" stroke-width="5" marker-end="url(#k1)"/><line x1="120" y1="22" x2="200" y2="22" stroke="#d9480f" stroke-width="5" marker-end="url(#k2)"/><line x1="120" y1="128" x2="200" y2="30" stroke="#1971c2" stroke-width="5" stroke-dasharray="7 5" marker-end="url(#k3)"/><text x="110" y="82" text-anchor="end" font-size="15" font-weight="800" fill="#2b8a3e">${a}</text><text x="160" y="14" text-anchor="middle" font-size="15" font-weight="800" fill="#d9480f">${b}</text><text x="178" y="92" font-size="20" font-weight="800" fill="#1971c2">v = ?</text></svg>`;
+/* ============ number problems: friendly numbers, new every time, with a "help" step ============ */
+const TRI=[[3,4,5],[6,8,10],[9,12,15],[12,16,20],[5,12,13]];
+const triFig=(a,b)=>`<svg viewBox="0 0 320 140"><defs>${ARW('k1','#2b8a3e')}${ARW('k2','#d9480f')}${ARW('k3','#1971c2')}</defs><line x1="120" y1="128" x2="120" y2="30" stroke="#2b8a3e" stroke-width="5" marker-end="url(#k1)"/><line x1="120" y1="22" x2="200" y2="22" stroke="#d9480f" stroke-width="5" marker-end="url(#k2)"/><line x1="120" y1="128" x2="200" y2="30" stroke="#1971c2" stroke-width="5" stroke-dasharray="7 5" marker-end="url(#k3)"/><text x="110" y="82" text-anchor="end" font-size="15" font-weight="800" fill="#2b8a3e">${a}</text><text x="160" y="14" text-anchor="middle" font-size="15" font-weight="800" fill="#d9480f">${b}</text><text x="170" y="92" font-size="16" font-weight="800" fill="#1971c2">v = ?</text></svg>`;
+const TIMES=[[60,3],[60,4],[60,5],[60,6],[80,4],[80,5],[90,3],[90,5],[90,6],[120,4],[120,5],[120,6]];
 const GEN={
- res:()=>{const[a,b,c]=pick(TRI),[vb,vc]=Math.random()<.5?[a,b]:[b,a];return{q:`قارب سرعته ${fn(vb)} م/ث ومقدمته عمودية على الضفة، والتيار ${fn(vc)} م/ث. سرعته بالنسبة للضفة؟`,ans:c,unit:'م/ث',fig:triFig(vb,vc),sol:`v = √(${vb}² + ${vc}²) = ${c} م/ث`}},
- time:()=>{const W=pick([60,80,90,120]),vb=pick([3,4,5,6]),vc=pick([2,3,4]),t=+(W/vb).toFixed(1);return{q:`نهر عرضه ${fn(W)} م، والتيار ${fn(vc)} م/ث. قارب ${fn(vb)} م/ث ومقدمته عمودية على الضفة. زمن العبور؟`,ans:t,unit:'ث',sol:`t = ${W} ÷ ${vb} ≈ ${t} ث. التيار مش داخل في حساب الزمن.`}},
- comp:()=>{const v=pick([20,40,50,60,100]),th=pick([30,60]),ax=Math.random()<.5,val=+(v*(ax?Math.cos(rad(th)):Math.sin(rad(th)))).toFixed(1);return{q:`سرعة ${fn(v)} م/ث بزاوية ${fn(th)}° على الأفقي. المركبة ${ax?'الأفقية vx':'الرأسية vy'} = ؟`,hint:'sin ٣٠° = cos ٦٠° = ٠٫٥ • cos ٣٠° = sin ٦٠° ≈ ٠٫٨٧',ans:val,unit:'م/ث',sol:`${ax?'vx = v cos θ':'vy = v sin θ'} = ${v} × ${ax?'cos':'sin'} ${th}° ≈ ${val} م/ث`}},
- height:()=>{const v=pick([40,50,60,80]),t=pick([5,10,20]),h=v/2*t;return{q:`طيارة بتطلع بسرعة ${fn(v)} م/ث بزاوية ٣٠° على الأفقي. الارتفاع بعد ${fn(t)} ث؟`,hint:'sin ٣٠° = ٠٫٥',ans:h,unit:'م',sol:`vy = ${v} × sin 30° = ${v/2} م/ث ← الارتفاع = ${v/2} × ${t} = ${h} م`}},
- rain:()=>{const vb=pick([6,9,12]),vr=vb/.75;return{q:`من شباك قطر ماشي ${fn(vb)} م/ث، المطر بيبان مايل ٣٧° على الرأسي. سرعة نزول المطر؟`,hint:'ظا ٣٧° = ٠٫٧٥',ans:vr,unit:'م/ث',sol:`ظا ٣٧° = سرعة القطر ÷ سرعة المطر ← سرعة المطر = ${vb} ÷ 0.75 = ${vr} م/ث`}},
- cars:()=>{const[a,b,c]=pick(TRI.filter(t=>t[0]>=3));return{a,b,c,ax:pick([1,-1]),by:pick([1,-1])}}
+ res:()=>{const[a,b,c]=pick(TRI),[vb,vc]=Math.random()<.5?[a,b]:[b,a];return{q:`قارب سرعته ${fn(vb)} م/ث ومقدمته عمودية على الضفة، والتيار ${fn(vc)} م/ث. سرعته بالنسبة للضفة؟`,ans:c,unit:'م/ث',fig:triFig(vb,vc),help:`v = √(${vb}² + ${vc}²) = √(${vb*vb} + ${vc*vc}) = √${c*c}`,sol:`v = √(${vb}² + ${vc}²) = √${c*c} = ${c} م/ث`}},
+ time:()=>{const[W,vb]=pick(TIMES),vc=pick([2,3]),t=W/vb;return{q:`نهر عرضه ${fn(W)} م، والتيار ${fn(vc)} م/ث. قارب ${fn(vb)} م/ث ومقدمته عمودية على الضفة. زمن العبور؟`,ans:t,unit:'ث',help:`الزمن = عرض النهر ÷ سرعة العبور = ${W} ÷ ${vb} (التيار مش داخل)`,sol:`t = ${W} ÷ ${vb} = ${t} ث. التيار بيأثر على الانحراف بس.`}},
+ comp:()=>{const v=pick([20,40,60,80,100]),ax=Math.random()<.5,th=ax?60:30,val=v/2;return{q:`سرعة ${fn(v)} م/ث بزاوية ${fn(th)}° على الأفقي. المركبة ${ax?'الأفقية v<sub>x</sub>':'الرأسية v<sub>y</sub>'} = ؟`,hint:ax?'cos ٦٠° = ٠٫٥':'sin ٣٠° = ٠٫٥',ans:val,unit:'م/ث',help:`${ax?'vx = v cos θ':'vy = v sin θ'} = ${v} × 0.5`,sol:`${ax?'vx = v cos 60°':'vy = v sin 30°'} = ${v} × 0.5 = ${val} م/ث`}},
+ height:()=>{const v=pick([40,60,80]),t=pick([5,10,20]),h=v/2*t;return{q:`طيارة بتطلع بسرعة ${fn(v)} م/ث بزاوية ٣٠° على الأفقي. الارتفاع بعد ${fn(t)} ث؟`,hint:'sin ٣٠° = ٠٫٥',ans:h,unit:'م',help:`vy = ${v} × 0.5 = ${v/2} م/ث ← الارتفاع = ${v/2} × ${t}`,sol:`vy = ${v} × sin 30° = ${v/2} م/ث ← الارتفاع = ${v/2} × ${t} = ${h} م`}},
+ rain45:()=>{const vb=pick([5,8,10,12,15]);return{q:`راكب في قطر ماشي ${fn(vb)} م/ث شايف المطر نازل مايل ٤٥° على الرأسي. سرعة نزول المطر؟`,ans:vb,unit:'م/ث',help:'ظا ٤٥° = ١، يعني سرعة المطر = سرعة القطر',sol:`ظا ٤٥° = ١ ← سرعة المطر = سرعة القطر = ${vb} م/ث`}},
+ cars:()=>{const[a,b,c]=pick(TRI.slice(0,4));return{a,b,c,ax:pick([1,-1]),by:pick([1,-1])}},
+ drift:()=>({c:pick([2,3])})
 };
 const DIR=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'],ARR=['↑','↗','→','↘','↓','↙','←','↖'];
 const carsText=P=>`عربية A رايحة ${P.ax>0?'شرق':'غرب'} ${fn(P.a)} م/ث، وعربية B رايحة ${P.by>0?'شمال':'جنوب'} ${fn(P.b)} م/ث.`;
 const carsDir=P=>{const sx=-P.ax,sy=P.by;return({'0,1':0,'1,1':1,'1,0':2,'1,-1':3,'0,-1':4,'-1,-1':5,'-1,0':6,'-1,1':7})[sx+','+sy]};
 const param=k=>{if(!S.params[k]){S.params[k]=GEN[k]();save()}return S.params[k]};
-const prob=s=>{if(s.gen==='carsv'){const P=param('cars');return{q:carsText(P)+' مقدار سرعة B بالنسبة لـ A؟',ans:P.c,unit:'م/ث',sol:`V(BA) = V(B) − V(A): ${fn(P.b)} ${P.by>0?'شمال':'جنوب'} + ${fn(P.a)} ${P.ax>0?'غرب':'شرق'} ← √(${P.a}² + ${P.b}²) = ${P.c} م/ث`}}return param(s.gen)};
+const prob=s=>{if(s.gen==='carsv'){const P=param('cars');return{q:carsText(P)+' مقدار سرعة B بالنسبة لـ A؟',ans:P.c,unit:'م/ث',help:`√(${P.a}² + ${P.b}²) = √(${P.a*P.a} + ${P.b*P.b})`,sol:`V(BA) = V(B) − V(A): ${fn(P.b)} ${P.by>0?'شمال':'جنوب'} + ${fn(P.a)} ${P.ax>0?'غرب':'شرق'} ← √(${P.a}² + ${P.b}²) = ${P.c} م/ث`}}return param(s.gen)};
+const gloss=h=>h.replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,k,t)=>`<button type="button" class="term" data-g="${k}">${t}</button>`);
 
 /* ============ state ============ */
-const KEY='lesson-1-1-v2';
-const fresh=()=>({xp:0,combo:0,lv:{},cur:null,params:{}});
+const KEY='lesson-1-1-v3';
+const fresh=()=>({xp:0,combo:0,lv:{},cur:null,params:{},lite:false});
 let S=fresh();
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.lv)S=Object.assign(fresh(),j)}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -355,22 +396,30 @@ function next(){SFX.next();S.cur.pos++;save();S.cur.pos>=S.cur.order.length?leve
 function show(){
  SFX.stopAll();const c=S.cur,s=LV[c.l].sc[c.order[c.pos]];top.hidden=false;top.classList.remove('home');foot.hidden=false;hud();
  const sc=el('section','screen');
- if(s.chat){const ch=el('div','chat');s.chat.forEach(([w,x],i)=>{const m=el('div','msg '+w,`<div class="av">${AV[w].svg}</div><div class="b"><span class="who">${AV[w].n}</span>${x}</div>`);m.style.animationDelay=(RM?0:i*.25)+'s';ch.append(m)});sc.append(ch)}
+ if(s.chat){const ch=el('div','chat');s.chat.forEach(([w,x],i)=>{const m=el('div','msg '+w,`<div class="av">${AV[w].svg}</div><div class="b"><span class="who">${AV[w].n}</span>${gloss(x)}</div>`);m.style.animationDelay=(RM?0:i*.25)+'s';ch.append(m)});sc.append(ch)}
  let fails=0;
  const toast=(msg,cls='')=>{const host=sc.querySelector('.play')||sc;host.querySelectorAll('.toast:not(.tip)').forEach(t=>t.remove());const t=el('div','toast '+cls,msg);host.append(t);return t};
  const ui={sc,
   task:(t,h)=>{sc.append(el('p','task',t));if(h)sc.append(el('p','hint',h))},
-  mission:(t,h,boss)=>sc.append(el('div','mis'+(boss?' boss':''),`<span>🎯</span><span>${t}${h?`<small>${h}</small>`:''}</span>`)),
+  mission:(t,h,boss)=>sc.append(el('div','mis'+(boss?' boss':'')+(s.bonus?' bonus':''),`<span>${s.bonus?'⭐':'🎯'}</span><span>${t}${h?`<small>${h}</small>`:''}</span>`)),
   play:(svg,cls='')=>{const p=el('div','play '+cls,svg);sc.append(p);return p},
   add:n=>(sc.append(n),n),
-  done:(msg,cls)=>{if(ui._d)return;ui._d=1;SFX.coin();S.xp+=10;S.combo++;hud();if(msg)toast(msg,cls||'');button('كمّل',next,true)},
-  fail:(msg,hint)=>{fails++;if(fails<=2)S.cur.mist++;S.combo=0;hud();SFX.no();toast(msg,'bad');if(hint&&fails>=2&&!sc.querySelector('.tip'))toast('💡 '+hint,'tip')}};
+  done:(msg,cls)=>{if(ui._d)return;ui._d=1;SFX.coin();S.xp+=s.bonus?20:5;if(s.bonus)c.bonus=true;hud();if(msg)toast(msg,cls||'');button('كمّل',next,true)},
+  /* exploration and ⭐ challenges never cost stars: failing there is part of learning */
+  fail:(msg,hint)=>{fails++;SFX.no();toast(msg,'bad');if(hint&&fails>=1&&!sc.querySelector('.tip'))toast('💡 '+hint,'tip');ui.onfail&&ui.onfail(fails)},
+  gloss};
  stage.replaceChildren(sc);
  K[s.k](s,ui);
+ if(s.bonus){const sk=el('button','link','تخطّى التحدي');sk.type='button';sk.onclick=()=>{SFX.tap();next()};sc.append(sk);if(go.disabled)go.textContent='كمّل (بعد التحدي أو تخطّاه)'}
 }
+/* glossary: tap a dotted word to see what it means */
+stage.addEventListener('click',e=>{const t=e.target.closest('.term');stage.querySelectorAll('.gpop').forEach(p=>p.remove());if(!t)return;SFX.tap();const p=el('div','gpop',GLOSS[t.dataset.g]||'');stage.append(p);setTimeout(()=>p.remove(),5000)});
 
 /* ============ screen kinds ============ */
 const ARW=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
+const FIG={
+ cars:`<svg viewBox="0 0 320 150"><defs>${ARW('c1','#d9480f')}${ARW('c2','#1971c2')}</defs><rect x="0" y="62" width="320" height="34" fill="#cfc6b8" opacity=".55"/><rect x="143" y="0" width="34" height="150" fill="#cfc6b8" opacity=".55"/><line x1="60" y1="79" x2="125" y2="79" stroke="#d9480f" stroke-width="5" marker-end="url(#c1)"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#d9480f">A</text><line x1="160" y1="140" x2="160" y2="105" stroke="#1971c2" stroke-width="5" marker-end="url(#c2)"/><text x="160" y="148" text-anchor="middle" font-size="0">.</text><text x="180" y="132" font-size="16" font-weight="800" fill="#1971c2">B</text><text x="300" y="20" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">N ↑</text></svg>`
+};
 const K={};
 K.mcq=(s,ui)=>{
  ui.task(s.q);if(s.fig)ui.play(FIG[s.fig],'fig');
@@ -396,14 +445,29 @@ K.fill=(s,ui)=>{
 
 
 K.keypad=(s,ui)=>{
- const P=prob(s);if(s.boss)ui.mission('المرحلة الأخيرة: احسب',null,1);
+ const P=prob(s);
  ui.task(P.q,P.hint);if(P.fig)ui.play(P.fig,'fig');
  const disp=ui.add(el('div','kd',`<span class="v"></span><small>${P.unit}</small>`)),v=disp.querySelector('.v');let str='',locked=false;
+ if(P.help){const h=el('button','link','💡 محتاج مساعدة؟');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();const p=el('p','hint help',`<span dir="ltr">${P.help}</span>`);h.replaceWith(p)};ui.add(h)}
  const AR=c=>c==='.'?'٫':String.fromCharCode(0x660+ +c);
  const press=c=>{if(locked)return;if(c==='⌫'){str=str.slice(0,-1);SFX.tap()}else{if(c==='.'&&str.includes('.'))return;if(str.length>=6)return;str+=c;SFX.tok(str.length)}v.textContent=[...str].map(AR).join('');go.disabled=!str||str==='.'};
  const keys=ui.add(el('div','keys'));['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(c=>{const b=el('button','',c==='⌫'?'⌫':AR(c));b.type='button';b.setAttribute('aria-label',c==='⌫'?'امسح':c==='.'?'فاصلة':c);b.onclick=()=>press(c);keys.append(b)});
  const kb=e=>{if(!document.body.contains(disp))return removeEventListener('keydown',kb);if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='.'||e.key===',')press('.');else if(e.key==='Backspace')press('⌫')};addEventListener('keydown',kb);
  button('تحقّق',()=>{locked=true;const x=parseFloat(str),ok=Math.abs(x-P.ans)<=Math.max(.051,Math.abs(P.ans)*.02);disp.classList.add(ok?'good':'bad');keys.querySelectorAll('button').forEach(b=>b.disabled=true);grade(s,ok,P.sol,`${fn(P.ans)} ${P.unit}`)},false);
+};
+
+/* the idea in one card, right after trying it */
+K.idea=(s,ui)=>{const c=ui.add(el('div','card idea',gloss(s.html)));if(s.fig==='tri43')ui.play(triFig(4,3).replace('v = ?','المحصلة'),'fig');button('فهمت',()=>{SFX.tap();next()})};
+
+/* worked example: steps appear one by one; the learner completes the last one */
+K.worked=(s,ui)=>{
+ const card=ui.add(el('div','card worked','<h3>مثال محلول</h3><ol></ol>')),ol=card.querySelector('ol');let i=0;
+ const step=()=>{const li=el('li','',gloss(s.steps[i]));ol.append(li);SFX.sel();i++;if(i<s.steps.length)button('الخطوة الجاية',step);else finish()};
+ const finish=()=>{const li=el('li','last',`<b>كمّل إنت:</b> ${s.last}`);ol.append(li);
+  const box=ui.add(el('div','opts g2'));let sel=null;
+  s.chips.forEach((t,j)=>{const b=el('button','opt',`<span>${t}</span>`);b.type='button';b.dataset.i=j;b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=j;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+  button('تحقّق',()=>{const ok=sel===s.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===s.a)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});grade(s,ok,s.why,s.chips[s.a])},false)};
+ step();
 };
 
 K.fix=(s,ui)=>{
@@ -416,7 +480,7 @@ K.fix=(s,ui)=>{
 };
 
 K.compass=(s,ui)=>{
- const P=param('cars'),ans=carsDir(P);ui.mission('المرحلة الأخيرة: حدد الاتجاه',null,1);
+ const P=param('cars'),ans=carsDir(P);
  ui.task(carsText(P)+' اتجاه سرعة B بالنسبة لـ A؟','دوس على السهم.');
  const g=ui.add(el('div','cmp'));let sel=null;
  [7,0,1,6,-1,2,5,4,3].forEach(i=>{if(i<0){g.append(el('div','c','N ↑'));return}const b=el('button','',ARR[i]);b.type='button';b.dataset.i=i;b.setAttribute('aria-label',DIR[i]);b.setAttribute('aria-pressed','false');
@@ -485,6 +549,7 @@ const MOB=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||(navigator.pl
 const glOK=(()=>{let v;return()=>{if(v!=null)return v;try{const c=document.createElement('canvas');v=!!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch{v=false}return v}})();
 const threeReady=ms=>new Promise(res=>{const t0=performance.now();(function w(){if(window.THREE)return res(true);if(performance.now()-t0>ms||document.getElementById('three-js')?.dataset.failed)return res(false);setTimeout(w,100)})()});
 function with3D(f3,f2){return(s,ui)=>{
+ if(S.lite)return f2(s,ui);
  const run=ok=>{const n0=ui.sc.children.length;if(ok&&glOK()){try{return f3(s,ui)}catch(e){console.error(e);SFX.stopAll();while(ui.sc.children.length>n0)ui.sc.lastChild.remove()}}f2(s,ui)};
  if(window.THREE)return run(true);
  button('كمّل',next,false);const w=ui.add(el('p','hint','بيحمّل التجربة ثلاثية الأبعاد…'));
@@ -519,20 +584,80 @@ const overlay=(play,html,css)=>{const d=el('div','',html);d.style.cssText='posit
 
 const no3D=(s,ui)=>{ui.add(el('div','card','<h3>التجربة مش متاحة دلوقتي</h3><p>الجهاز أو النت مش قادر يشغّل التجربة ثلاثية الأبعاد. كمّل، وارجعلها بعدين.</p>'));button('كمّل',next)};
 const UPV=()=>new THREE.Vector3(0,1,0);
-/* a thick 3D arrow (WebGL lines are 1px) */
-function arrow3(sc,col){const g=new THREE.Group(),m=M3(col,{emissive:C3(col),emissiveIntensity:.3});const sh=mesh3(new THREE.CylinderGeometry(.05,.05,1,8),m,g,0,.5,0,false),hd=mesh3(new THREE.ConeGeometry(.13,.3,12),m,g,0,1,0,false);sc.add(g);
- return{g,set(o,v){const L=v.length();g.visible=L>.05;if(!g.visible)return;g.position.copy(o);g.quaternion.setFromUnitVectors(UPV(),v.clone().normalize());const sl=Math.max(.01,L-.3);sh.scale.y=sl;sh.position.y=sl/2;hd.position.y=sl+.15}}}
 function airliner(par){const pl=new THREE.Group();par.add(pl);const wht=M3('#f1f3f5',{roughness:.5}),blu=M3('#1c7ed6',{roughness:.5});
  mesh3(new THREE.CylinderGeometry(.17,.15,2.1,14),wht,pl,0,0,0).rotation.z=Math.PI/2;mesh3(new THREE.SphereGeometry(.17,14,10),wht,pl,1.05,0,0).scale.set(1.5,1,1);
  mesh3(new THREE.ConeGeometry(.15,.5,12),wht,pl,-1.28,.05,0).rotation.z=Math.PI/2;
  box3(.55,.04,2.6,wht,pl,.05,-.05,0);box3(.3,.03,.9,wht,pl,-1.15,.05,0);box3(.35,.5,.04,blu,pl,-1.2,.3,0);box3(2.1,.05,.02,blu,pl,0,0,.172,false);box3(2.1,.05,.02,blu,pl,0,0,-.172,false);
  [-.7,.7].forEach(z=>mesh3(new THREE.CylinderGeometry(.08,.08,.35,10),M3('#adb5bd'),pl,.15,-.15,z).rotation.z=Math.PI/2);return pl}
 
-/* ---------- mission: ferry across the Nile (1 unit = 10 m). boat 5 m/s, current 3 m/s ---------- */
-K.ferry=with3D((s,ui)=>{
- const M=s.mode,vb=5,cur=3,W=60,X0=-1.6,Z0=3,Z1=-3,kA=.34;
- ui.mission({straight:'دوس «انطلق» والمقدمة لقدام على طول',aim:'وصّل العبّارة للعلم (بفرق ٣ م بالكتير)',fast:'أسرع عبور ممكن — مش مهم توصل فين'}[M],
-  M==='straight'?'العبّارة ٥ م/ث • التيار ٣ م/ث':'🟧 العبّارة • ⬜ التيار • 🟩 المحصلة (مسارك الحقيقي)');
+const river2=(s,ui)=>{
+ ui.task('اختار سرعة التيار ودوس «انطلق»','جرّب سرعتين مختلفتين على الأقل.');
+ const W=60,PX=2.8,Y0=212,X0=70,vb=4;
+ const p=ui.play(`<svg viewBox="0 0 360 240"><defs>${ARW('ra','#fff')}${ARW('rh','#ff6b1a')}</defs>
+  <rect width="360" height="240" fill="#d9c79f"/><rect width="360" height="36" fill="#7fa65a"/><rect y="204" width="360" height="36" fill="#7fa65a"/>
+  <rect y="36" width="360" height="168" fill="#3f8fb8"/><g id="wv" opacity=".35">${Array.from({length:7},(_,i)=>`<path d="M-40 ${56+i*22} q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+  <g id="cur"><line x1="250" y1="120" x2="320" y2="120" stroke="#fff" stroke-width="4" marker-end="url(#ra)"/><text x="285" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">التيار</text></g>
+  <line x1="${X0}" y1="${Y0}" x2="${X0}" y2="26" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>
+  <g transform="translate(${X0} 24)"><line y1="0" y2="-16" stroke="#333" stroke-width="2"/><path d="M0 -16h14l-4 4 4 4H0z" fill="#e03131"/></g><text x="${X0+18}" y="18" font-size="12" font-weight="700" fill="#1d1a16">الهدف</text>
+  <path id="trail" fill="none" stroke="#ffd43b" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <g id="boat" transform="translate(${X0} ${Y0})"><path d="M0 -18 9 -6 9 14 -9 14 -9 -6z" fill="#8d5a2b" stroke="#5c3a1a" stroke-width="2"/><rect x="-5" y="-4" width="10" height="9" rx="2" fill="#f1e2c4"/><line x1="0" y1="-20" x2="0" y2="-40" stroke="#ff6b1a" stroke-width="3" marker-end="url(#rh)"/></g>
+ </svg>`);
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">التيار<br>م/ث</span><div class="seg">${[1,2,3].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===1}" aria-label="${f(c,0)} م/ث">${f(c,0)}</button>`).join('')}</div><button type="button" class="sec" data-go>انطلق</button></div><div class="read"><span>الزمن <b data-t>٠٫٠</b> ث</span><span>الانحراف <b data-d>٠</b> م</span><span>سرعة العبّارة ${f(4,0)} م/ث لقدام</span></div>`));
+ const q=x=>p.querySelector(x),boat=q('#boat'),trail=q('#trail');let c=1,run=false,tried=new Set();
+ ctl.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(run)return;SFX.tap();c=+b.dataset.c;ctl.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+ const reset=()=>{boat.setAttribute('transform',`translate(${X0} ${Y0})`);trail.setAttribute('d','');ctl.querySelector('[data-t]').textContent=f(0);ctl.querySelector('[data-d]').textContent=f(0,0)};
+ let wo=0;const wv=q('#wv');(function wave(){wo=(wo+c*.6)%40;wv.setAttribute('transform',`translate(${wo} 0)`);if(document.body.contains(p))requestAnimationFrame(wave)})();
+ ctl.querySelector('[data-go]').onclick=e=>{if(run)return;run=true;e.currentTarget.disabled=true;reset();const T=W/vb,t0=performance.now(),spd=RM?50:3;let d='';const mo=SFX.motor();if(mo){mo.level(1,.15);mo.nodes.water.g.gain.value=.08+c*.07;mo.nodes.eng.src.frequency.value=58+c*3}
+  (function step(now){const t=Math.min(T,(now-t0)/1000*spd),x=X0+c*t*PX,y=Y0-vb*t*PX;boat.setAttribute('transform',`translate(${x} ${y})`);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);trail.setAttribute('d',d);
+   ctl.querySelector('[data-t]').textContent=f(t);ctl.querySelector('[data-d]').textContent=f(c*t,0);
+   if(t<T)requestAnimationFrame(step);else{if(mo)mo.stop();SFX.thunk();run=false;e.target.disabled=false;tried.add(c);ctl.querySelector(`[data-c="${c}"]`).classList.add('done');if(tried.size>=2)ui.done('الزمن ١٥ ث في كل مرة، والانحراف بس اللي بيكبر!')}})(t0)};
+ button('كمّل',next,false);
+};
+
+
+const rain2=(s,ui)=>{
+ ui.task('زوّد سرعة الأتوبيس وبص على المطر','المطر نازل رأسي بسرعة ٨ م/ث بالنسبة للأرض.');
+ const VR=8;
+ const p=ui.play(`<svg viewBox="0 0 360 230"><defs>${ARW('m1','#1971c2')}${ARW('m2','#d9480f')}${ARW('m3','#2b8a3e')}<clipPath id="win"><rect x="22" y="16" width="316" height="160" rx="10"/></clipPath></defs>
+  <rect x="10" y="6" width="340" height="180" rx="16" fill="#1f4e79"/><rect x="22" y="16" width="316" height="160" rx="10" fill="#9fc0d6"/>
+  <rect x="22" y="130" width="316" height="46" fill="#7d9aa9" clip-path="url(#win)"/><g id="drops" clip-path="url(#win)"></g>
+  <g transform="translate(316 36)"><rect x="-70" y="-12" width="84" height="66" rx="10" fill="rgba(255,255,255,.88)"/><line id="v1" x1="0" y1="0" x2="0" y2="40" stroke="#1971c2" stroke-width="3" marker-end="url(#m1)"/><line id="v2" stroke="#d9480f" stroke-width="3" marker-end="url(#m2)"/><line id="v3" x1="0" y1="0" stroke="#2b8a3e" stroke-width="3" marker-end="url(#m3)"/></g>
+  <line x1="130" y1="206" x2="230" y2="206" stroke="#ff6b1a" stroke-width="5" marker-end="url(#m2)"/><text x="122" y="211" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">حركة الأتوبيس</text>
+ </svg>`);
+ const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">سرعة الأتوبيس</span><input type="range" min="0" max="12" step="1" value="0" aria-label="سرعة الأتوبيس"></div><div class="read"><span><b data-b>٠</b> م/ث</span><span>ميل الخطوط <b data-a>٠</b>° لورا</span><span style="color:#2b8a3e">● المطر بالنسبة لك</span></div>`));
+ const q=x=>p.querySelector(x),g=q('#drops'),r=ctl.querySelector('input');
+ const D=Array.from({length:46},()=>({x:22+Math.random()*316,y:16+Math.random()*160}));const L=D.map(()=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke','#41627a');l.setAttribute('stroke-width','2.2');l.setAttribute('stroke-linecap','round');g.append(l);return l});
+ let vb=0,max=0,last=performance.now();
+ const upd=()=>{vb=+r.value;max=Math.max(max,vb);const a=deg(Math.atan2(vb,VR)),k=5;if(typeof rs!=='undefined'&&rs){rs.level(.55+vb*.06,.15);rs.nodes.patter.fl.frequency.value=4200+vb*160}ctl.querySelector('[data-b]').textContent=f(vb,0);ctl.querySelector('[data-a]').textContent=f(a,0);
+  const sh=Math.max(0,1-6/Math.hypot(vb*k,VR*k));q('#v2').setAttribute('x1',0);q('#v2').setAttribute('y1',VR*k);q('#v2').setAttribute('x2',-vb*k+(vb?5:0));q('#v2').setAttribute('y2',VR*k);q('#v2').setAttribute('opacity',vb>1?1:0);
+  q('#v3').setAttribute('x2',-vb*k*sh);q('#v3').setAttribute('y2',VR*k*sh);
+  if(vb>=6)ui.done('من جوه الأتوبيس، المطر بيميل لورا وبيبان أسرع كمان!')};
+ const rs=SFX.rain();r.oninput=()=>{SFX.tick();upd()};upd();
+ (function anim(now){const dt=Math.min(.05,(now-last)/1000);last=now;const sp=RM?0:14;
+  D.forEach((d,i)=>{d.x-=vb*sp*dt;d.y+=VR*sp*dt;if(d.y>176){d.y-=160;d.x=22+Math.random()*316}if(d.x<22)d.x+=316;const s=1.9;L[i].setAttribute('x1',d.x);L[i].setAttribute('y1',d.y);L[i].setAttribute('x2',d.x+vb*s);L[i].setAttribute('y2',d.y-VR*s)});
+  if(document.body.contains(p))requestAnimationFrame(anim)})(last);
+ button('كمّل',next,false);
+};
+
+
+/* a thick 3D arrow (WebGL lines are 1px) with its name written next to the tip */
+function label3(sc,text,col,size=1){const c=document.createElement('canvas');c.width=320;c.height=96;const g=c.getContext('2d');g.direction='rtl';g.font='800 46px Cairo, "IBM Plex Sans Arabic", sans-serif';g.textAlign='center';g.textBaseline='middle';
+ g.lineWidth=10;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(text,160,50);g.fillStyle=col;g.fillText(text,160,50);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(1.25*size,.375*size,1);sp.renderOrder=9;sc.add(sp);return sp}
+function arrow3(sc,col,text,size=1){const g=new THREE.Group(),m=M3(col,{emissive:C3(col),emissiveIntensity:.3});const sh=mesh3(new THREE.CylinderGeometry(.05*size,.05*size,1,8),m,g,0,.5,0,false),hd=mesh3(new THREE.ConeGeometry(.13*size,.3*size,12),m,g,0,1,0,false);sc.add(g);
+ const lb=text?label3(sc,text,col,size):null;
+ return{g,set(o,v,lift=.35){const L=v.length();g.visible=L>.05;if(lb)lb.visible=g.visible;if(!g.visible)return;g.position.copy(o);g.quaternion.setFromUnitVectors(UPV(),v.clone().normalize());const sl=Math.max(.01,L-.3*size);sh.scale.y=sl;sh.position.y=sl/2;hd.position.y=sl+.15*size;
+  if(lb){lb.position.copy(o).add(v.clone().multiplyScalar(.6));lb.position.y+=lift*size}},hide(){g.visible=false;if(lb)lb.visible=false}}}
+/* choice chips instead of a precise slider */
+function chips(ui,label,vals,fmt,onpick){const row=ui.add(el('div','row',`<span class="lbl">${label}</span><div class="seg"></div>`)),seg=row.querySelector('.seg');let cur=null;
+ const bs=vals.map(v=>{const b=el('button','',fmt(v));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{if(b.disabled)return;SFX.sel();cur=v;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));onpick(v)};seg.append(b);return b});
+ return{get v(){return cur},lock(on){bs.forEach(b=>b.disabled=on)},choose(v){const i=vals.indexOf(v);if(i>=0)bs[i].click()}}}
+
+/* ---------- ferry across the Nile (1 unit = 10 m). straight: explore • drift: predict, then watch • aim: ⭐ challenge ---------- */
+const ferry3=(s,ui)=>{
+ const M=s.mode,vb=M==='aim'?5:4,cur=M==='drift'?param('drift').c:3,W=60,X0=-1.6,Z0=3,Z1=-3,kA=.34,T=W/vb;
+ ui.mission({straight:'دوس «انطلق» والمقدمة لقدام على طول',drift:`العبّارة ${fn(vb)} م/ث لقدام، والتيار ${fn(cur)} م/ث، والنهر ٦٠ م. هتنزل بعيد عن العلم بكام متر؟`,aim:'وصّل العبّارة للعلم: اختار ميل المقدمة عكس التيار'}[M],
+  M==='straight'?`العبّارة ${fn(vb)} م/ث • التيار ${fn(cur)} م/ث`:M==='aim'?'العبّارة ٥ م/ث • التيار ٣ م/ث • خلّي سهم «المحصلة» يشاور على العلم':'اختار رقم، وبعدين شوف بعينك');
  const p=ui.play('');
  const w=world3(p,{bg:'#bfe0f0',cam:[0,6.8,8.6],look:[0,0,-.3],fog:[18,40],onfit:(a,c)=>{const k=a<1.3?1.3:1;c.position.set(0,6.8*k,8.6*k);c.lookAt(0,0,-.3)}}),sc=w.sc;
  const wt=tex3(256,256,(g,W2,H)=>{g.fillStyle='#3f8fb8';g.fillRect(0,0,W2,H);g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=3;for(let i=0;i<14;i++){const y=Math.random()*H,x=Math.random()*W2;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+20,y-6,x+44,y);g.stroke()}},8,1.6);
@@ -540,81 +665,130 @@ K.ferry=with3D((s,ui)=>{
  const grass=M3('#7fa65a'),sand=M3('#d9c79f');for(const z of[-5.1,5.1]){box3(40,.5,4,grass,sc,0,.05,z,false);box3(40,.3,.4,sand,sc,0,.05,z>0?3.2:-3.2,false)}
  const trunk=M3('#7a5230'),leaf=M3('#3d7a3a');[-9,-6.5,-4,1.5,4.2,7,9.5].forEach((x,i)=>{const z=-4.4-(i%3)*.5;mesh3(new THREE.CylinderGeometry(.07,.09,.6,6),trunk,sc,x,.55,z);mesh3(new THREE.ConeGeometry(.42,1.1,8),leaf,sc,x,1.3,z)});
  [-8,-4,4,8].forEach(x=>mesh3(new THREE.ConeGeometry(.3,.8,8),leaf,sc,x,.7,5.2));
- /* target: flag + landing zone (±3 m) */
  mesh3(new THREE.CylinderGeometry(.03,.03,1,6),M3('#333'),sc,X0,.8,Z1-.35);const fl=mesh3(new THREE.PlaneGeometry(.5,.3),M3('#e03131',{side:THREE.DoubleSide}),sc,X0+.25,1.12,Z1-.35);
- const zone=box3(.6,.32,.3,M3('#ffd43b',{emissive:C3('#ffd43b'),emissiveIntensity:.3}),sc,X0,.06,Z1-.15,false);zone.visible=M==='aim';
- /* ferry */
+ /* distance marks every 15 m along the far bank */
+ if(M==='drift')for(let d=15;d<=90;d+=15){box3(.04,.05,.3,M3('#ffffff'),sc,X0+d/10,.22,Z1-.15,false);const lb=label3(sc,f(d,0),'#ffffff',.55);lb.position.set(X0+d/10,.55,Z1-.15)}
  const boat=new THREE.Group();sc.add(boat);const hullM=M3('#8d5a2b'),capM=M3('#f1e2c4');
  box3(.42,.16,.78,hullM,boat,0,.08,0);mesh3(new THREE.ConeGeometry(.21,.3,4),hullM,boat,0,.08,-.52).rotation.set(-Math.PI/2,Math.PI/4,0);box3(.3,.2,.32,capM,boat,0,.26,.08);box3(.34,.04,.38,M3('#c0392b'),boat,0,.38,.08);
- const aB=arrow3(sc,'#ff6b1a'),aC=arrow3(sc,'#ffffff'),aR=arrow3(sc,'#2fd25a');
+ const aB=arrow3(sc,'#ff6b1a','العبّارة',.8),aC=arrow3(sc,'#ffffff','التيار',.8),aR=arrow3(sc,'#2fd25a','المحصلة',.8);
  const TN=500,tp=new Float32Array(TN*3),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setDrawRange(0,0);sc.add(new THREE.Line(tg,new THREE.LineBasicMaterial({color:C3('#ffd43b')})));
  const curM=M3('#ffffff',{transparent:true,opacity:.6});const flow=[-6,0,6].map(x=>{const g=new THREE.Group();mesh3(new THREE.CylinderGeometry(.035,.035,.7,6),curM,g,0,0,0,false).rotation.z=Math.PI/2;mesh3(new THREE.ConeGeometry(.09,.22,8),curM,g,.45,0,0,false).rotation.z=-Math.PI/2;g.position.set(x,.05,1.6);sc.add(g);return g});
- const steer=M!=='straight';
- const ctl=ui.add(el('div','ctrl',`${steer?`<div class="row"><span class="lbl">ميل<br>المقدمة</span><input type="range" min="-60" max="60" step="1" value="0" aria-label="ميل مقدمة العبّارة"><button type="button" class="sec" data-go>انطلق</button></div>`:`<div class="row"><button type="button" class="sec" data-go style="flex:1">انطلق</button></div>`}<div class="read">${steer?'<span>الميل <b data-p>٠</b>° <span data-pd></span></span>':''}<span>الزمن <b data-t>٠٫٠</b> ث</span><span>الانحراف <b data-d>٠</b> م</span></div>`));
- const r=ctl.querySelector('input'),goB=ctl.querySelector('[data-go]');
- let phi=0,run=false,t=0,n=0,mo=null,landed=false;
+ let phi=0,run=false,t=0,n=0,mo=null,landed=false,guess=null,show=M!=='straight';
+ const read=ui.add(el('div','read',`<span>الزمن <b data-t>٠٫٠</b> ث</span><span>الانحراف <b data-d>٠</b> م</span>`));
  const vel=()=>({x:cur-vb*Math.sin(rad(phi)),z:-vb*Math.cos(rad(phi))});
  const put=()=>{const v=vel();boat.position.set(X0+v.x*t/10,0,Z0+v.z*t/10);boat.rotation.y=rad(phi)};
- const arrows=()=>{const show=steer||landed,o=boat.position.clone().add(new THREE.Vector3(0,.6,0)),B=new THREE.Vector3(-vb*Math.sin(rad(phi)),0,-vb*Math.cos(rad(phi))).multiplyScalar(kA),C=new THREE.Vector3(cur*kA,0,0);
-  [aB,aC,aR].forEach(a=>a.g.visible=show);if(!show)return;aB.set(o,B);aC.set(o.clone().add(B),C);aR.set(o,B.clone().add(C))};
- const readP=()=>{if(!r)return;phi=+r.value;ctl.querySelector('[data-p]').textContent=f(Math.abs(phi),0);ctl.querySelector('[data-pd]').textContent=phi>0?'عكس التيار':phi<0?'مع التيار':''};
- const reset=()=>{t=0;n=0;tg.setDrawRange(0,0);put();ctl.querySelector('[data-t]').textContent=f(0);ctl.querySelector('[data-d]').textContent=f(0,0)};
- if(r)r.oninput=()=>{if(run)return;SFX.tick();readP();reset()};readP();put();
- goB.onclick=()=>{if(run)return;SFX.tap();run=true;goB.disabled=true;if(r)r.disabled=true;reset();mo=SFX.motor();if(mo){mo.level(1,.15);mo.nodes.water.g.gain.value=.25;mo.nodes.eng.src.frequency.value=64}};
+ const reset=()=>{t=0;n=0;tg.setDrawRange(0,0);put();read.querySelector('[data-t]').textContent=f(0);read.querySelector('[data-d]').textContent=f(0,0)};
+ const launch=()=>{if(run)return;SFX.tap();run=true;reset();mo=SFX.motor();if(mo){mo.level(1,.15);mo.nodes.water.g.gain.value=.25;mo.nodes.eng.src.frequency.value=64}};
+ let pick=null;
+ if(M==='drift'){const d=15*cur,opts=shuffle([d,15*(cur-1),15*(cur+1),d+60]);pick=chips(ui,'توقّعك<br>(متر)',opts,v=>f(v,0),v=>{guess=v;go.disabled=false});
+  button('انطلق وشوف',()=>{pick.lock(true);go.disabled=true;show=true;launch()},false)}
+ else if(M==='aim'){pick=chips(ui,'ميل<br>المقدمة',[0,15,25,37,45],v=>f(v,0)+'°',v=>{if(run)return;phi=v;reset()});
+  const gb=ui.add(el('button','go2','انطلق'));gb.type='button';gb.onclick=()=>{if(pick.v==null){pick.choose(0)}pick.lock(true);launch()};ui.launchBtn=gb;
+  ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','👀 وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pick.choose(37);sm.remove()};ui.add(sm)}};
+  button('كمّل',next,false)}
+ else{const gb=ui.add(el('button','go2','انطلق'));gb.type='button';gb.onclick=()=>{gb.disabled=true;launch()};button('كمّل',next,false)}
  const spd=RM?60:3;
  w.each((dt,now)=>{
   wt.offset.x-=cur*dt*.05;flow.forEach(a=>{a.position.x+=cur*dt*.6;if(a.position.x>9)a.position.x-=18});fl.rotation.y=Math.sin(now/300)*.25;
-  arrows();if(!run){boat.position.y=Math.sin(now/400)*.02;return}
-  const v=vel(),T=W/(-v.z);t=Math.min(T,t+dt*spd);put();
+  if(show||landed){const o=boat.position.clone().add(new THREE.Vector3(0,.6,0)),B=new THREE.Vector3(-vb*Math.sin(rad(phi)),0,-vb*Math.cos(rad(phi))).multiplyScalar(kA),C=new THREE.Vector3(cur*kA,0,0);aB.set(o,B);aC.set(o.clone().add(B),C,.25);aR.set(o,B.clone().add(C),.6)}else{aB.hide();aC.hide();aR.hide()}
+  if(!run){boat.position.y=Math.sin(now/400)*.02;return}
+  const v=vel(),TT=W/(-v.z);t=Math.min(TT,t+dt*spd);put();
   if(n<TN){tp.set([boat.position.x,.04,boat.position.z],n*3);n++;tg.setDrawRange(0,n);tg.attributes.position.needsUpdate=true}
-  const drift=v.x*t;ctl.querySelector('[data-t]').textContent=f(t);ctl.querySelector('[data-d]').textContent=f(Math.abs(drift),0);
-  if(t<T)return;
-  run=false;goB.disabled=false;if(r)r.disabled=false;if(mo)mo.stop();SFX.thunk();landed=true;
+  const drift=v.x*t;read.querySelector('[data-t]').textContent=f(t);read.querySelector('[data-d]').textContent=f(Math.abs(drift),0);
+  if(t<TT)return;
+  run=false;if(mo)mo.stop();SFX.thunk();landed=true;
   if(M==='straight')ui.done(`انحرفت ${f(drift,0)} م عن العلم! التيار زقّ العبّارة جنب.`,'info');
-  else if(M==='aim'){if(Math.abs(drift)<=3)ui.done(`وصلت! فرق ${f(Math.abs(drift),1)} م بس. السهم الأخضر كان بيشاور على العلم.`);else ui.fail(`فاتك العلم بـ ${f(Math.abs(drift),0)} م ${drift>0?'ناحية مصب النهر':'عكس التيار'}. عدّل الميل وجرّب تاني.`,'خلّي السهم الأخضر يشاور على العلم بالظبط.')}
-  else{if(T<=12.1)ui.done(`${f(T)} ث! أسرع عبور: المقدمة لقدام على طول، والتيار بيزوّد الانحراف بس.`);else ui.fail(`${f(T)} ث. في أسرع من كده!`,'الميل بياخد جزء من سرعة العبور. جرّب الميل صفر.')}
+  else if(M==='drift'){const d=15*cur;grade(s,guess===d,`الزمن = ٦٠ ÷ ${f(vb,0)} = ١٥ ث، والانحراف = التيار × الزمن = ${f(cur,0)} × ١٥ = ${f(d,0)} م.`,`${f(d,0)} م`)}
+  else{pick.lock(false);if(Math.abs(drift)<=3)ui.done('وصلت للعلم! ميل ٣٧° خلّى سهم المحصلة يشاور عليه بالظبط.');else ui.fail(`فاتك العلم بـ ${f(Math.abs(drift),0)} م ${drift>0?'ناحية مصب النهر':'عكس التيار'}. جرّب ميل تاني.`,'لازم الميل يلغي التيار: سرعة العبّارة × sin الميل = ٣ م/ث.')}
  });
- button('كمّل',next,false);
-},no3D);
+};
+/* 2D versions when 3D isn't available or the lite mode is on */
+const ferry2=(s,ui)=>{
+ if(s.mode==='straight')return river2(s,ui);
+ if(s.mode==='drift'){const cur=param('drift').c,d=15*cur;return K.mcq({id:s.id,q:`العبّارة ٤ م/ث لقدام، والتيار ${fn(cur)} م/ث، والنهر ٦٠ م. هتنزل بعيد عن العلم بكام متر؟`,opts:[d,15*(cur-1),15*(cur+1),d+60].map(v=>f(v,0)+' م'),a:0,grid:1,why:`الزمن = ٦٠ ÷ ٤ = ١٥ ث، والانحراف = ${f(cur,0)} × ١٥ = ${f(d,0)} م.`},ui)}
+ bonus2(s,ui)};
+const bonus2=(s,ui)=>{ui.add(el('div','card','<h3>التحدي ده محتاج 3D</h3><p>اقفل «الوضع الخفيف» من الخريطة لو موبايلك يقدر، أو تخطّاه.</p>'));button('كمّل',next)};
+K.ferry=with3D(ferry3,ferry2);
 
-/* ---------- mission: climb through the hoop (1 unit = 25 m). speed 50 m/s ---------- */
+/* ---------- ⭐ climb through the hoop (1 unit = 25 m). speed 50 m/s ---------- */
 K.climb=with3D((s,ui)=>{
  const jt=SFX.jet();if(jt)jt.level(.5,.5);
- ui.mission('عدّي الطيارة من الحلقة','الحلقة على ارتفاع ٢٥٠ م، والطيارة بتوصلها بعد ١٠ ث. السرعة ٥٠ م/ث.');
+ ui.mission('عدّي الطيارة من الحلقة','الحلقة على ارتفاع ٢٥٠ م، والطيارة بتوصلها بعد ١٠ ث. السرعة ٥٠ م/ث. يعني محتاج v<sub>y</sub> كام؟');
  const V0=50,H=new THREE.Vector3(17.32,10.3,0),p=ui.play('');
  const w=world3(p,{bg:'#a9d3ee',cam:[9,6,27],look:[9,5,0],fog:[40,90],shadow:16,onfit:(a,c)=>{const z=a<1.3?36:27;c.position.set(9,6,z);c.lookAt(9,5.5,0)}}),sc=w.sc;
  mesh3(new THREE.PlaneGeometry(140,60),M3('#7a9a5a'),sc,10,0,-10,false).rotation.x=-Math.PI/2;
  box3(10,.04,1.6,M3('#4a4f55',{roughness:.6}),sc,2,.02,0,false);for(let x=-2;x<7;x+=1.6)box3(.8,.05,.08,M3('#fff'),sc,x,.04,0,false);
  [[-6,-14,4],[4,-18,6],[16,-16,5],[26,-20,7]].forEach(([x,z,h])=>mesh3(new THREE.ConeGeometry(h*.9,h,6),M3('#6b8f5a'),sc,x,h/2,z,false));
  const hoopM=M3('#ff6b1a',{emissive:C3('#ff6b1a'),emissiveIntensity:.4});const hoop=mesh3(new THREE.TorusGeometry(1,.1,10,36),hoopM,sc,H.x,H.y,0,false);hoop.rotation.y=Math.PI/2;
- mesh3(new THREE.CylinderGeometry(.04,.04,H.y-1,6),M3('#888'),sc,H.x,(H.y-1)/2,0,false);
+ mesh3(new THREE.CylinderGeometry(.04,.04,H.y-1,6),M3('#888'),sc,H.x,(H.y-1)/2,0,false);const hl=label3(sc,'٢٥٠ م','#ffffff',1.6);hl.position.set(H.x+2.2,H.y,0);
  const pl=airliner(sc);pl.scale.setScalar(.8);
- const aV=arrow3(sc,'#ff6b1a'),aX=arrow3(sc,'#1971c2'),aY=arrow3(sc,'#2fd25a');
+ const aV=arrow3(sc,'#ff6b1a','v',1.6),aX=arrow3(sc,'#4dabf7','vx',1.6),aY=arrow3(sc,'#2fd25a','vy',1.6);
  const TN=300,tp=new Float32Array(TN*3),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setDrawRange(0,0);sc.add(new THREE.Line(tg,new THREE.LineBasicMaterial({color:C3('#ffffff')})));
- overlay(p,'<span style="background:rgba(0,0,0,.5);color:#fff;border-radius:8px;padding:2px 8px;font:700 12px Cairo,sans-serif">٢٥٠ م ↑</span>','top:8px;left:8px');
- const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">زاوية<br>الصعود</span><input type="range" min="0" max="60" step="1" value="10" aria-label="زاوية الصعود"><button type="button" class="sec" data-go>اطلع</button></div><div class="read"><span>θ = <b data-a></b>°</span><span style="color:#1971c2">v<sub>x</sub> = <b data-x></b></span><span style="color:#2b8a3e">v<sub>y</sub> = <b data-y></b> م/ث</span></div>`));
- const r=ctl.querySelector('input'),goB=ctl.querySelector('[data-go]');let th=10,t=0,run=false,n=0,hit=null;
- const start=new THREE.Vector3(0,.35,0),pos=()=>new THREE.Vector3(start.x+V0*Math.cos(rad(th))*t/25,start.y+V0*Math.sin(rad(th))*t/25,0);
- const draw=()=>{th=+r.value;const vx=V0*Math.cos(rad(th)),vy=V0*Math.sin(rad(th));ctl.querySelector('[data-a]').textContent=f(th,0);ctl.querySelector('[data-x]').textContent=f(vx);ctl.querySelector('[data-y]').textContent=f(vy);
-  const o=new THREE.Vector3(0,.6,1.2),k=.08;aV.set(o,new THREE.Vector3(vx*k,vy*k,0));aX.set(o,new THREE.Vector3(vx*k,0,0));aY.set(o.clone().add(new THREE.Vector3(vx*k,0,0)),new THREE.Vector3(0,vy*k,0))};
- const reset=()=>{t=0;n=0;hit=null;tg.setDrawRange(0,0);pl.position.copy(start);pl.rotation.set(0,0,rad(th));hoopM.color.copy(C3('#ff6b1a'));hoopM.emissive.copy(C3('#ff6b1a'))};
- r.oninput=()=>{if(run)return;SFX.tick();draw();reset()};draw();reset();
- goB.onclick=()=>{if(run)return;SFX.tap();run=true;goB.disabled=true;r.disabled=true;reset();if(jt)jt.level(1,.3)};
+ const read=el('div','read','<span>v<sub>y</sub> = <b data-y>—</b> م/ث</span><span>v<sub>x</sub> = <b data-x>—</b> م/ث</span>');
+ let th=null,t=0,run=false,n=0,hit=null;
+ const start=new THREE.Vector3(0,.35,0);
+ const draw=()=>{if(th==null)return;const vx=V0*Math.cos(rad(th)),vy=V0*Math.sin(rad(th));read.querySelector('[data-x]').textContent=f(vx);read.querySelector('[data-y]').textContent=f(vy);
+  const o=new THREE.Vector3(0,.6,1.2),k=.08;aV.set(o,new THREE.Vector3(vx*k,vy*k,0));aX.set(o,new THREE.Vector3(vx*k,0,0),-.6);aY.set(o.clone().add(new THREE.Vector3(vx*k,0,0)),new THREE.Vector3(0,vy*k,0))};
+ const reset=()=>{t=0;n=0;hit=null;tg.setDrawRange(0,0);pl.position.copy(start);pl.rotation.set(0,0,rad(th||0));hoopM.color.copy(C3('#ff6b1a'));hoopM.emissive.copy(C3('#ff6b1a'))};
+ const pk=chips(ui,'زاوية<br>الصعود',[15,30,45,60],v=>f(v,0)+'°',v=>{if(run)return;th=v;draw();reset()});ui.add(read);
+ const gb=ui.add(el('button','go2','اطلع'));gb.type='button';gb.onclick=()=>{if(run)return;if(th==null)pk.choose(15);SFX.tap();run=true;pk.lock(true);reset();if(jt)jt.level(1,.3)};
+ ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','👀 وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pk.choose(30);sm.remove()};ui.add(sm)}};
+ reset();
  const spd=RM?60:2.5;
  w.each((dt,now)=>{if(!run){pl.position.y=start.y+Math.sin(now/500)*.01;return}
-  t=Math.min(12,t+dt*spd);const P=pos();pl.position.copy(P);pl.rotation.set(0,0,rad(th));
+  t=Math.min(12,t+dt*spd);const P=new THREE.Vector3(start.x+V0*Math.cos(rad(th))*t/25,start.y+V0*Math.sin(rad(th))*t/25,0);pl.position.copy(P);pl.rotation.set(0,0,rad(th));
   if(n<TN){tp.set([P.x,P.y,0],n*3);n++;tg.setDrawRange(0,n);tg.attributes.position.needsUpdate=true}
   if(hit===null&&t>=10){const P10=new THREE.Vector3(start.x+V0*Math.cos(rad(th))*10/25,start.y+V0*Math.sin(rad(th))*10/25,0),d=P10.distanceTo(H);hit=d<.9?true:(P10.y-H.y)*25;if(hit===true){SFX.snap();hoopM.color.copy(C3('#2fd25a'));hoopM.emissive.copy(C3('#2fd25a'))}}
   if(t<12&&P.x<26)return;
-  run=false;goB.disabled=false;r.disabled=false;if(jt)jt.level(.5,.5);
+  run=false;pk.lock(false);if(jt)jt.level(.5,.5);
   if(hit===true)ui.done('عدّت من الحلقة! v<sub>y</sub> = ٥٠ × sin ٣٠° = ٢٥ م/ث ← ٢٥٠ م في ١٠ ث.');
-  else ui.fail(`عدّت ${hit>0?'فوق':'تحت'} الحلقة بـ ${f(Math.abs(hit),0)} م. عدّل الزاوية.`,'محتاج v<sub>y</sub> = ٢٥٠ ÷ ١٠ = ٢٥ م/ث. يعني sin θ = ٢٥ ÷ ٥٠ = ٠٫٥.')});
+  else ui.fail(`عدّت ${hit>0?'فوق':'تحت'} الحلقة بـ ${f(Math.abs(hit),0)} م.`,'محتاج v<sub>y</sub> = ٢٥٠ ÷ ١٠ = ٢٥ م/ث، يعني sin θ = ٢٥ ÷ ٥٠ = ٠٫٥.')});
  button('كمّل',next,false);
-},no3D);
+},bonus2);
+
+/* ---------- ⭐ land in a crosswind (1 unit = 25 m) ---------- */
+K.land=with3D((s,ui)=>{
+ const jt=SFX.jet();if(jt)jt.level(.7,.5);
+ const VA=220,VW=40,P0=new THREE.Vector3(-6,1.4,0),kA=.018,ok=10.5;
+ ui.mission('اهبط على خط نص المدرج','رياح جانبية ٤٠ كم/س • سرعتك ٢٢٠ كم/س • خلّي سهم «المحصلة» يمشي على المدرج');
+ const p=ui.play('');
+ const w=world3(p,{bg:'#a9d3ee',cam:[-10.5,5.2,7.5],look:[1.5,0,0],fog:[22,60],shadow:12,onfit:(a,c)=>{if(a<1.3){c.position.set(-13.5,8.5,9.5);c.lookAt(-.5,0,0)}else{c.position.set(-10.5,5.2,7.5);c.lookAt(1.5,0,0)}}}),sc=w.sc;
+ mesh3(new THREE.PlaneGeometry(120,80),M3('#7a9a5a'),sc,0,0,0,false).rotation.x=-Math.PI/2;
+ box3(34,.04,3,M3('#4a4f55',{roughness:.6}),sc,17,.02,0,false);for(let x=1.5;x<34;x+=2.2)box3(1.1,.05,.1,M3('#ffffff'),sc,x,.04,0,false);for(let i=0;i<6;i++)box3(.9,.05,.16,M3('#ffffff'),sc,.7,.04,-1.15+i*.46,false);
+ for(let x=-6;x<0;x+=1.2)box3(.12,.12,.12,M3('#ffe066',{emissive:C3('#ffe066'),emissiveIntensity:.8}),sc,x,.06,0,false);
+ mesh3(new THREE.CylinderGeometry(.04,.04,1.4,6),M3('#888'),sc,4,.7,-2.6);const sock=mesh3(new THREE.ConeGeometry(.16,.8,10,1,true),M3('#ff6b1a',{side:THREE.DoubleSide}),sc,4,1.35,-2.95);sock.rotation.x=-Math.PI/2;
+ const pl=airliner(sc);pl.position.copy(P0);
+ const shadow=mesh3(new THREE.CircleGeometry(.9,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}),sc,P0.x,.03,0,false);shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.3,.6,1);
+ const aH=arrow3(sc,'#ff6b1a','الطيارة',1.3),aW=arrow3(sc,'#ffffff','الرياح',1.3),aR=arrow3(sc,'#2fd25a','المحصلة',1.3);
+ const TN=300,tp=new Float32Array(TN*3),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setDrawRange(0,0);sc.add(new THREE.Line(tg,new THREE.LineBasicMaterial({color:C3('#2fd25a')})));
+ const WN=MOB?40:70,wp=new Float32Array(WN*6),wd=[];for(let i=0;i<WN;i++)wd.push([-12+Math.random()*30,.3+Math.random()*3,-8+Math.random()*16]);
+ const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wp,3));sc.add(new THREE.LineSegments(wg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.6})));
+ let h=0,e=0,run=false,t=0,n=0;
+ const calc=()=>{const vx=VA*Math.cos(rad(h)),vz=VA*Math.sin(rad(h))-VW;e=deg(Math.atan2(vz,vx))};
+ const reset=()=>{t=0;n=0;tg.setDrawRange(0,0);pl.position.copy(P0)};
+ const pk=chips(ui,'ميل<br>المقدمة',[0,5,ok,20],v=>f(v,v%1?1:0)+'°',v=>{if(run)return;h=v;calc();reset()});
+ const gb=ui.add(el('button','go2','اهبط'));gb.type='button';gb.onclick=()=>{if(run)return;if(pk.v==null)pk.choose(0);SFX.tap();run=true;pk.lock(true);reset();if(jt)jt.level(1,.3)};
+ ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','👀 وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pk.choose(ok);sm.remove()};ui.add(sm)}};
+ calc();
+ const D=14,spd=RM?60:.5;
+ w.each((dt,now)=>{
+  for(let i=0;i<WN;i++){const d=wd[i];d[2]-=dt*(VW/9);if(d[2]<-8)d[2]+=16;const o=i*6;wp[o]=d[0];wp[o+1]=d[1];wp[o+2]=d[2];wp[o+3]=d[0];wp[o+4]=d[1];wp[o+5]=d[2]+.6}wg.attributes.position.needsUpdate=true;sock.rotation.z=Math.sin(now/400)*.08;
+  const dir=new THREE.Vector3(Math.cos(rad(e)),0,Math.sin(rad(e)));
+  if(run){t=Math.min(1,t+dt*spd);const P=P0.clone().addScaledVector(dir,D*t);P.y=P0.y*(1-t)+.25*t;pl.position.copy(P);if(n<TN){tp.set([P.x,P.y-.05,P.z],n*3);n++;tg.setDrawRange(0,n);tg.attributes.position.needsUpdate=true}}
+  else if(!t)pl.position.y=P0.y+Math.sin(now/600)*.03;
+  pl.rotation.set(0,-rad(h),run?0:Math.sin(now/700)*.03);shadow.position.set(pl.position.x,.03,pl.position.z);shadow.rotation.z=-rad(h);
+  const o=pl.position.clone().add(new THREE.Vector3(0,.55,0)),Hv=new THREE.Vector3(Math.cos(rad(h)),0,Math.sin(rad(h))).multiplyScalar(VA*kA),Wv=new THREE.Vector3(0,0,-VW*kA);
+  aH.set(o,Hv);aW.set(o.clone().add(Hv),Wv,.2);aR.set(o,Hv.clone().add(Wv),.75);
+  if(run&&t>=1){run=false;pk.lock(false);SFX.thunk();if(jt)jt.level(.5,.5);const off=Math.abs(D*Math.sin(rad(e)))*25;
+   if(off<=4)ui.done(`هبوط مظبوط! ميل ${f(h,1)}° لغى الرياح الجانبية.`);
+   else ui.fail(`نزلت بعيد عن خط النص بـ ${f(off,0)} م.`,'الميل لازم يخلّي جزء من سرعة الطيارة يلغي الرياح: ٢٢٠ × sin الميل = ٤٠.')}
+ });
+ button('كمّل',next,false);
+},bonus2);
 
 /* ---------- 3D: rain seen from inside a moving bus (1 unit = 1 m) ---------- */
 const rain3=(s,ui)=>{
- ui.mission('خلّي المطر يبان مايل ٤٥° بالظبط','المطر نازل رأسي ٨ م/ث بالنسبة للأرض. حرّك سرعة الأتوبيس.');
+ ui.mission('زوّد سرعة الأتوبيس لـ ٦ م/ث أو أكتر، وبص على المطر','المطر نازل رأسي ٨ م/ث بالنسبة للأرض. مفيش غلط هنا.');
  const VR=8,p=ui.play('');
  const w=world3(p,{bg:'#9aa7b0',cam:[0,1.35,1.6],look:[0,1.25,-5],fov:58,fog:[8,34],shadow:14});const sc=w.sc;
  /* street outside */
@@ -644,7 +818,7 @@ const rain3=(s,ui)=>{
   const k=5,q2=ov.querySelector('#q2'),q3=ov.querySelector('#q3');q2.setAttribute('x1',72);q2.setAttribute('y1',52);q2.setAttribute('x2',72+vb*k*.8);q2.setAttribute('y2',52);q2.setAttribute('opacity',vb>1?1:0);
   const L=Math.hypot(vb*k*.8,40),sh=(L-6)/L;q3.setAttribute('x2',72+vb*k*.8*sh);q3.setAttribute('y2',8+40*sh);
   if(rs){rs.level(.55+vb*.06,.15);rs.nodes.patter.fl.frequency.value=4200+vb*160}
-  if(vb===8)ui.done('٤٥° بالظبط! لما سرعة الأتوبيس = سرعة المطر، الميل بيبقى ٤٥°.')};
+  if(vb>=6)ui.done('شايف؟ كل ما الأتوبيس يسرع، المطر يميل لورا أكتر.')};
  r.oninput=()=>{SFX.tick();upd()};upd();
  let sway=0;
  w.each((dt,now)=>{const sp=RM?0:1;city.position.x+=vb*dt*sp;if(city.position.x>8.4)city.position.x-=8.4;
@@ -657,77 +831,40 @@ const rain3=(s,ui)=>{
  button('كمّل',next,false);
 };
 
-K.rain=with3D(rain3,no3D);
+K.rain=with3D(rain3,rain2);
 
-
-/* ---------- mission: land in a crosswind (1 unit = 25 m) ---------- */
-K.land=with3D((s,ui)=>{
- const jt=SFX.jet();if(jt)jt.level(.7,.5);
- const VA=220,VW=pick([30,40,50]),P0=new THREE.Vector3(-6,1.4,0),kA=.018;
- ui.mission('اهبط على خط نص المدرج',`رياح جانبية ${f(VW,0)} كم/س • سرعتك في الجو ٢٢٠ كم/س • 🟩 = مسارك`);
- const p=ui.play('');
- const w=world3(p,{bg:'#a9d3ee',cam:[-10.5,5.2,7.5],look:[1.5,0,0],fog:[22,60],shadow:12,onfit:(a,c)=>{if(a<1.3){c.position.set(-13.5,8.5,9.5);c.lookAt(-.5,0,0)}else{c.position.set(-10.5,5.2,7.5);c.lookAt(1.5,0,0)}}}),sc=w.sc;
- mesh3(new THREE.PlaneGeometry(120,80),M3('#7a9a5a'),sc,0,0,0,false).rotation.x=-Math.PI/2;
- box3(34,.04,3,M3('#4a4f55',{roughness:.6}),sc,17,.02,0,false);for(let x=1.5;x<34;x+=2.2)box3(1.1,.05,.1,M3('#ffffff'),sc,x,.04,0,false);for(let i=0;i<6;i++)box3(.9,.05,.16,M3('#ffffff'),sc,.7,.04,-1.15+i*.46,false);
- for(let x=-6;x<0;x+=1.2)box3(.12,.12,.12,M3('#ffe066',{emissive:C3('#ffe066'),emissiveIntensity:.8}),sc,x,.06,0,false);
- mesh3(new THREE.CylinderGeometry(.04,.04,1.4,6),M3('#888'),sc,4,.7,-2.6);const sock=mesh3(new THREE.ConeGeometry(.16,.8,10,1,true),M3('#ff6b1a',{side:THREE.DoubleSide}),sc,4,1.35,-2.95);sock.rotation.x=-Math.PI/2;
- const pl=airliner(sc);pl.position.copy(P0);
- const shadow=mesh3(new THREE.CircleGeometry(.9,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}),sc,P0.x,.03,0,false);shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.3,.6,1);
- const aH=arrow3(sc,'#ff6b1a'),aW=arrow3(sc,'#ffffff'),aR=arrow3(sc,'#2fd25a');
- const TN=300,tp=new Float32Array(TN*3),tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setDrawRange(0,0);sc.add(new THREE.Line(tg,new THREE.LineBasicMaterial({color:C3('#2fd25a')})));
- const WN=MOB?40:70,wp=new Float32Array(WN*6),wd=[];for(let i=0;i<WN;i++)wd.push([-12+Math.random()*30,.3+Math.random()*3,-8+Math.random()*16]);
- const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.BufferAttribute(wp,3));sc.add(new THREE.LineSegments(wg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.6})));
- const ctl=ui.add(el('div','ctrl',`<div class="row"><span class="lbl">ميل<br>المقدمة</span><input type="range" min="-6" max="25" step="0.5" value="0" aria-label="ميل مقدمة الطيارة"><button type="button" class="sec" data-go>اهبط</button></div><div class="read"><span>ميل المقدمة <b data-h>٠</b>°</span><span>الرياح <b>${f(VW,0)}</b> كم/س</span></div>`));
- const r=ctl.querySelector('input'),goB=ctl.querySelector('[data-go]');let h=0,e=0,run=false,t=0,n=0;
- const calc=()=>{h=+r.value;const vx=VA*Math.cos(rad(h)),vz=VA*Math.sin(rad(h))-VW;e=deg(Math.atan2(vz,vx));ctl.querySelector('[data-h]').textContent=f(h)};
- const reset=()=>{t=0;n=0;tg.setDrawRange(0,0);pl.position.copy(P0)};
- r.oninput=()=>{if(run)return;SFX.tick();calc();reset()};calc();
- goB.onclick=()=>{if(run)return;SFX.tap();run=true;goB.disabled=true;r.disabled=true;reset();if(jt)jt.level(1,.3)};
- const D=14,spd=RM?60:.5;
- w.each((dt,now)=>{
-  for(let i=0;i<WN;i++){const d=wd[i];d[2]-=dt*(VW/9);if(d[2]<-8)d[2]+=16;const o=i*6;wp[o]=d[0];wp[o+1]=d[1];wp[o+2]=d[2];wp[o+3]=d[0];wp[o+4]=d[1];wp[o+5]=d[2]+.6}wg.attributes.position.needsUpdate=true;sock.rotation.z=Math.sin(now/400)*.08;
-  const dir=new THREE.Vector3(Math.cos(rad(e)),0,Math.sin(rad(e)));
-  if(run){t=Math.min(1,t+dt*spd);const P=P0.clone().addScaledVector(dir,D*t);P.y=P0.y*(1-t)+.25*t;pl.position.copy(P);if(n<TN){tp.set([P.x,P.y-.05,P.z],n*3);n++;tg.setDrawRange(0,n);tg.attributes.position.needsUpdate=true}}
-  else pl.position.y=(t?pl.position.y:P0.y+Math.sin(now/600)*.03);
-  pl.rotation.set(0,-rad(h),run?0:Math.sin(now/700)*.03);shadow.position.set(pl.position.x,.03,pl.position.z);shadow.rotation.z=-rad(h);
-  const o=pl.position.clone().add(new THREE.Vector3(0,.55,0)),Hv=new THREE.Vector3(Math.cos(rad(h)),0,Math.sin(rad(h))).multiplyScalar(VA*kA),Wv=new THREE.Vector3(0,0,-VW*kA);
-  aH.set(o,Hv);aW.set(o.clone().add(Hv),Wv);aR.set(o,Hv.clone().add(Wv));
-  if(run&&t>=1){run=false;goB.disabled=false;r.disabled=false;SFX.thunk();if(jt)jt.level(.5,.5);const off=Math.abs(D*Math.sin(rad(e)))*25;
-   if(off<=4)ui.done(`هبوط مظبوط على خط النص! ميل ${f(h)}° لغى رياح ${f(VW,0)} كم/س.`);
-   else ui.fail(`نزلت بعيد عن خط النص بـ ${f(off,0)} م ${e<0?'مع الرياح':'عكس الرياح'}. عدّل الميل.`,'خلّي السهم الأخضر يمشي على خط المدرج بالظبط.')}
- });
- button('كمّل',next,false);
-},no3D);
 
 /* ============ map / level end / finale ============ */
 const starTxt=n=>'★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;
 function home(){
  SFX.stopAll();top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
  const open=l=>l===0||!!S.lv[l-1]?.done,nextL=LV.findIndex((_,l)=>!S.lv[l]?.done),all=nextL<0;
- const sc=el('section','screen',`<div class="hero" style="justify-content:flex-start;gap:8px"><span class="badge">الفصل الأول • الميكانيكا</span><h1 style="font-size:26px">الدرس ١-١: متجهات السرعة والسرعة النسبية</h1></div>`);
+ const sc=el('section','screen',`<div class="hero" style="flex:none;gap:4px;padding:2px 0"><span class="badge">الفصل الأول • الميكانيكا</span><h1 style="font-size:23px">الدرس ١-١: متجهات السرعة والسرعة النسبية</h1></div>`);
  const map=el('div','map');
  LV.forEach((L,l)=>{const d=S.lv[l],lock=!open(l),now=!lock&&!d?.done&&l===(S.cur?S.cur.l:nextL);
-  const box=el('div','lvl',`<button type="button" class="node${d?.done?' done':''}${lock?' lock':''}${now?' now':''}" aria-label="${L.t}${lock?' (مقفول)':''}">${lock?'🔒':L.ico}</button><b>${f(l+1,0)}. ${L.t}</b><small>${L.sub}</small><span class="st" aria-label="${d?.stars||0} من ٣ نجوم">${starTxt(d?.stars||0)}</span>`);
+  const box=el('div','lvl',`<button type="button" class="node${d?.done?' done':''}${lock?' lock':''}${now?' now':''}" aria-label="${L.t}${lock?' (مقفول)':''}">${lock?'🔒':L.ico}${d?.bonus?'<span class="medal" title="خلّصت التحدي">⭐</span>':''}</button><div><b>${f(l+1,0)}. ${L.t}</b><small>${L.sub}</small><span class="st" aria-label="${d?.stars||0} من ٣ نجوم">${starTxt(d?.stars||0)}</span></div>`);
   const b=box.querySelector('button');if(lock)b.disabled=true;else b.onclick=()=>{SFX.tap();startLevel(l)};map.append(box)});
- sc.append(map);stage.replaceChildren(sc);
+ sc.append(map);
+ const lite=el('button','link',`🪶 الوضع الخفيف (من غير 3D): <b>${S.lite?'شغال':'مقفول'}</b>`);lite.type='button';lite.onclick=()=>{S.lite=!S.lite;save();SFX.tap();home()};sc.append(lite);
+ stage.replaceChildren(sc);
  const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
  if(S.cur)button(`كمّل «${LV[S.cur.l].t}»`,()=>{SFX.tap();show()});
- else if(all){const rs=el('button','link','ابدأ الدرس من الأول');rs.type='button';rs.onclick=()=>{S=fresh();save();home()};sc.append(rs);button(`النتيجة: ${f(total,0)} من ${f(LV.length*3,0)} ★`,()=>{SFX.tap();finale()})}
+ else if(all){const rs=el('button','link','ابدأ الدرس من الأول');rs.type='button';rs.onclick=()=>{const lt=S.lite;S=fresh();S.lite=lt;save();home()};sc.append(rs);button(`النتيجة: ${f(total,0)} من ${f(LV.length*3,0)} ★`,()=>{SFX.tap();finale()})}
  else button(`${nextL===0&&!S.lv[0]?'ابدأ':'المستوى الجاي'}: ${LV[nextL].t}`,()=>{SFX.tap();startLevel(nextL)});
 }
-function startLevel(l){if(!S.cur||S.cur.l!==l)S.cur={l,pos:0,order:LV[l].sc.map((_,i)=>i),mist:0,again:{}};S.params={};save();show()}
+function startLevel(l){if(!S.cur||S.cur.l!==l){S.cur={l,pos:0,order:LV[l].sc.map((_,i)=>i),mist:0,again:{}};S.params={}}save();show()}
 function levelEnd(){
- SFX.stopAll();const c=S.cur,L=LV[c.l],st=c.mist<=1?3:c.mist<=3?2:1,prev=S.lv[c.l]?.stars||0;S.lv[c.l]={stars:Math.max(prev,st),done:true};S.xp+=st*5;S.cur=null;save();
+ SFX.stopAll();const c=S.cur,L=LV[c.l],st=c.mist<=1?3:c.mist<=3?2:1,prev=S.lv[c.l]||{};S.lv[c.l]={stars:Math.max(prev.stars||0,st),done:true,bonus:!!(prev.bonus||c.bonus)};S.xp+=st*5;S.cur=null;save();
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
  const sc=el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div style="font-size:64px">${L.ico}</div><h1>خلّصت «${L.t}»!</h1><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}" style="animation-delay:${.2+i*.35}s">★</span>`).join('')}</div>
-  <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} محاولات غلط.`} ${st<3?'اعيد المستوى عشان تاخد ٣ نجوم.':''}</p></div>`);
+  <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} إجابات غلط.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">⭐ وخلّصت التحدي الإضافي كمان!</p>':''}</div>`);
  stage.replaceChildren(sc);SFX.win();[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>SFX.tok(i*2),200+i*350)});
  const all=LV.every((_,l)=>S.lv[l]?.done);
  button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
 }
 function finale(){
  top.hidden=false;top.classList.add('home');hud();const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
- const sc=el('section','screen',`<div class="hero"><h1>خلّصت الدرس! 🎉</h1>
+ const sc=el('section','screen',`<div class="hero" style="gap:10px"><h1>خلّصت الدرس! 🎉</h1>
   <div class="stat"><div><small>النجوم</small><b style="color:#fcc419">${f(total,0)}/${f(LV.length*3,0)}</b></div><div><small>نقاط الخبرة</small><b style="color:var(--acc)">${f(S.xp,0)}</b></div></div>
   <div class="card"><h3>مستواك</h3><ul class="mast" style="list-style:none;padding:0">${LV.map((L,l)=>`<li><span>${L.sub}</span><span class="st">${starTxt(S.lv[l]?.stars||0)}</span></li>`).join('')}</ul></div>
   <div class="card"><h3>صندوق المعادلات</h3><p dir="ltr" style="text-align:center;line-height:2">v = √(v<sub>x</sub>² + v<sub>y</sub>²) &nbsp;•&nbsp; v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ<br>V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub></p></div></div>`);
