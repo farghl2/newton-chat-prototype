@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d4d5b">
+<script>try{const t=localStorage.getItem('lesson-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <title>الدرس ١-١ — متجهات السرعة والسرعة النسبية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +13,9 @@
 
 :root{--bg:#fbf6ee;--ink:#1d1a16;--panel:#fff;--soft:#f2e8d8;--line:#e4d6bf;--teal:#0f5e6e;--band:#0d4d5b;--acc:#ff6b1a;--accd:#c94f0b;--mut:#6c6254;
  --ok:#2b8a3e;--okd:#1e6b2f;--okbg:#e3f6e7;--no:#d9480f;--nod:#a8380b;--nobg:#fde7dc;--info:#1971c2;--infod:#145a9c;--infobg:#e3efff;--yb:#dff0f2;--grid:#ece3d4}
-@media(prefers-color-scheme:dark){:root{--bg:#11171b;--ink:#f2ece2;--panel:#1a2228;--soft:#22303a;--line:#2d3a43;--teal:#62c3d3;--mut:#a59c8f;--okbg:#16301f;--nobg:#3a1f14;--infobg:#132a40;--yb:#173640;--grid:#24313a}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11171b;--ink:#f2ece2;--panel:#1a2228;--soft:#22303a;--line:#2d3a43;--teal:#62c3d3;--mut:#a59c8f;--okbg:#16301f;--nobg:#3a1f14;--infobg:#132a40;--yb:#173640;--grid:#24313a}}
+:root[data-theme=dark]{--bg:#11171b;--ink:#f2ece2;--panel:#1a2228;--soft:#22303a;--line:#2d3a43;--teal:#62c3d3;--mut:#a59c8f;--okbg:#16301f;--nobg:#3a1f14;--infobg:#132a40;--yb:#173640;--grid:#24313a}
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -112,7 +115,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
 .card p,.card li{margin:0;font-size:15px}
 .card ul{margin:0;padding-inline-start:18px}
 .card.q{background:#fff8dc;border-color:#f0d77a;color:#3d3420}
-@media(prefers-color-scheme:dark){.card.q{background:#2f2a16;border-color:#6b5a1f;color:var(--ink)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card.q{background:#2f2a16;border-color:#6b5a1f;color:var(--ink)}}
+:root[data-theme=dark] .card.q{background:#2f2a16;border-color:#6b5a1f;color:var(--ink)}
 .yes{color:var(--ok);font-weight:700}.nop{color:var(--no);font-weight:700}
 
 /* footer: action button + feedback sheet */
@@ -226,6 +230,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
 .skst{display:flex;flex-direction:column;gap:2px;flex:none;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:6px 12px}
 .skst b{font:800 15px Cairo,sans-serif}.skst small{font-size:13px;color:var(--mut)}
 .play svg circle{pointer-events:none}
+#thm .sun{display:none}
+:root[data-theme=dark] #thm .sun{display:inline}:root[data-theme=dark] #thm .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #thm .sun{display:inline}:root:not([data-theme=light]) #thm .moon{display:none}}
 </style>
 </head>
 <body>
@@ -234,6 +241,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
     <button class="ib" id="quit" type="button" aria-label="رجوع للخريطة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <div class="prog" role="progressbar" aria-label="تقدمك في المستوى" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
     <span class="pill combo" id="combo" hidden title="إجابات صح ورا بعض"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="currentColor"/></svg><span id="cn">٠</span></span>
+    <button class="ib" id="thm" type="button" aria-label="الوضع الفاتح/الغامق"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
     <button class="ib snd" id="snd" type="button" aria-pressed="false" aria-label="كتم الأصوات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <span class="pill" title="نقاط الخبرة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff6b1a"/><path d="M13 4 7 13h4l-1.5 7L16 11h-4z" fill="#fff"/></svg><span id="xp">٠</span></span>
   </div>
@@ -992,6 +1000,10 @@ function finale(){
  stage.replaceChildren(sc);button('رجوع للخريطة',()=>{SFX.tap();home()});
 }
 $('#quit').onclick=()=>{save();home()};
+/* light/dark: starts from the device setting, the learner's choice is remembered */
+{const b=$('#thm'),root=document.documentElement,isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const sync=()=>{const d=isDark();b.setAttribute('aria-label',d?'خلّيه فاتح':'خلّيه غامق');b.title=b.getAttribute('aria-label');document.querySelector('meta[name=theme-color]').content=d?'#11171b':'#0d4d5b'};
+ b.onclick=()=>{SFX.tap();root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('lesson-theme',root.dataset.theme)}catch{}sync()};sync()}
 home();
 }
 </script>
