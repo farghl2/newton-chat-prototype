@@ -206,6 +206,26 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
 .card.worked li.last{color:var(--info)}
 .card.idea p{margin:4px 0;font-size:15.5px}
 .hint.help{background:var(--infobg);color:var(--info);border-radius:10px;padding:4px 10px;text-align:center;font-weight:700}
+.term.unit{border-bottom-style:solid;border-bottom-width:1px;color:inherit;font-weight:800}
+.task.plain{color:var(--teal)}
+.card.prob p{margin:0;font-size:16px;line-height:2}
+.tk{border:2px solid var(--info);border-bottom-width:4px;background:var(--infobg);color:var(--info);border-radius:10px;padding:0 8px;font:800 15px Cairo,sans-serif;cursor:pointer;margin:0 2px}
+.tk[aria-pressed=true]{background:var(--info);color:#fff}
+.tk.used{opacity:.35;text-decoration:line-through}
+.slots{display:grid;gap:6px;flex:none}
+.slotrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 10px}
+.slotrow span{font:700 14.5px Cairo,sans-serif}
+.slot2{min-width:96px;min-height:42px;border-radius:10px;border:2px dashed var(--info);background:var(--infobg);font:800 15px Cairo,sans-serif;cursor:pointer}
+.slot2.full{border-style:solid;background:var(--panel)}
+.slot2.good{border-color:var(--ok);background:var(--okbg)}.slot2.bad{border-color:var(--no);background:var(--nobg)}
+.seg.wants,.seg.units{flex-wrap:wrap}
+.seg.wants{flex-direction:column;gap:5px}.seg.wants button{font-size:14px;min-height:38px;flex:none;width:100%}
+.seg.units button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.seg.units small{font:600 11px Cairo,sans-serif;color:var(--mut)}
+.seg button.done{border-color:var(--ok);background:var(--okbg)}
+.skst{display:flex;flex-direction:column;gap:2px;flex:none;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:6px 12px}
+.skst b{font:800 15px Cairo,sans-serif}.skst small{font-size:13px;color:var(--mut)}
+.play svg circle{pointer-events:none}
 </style>
 </head>
 <body>
@@ -298,6 +318,19 @@ const AV={
    each idea: try it (free to fail) → the idea in one line → worked example → practice (easy → harder) → optional ⭐ challenge
    terms written [[key|text]] become tappable glossary words */
 const GLOSS={
+ 'u:م/ث':'م/ث = متر في الثانية ← الرقم ده سرعة.',
+ 'u:كم/س':'كم/س = كيلومتر في الساعة ← الرقم ده سرعة.',
+ 'u:م':'م = متر ← الرقم ده مسافة أو طول.',
+ 'u:ث':'ث = ثانية ← الرقم ده زمن.',
+ 'u:°':'° = درجة ← الرقم ده زاوية.',
+ 'p:ساكن':'في الماء الساكن = سرعته لو المية واقفة، يعني من غير تيار.',
+ 'p:ضفة':'بالنسبة للضفة = السرعة زي ما واحد واقف على الشط شايفها.',
+ 'p:نسبة':'بالنسبة لـ … = زي ما الحاجة دي شايفاها (هي اللي بتراقب).',
+ 'p:عمودي':'عمودية على الضفة = موجّهة للناحية التانية على طول (٩٠° مع الشط).',
+ 'p:عبر':'يتجه مباشرة عبر النهر = موجّه للناحية التانية على طول.',
+ 'p:تيار':'التيار = سرعة المية نفسها وهي ماشية في النهر.',
+ 'p:أفقي':'بزاوية … على الأفقي = الزاوية بين اتجاه الحركة والأرض.',
+ 'p:رأسي':'على الرأسي = الزاوية بين الخط وخط واقف لفوق (عمودي على الأرض).',
  محصلة:'المحصلة: السرعة الواحدة اللي بتساوي مجموع سرعتين لما نجمعهم كأسهم.',
  متجهة:'كمية متجهة: ليها مقدار واتجاه، زي «٥ م/ث ناحية الشمال».',
  مركبة:'المركبة: جزء السرعة اللي على محور واحد بس (أفقي أو رأسي).',
@@ -309,6 +342,13 @@ const LV=[
   {k:'idea',chat:[['n','التيار زقّ العبّارة جنب.']],html:'<h3>الفكرة</h3><p>سرعة العبّارة بالنسبة للأرض = سرعتها في المية + سرعة التيار. السرعة [[متجهة|متجهة]]، فبنجمعهم <b>كأسهم</b>: ذيل التاني عند راس الأول، والسهم من البداية للنهاية اسمه [[محصلة|المحصلة]].</p>',fig:'tri43'},
   {k:'vecadd',chat:[['n','جرّب تركّبهم بإيدك.']]},
   {k:'worked',id:'w1',chat:[['n','ده مثال الكتاب المحلول. اتفرّج على الخطوات، وكمّل إنت آخر خطوة.']],steps:['المعطيات: القارب ٤٫٠ م/ث عمودي على الضفة، والتيار ٣٫٠ م/ث.','الرسم: السرعتين متعامدتين، فبيعملوا مثلث قائم ضلعاه ٤٫٠ و ٣٫٠.','القانون (فيثاغورث): <span dir="ltr">v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span>'],last:'<span dir="ltr">v = √(3.0² + 4.0²) = √25 = ?</span>',chips:['٧٫٠ م/ث','٥٫٠ م/ث','٢٥ م/ث','١٫٠ م/ث'],a:1,why:'√٢٥ = ٥٫٠ م/ث. المحصلة أكبر من كل ضلع لوحده، بس أصغر من مجموعهم (٧).'},
+  {k:'decode',id:'d1',chat:[['n','قبل ما تحسب: اقرا المسألة وطلّع المعطيات. ودوس على أي كلمة تحتها خط لو مش فاهمها.']],text:'قارب سرعته {٤٫٠|م/ث} في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره {٣٫٠|م/ث}. أوجد سرعة القارب بالنسبة للضفة.',slots:[{l:'سرعة القارب في المية',v:0,why:'جاي بعد «قارب سرعته … في الماء الساكن».'},{l:'سرعة التيار',v:1,why:'جاي بعد «سرعة تياره».'}],want:{opts:['سرعة القارب بالنسبة للضفة','سرعة التيار','زمن العبور'],a:0,why:'«أوجد سرعة القارب بالنسبة للضفة».'},ok:'المعطيات: ٤٫٠ م/ث و٣٫٠ م/ث، والمطلوب السرعة بالنسبة للضفة. كده المسألة بقت مثلث!'},
+  {k:'sketch',bg:'river',icon:'⛵',origin:[2,6],chat:[['n','دلوقتي ارسمها. الرسمة هي نص الحل.']],steps:[
+    {t:'ارسم سرعة القارب (٤ م/ث)',label:'٤',col:'#ff6b1a',from:'O',dir:'N',len:4,key:'b',wFrom:'سرعة القارب بتبدأ من القارب نفسه.',wDir:'القارب مقدمته عمودية على الضفة، يعني رايح للناحية التانية على طول ← لفوق.'},
+    {t:'ارسم سرعة التيار (٣ م/ث)',label:'٣',col:'#e8590c',from:'h:b',dir:'E',len:3,key:'c',wFrom:'«الراس للديل»: سهم التيار بيبدأ من راس سهم القارب.',wDir:'التيار ماشي مع النهر ← لليمين.'},
+    {t:'ارسم المحصلة (المطلوب)',label:'؟',col:'#1971c2',from:'O',to:'h:c',result:1,wFrom:'المحصلة بتبدأ من ديل أول سهم (عند القارب).',wDir:'المحصلة بتخلص عند راس آخر سهم (راس التيار).'}],
+   done:'مثلث قائم: ضلعين معروفين (٤ و٣)، والوتر هو المطلوب ← فيثاغورث.'},
+  {k:'mcq',id:'unit1',chat:[['n','الوحدة بتقولك الرقم ده إيه.']],q:'لو قسمت مسافة بالمتر (م) على زمن بالثانية (ث)، الناتج وحدته إيه؟',opts:['م/ث (سرعة)','م × ث','ث/م','م (مسافة)'],grid:0,a:0,why:'مسافة ÷ زمن = سرعة، والوحدة بتتقسم زي الأرقام: م ÷ ث = م/ث.'},
   {k:'keypad',gen:'res',chat:[['n','دورك. نفس الخطوات بأرقام تانية.']]},
   {k:'ferry',mode:'drift',id:'drift',pk:'drift',chat:[['n','توقّع قبل ما تنطلق: العبّارة هتنزل بعيد عن العلم بكام متر؟']]},
   {k:'keypad',gen:'time'},
@@ -319,6 +359,11 @@ const LV=[
   {k:'comp',chat:[['n','جرّب: حرّك الزاوية وبص السهمين الصغيرين بيتغيروا إزاي.']]},
   {k:'idea',html:'<h3>الفكرة</h3><p>أي سرعة مايلة نقدر نفكّها لـ [[مركبة|مركبتين]] متعامدتين: أفقية ورأسية.</p><p dir="ltr" style="text-align:center;font-weight:700">v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ</p><table class="tbl" style="margin-top:6px"><tr><th>θ</th><th>sin θ</th><th>cos θ</th></tr><tr><td>٣٠°</td><td>٠٫٥</td><td>٠٫٨٧</td></tr><tr><td>٦٠°</td><td>٠٫٨٧</td><td>٠٫٥</td></tr></table>'},
   {k:'worked',id:'w2',chat:[['n','مثال: طيارة بتطلع مايلة. هتعلى قد إيه؟']],steps:['المعطيات: السرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي، والزمن ١٠ ث.','المركبة الرأسية: <span dir="ltr">v<sub>y</sub> = 50 × sin 30° = 50 × 0.5 = 25 m/s</span>','الارتفاع = المركبة الرأسية × الزمن.'],last:'<span dir="ltr">25 × 10 = ?</span>',chips:['٢٥٠ م','٥٠٠ م','٣٥ م','٤٣٣ م'],a:0,why:'الارتفاع = ٢٥ × ١٠ = ٢٥٠ م. اللي بيرفع الطيارة هو المركبة الرأسية بس.'},
+  {k:'decode',id:'d2',chat:[['n','فكّ المسألة دي الأول. الوحدات هتفرّق بين الأرقام.']],text:'طائرة تصعد بسرعة {٥٠|م/ث} بزاوية {٣٠|°} على الأفقي لمدة {١٠|ث}. أوجد الارتفاع الذي تكتسبه.',slots:[{l:'السرعة v',v:0,why:'وحدته م/ث، يبقى سرعة.'},{l:'الزاوية θ',v:1,why:'وحدته °، يبقى زاوية.'},{l:'الزمن t',v:2,why:'وحدته ث، يبقى زمن.'}],want:{opts:['الارتفاع (م)','السرعة الأفقية (م/ث)','الزمن (ث)'],a:0,why:'«أوجد الارتفاع» والارتفاع مسافة بالمتر.'},ok:'v = ٥٠ م/ث، θ = ٣٠°، t = ١٠ ث، والمطلوب ارتفاع بالمتر.'},
+  {k:'sketch',bg:'axes',origin:[1,6],cols:8,chat:[['n','ارسم المركبتين للسهم البرتقالي (٥ م/ث بزاوية ٣٧°).']],pre:[{from:'O',to:[5,3],col:'#ff6b1a',label:'v = ٥',key:'v'}],steps:[
+    {t:'ارسم المركبة الأفقية v<sub>x</sub>',label:'vx',col:'#1971c2',from:'O',to:[5,6],key:'x',wFrom:'المركبتين بيبدأوا من ديل السهم (نقطة الأصل).',wDir:'v<sub>x</sub> على محور x، لحد تحت راس السهم بالظبط.'},
+    {t:'ارسم المركبة الرأسية v<sub>y</sub>',label:'vy',col:'#2b8a3e',from:'h:x',to:'h:v',wFrom:'v<sub>y</sub> بتبدأ من راس v<sub>x</sub>.',wDir:'v<sub>y</sub> بتطلع لفوق لحد راس السهم البرتقالي.'}],
+   done:'v<sub>x</sub> = ٤ و v<sub>y</sub> = ٣: السهم = مجموع المركبتين، والمثلث قائم.'},
   {k:'keypad',gen:'comp'},
   {k:'keypad',gen:'height'},
   {k:'fix',id:'fix2',chat:[['y','وده حل تاني…']],q:'دوس على السطر الغلط',lines:['السرعة ٤٠ م/ث بزاوية ٣٠° على الأفقي',{t:'vy = 40 × cos 30° ≈ 35 m/s',ltr:1,bad:1},{t:'vx = 40 × cos 30° ≈ 35 m/s',ltr:1}],why:'المركبة الرأسية بالـ sin: vy = 40 × sin 30° = 20 م/ث.'},
@@ -329,18 +374,24 @@ const LV=[
   {k:'idea',html:'<h3>الفكرة</h3><p>السرعة اللي بتشوفها = سرعة الجسم ناقص سرعتك إنت. كل سرعة بتتقاس من [[إطار|إطار مرجعي]].</p><p dir="ltr" style="text-align:center;font-weight:700;font-size:20px">V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub></p><p>المطر نازل رأسي، بس إنت ماشي لقدام، فبتشوفه جاي من قدام ومايل لورا.</p>'},
   {k:'fill',id:'rel',q:'كمّل المعادلة'},
   {k:'worked',id:'w3',chat:[['n','مثال: عربيتين في تقاطع.']],steps:['A رايحة شرق ٣ م/ث، وB رايحة شمال ٤ م/ث.','<span dir="ltr">V(BA) = V(B) − V(A)</span>: يعني ٤ شمال + ٣ غرب (عكس A).','المقدار بفيثاغورث: <span dir="ltr">√(3² + 4²)</span>'],last:'<span dir="ltr">√(9 + 16) = ?</span>',chips:['٧ م/ث','٥ م/ث','١ م/ث','٢٥ م/ث'],a:1,why:'√٢٥ = ٥ م/ث، واتجاهها شمال غرب.'},
+  {k:'sketch',bg:'cross',origin:[5,6],chat:[['n','ارسم سرعة B بالنسبة لـ A: سرعة B + عكس سرعة A.']],steps:[
+    {t:'ارسم سرعة B (٤ م/ث شمال)',label:'B ٤',col:'#1971c2',from:'O',dir:'N',len:4,key:'b',wFrom:'ابدأ من النقطة المعلّمة (الأصل).',wDir:'B رايحة شمال ← لفوق.'},
+    {t:'ارسم عكس سرعة A (A رايحة شرق ٣ م/ث)',label:'−A ٣',col:'#d9480f',from:'h:b',dir:'W',len:3,key:'a',wFrom:'«الراس للديل»: ابدأ من راس سهم B.',wDir:'A رايحة شرق، وإحنا بنطرحها، يعني نرسم عكسها ← غرب (للشمال في الرسمة).'},
+    {t:'ارسم السرعة النسبية (المطلوب)',label:'؟',col:'#7048e8',from:'O',to:'h:a',result:1,wFrom:'المحصلة من ديل أول سهم.',wDir:'لحد راس آخر سهم.'}],
+   done:'الطرح = جمع العكس. مثلث قائم ٣ و٤، والسرعة النسبية ٥ م/ث شمال غرب.'},
   {k:'compass',pk:'cars'},
   {k:'keypad',gen:'carsv',pk:'cars'},
+  {k:'decode',id:'d3',chat:[['n','وده من الامتحان: مين المراقب هنا؟']],text:'مراقب في قطار سرعته {١٠|م/ث} يرى المطر يسقط بزاوية {٤٥|°} على الرأسي. أوجد سرعة قطرات المطر.',slots:[{l:'سرعة المراقب (القطار)',v:0,why:'المراقب راكب القطار، فسرعته سرعة القطار.'},{l:'زاوية ميل المطر',v:1,why:'وحدته °، يبقى زاوية.'}],want:{opts:['سرعة المطر','سرعة القطار','زمن السقوط'],a:0,why:'«أوجد سرعة قطرات المطر».'},ok:'المراقب = القطار ١٠ م/ث، والمطر مايل ٤٥°، والمطلوب سرعة المطر.'},
   {k:'keypad',gen:'rain45'},
   {k:'mcq',id:'galileo',chat:[['n','جاليليو اتخيّل كابينة مقفولة في سفينة ماشية بسرعة ثابتة…']],q:'تقدر من جوه تعرف السفينة ماشية؟',opts:['أيوه، النقط هتقع ورا','لأ، كل حاجة بتحصل كأنها واقفة','أيوه، السمك هيتجمع ورا'],a:1,why:'السرعة مالهاش معنى غير بالنسبة لـ إطار مرجعي.'},
   {k:'land',bonus:1,chat:[['n','⭐ تحدي اختياري: اهبط بطيارة في رياح جانبية.']]}
  ]},
  {t:'بشكل الامتحان',sub:'أسئلة زي الوزارة',ico:'📝',exam:1,sc:[
-  {k:'mcq',id:'e1',chat:[['n','أسئلة بنفس شكل الامتحان. خد وقتك.']],q:'قارب سرعته ٢٫٠ م/ث في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره ١٫٥ م/ث. سرعة القارب بالنسبة للضفة:',opts:['٣٫٥ م/ث','٠٫٥ م/ث','٢٫٥ م/ث','١٫٣ م/ث'],grid:1,a:2,why:'√(٢٫٠² + ١٫٥²) = √٦٫٢٥ = ٢٫٥ م/ث.'},
-  {k:'mcq',id:'e2',q:'طائرة تصعد بسرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي. الارتفاع الذي تكتسبه خلال ١٠ ث:',opts:['٥٠٠ م','٤٣٣ م','٢٥٠ م','٢٥ م'],grid:1,a:2,why:'v<sub>y</sub> = ٥٠ × sin ٣٠° = ٢٥ م/ث، والارتفاع = ٢٥ × ١٠ = ٢٥٠ م.'},
-  {k:'mcq',id:'e3',q:'مراقب في قطار سرعته ١٠ م/ث يرى المطر يسقط بزاوية ٤٥° على الرأسي. سرعة قطرات المطر:',opts:['١٠ م/ث','٥ م/ث','١٤ م/ث','صفر'],grid:1,a:0,why:'ظا ٤٥° = ١، يعني سرعة المطر = سرعة القطار = ١٠ م/ث.'},
-  {k:'mcq',id:'e4',q:'نهر سرعته ١٫٢ م/ث، وسبّاح سرعته في الماء الساكن ٠٫٩ م/ث يتجه مباشرة عبر النهر. سرعة السبّاح بالنسبة للضفة:',opts:['٢٫١ م/ث','١٫٥ م/ث','٠٫٣ م/ث','١٫٠٨ م/ث'],grid:1,a:1,why:'√(٠٫٩² + ١٫٢²) = √٢٫٢٥ = ١٫٥ م/ث.'},
-  {k:'mcq',id:'e5',fig:'cars',q:'تتحرك سيارة A شرقًا بسرعة ٢٠ م/ث، وسيارة B شمالًا بسرعة ٢٠ م/ث. سرعة B بالنسبة لـ A:',opts:['صفر','٤٠ م/ث شمال شرق','≈ ٢٨ م/ث شمال غرب','≈ ٢٨ م/ث شمال شرق'],a:2,why:'V(BA) = V(B) − V(A) = ٢٠ شمال + ٢٠ غرب ← √(٢٠² + ٢٠²) ≈ ٢٨ م/ث شمال غرب.'}
+  {k:'mcq',id:'e1',chat:[['n','أسئلة بنفس شكل الامتحان. خد وقتك.']],q:'قارب سرعته ٢٫٠ م/ث في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره ١٫٥ م/ث. سرعة القارب بالنسبة للضفة:',opts:['٣٫٥ م/ث','٠٫٥ م/ث','٢٫٥ م/ث','١٫٣ م/ث'],grid:1,a:2,bl:'قارب بيمشي ٢٫٠ م/ث لو المية واقفة، وموجّه للناحية التانية على طول، والمية نفسها ماشية ١٫٥ م/ث. سرعته لواحد واقف على الشط كام؟',why:'√(٢٫٠² + ١٫٥²) = √٦٫٢٥ = ٢٫٥ م/ث.'},
+  {k:'mcq',id:'e2',q:'طائرة تصعد بسرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي. الارتفاع الذي تكتسبه خلال ١٠ ث:',opts:['٥٠٠ م','٤٣٣ م','٢٥٠ م','٢٥ م'],grid:1,a:2,bl:'طيارة طالعة لفوق بسرعة ٥٠ م/ث ومايلة ٣٠° عن الأرض. هتعلى كام متر في ١٠ ث؟',why:'v<sub>y</sub> = ٥٠ × sin ٣٠° = ٢٥ م/ث، والارتفاع = ٢٥ × ١٠ = ٢٥٠ م.'},
+  {k:'mcq',id:'e3',q:'مراقب في قطار سرعته ١٠ م/ث يرى المطر يسقط بزاوية ٤٥° على الرأسي. سرعة قطرات المطر:',opts:['١٠ م/ث','٥ م/ث','١٤ م/ث','صفر'],grid:1,a:0,bl:'واحد راكب قطر ماشي ١٠ م/ث، شايف المطر نازل مايل ٤٥° عن الخط الواقف. المطر بينزل بسرعة كام؟',why:'ظا ٤٥° = ١، يعني سرعة المطر = سرعة القطار = ١٠ م/ث.'},
+  {k:'mcq',id:'e4',q:'نهر سرعته ١٫٢ م/ث، وسبّاح سرعته في الماء الساكن ٠٫٩ م/ث يتجه مباشرة عبر النهر. سرعة السبّاح بالنسبة للضفة:',opts:['٢٫١ م/ث','١٫٥ م/ث','٠٫٣ م/ث','١٫٠٨ م/ث'],grid:1,a:1,bl:'المية في النهر ماشية ١٫٢ م/ث، وسبّاح بيعوم ٠٫٩ م/ث لو المية واقفة، وموجّه للناحية التانية على طول. سرعته لواحد واقف على الشط كام؟',why:'√(٠٫٩² + ١٫٢²) = √٢٫٢٥ = ١٫٥ م/ث.'},
+  {k:'mcq',id:'e5',fig:'cars',q:'تتحرك سيارة A شرقًا بسرعة ٢٠ م/ث، وسيارة B شمالًا بسرعة ٢٠ م/ث. سرعة B بالنسبة لـ A:',opts:['صفر','٤٠ م/ث شمال شرق','≈ ٢٨ م/ث شمال غرب','≈ ٢٨ م/ث شمال شرق'],a:2,bl:'عربية A رايحة شرق ٢٠ م/ث، وعربية B رايحة شمال ٢٠ م/ث. لو إنت قاعد في A، هتشوف B ماشية بسرعة كام ورايحة فين؟',why:'V(BA) = V(B) − V(A) = ٢٠ شمال + ٢٠ غرب ← √(٢٠² + ٢٠²) ≈ ٢٨ م/ث شمال غرب.'}
  ]}
 ];
 
@@ -362,6 +413,10 @@ const carsText=P=>`عربية A رايحة ${P.ax>0?'شرق':'غرب'} ${fn(P.a)
 const carsDir=P=>{const sx=-P.ax,sy=P.by;return({'0,1':0,'1,1':1,'1,0':2,'1,-1':3,'0,-1':4,'-1,-1':5,'-1,0':6,'-1,1':7})[sx+','+sy]};
 const param=k=>{if(!S.params[k]){S.params[k]=GEN[k]();save()}return S.params[k]};
 const prob=s=>{if(s.gen==='carsv'){const P=param('cars');return{q:carsText(P)+' مقدار سرعة B بالنسبة لـ A؟',ans:P.c,unit:'م/ث',help:`√(${P.a}² + ${P.b}²) = √(${P.a*P.a} + ${P.b*P.b})`,sol:`V(BA) = V(B) − V(A): ${fn(P.b)} ${P.by>0?'شمال':'جنوب'} + ${fn(P.a)} ${P.ax>0?'غرب':'شرق'} ← √(${P.a}² + ${P.b}²) = ${P.c} م/ث`}}return param(s.gen)};
+/* word-problem reading aids: phrases and units become tappable (first time each one appears) */
+const PHR=[['في الماء الساكن','ساكن'],['في المية الساكنة','ساكن'],['بالنسبة للضفة','ضفة'],['عمودية على الضفة','عمودي'],['عمودية على ضفة','عمودي'],['عمودي على الضفة','عمودي'],['يتجه مباشرة عبر النهر','عبر'],['سرعة تياره','تيار'],['والتيار','تيار'],['على الأفقي','أفقي'],['على الرأسي','رأسي'],['بالنسبة لـ','نسبة']];
+const deco=h=>{const seen=new Set();h=h.replace(/([0-9٠-٩][0-9٠-٩٫.,]*)\s*(م\/ث|كم\/س|م|ث|°)(?![\u0621-\u064A])/g,(m,n,u)=>`${n} <button type="button" class="term unit" data-g="u:${u}">${u}</button>`);
+ for(const[t,k]of PHR){if(seen.has(k))continue;const i=h.indexOf(t);if(i<0)continue;seen.add(k);h=h.slice(0,i)+`<button type="button" class="term" data-g="p:${k}">${t}</button>`+h.slice(i+t.length)}return h};
 const gloss=h=>h.replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,k,t)=>`<button type="button" class="term" data-g="${k}">${t}</button>`);
 
 /* ============ state ============ */
@@ -422,7 +477,7 @@ const FIG={
 };
 const K={};
 K.mcq=(s,ui)=>{
- ui.task(s.q);if(s.fig)ui.play(FIG[s.fig],'fig');
+ ui.task(deco(s.q));if(s.bl)bl(ui,s.q,s.bl);if(s.fig)ui.play(FIG[s.fig],'fig');
  const box=ui.add(el('div','opts'+(s.grid?' g2':'')));let sel=null;
  const idx=(S.cur&&S.cur.again[S.cur.order[S.cur.pos]])?shuffle(s.opts.map((_,i)=>i)):s.opts.map((_,i)=>i);
  idx.forEach((i,n)=>{const b=el('button','opt',`<span class="k">${f(n+1,0)}</span><span${s.ltr?' dir="ltr"':''}>${s.opts[i]}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
@@ -446,14 +501,80 @@ K.fill=(s,ui)=>{
 
 K.keypad=(s,ui)=>{
  const P=prob(s);
- ui.task(P.q,P.hint);if(P.fig)ui.play(P.fig,'fig');
- const disp=ui.add(el('div','kd',`<span class="v"></span><small>${P.unit}</small>`)),v=disp.querySelector('.v');let str='',locked=false;
+ ui.task(deco(P.q),P.hint);if(P.fig)ui.play(P.fig,'fig');
+ const disp=ui.add(el('div','kd',`<span class="v"></span><small class="un"></small>`)),v=disp.querySelector('.v'),un=disp.querySelector('.un');let str='',locked=false,unit=null;
+ const QTY={'م/ث':'سرعة','م':'مسافة','ث':'زمن'};
+ const ready=()=>{go.disabled=!str||str==='.'||!unit};
+ const ur=ui.add(el('div','row',`<span class="lbl">الوحدة</span><div class="seg units">${['م/ث','م','ث'].map(u=>`<button type="button" data-u="${u}" aria-pressed="false">${u}<small>${QTY[u]}</small></button>`).join('')}</div>`));
+ ur.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(locked)return;SFX.sel();unit=b.dataset.u;un.textContent=unit;ur.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
  if(P.help){const h=el('button','link','💡 محتاج مساعدة؟');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();const p=el('p','hint help',`<span dir="ltr">${P.help}</span>`);h.replaceWith(p)};ui.add(h)}
  const AR=c=>c==='.'?'٫':String.fromCharCode(0x660+ +c);
- const press=c=>{if(locked)return;if(c==='⌫'){str=str.slice(0,-1);SFX.tap()}else{if(c==='.'&&str.includes('.'))return;if(str.length>=6)return;str+=c;SFX.tok(str.length)}v.textContent=[...str].map(AR).join('');go.disabled=!str||str==='.'};
+ const press=c=>{if(locked)return;if(c==='⌫'){str=str.slice(0,-1);SFX.tap()}else{if(c==='.'&&str.includes('.'))return;if(str.length>=6)return;str+=c;SFX.tok(str.length)}v.textContent=[...str].map(AR).join('');ready()};
  const keys=ui.add(el('div','keys'));['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(c=>{const b=el('button','',c==='⌫'?'⌫':AR(c));b.type='button';b.setAttribute('aria-label',c==='⌫'?'امسح':c==='.'?'فاصلة':c);b.onclick=()=>press(c);keys.append(b)});
  const kb=e=>{if(!document.body.contains(disp))return removeEventListener('keydown',kb);if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='.'||e.key===',')press('.');else if(e.key==='Backspace')press('⌫')};addEventListener('keydown',kb);
- button('تحقّق',()=>{locked=true;const x=parseFloat(str),ok=Math.abs(x-P.ans)<=Math.max(.051,Math.abs(P.ans)*.02);disp.classList.add(ok?'good':'bad');keys.querySelectorAll('button').forEach(b=>b.disabled=true);grade(s,ok,P.sol,`${fn(P.ans)} ${P.unit}`)},false);
+ button('تحقّق',()=>{locked=true;const x=parseFloat(str),numOk=Math.abs(x-P.ans)<=Math.max(.051,Math.abs(P.ans)*.02),uOk=unit===P.unit,ok=numOk&&uOk;disp.classList.add(ok?'good':'bad');keys.querySelectorAll('button').forEach(b=>b.disabled=true);ur.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const note=numOk&&!uOk?`<b>الرقم صح! بس الوحدة غلط:</b> إنت بتحسب ${QTY[P.unit]}، يبقى الوحدة ${P.unit} مش ${unit}.<br>`:!numOk&&uOk?'':(!uOk?`والوحدة: ${QTY[P.unit]} ← ${P.unit}.<br>`:'');grade(s,ok,note+P.sol,`${fn(P.ans)} ${P.unit}`)},false);
+};
+
+/* 'قولها بالبلدي': flip a formal question to plain Egyptian Arabic (numbers stay the same) */
+function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const b=el('button','link blb','🗣️ قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
+ b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=deco(plain?ar:fus);t.classList.toggle('plain',plain);b.textContent=plain?'📖 رجّعها فصحى':'🗣️ قولها بالبلدي'};t.after(b)}
+
+/* 'فكّ المسألة': put each number of the problem in its place, then pick what's asked */
+K.decode=(s,ui)=>{
+ ui.task('فكّ المسألة','دوس على رقم من المسألة، وبعدين على الخانة بتاعته. الوحدة بتساعدك!');
+ const toks=[];let html=deco(s.text.replace(/\{(.+?)\|(.+?)\}/g,(m,n,u)=>{toks.push({n,u});return `\u0001${toks.length-1}\u0001`}));
+ html=html.replace(/\u0001(\d+)\u0001/g,(m,i)=>`<button type="button" class="tk" data-k="${i}">${toks[i].n} ${toks[i].u}</button>`);
+ const card=ui.add(el('div','card prob',`<p>${html}</p>`));
+ const grid=ui.add(el('div','slots'));const fill=s.slots.map(()=>null);let sel=null;
+ const sl=s.slots.map((o,i)=>{const b=el('div','slotrow',`<span>${o.l}</span><button type="button" class="slot2" data-i="${i}">؟</button>`);grid.append(b);return b.querySelector('button')});
+ const want=ui.add(el('div','row',`<span class="lbl">المطلوب</span><div class="seg wants">${s.want.opts.map((t,i)=>`<button type="button" data-w="${i}" aria-pressed="false">${t}</button>`).join('')}</div>`));let w=null;
+ const ready=()=>{go.disabled=fill.includes(null)||w==null};
+ const draw=()=>{sl.forEach((b,i)=>{b.textContent=fill[i]==null?'؟':`${toks[fill[i]].n} ${toks[fill[i]].u}`;b.classList.toggle('full',fill[i]!=null)});card.querySelectorAll('.tk').forEach(t=>{t.classList.toggle('used',fill.includes(+t.dataset.k));t.setAttribute('aria-pressed',sel===+t.dataset.k)});ready()};
+ card.querySelectorAll('.tk').forEach(t=>t.onclick=()=>{if(t.disabled)return;SFX.sel();const kk=+t.dataset.k;if(fill.includes(kk)){fill[fill.indexOf(kk)]=null;sel=kk}else sel=sel===kk?null:kk;draw()});
+ sl.forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;if(sel!=null){SFX.tok(i);const was=fill.indexOf(sel);if(was>=0)fill[was]=null;fill[i]=sel;sel=null}else if(fill[i]!=null){SFX.tap();sel=fill[i];fill[i]=null}draw()});
+ want.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(b.disabled)return;SFX.sel();w=+b.dataset.w;want.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
+ button('تحقّق',()=>{const bad=[];s.slots.forEach((o,i)=>{const okI=fill[i]===o.v;sl[i].classList.add(okI?'good':'bad');if(!okI)bad.push(`«${o.l}» = ${toks[o.v].n} ${toks[o.v].u}: ${o.why}`)});const wOk=w===s.want.a;
+  if(!wOk)bad.push(`المطلوب: ${s.want.opts[s.want.a]} ← ${s.want.why}`);want.querySelectorAll('[data-w]').forEach(b=>{b.disabled=true;if(+b.dataset.w===s.want.a)b.classList.add('done')});
+  [...card.querySelectorAll('.tk'),...sl].forEach(b=>b.disabled=true);
+  grade(s,!bad.length,bad.length?bad.join('<br>'):s.ok,'')},false);
+ draw();
+};
+
+/* 'ارسم المسألة': draw the vector picture step by step. Tap where the arrow starts, then where it points.
+   Each arrow is checked right away with a specific hint; drawing mistakes don't cost stars. */
+const DIRS={N:[0,-1],NE:[1,-1],E:[1,0],SE:[1,1],S:[0,1],SW:[-1,1],W:[-1,0],NW:[-1,-1]};
+const DIRN={N:'لفوق',E:'لليمين',W:'للشمال',S:'لتحت'};
+K.sketch=(s,ui)=>{
+ const C=40,M=20,cols=s.cols||9,rows=s.rows||7,W=cols*C+2*M,H=rows*C+2*M,P=(x,y)=>[M+x*C,M+y*C];
+ const head={O:s.origin},resolve=r=>Array.isArray(r)?r:r==='O'?s.origin:head[r.slice(2)];
+ const bgs={
+  river:()=>{const[ ,y0]=P(0,0.6),[ ,y1]=P(0,rows-.6);return `<rect x="0" y="0" width="${W}" height="${H}" fill="#7fa65a"/><rect x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="#3f8fb8"/><g opacity=".5" stroke="#fff" stroke-width="2"><line x1="${W-120}" y1="${H/2+40}" x2="${W-40}" y2="${H/2+40}" marker-end="url(#skw)"/></g><text x="${W-80}" y="${H/2+30}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">النهر ماشي كده</text>`},
+  cross:()=>`<rect width="${W}" height="${H}" fill="var(--panel)"/><text x="${W-26}" y="28" font-size="14" font-weight="800" fill="var(--mut)" text-anchor="middle">N ↑</text>`,
+  axes:()=>{const[ox,oy]=P(...s.origin);return `<rect width="${W}" height="${H}" fill="var(--panel)"/><line x1="${ox}" y1="${oy}" x2="${W-8}" y2="${oy}" stroke="var(--mut)" stroke-width="1.5"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="8" stroke="var(--mut)" stroke-width="1.5"/><text x="${W-12}" y="${oy-6}" font-size="13" fill="var(--mut)">x</text><text x="${ox+6}" y="16" font-size="13" fill="var(--mut)">y</text>`}};
+ let dots='';for(let x=0;x<=cols;x++)for(let y=0;y<=rows;y++){const[a,b]=P(x,y);dots+=`<circle cx="${a}" cy="${b}" r="2.2" fill="currentColor" opacity=".28"/>`}
+ const cols8=['#ff6b1a','#d9480f','#1971c2','#2b8a3e','#7048e8'];
+ const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
+ const p=ui.play(`<svg viewBox="0 0 ${W} ${H}"><defs>${mk('skw','#fff')}${s.steps.map((st,i)=>mk('sk'+i,st.col)).join('')}${(s.pre||[]).map((a,i)=>mk('pk'+i,a.col)).join('')}</defs>${bgs[s.bg]()}<g>${dots}</g><g id="pre"></g><g id="arrows"></g><circle id="pick" r="9" fill="none" stroke="var(--acc)" stroke-width="3" opacity="0"/><circle id="hintdot" r="12" fill="none" stroke="#fcc419" stroke-width="3" opacity="0"/>${s.icon?`<text id="ico" font-size="26" text-anchor="middle">${s.icon}</text>`:''}</svg>`);
+ const svg=p.querySelector('svg'),ag=svg.querySelector('#arrows'),pick=svg.querySelector('#pick'),hd=svg.querySelector('#hintdot');
+ if(s.icon){const[ix,iy]=P(...s.origin);const ic=svg.querySelector('#ico');ic.setAttribute('x',ix+(s.iconDx||0));ic.setAttribute('y',iy+30)}
+ const line=(a,b,col,mid,label,dash)=>{const[x1,y1]=P(...a),[x2,y2]=P(...b),L=Math.hypot(x2-x1,y2-y1),sh=(L-6)/L;const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*sh}" y2="${y1+(y2-y1)*sh}" stroke="${col}" stroke-width="5" stroke-linecap="round" ${dash?'stroke-dasharray="8 6"':''} marker-end="url(#${mid})"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2}" dx="${y1===y2?0:(x2>=x1?12:-12)}" dy="${y1===y2?-10:4}" text-anchor="${y1===y2?'middle':(x2>=x1?'start':'end')}" font-size="14" font-weight="800" fill="${col}" paint-order="stroke" stroke="var(--panel)" stroke-width="4">${label}</text>`;return g};
+ (s.pre||[]).forEach((a,i)=>{svg.querySelector('#pre').append(line(resolve(a.from),a.to,a.col,'pk'+i,a.label));if(a.key)head[a.key]=a.to});
+ const steps=ui.add(el('div','skst'));let i=0,phase='start',st0=null,fails=0;
+ const say=()=>{const st=s.steps[i];steps.innerHTML=`<b style="color:${st.col}">${f(i+1,0)}/${f(s.steps.length,0)} — ${st.t}</b><small>${phase==='start'?'دوس على النقطة اللي السهم بيبدأ منها':'دوس على النقطة اللي السهم بيشاور عليها'}</small>`};
+ const flash=(msg)=>{fails++;SFX.no();const t=el('div','toast bad',msg);p.querySelectorAll('.toast').forEach(x=>x.remove());p.append(t);
+  if(fails>=2){const st=s.steps[i],pt=phase==='start'?resolve(st.from):(st.to?resolve(st.to):[st0[0]+DIRS[st.dir][0]*st.len,st0[1]+DIRS[st.dir][1]*st.len]);const[a,b]=P(...pt);hd.setAttribute('cx',a);hd.setAttribute('cy',b);hd.setAttribute('opacity',1)}};
+ const nearest=e=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);const x=Math.round((q.x-M)/C),y=Math.round((q.y-M)/C);if(x<0||y<0||x>cols||y>rows)return null;const[a,b]=P(x,y);return Math.hypot(a-q.x,b-q.y)<C*.5?[x,y]:null};
+ const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+ svg.addEventListener('click',e=>{if(i>=s.steps.length)return;const pt=nearest(e);if(!pt)return;const st=s.steps[i];
+  if(phase==='start'){if(!same(pt,resolve(st.from)))return flash(st.wFrom);SFX.tok(1);st0=pt;phase='end';const[a,b]=P(...pt);pick.setAttribute('cx',a);pick.setAttribute('cy',b);pick.setAttribute('opacity',1);hd.setAttribute('opacity',0);say();return}
+  let end;if(st.to){end=resolve(st.to);if(!same(pt,end))return flash(st.wDir)}
+  else{const dx=pt[0]-st0[0],dy=pt[1]-st0[1];if(!dx&&!dy)return;const d=['E','SE','S','SW','W','NW','N','NE'][((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8];
+   if(d!==st.dir)return flash(st.wDir);end=[st0[0]+DIRS[d][0]*st.len,st0[1]+DIRS[d][1]*st.len]}
+  ag.append(line(st0,end,st.col,'sk'+i,st.label,st.result));if(st.key)head[st.key]=end;SFX.snap();pick.setAttribute('opacity',0);hd.setAttribute('opacity',0);fails=0;p.querySelectorAll('.toast').forEach(x=>x.remove());
+  i++;phase='start';if(i<s.steps.length)say();else{steps.innerHTML=`<b style="color:var(--ok)">✓ الرسمة جاهزة</b><small>${s.done}</small>`;ui.done(null)}});
+ say();button('كمّل',next,false);
 };
 
 /* the idea in one card, right after trying it */
