@@ -82,7 +82,7 @@ sub{font-size:.7em}
 .seg{display:flex;gap:6px;flex:1}
 .seg button,.sec{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font:700 15px Cairo,sans-serif;cursor:pointer;padding:0 8px}
 .seg button[aria-pressed=true]{border-color:var(--info);background:var(--infobg);color:var(--info)}
-.seg button.done::after{content:" ✓";color:var(--ok)}
+.seg button.done::after{content:"";display:inline-block;width:6px;height:11px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(45deg);margin-inline-start:7px;vertical-align:2px}
 .sec{flex:none;background:var(--teal);border-color:var(--band);color:#fff;padding:0 18px}
 .sec:disabled{opacity:.45;cursor:default}
 input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--acc);touch-action:pan-y}
@@ -308,6 +308,40 @@ h1,.task,.go,.fb b,.badge,.mis,.lvl b,.who,.node,.card h3,.kd .v,.bigst,.pill,.t
 .revb.due{background:var(--band);border-bottom-color:#0f5c99}
 @media(prefers-reduced-motion:reduce){.fb .mas,.party svg,.bigst span{animation:none!important}}
 
+.i{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none;display:inline-block}
+.mis>span:first-child .i{width:22px;height:22px}
+.node .i{width:32px;height:32px;color:#fff;vertical-align:middle}
+.node.lock .i{color:var(--mut)}
+.medal{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffb21f;color:#fff;top:-4px}
+.medal .i{width:15px;height:15px;fill:currentColor;color:#fff}
+.st{display:inline-flex;gap:2px}.st .i{width:18px;height:18px;color:#ffb21f}.st .i.on{fill:currentColor}.st .i.off{color:var(--line)}
+.bigst .i{width:58px;height:58px;stroke-width:1.6}.bigst span{color:var(--line)}.bigst span.on{color:#ffb21f}.bigst span.on .i{fill:currentColor}
+.cmp button .i{width:30px;height:30px}.cmp .c .i{width:14px;height:14px}
+.keys .i{width:26px;height:26px}
+.party .i{width:30px}
+h1 .i{width:.9em;height:.9em;vertical-align:-.08em;color:var(--acc)}
+.pill.tmr .i{width:16px;height:16px}
+.link .i,.revb .i{margin-inline-end:4px}
+.modal{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--ink) 35%,transparent);animation:fadein .25s both}
+@keyframes fadein{from{opacity:0}}
+.mcard{width:100%;max-width:360px;background:var(--panel);border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;padding:22px 20px 20px;text-align:center;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.mface{width:96px;height:96px;margin:-62px auto 4px;animation:jump .6s cubic-bezier(.3,1.6,.5,1) .1s both}.mface svg{width:100%;height:100%;overflow:visible}
+.mcard h2{margin:0 0 6px;font:400 26px Lalezar,Cairo,sans-serif;color:var(--band)}
+.mcard p{margin:0;font-size:16px;line-height:1.7}
+.mcount{display:flex;justify-content:center;gap:6px;margin-top:12px;color:var(--acc)}.mcount .i{width:22px;height:22px}
+.il{width:1.3em;height:1.3em;vertical-align:-.3em;flex:none;display:inline-block}
+.node{background:var(--panel)!important;border:3px solid var(--band)!important;border-bottom-width:7px!important}
+.lvl .node.now{background:var(--panel)!important;border-color:var(--acc)!important}
+.lvl .node.done{background:var(--panel)!important;border-color:var(--ok)!important}
+.lvl .node:not(.lock){background:var(--panel)!important}
+.node.lock{background:var(--soft)!important;border-color:var(--line)!important}
+.node .il{width:46px;height:46px}
+h1 .il{width:1.1em;height:1.1em;vertical-align:-.2em}
+.mcount .i{color:var(--acc)}
+.il{width:1.4em;height:1.4em;object-fit:contain;vertical-align:-.35em;user-select:none}
+.node .il{width:48px;height:48px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.node.lock .il{width:36px;height:36px;filter:grayscale(1) opacity(.55)}
+h1 .il{width:1.15em;height:1.15em;vertical-align:-.22em}
 </style>
 </head>
 <body>
@@ -333,7 +367,7 @@ h1,.task,.go,.fb b,.badge,.mis,.lvl b,.who,.node,.card h3,.kd .v,.bigst,.pill,.t
 {
 /* ============ helpers ============ */
 const $=s=>document.querySelector(s);
-const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=icx(h);return e};
 const f=(n,d=1)=>Number(n).toLocaleString('ar-EG',{minimumFractionDigits:d,maximumFractionDigits:d});
 const dec=n=>Number.isInteger(+(+n).toFixed(3))?0:1;
 const fn=n=>f(n,dec(n));
@@ -341,6 +375,44 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+/* ============ icons: one consistent SVG set (Lucide-style, 24px grid, 2px stroke, MIT) ============
+   write {i:name} in any UI text, or call ic(name) */
+const ICONS={
+ ship:'<path d="M12 10.2V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-8.2-3.6a2 2 0 0 0-1.6 0L3 14a11.6 11.6 0 0 0 2.8 7.8"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+ plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ 'cloud-rain':'<path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+ 'clipboard-check':'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ star:'<path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+ eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ 'file-text':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+ feather:'<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+ repeat:'<path d="M3 12a9 9 0 0 1 9-9 9.8 9.8 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.8 9.8 0 0 1-6.7-2.7L3 16"/><path d="M8 16H3v5"/>',
+ 'message-circle':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+ 'book-open':'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ 'graduation-cap':'<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+ dumbbell:'<path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>',
+ timer:'<path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/>',
+ pencil:'<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/>',
+ 'rotate-ccw':'<path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0Z"/>',
+ sparkles:'<path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ delete:'<path d="M10 5a2 2 0 0 0-1.3.5l-6.4 5.8a1 1 0 0 0 0 1.4l6.4 5.8A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>',
+ 'arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+ sailboat:'<path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/>',
+ pointer:'<path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>'
+};
+function ic(n,cls=''){return `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`}
+/* real 3D icons for objects (Microsoft Fluent 3D, MIT licence) stored in assets/3d; UI actions stay as line icons.
+   write {il:name} in UI text, or call il(name) */
+const IL3D={ship:'ship',plane:'plane','cloud-rain':'cloud-rain','clipboard-check':'clipboard',sailboat:'sailboat',hand:'hand',lock:'lock',trophy:'trophy'};
+const il3=n=>'assets/3d/'+(IL3D[n]||n)+'.png';
+function il(n,cls=''){return `<img class="il ${cls}" src="${il3(n)}" alt="" draggable="false">`}
+function icx(h){return typeof h==='string'?h.replace(/\{il:([a-z-]+)\}/g,(m,n)=>il(n)).replace(/\{i:([a-z-]+)\}/g,(m,n)=>ic(n)):h}
+
 
 /* ============ game sounds: synthesized with Web Audio, no audio files. The chat itself stays silent. ============ */
 const SFX=(()=>{
@@ -401,7 +473,7 @@ const AV={
 
 
 /* ============ the lesson: 4 short levels at the book's level ============
-   each idea: try it (free to fail) → the idea in one line → worked example → practice (easy → harder) → optional ⭐ challenge
+   each idea: try it (free to fail) → the idea in one line → worked example → practice (easy → harder) → optional {i:star} challenge
    terms written [[key|text]] become tappable glossary words */
 const GLOSS={
  'u:م/ث':'م/ث = متر في الثانية ← الرقم ده سرعة.',
@@ -423,13 +495,13 @@ const GLOSS={
  إطار:'الإطار المرجعي: المكان اللي بتقيس منه الحركة، زي الأرض أو الأتوبيس.'
 };
 const LV=[
- {t:'عدّي النيل',sub:'تركيب سرعتين',ico:'⛴️',sc:[
+ {t:'عدّي النيل',sub:'تركيب سرعتين',ico:'{il:ship}',sc:[
   {k:'ferry',mode:'straight',chat:[['y','عايز أعدّي النيل للعلم اللي قصادي.'],['n','جرّب: المقدمة لقدام على طول. مفيش غلط هنا.']]},
   {k:'idea',chat:[['n','التيار زقّ العبّارة جنب.']],html:'<h3>الفكرة</h3><p>سرعة العبّارة بالنسبة للأرض = سرعتها في المية + سرعة التيار. السرعة [[متجهة|متجهة]]، فبنجمعهم <b>كأسهم</b>: ذيل التاني عند راس الأول، والسهم من البداية للنهاية اسمه [[محصلة|المحصلة]].</p>',fig:'tri43'},
   {k:'vecadd',chat:[['n','جرّب تركّبهم بإيدك.']]},
   {k:'worked',id:'w1',chat:[['n','ده مثال الكتاب المحلول. اتفرّج على الخطوات، وكمّل إنت آخر خطوة.']],steps:['المعطيات: القارب ٤٫٠ م/ث عمودي على الضفة، والتيار ٣٫٠ م/ث.','الرسم: السرعتين متعامدتين، فبيعملوا مثلث قائم ضلعاه ٤٫٠ و ٣٫٠.','القانون (فيثاغورث): <span dir="ltr">v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span>'],last:'<span dir="ltr">v = √(3.0² + 4.0²) = √25 = ?</span>',chips:['٧٫٠ م/ث','٥٫٠ م/ث','٢٥ م/ث','١٫٠ م/ث'],a:1,why:'√٢٥ = ٥٫٠ م/ث. المحصلة أكبر من كل ضلع لوحده، بس أصغر من مجموعهم (٧).'},
   {k:'decode',id:'d1',chat:[['n','قبل ما تحسب: اقرا المسألة وطلّع المعطيات. ودوس على أي كلمة تحتها خط لو مش فاهمها.']],text:'قارب سرعته {٤٫٠|م/ث} في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره {٣٫٠|م/ث}. أوجد سرعة القارب بالنسبة للضفة.',slots:[{l:'سرعة القارب في المية',v:0,why:'جاي بعد «قارب سرعته … في الماء الساكن».'},{l:'سرعة التيار',v:1,why:'جاي بعد «سرعة تياره».'}],want:{opts:['سرعة القارب بالنسبة للضفة','سرعة التيار','زمن العبور'],a:0,why:'«أوجد سرعة القارب بالنسبة للضفة».'},ok:'المعطيات: ٤٫٠ م/ث و٣٫٠ م/ث، والمطلوب السرعة بالنسبة للضفة. كده المسألة بقت مثلث!'},
-  {k:'sketch',mode:'learn',bg:'river',icon:'⛵',origin:[2,6],chat:[['n','الرسمة هي نص الحل. هرسمها قدامك الأول، وبعدين إنت.']],steps:[
+  {k:'sketch',mode:'learn',bg:'river',icon:'sailboat',origin:[2,6],chat:[['n','الرسمة هي نص الحل. هرسمها قدامك الأول، وبعدين إنت.']],steps:[
     {t:'ارسم سرعة القارب (٤ م/ث)',label:'٤',col:'#ff6b1a',from:'O',dir:'N',len:4,key:'b',demo:'سهم القارب بيبدأ من القارب، ورايح للناحية التانية ← لفوق، وطوله ٤.',wFrom:'سرعة القارب بتبدأ من القارب نفسه.',wDir:'القارب مقدمته عمودية على الضفة، يعني رايح للناحية التانية على طول ← لفوق.'},
     {t:'ارسم سرعة التيار (٣ م/ث)',label:'٣',col:'#e8590c',from:'h:b',dir:'E',len:3,key:'c',demo:'سهم التيار بيبدأ من راس سهم القارب (الراس للديل) ← لليمين مع النهر، وطوله ٣.',wFrom:'«الراس للديل»: سهم التيار بيبدأ من راس سهم القارب.',wDir:'التيار ماشي مع النهر ← لليمين.'},
     {t:'ارسم المحصلة (المطلوب)',label:'؟',col:'#1971c2',from:'O',to:'h:c',result:1,demo:'المحصلة من ديل أول سهم لراس آخر سهم. دي المطلوب.',wFrom:'المحصلة بتبدأ من ديل أول سهم (عند القارب).',wDir:'المحصلة بتخلص عند راس آخر سهم (راس التيار).'}],
@@ -440,9 +512,9 @@ const LV=[
   {k:'keypad',gen:'time'},
   {k:'fix',id:'fix1',chat:[['y','صاحبي حل مسألة كده. فيها غلطة؟']],q:'دوس على السطر الغلط',lines:['سرعة القارب ٦ م/ث عمودي على الضفة','سرعة التيار ٨ م/ث',{t:'v = 6 + 8 = 14 m/s',ltr:1,bad:1},'يبقى سرعته بالنسبة للضفة ١٤ م/ث'],why:'السرعتين متعامدتين: v = √(6² + 8²) = 10 م/ث مش ١٤.'},
   {k:'keypad',gen:'res',pk:'res_p',paper:1,chat:[['n','زي الامتحان بالظبط: الحل على الورق.']]},
-  {k:'ferry',mode:'aim',bonus:1,chat:[['n','⭐ تحدي اختياري: توصل للعلم بالظبط؟']]}
+  {k:'ferry',mode:'aim',bonus:1,chat:[['n','{i:star} تحدي اختياري: توصل للعلم بالظبط؟']]}
  ]},
- {t:'فكّ السرعة',sub:'المركبتين المتعامدتين',ico:'✈️',sc:[
+ {t:'فكّ السرعة',sub:'المركبتين المتعامدتين',ico:'{il:plane}',sc:[
   {k:'comp',chat:[['n','جرّب: حرّك الزاوية وبص السهمين الصغيرين بيتغيروا إزاي.']]},
   {k:'idea',html:'<h3>الفكرة</h3><p>أي سرعة مايلة نقدر نفكّها لـ [[مركبة|مركبتين]] متعامدتين: أفقية ورأسية.</p><p dir="ltr" style="text-align:center;font-weight:700">v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ</p><table class="tbl" style="margin-top:6px"><tr><th>θ</th><th>sin θ</th><th>cos θ</th></tr><tr><td>٣٠°</td><td>٠٫٥</td><td>٠٫٨٧</td></tr><tr><td>٦٠°</td><td>٠٫٨٧</td><td>٠٫٥</td></tr></table>'},
   {k:'worked',id:'w2',chat:[['n','مثال: طيارة بتطلع مايلة. هتعلى قد إيه؟']],steps:['المعطيات: السرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي، والزمن ١٠ ث.','المركبة الرأسية: <span dir="ltr">v<sub>y</sub> = 50 × sin 30° = 50 × 0.5 = 25 m/s</span>','الارتفاع = المركبة الرأسية × الزمن.'],last:'<span dir="ltr">25 × 10 = ?</span>',chips:['٢٥٠ م','٥٠٠ م','٣٥ م','٤٣٣ م'],a:0,why:'الارتفاع = ٢٥ × ١٠ = ٢٥٠ م. اللي بيرفع الطيارة هو المركبة الرأسية بس.'},
@@ -455,9 +527,9 @@ const LV=[
   {k:'keypad',gen:'height'},
   {k:'fix',id:'fix2',chat:[['y','وده حل تاني…']],q:'دوس على السطر الغلط',lines:['السرعة ٤٠ م/ث بزاوية ٣٠° على الأفقي',{t:'vy = 40 × cos 30° ≈ 35 m/s',ltr:1,bad:1},{t:'vx = 40 × cos 30° ≈ 35 m/s',ltr:1}],why:'المركبة الرأسية بالـ sin: vy = 40 × sin 30° = 20 م/ث.'},
   {k:'keypad',gen:'height',pk:'height_p',paper:1,chat:[['n','حلّها على الورق، زي الامتحان.']]},
-  {k:'climb',bonus:1,chat:[['n','⭐ تحدي اختياري: عدّي الطيارة من الحلقة.']]}
+  {k:'climb',bonus:1,chat:[['n','{i:star} تحدي اختياري: عدّي الطيارة من الحلقة.']]}
  ]},
- {t:'مين اللي بيتحرك؟',sub:'السرعة النسبية',ico:'🌧️',sc:[
+ {t:'مين اللي بيتحرك؟',sub:'السرعة النسبية',ico:'{il:cloud-rain}',sc:[
   {k:'rain',chat:[['y','ليه المطر بيبان مايل من شباك الأتوبيس؟'],['n','جرّب بنفسك.']]},
   {k:'idea',html:'<h3>الفكرة</h3><p>السرعة اللي بتشوفها = سرعة الجسم ناقص سرعتك إنت. كل سرعة بتتقاس من [[إطار|إطار مرجعي]].</p><p dir="ltr" style="text-align:center;font-weight:700;font-size:20px">V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub></p><p>المطر نازل رأسي، بس إنت ماشي لقدام، فبتشوفه جاي من قدام ومايل لورا.</p>'},
   {k:'fill',id:'rel',q:'كمّل المعادلة'},
@@ -473,9 +545,9 @@ const LV=[
   {k:'keypad',gen:'rain45'},
   {k:'mcq',id:'galileo',chat:[['n','جاليليو اتخيّل كابينة مقفولة في سفينة ماشية بسرعة ثابتة…']],q:'تقدر من جوه تعرف السفينة ماشية؟',opts:['أيوه، النقط هتقع ورا','لأ، كل حاجة بتحصل كأنها واقفة','أيوه، السمك هيتجمع ورا'],a:1,why:'السرعة مالهاش معنى غير بالنسبة لـ إطار مرجعي.'},
   {k:'keypad',gen:'rain45',pk:'rain45_p',paper:1,chat:[['n','آخر واحدة على الورق.']]},
-  {k:'land',bonus:1,chat:[['n','⭐ تحدي اختياري: اهبط بطيارة في رياح جانبية.']]}
+  {k:'land',bonus:1,chat:[['n','{i:star} تحدي اختياري: اهبط بطيارة في رياح جانبية.']]}
  ]},
- {t:'بشكل الامتحان',sub:'أسئلة زي الوزارة',ico:'📝',exam:1,sc:[
+ {t:'بشكل الامتحان',sub:'أسئلة زي الوزارة',ico:'{il:clipboard-check}',exam:1,sc:[
   {k:'examstart'},
   {k:'mcq',id:'e1',q:'قارب سرعته ٢٫٠ م/ث في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره ١٫٥ م/ث. سرعة القارب بالنسبة للضفة:',opts:['٣٫٥ م/ث','٠٫٥ م/ث','٢٫٥ م/ث','١٫٣ م/ث'],grid:1,a:2,bl:'قارب بيمشي ٢٫٠ م/ث لو المية واقفة، وموجّه للناحية التانية على طول، والمية نفسها ماشية ١٫٥ م/ث. سرعته لواحد واقف على الشط كام؟',why:'√(٢٫٠² + ١٫٥²) = √٦٫٢٥ = ٢٫٥ م/ث.'},
   {k:'mcq',id:'e2',q:'طائرة تصعد بسرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي. الارتفاع الذي تكتسبه خلال ١٠ ث:',opts:['٥٠٠ م','٤٣٣ م','٢٥٠ م','٢٥ م'],grid:1,a:2,bl:'طيارة طالعة لفوق بسرعة ٥٠ م/ث ومايلة ٣٠° عن الأرض. هتعلى كام متر في ١٠ ث؟',why:'v<sub>y</sub> = ٥٠ × sin ٣٠° = ٢٥ م/ث، والارتفاع = ٢٥ × ١٠ = ٢٥٠ م.'},
@@ -498,7 +570,7 @@ const GEN={
  cars:()=>{const[a,b,c]=pick(TRI.slice(0,4));return{a,b,c,ax:pick([1,-1]),by:pick([1,-1])}},
  drift:()=>({c:pick([2,3])})
 };
-const DIR=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'],ARR=['↑','↗','→','↘','↓','↙','←','↖'];
+const DIR=['شمال','شمال شرق','شرق','جنوب شرق','جنوب','جنوب غرب','غرب','شمال غرب'],ARR=[0,1,2,3,4,5,6,7].map(k=>`<span class="rot" style="display:inline-flex;transform:rotate(${k*45}deg)">${ic('arrow-up')}</span>`);
 const carsText=P=>`عربية A رايحة ${P.ax>0?'شرق':'غرب'} ${fn(P.a)} م/ث، وعربية B رايحة ${P.by>0?'شمال':'جنوب'} ${fn(P.b)} م/ث.`;
 const carsDir=P=>{const sx=-P.ax,sy=P.by;return({'0,1':0,'1,1':1,'1,0':2,'1,-1':3,'0,-1':4,'-1,-1':5,'-1,0':6,'-1,1':7})[sx+','+sy]};
 const param=(k,g=k)=>{if(!S.params[k]){S.params[k]=GEN[g]();save()}return S.params[k]};
@@ -507,7 +579,7 @@ const prob=s=>{if(s.gen==='carsv'){const P=param('cars');return{q:carsText(P)+' 
 const PHR=[['في الماء الساكن','ساكن'],['في المية الساكنة','ساكن'],['بالنسبة للضفة','ضفة'],['عمودية على الضفة','عمودي'],['عمودية على ضفة','عمودي'],['عمودي على الضفة','عمودي'],['يتجه مباشرة عبر النهر','عبر'],['سرعة تياره','تيار'],['والتيار','تيار'],['على الأفقي','أفقي'],['على الرأسي','رأسي'],['بالنسبة لـ','نسبة']];
 const deco=h=>{const seen=new Set();h=h.replace(/([0-9٠-٩][0-9٠-٩٫.,]*)\s*(م\/ث|كم\/س|م|ث|°)(?![\u0621-\u064A])/g,(m,n,u)=>`${n} <button type="button" class="term unit" data-g="u:${u}">${u}</button>`);
  for(const[t,k]of PHR){if(seen.has(k))continue;const i=h.indexOf(t);if(i<0)continue;seen.add(k);h=h.slice(0,i)+`<button type="button" class="term" data-g="p:${k}">${t}</button>`+h.slice(i+t.length)}return h};
-const gloss=h=>h.replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,k,t)=>`<button type="button" class="term" data-g="${k}">${t}</button>`);
+const gloss=h=>icx(h).replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,k,t)=>`<button type="button" class="term" data-g="${k}">${t}</button>`);
 
 /* ============ state ============ */
 const KEY='lesson-1-1-v3';
@@ -611,7 +683,7 @@ Object.assign(SFX,{
 {const b=$('#mus'),sync=()=>{b.setAttribute('aria-pressed',SND.musicOn);b.setAttribute('aria-label',SND.musicOn?'وقّف الموسيقى':'شغّل الموسيقى')};sync();b.onclick=()=>{SND.toggleMusic();sync()}}
 function hud(){const c=S.cur,p=c?c.pos/c.order.length:0;$('#bar').style.width=(p*100)+'%';$('.prog').setAttribute('aria-valuenow',Math.round(p*100));
  $('#xp').textContent=f(S.xp,0);$('#cn').textContent=f(S.combo,0);$('#combo').hidden=S.combo<2}
-function button(label,fn,on=true){foot.className='foot';fb.innerHTML='';go.textContent=label;go.disabled=!on;go.onclick=fn}
+function button(label,fn,on=true){foot.className='foot';fb.innerHTML='';go.innerHTML=icx(label);go.disabled=!on;go.onclick=fn}
 const ICON={ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.5 12.5 3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  no:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>',
  info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 7v1M12 11v6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>'};
@@ -627,7 +699,18 @@ function grade(s,ok,why,right){
  if(ok){sheet('ok',pick(PRAISE),why);SND.voice('yay',who%2?'n':'y')}
  else{SND.voice('oh','n');sheet('no',pick(OOPS),(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+(c.again[idx]===1&&c.order.lastIndexOf(idx)>c.pos?'<br><small>هيرجعلك سؤال شبهه بأرقام تانية في آخر المستوى.</small>':''));}
 }
-function next(){SFX.next();S.cur.pos++;save();S.cur.pos>=S.cur.order.length?(S.cur.l==='R'?reviewEnd():levelEnd()):show()}
+function next(){SFX.next();const c=S.cur;c.pos++;save();
+ if(c.pos>=c.order.length)return c.l==='R'?reviewEnd():levelEnd();
+ /* the missed questions start now: tell the learner before they come back */
+ const base=lvOf(c).sc.length;if(c.pos===base&&!c.rintro){c.rintro=1;save();return mistakesIntro(c.order.length-base)}
+ show()}
+function mistakesIntro(n){
+ SFX.stopAll();hud();
+ const sc=el('section','screen',`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mcard"><div class="mface">${face('n','happy')}</div><h2 id="mtitle">يلا نصلّح الأخطاء!</h2>
+  <p>عندك <b>${f(n,0)}</b> ${n===1?'سؤال غلطت فيه':n<=10?'أسئلة غلطت فيهم':'سؤال غلطت فيهم'}. هنحلّهم تاني بأرقام جديدة، والمرة دي هتجيبهم.</p>
+  <div class="mcount">${Array.from({length:Math.min(n,8)},()=>ic('repeat')).join('')}</div></div></div>`);
+ stage.replaceChildren(sc);SFX.info();SND.voice('woo','n');SND.energy(.6);
+ button('يلا بينا',()=>{SFX.tap();show()});go.focus({preventScroll:true})}
 
 /* ============ screen builder ============ */
 function show(){
@@ -638,12 +721,12 @@ function show(){
  const toast=(msg,cls='')=>{const host=sc.querySelector('.play')||sc;host.querySelectorAll('.toast:not(.tip)').forEach(t=>t.remove());const t=el('div','toast '+cls,msg);host.append(t);return t};
  const ui={sc,
   task:(t,h)=>{sc.append(el('p','task',t));if(h)sc.append(el('p','hint',h))},
-  mission:(t,h,boss)=>sc.append(el('div','mis'+(boss?' boss':'')+(s.bonus?' bonus':''),`<span>${s.bonus?'⭐':'🎯'}</span><span>${t}${h?`<small>${h}</small>`:''}</span>`)),
+  mission:(t,h,boss)=>sc.append(el('div','mis'+(boss?' boss':'')+(s.bonus?' bonus':''),`<span>${s.bonus?'{i:star}':'{i:target}'}</span><span>${t}${h?`<small>${h}</small>`:''}</span>`)),
   play:(svg,cls='')=>{const p=el('div','play '+cls,svg);sc.append(p);return p},
   add:n=>(sc.append(n),n),
   done:(msg,cls)=>{if(ui._d)return;ui._d=1;SFX.coin();const g=s.bonus?20:5;S.xp+=g;FX.burstFrom(sc.querySelector('.play')||go,s.bonus?50:22);setTimeout(()=>FX.fly(g),150);SND.voice(s.bonus?'woo':'yay','n');if(s.bonus)c.bonus=true;hud();if(msg)toast(msg,cls||'');button('كمّل',next,true)},
-  /* exploration and ⭐ challenges never cost stars: failing there is part of learning */
-  fail:(msg,hint)=>{fails++;SFX.no();toast(msg,'bad');if(hint&&fails>=1&&!sc.querySelector('.tip'))toast('💡 '+hint,'tip');ui.onfail&&ui.onfail(fails)},
+  /* exploration and {i:star} challenges never cost stars: failing there is part of learning */
+  fail:(msg,hint)=>{fails++;SFX.no();toast(msg,'bad');if(hint&&fails>=1&&!sc.querySelector('.tip'))toast('{i:lightbulb} '+hint,'tip');ui.onfail&&ui.onfail(fails)},
   gloss};
  stage.replaceChildren(sc);
  K[s.k](s,ui);
@@ -655,7 +738,7 @@ stage.addEventListener('click',e=>{const t=e.target.closest('.term');stage.query
 /* ============ screen kinds ============ */
 const ARW=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
 const FIG={
- cars:`<svg viewBox="0 0 320 150"><defs>${ARW('c1','#d9480f')}${ARW('c2','#1971c2')}</defs><rect x="0" y="62" width="320" height="34" fill="#cfc6b8" opacity=".55"/><rect x="143" y="0" width="34" height="150" fill="#cfc6b8" opacity=".55"/><line x1="60" y1="79" x2="125" y2="79" stroke="#d9480f" stroke-width="5" marker-end="url(#c1)"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#d9480f">A</text><line x1="160" y1="140" x2="160" y2="105" stroke="#1971c2" stroke-width="5" marker-end="url(#c2)"/><text x="160" y="148" text-anchor="middle" font-size="0">.</text><text x="180" y="132" font-size="16" font-weight="800" fill="#1971c2">B</text><text x="300" y="20" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">N ↑</text></svg>`
+ cars:`<svg viewBox="0 0 320 150"><defs>${ARW('c1','#d9480f')}${ARW('c2','#1971c2')}</defs><rect x="0" y="62" width="320" height="34" fill="#cfc6b8" opacity=".55"/><rect x="143" y="0" width="34" height="150" fill="#cfc6b8" opacity=".55"/><line x1="60" y1="79" x2="125" y2="79" stroke="#d9480f" stroke-width="5" marker-end="url(#c1)"/><text x="40" y="84" text-anchor="middle" font-size="16" font-weight="800" fill="#d9480f">A</text><line x1="160" y1="140" x2="160" y2="105" stroke="#1971c2" stroke-width="5" marker-end="url(#c2)"/><text x="160" y="148" text-anchor="middle" font-size="0">.</text><text x="180" y="132" font-size="16" font-weight="800" fill="#1971c2">B</text><text x="300" y="20" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">N</text><path d="M300 34v-10m-4 4 4-4 4 4" stroke="currentColor" stroke-width="2" fill="none"/></svg>`
 };
 const K={};
 K.mcq=(s,ui)=>{
@@ -690,18 +773,18 @@ K.keypad=(s,ui)=>{
  const ready=()=>{go.disabled=!str||str==='.'||!unit};
  const ur=ui.add(el('div','row',`<span class="lbl">الوحدة</span><div class="seg units">${['م/ث','م','ث'].map(u=>`<button type="button" data-u="${u}" aria-pressed="false">${u}<small>${QTY[u]}</small></button>`).join('')}</div>`));
  ur.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(locked)return;SFX.sel();unit=b.dataset.u;un.textContent=unit;ur.querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
- if(P.help&&!s.paper){const h=el('button','link','💡 محتاج مساعدة؟');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();const p=el('p','hint help',`<span dir="ltr">${P.help}</span>`);h.replaceWith(p)};ui.add(h)}
+ if(P.help&&!s.paper){const h=el('button','link','{i:lightbulb} محتاج مساعدة؟');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();const p=el('p','hint help',`<span dir="ltr">${P.help}</span>`);h.replaceWith(p)};ui.add(h)}
  const AR=c=>c==='.'?'٫':String.fromCharCode(0x660+ +c);
  const press=c=>{if(locked)return;if(c==='⌫'){str=str.slice(0,-1);SFX.tap()}else{if(c==='.'&&str.includes('.'))return;if(str.length>=6)return;str+=c;SFX.tok(str.length)}v.textContent=[...str].map(AR).join('');ready()};
- const keys=ui.add(el('div','keys'));['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(c=>{const b=el('button','',c==='⌫'?'⌫':AR(c));b.type='button';b.setAttribute('aria-label',c==='⌫'?'امسح':c==='.'?'فاصلة':c);b.onclick=()=>press(c);keys.append(b)});
+ const keys=ui.add(el('div','keys'));['1','2','3','4','5','6','7','8','9','.','0','⌫'].forEach(c=>{const b=el('button','',c==='⌫'?'{i:delete}':AR(c));b.type='button';b.setAttribute('aria-label',c==='⌫'?'امسح':c==='.'?'فاصلة':c);b.onclick=()=>press(c);keys.append(b)});
  const kb=e=>{if(!document.body.contains(disp))return removeEventListener('keydown',kb);if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='.'||e.key===',')press('.');else if(e.key==='Backspace')press('⌫')};addEventListener('keydown',kb);
  button('تحقّق',()=>{locked=true;const x=parseFloat(str),numOk=Math.abs(x-P.ans)<=Math.max(.051,Math.abs(P.ans)*.02),uOk=unit===P.unit,ok=numOk&&uOk;disp.classList.add(ok?'good':'bad');keys.querySelectorAll('button').forEach(b=>b.disabled=true);ur.querySelectorAll('button').forEach(b=>b.disabled=true);
-  const note=numOk&&!uOk?`<b>الرقم صح! بس الوحدة غلط:</b> إنت بتحسب ${QTY[P.unit]}، يبقى الوحدة ${P.unit} مش ${unit}.<br>`:!numOk&&uOk?'':(!uOk?`والوحدة: ${QTY[P.unit]} ← ${P.unit}.<br>`:'');grade(s,ok,note+P.sol+(s.paper?'<br><small>📝 قارن بورقتك: كتبت المعطيات بوحداتها؟ رسمت المثلث؟ نفس القانون؟</small>':''),`${fn(P.ans)} ${P.unit}`)},false);
+  const note=numOk&&!uOk?`<b>الرقم صح! بس الوحدة غلط:</b> إنت بتحسب ${QTY[P.unit]}، يبقى الوحدة ${P.unit} مش ${unit}.<br>`:!numOk&&uOk?'':(!uOk?`والوحدة: ${QTY[P.unit]} ← ${P.unit}.<br>`:'');grade(s,ok,note+P.sol+(s.paper?'<br><small>{i:clipboard-check} قارن بورقتك: كتبت المعطيات بوحداتها؟ رسمت المثلث؟ نفس القانون؟</small>':''),`${fn(P.ans)} ${P.unit}`)},false);
 };
 
 /* 'قولها بالبلدي': flip a formal question to plain Egyptian Arabic (numbers stay the same) */
-function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const b=el('button','link blb','🗣️ قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
- b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=deco(plain?ar:fus);t.classList.toggle('plain',plain);b.textContent=plain?'📖 رجّعها فصحى':'🗣️ قولها بالبلدي'};t.after(b)}
+function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const b=el('button','link blb','{i:message-circle} قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
+ b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=deco(plain?ar:fus);t.classList.toggle('plain',plain);b.innerHTML=icx(plain?'{i:book-open} رجّعها فصحى':'{i:message-circle} قولها بالبلدي')};t.after(b)}
 
 /* 'فكّ المسألة': put each number of the problem in its place, then pick what's asked */
 K.decode=(s,ui)=>{
@@ -742,21 +825,21 @@ K.sketch=(s,ui)=>{
  let dots='';for(let x=bx0;x<=bx1;x++)for(let y=by0;y<=by1;y++){const[a,b]=P(x,y);dots+=`<circle cx="${a}" cy="${b}" r="2.6" fill="currentColor" opacity=".35"/>`}
  const bgs={
   river:()=>{const[,y0]=P(0,.6),[,y1]=P(0,rows-.6);return `<rect width="${W}" height="${H}" fill="#7fa65a"/><rect y="${y0}" width="${W}" height="${y1-y0}" fill="#3f8fb8"/><g stroke="#fff" stroke-width="2"><line x1="${W-118}" y1="${H/2+48}" x2="${W-36}" y2="${H/2+48}" marker-end="url(#skw)"/></g><text x="${W-78}" y="${H/2+38}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">النهر ماشي كده</text>`},
-  cross:()=>`<rect width="${W}" height="${H}" fill="var(--panel)"/><text x="${W-26}" y="28" font-size="14" font-weight="800" fill="var(--mut)" text-anchor="middle">N ↑</text>`,
+  cross:()=>`<rect width="${W}" height="${H}" fill="var(--panel)"/><text x="${W-26}" y="28" font-size="14" font-weight="800" fill="var(--mut)" text-anchor="middle">N</text><path d="M${W-12} 32v-12m-4 4 4-4 4 4" stroke="var(--mut)" stroke-width="2" fill="none"/>`,
   axes:()=>{const[ox,oy]=P(...s.origin);return `<rect width="${W}" height="${H}" fill="var(--panel)"/><line x1="${ox}" y1="${oy}" x2="${W-8}" y2="${oy}" stroke="var(--mut)" stroke-width="1.5"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="8" stroke="var(--mut)" stroke-width="1.5"/><text x="${W-12}" y="${oy-6}" font-size="13" fill="var(--mut)">x</text><text x="${ox+6}" y="16" font-size="13" fill="var(--mut)">y</text>`}};
  const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
  const [ox,oy]=P(...s.origin);
  const p=ui.play(`<svg viewBox="0 0 ${W} ${H}" style="touch-action:none"><defs>${mk('skw','#fff')}${s.steps.map((st,i)=>mk('sk'+i,st.col)).join('')}${(s.pre||[]).map((a,i)=>mk('pk'+i,a.col)).join('')}</defs>
   <g opacity="${s.bg==='river'?.6:1}">${bgs[s.bg]()}</g><g>${dots}</g><g id="pre"></g><g id="ghost"></g><g id="arrows"></g><g id="prev"></g>
-  <circle cx="${ox}" cy="${oy}" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" opacity=".9"/>${s.icon?`<text x="${ox}" y="${oy}" dy=".35em" font-size="19" text-anchor="middle">${s.icon}</text>`:`<text x="${ox}" y="${oy}" dy=".35em" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">O</text>`}
+  <circle cx="${ox}" cy="${oy}" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" opacity=".9"/>${s.icon?`<image href="${il3(s.icon)}" x="${ox-17}" y="${oy-22}" width="34" height="34"/>`:`<text x="${ox}" y="${oy}" dy=".35em" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">O</text>`}
   <circle id="ring" r="13" fill="none" stroke="var(--acc)" stroke-width="3.5" opacity="0"><animate attributeName="r" values="11;19;11" dur="1.2s" repeatCount="indefinite"/></circle>
-  <text id="hand" font-size="30" opacity="0">👆</text></svg>`);
+  <g id="hand" opacity="0"><image href="${il3('hand')}" width="40" height="40"/></g></svg>`);
  const svg=p.querySelector('svg'),G=id=>svg.querySelector('#'+id),ring=G('ring'),hand=G('hand');
  const arrow=(a,b,col,mid,label,{dash,op=1,ends}={})=>{const[x1,y1]=P(...a),[x2,y2]=P(...b),L=Math.hypot(x2-x1,y2-y1)||1,sh=(L-6)/L,g=document.createElementNS(NS,'g');g.setAttribute('opacity',op);
   const hor=Math.abs(y1-y2)<1;
   g.innerHTML=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*sh}" y2="${y1+(y2-y1)*sh}" stroke="${col}" stroke-width="5.5" stroke-linecap="round" ${dash?'stroke-dasharray="8 7"':''} marker-end="url(#${mid})"/>${label?`<text x="${(x1+x2)/2}" y="${(y1+y2)/2}" dx="${hor?0:(x2>=x1?13:-13)}" dy="${hor?-11:5}" text-anchor="${hor?'middle':(x2>=x1?'start':'end')}" font-size="15" font-weight="800" fill="${col}" paint-order="stroke" stroke="var(--panel)" stroke-width="4">${label}</text>`:''}${ends?`<text x="${x1}" y="${y1}" dx="${hor?0:-16}" dy="${hor?20:4}" text-anchor="end" font-size="12" font-weight="800" fill="var(--mut)">ديل</text><text x="${x2}" y="${y2}" dx="${hor?0:-16}" dy="${hor?-12:-6}" text-anchor="end" font-size="12" font-weight="800" fill="${col}">راس</text>`:''}`;return g};
  (s.pre||[]).forEach((a,i)=>G('pre').append(arrow(res(a.from),a.to,a.col,'pk'+i,a.label)));
- const cap=ui.add(el('div','skst'));const say=(b,sm)=>{cap.innerHTML=`<b style="color:${b.c||'var(--ink)'}">${b.t}</b>${sm?`<small>${sm}</small>`:''}`};
+ const cap=ui.add(el('div','skst'));const say=(b,sm)=>{cap.innerHTML=icx(`<b style="color:${b.c||'var(--ink)'}">${b.t}</b>${sm?`<small>${sm}</small>`:''}`)};
  const showRing=pt=>{if(!pt){ring.setAttribute('opacity',0);return}const[a,b]=P(...pt);ring.setAttribute('cx',a);ring.setAttribute('cy',b);ring.setAttribute('opacity',1)};
  const ghost=i=>{G('ghost').replaceChildren();if(i==null)return;const st=s.steps[i];G('ghost').append(arrow(plan[i].a,plan[i].b,st.col,'sk'+i,'',{dash:1,op:.45}))};
  const mode=s.mode||'solo',stages=mode==='learn'?['demo','guided','solo']:mode==='guided'?['guided']:['solo'];
@@ -767,18 +850,18 @@ K.sketch=(s,ui)=>{
   showRing(stg==='guided'?plan[i].a:null);ghost(stg==='guided'?i:null);
   say({t:`${STAGE[stg]} — ${f(i+1,0)}/${f(n,0)}: ${st.t}`,c:st.col},stg==='guided'?'حط صباعك على الدايرة اللي بتنوّر واسحب على السهم المنقّط':'حط صباعك على نقطة البداية واسحب في الاتجاه الصح')};
  /* ① demo: a hand draws each arrow slowly with one sentence */
- const demo=async()=>{busy=true;G('arrows').replaceChildren();button('دوري أرسم ✍️',()=>{},false);
+ const demo=async()=>{busy=true;G('arrows').replaceChildren();button('دوري أرسم {i:pencil}',()=>{},false);
   for(let k=0;k<n&&document.body.contains(svg);k++){const st=s.steps[k],q=plan[k];say({t:`${STAGE.demo} — ${st.t}`,c:st.col},st.demo||'');
    const[a1,b1]=P(...q.a),[a2,b2]=P(...q.b);hand.setAttribute('opacity',1);const g=arrow(q.a,q.a,st.col,'sk'+k,'');G('arrows').append(g);const ln=g.querySelector('line');
    await new Promise(r=>setTimeout(r,RM?50:700));const t0=performance.now(),D=RM?1:1100;
-   await new Promise(r=>{(function anim(now){const t=Math.min(1,(now-t0)/D),x=a1+(a2-a1)*t,y=b1+(b2-b1)*t,L=Math.hypot(x-a1,y-b1),sh=L>8?(L-6)/L:0;ln.setAttribute('x2',a1+(x-a1)*sh);ln.setAttribute('y2',b1+(y-b1)*sh);hand.setAttribute('x',x-4);hand.setAttribute('y',y+30);if(t<1)requestAnimationFrame(anim);else r()})(t0)});
+   await new Promise(r=>{(function anim(now){const t=Math.min(1,(now-t0)/D),x=a1+(a2-a1)*t,y=b1+(b2-b1)*t,L=Math.hypot(x-a1,y-b1),sh=L>8?(L-6)/L:0;ln.setAttribute('x2',a1+(x-a1)*sh);ln.setAttribute('y2',b1+(y-b1)*sh);hand.setAttribute('transform',`translate(${x-14} ${y-4})`);if(t<1)requestAnimationFrame(anim);else r()})(t0)});
    g.replaceWith(arrow(q.a,q.b,st.col,'sk'+k,st.label,{ends:k===0}));SFX.snap();await new Promise(r=>setTimeout(r,RM?50:1300))}
   hand.setAttribute('opacity',0);busy=false;say({t:'شُفت؟ دلوقتي دورك.',c:'var(--ok)'},'هترسم نفس الرسمة، والدايرة اللي بتنوّر هتوريك تبدأ منين.');
-  const again=el('button','link','↺ شوفها تاني');again.type='button';again.onclick=()=>{again.remove();demo()};cap.append(again);
-  button('دوري أرسم ✍️',()=>{again.remove();SFX.tap();si++;i=0;G('arrows').replaceChildren();button('كمّل',next,false);setup()},true)};
+  const again=el('button','link','{i:rotate-ccw} شوفها تاني');again.type='button';again.onclick=()=>{again.remove();demo()};cap.append(again);
+  button('دوري أرسم {i:pencil}',()=>{again.remove();SFX.tap();si++;i=0;G('arrows').replaceChildren();button('كمّل',next,false);setup()},true)};
  const stageDone=()=>{const stg=stages[si];showRing(null);ghost(null);
-  if(si<stages.length-1){say({t:'برافو! دلوقتي لوحدك من غير الدايرة والسهم المنقّط.',c:'var(--ok)'},'لو غلطت، السهم المنقّط هيرجع يساعدك.');button('يلا ✍️',()=>{SFX.tap();si++;i=0;G('arrows').replaceChildren();button('كمّل',next,false);setup()},true)}
-  else{say({t:'✓ الرسمة جاهزة',c:'var(--ok)'},s.done);ui.done(null)}};
+  if(si<stages.length-1){say({t:'برافو! دلوقتي لوحدك من غير الدايرة والسهم المنقّط.',c:'var(--ok)'},'لو غلطت، السهم المنقّط هيرجع يساعدك.');button('يلا {i:pencil}',()=>{SFX.tap();si++;i=0;G('arrows').replaceChildren();button('كمّل',next,false);setup()},true)}
+  else{say({t:'{i:check} الرسمة جاهزة',c:'var(--ok)'},s.done);ui.done(null)}};
  /* drawing */
  const grab=e=>{try{svg.setPointerCapture(e.pointerId)}catch{}};
  const toGrid=e=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[(q.x-M)/C,(q.y-M)/C]};
@@ -807,12 +890,12 @@ K.sketch=(s,ui)=>{
 K.examstart=(s,ui)=>{
  ui.add(el('div','chat',`<div class="msg n"><div class="av">${AV.n.svg}</div><div class="b"><span class="who">نوري</span>أسئلة بنفس شكل الامتحان. تحب تتدرّب إزاي؟</div></div>`));
  const box=ui.add(el('div','opts'));let sel=null;
- [['🎓 زي الامتحان بالظبط','١٠ دقايق، فصحى بس، من غير قاموس ولا «قولها بالبلدي»'],['🧩 تدريب','من غير وقت، وكل المساعدات موجودة']].forEach(([t,d],i)=>{const b=el('button','opt',`<span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span>`);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+ [['{i:graduation-cap} زي الامتحان بالظبط','١٠ دقايق، فصحى بس، من غير قاموس ولا «قولها بالبلدي»'],['{i:dumbbell} تدريب','من غير وقت، وكل المساعدات موجودة']].forEach(([t,d],i)=>{const b=el('button','opt',`<span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span>`);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
  button('ابدأ',()=>{S.cur.real=sel===0;if(S.cur.real)S.cur.t0=Date.now();save();next()},false);
 };
 const EXAM_MIN=10;let tmrI=null;
 function examTimer(){clearInterval(tmrI);const t=$('#tmr'),c=S.cur;if(!c||!c.real||!c.t0){t.hidden=true;return}t.hidden=false;
- const tick=()=>{const left=EXAM_MIN*60-Math.floor((Date.now()-c.t0)/1000);t.textContent=left>0?`⏱ ${f(Math.floor(left/60),0)}:${String(left%60).padStart(2,'0').replace(/\d/g,d=>String.fromCharCode(0x660+ +d))}`:'⏱ الوقت خلص';t.classList.toggle('late',left<=60)};tick();tmrI=setInterval(tick,1000)}
+ const tick=()=>{const left=EXAM_MIN*60-Math.floor((Date.now()-c.t0)/1000);t.innerHTML=left>0?`${ic('timer')} ${f(Math.floor(left/60),0)}:${String(left%60).padStart(2,'0').replace(/\d/g,d=>String.fromCharCode(0x660+ +d))}`:ic('timer')+' الوقت خلص';t.classList.toggle('late',left<=60)};tick();tmrI=setInterval(tick,1000)}
 
 /* the idea in one card, right after trying it */
 K.idea=(s,ui)=>{const c=ui.add(el('div','card idea',gloss(s.html)));if(s.fig==='tri43')ui.play(triFig(4,3).replace('v = ?','المحصلة'),'fig');button('فهمت',()=>{SFX.tap();next()})};
@@ -841,10 +924,10 @@ K.compass=(s,ui)=>{
  const P=param('cars'),ans=carsDir(P);
  ui.task(carsText(P)+' اتجاه سرعة B بالنسبة لـ A؟','دوس على السهم.');
  const g=ui.add(el('div','cmp'));let sel=null;
- [7,0,1,6,-1,2,5,4,3].forEach(i=>{if(i<0){g.append(el('div','c','N ↑'));return}const b=el('button','',ARR[i]);b.type='button';b.dataset.i=i;b.setAttribute('aria-label',DIR[i]);b.setAttribute('aria-pressed','false');
+ [7,0,1,6,-1,2,5,4,3].forEach(i=>{if(i<0){g.append(el('div','c','N {i:arrow-up}'));return}const b=el('button','',ARR[i]);b.type='button';b.dataset.i=i;b.setAttribute('aria-label',DIR[i]);b.setAttribute('aria-pressed','false');
   b.onclick=()=>{SFX.sel();sel=i;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};g.append(b)});
  button('تحقّق',()=>{const ok=sel===ans;g.querySelectorAll('button').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===ans)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});
-  grade(s,ok,`V(BA) = V(B) − V(A): خد سرعة B (${P.by>0?'شمال':'جنوب'}) وضيف عكس سرعة A (${P.ax>0?'غرب':'شرق'}) ← ${DIR[ans]}.`,`${ARR[ans]} ${DIR[ans]}`)},false);
+  grade(s,ok,`V(BA) = V(B) − V(A): خد سرعة B (${P.by>0?'شمال':'جنوب'}) وضيف عكس سرعة A (${P.ax>0?'غرب':'شرق'}) ← ${DIR[ans]}.`,DIR[ans])},false);
 };
 
 /* ---------- sim: drag a vector head-to-tail ---------- */
@@ -1011,7 +1094,7 @@ function chips(ui,label,vals,fmt,onpick){const row=ui.add(el('div','row',`<span 
  const bs=vals.map(v=>{const b=el('button','',fmt(v));b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{if(b.disabled)return;SFX.sel();cur=v;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));onpick(v)};seg.append(b);return b});
  return{get v(){return cur},lock(on){bs.forEach(b=>b.disabled=on)},choose(v){const i=vals.indexOf(v);if(i>=0)bs[i].click()}}}
 
-/* ---------- ferry across the Nile (1 unit = 10 m). straight: explore • drift: predict, then watch • aim: ⭐ challenge ---------- */
+/* ---------- ferry across the Nile (1 unit = 10 m). straight: explore • drift: predict, then watch • aim: {i:star} challenge ---------- */
 const ferry3=(s,ui)=>{
  const M=s.mode,vb=M==='aim'?5:4,cur=M==='drift'?param('drift').c:3,W=60,X0=-1.6,Z0=3,Z1=-3,kA=.34,T=W/vb;
  ui.mission({straight:'دوس «انطلق» والمقدمة لقدام على طول',drift:`العبّارة ${fn(vb)} م/ث لقدام، والتيار ${fn(cur)} م/ث، والنهر ٦٠ م. هتنزل بعيد عن العلم بكام متر؟`,aim:'وصّل العبّارة للعلم: اختار ميل المقدمة عكس التيار'}[M],
@@ -1042,7 +1125,7 @@ const ferry3=(s,ui)=>{
   button('انطلق وشوف',()=>{pick.lock(true);go.disabled=true;show=true;launch()},false)}
  else if(M==='aim'){pick=chips(ui,'ميل<br>المقدمة',[0,15,25,37,45],v=>f(v,0)+'°',v=>{if(run)return;phi=v;reset()});
   const gb=ui.add(el('button','go2','انطلق'));gb.type='button';gb.onclick=()=>{if(pick.v==null){pick.choose(0)}pick.lock(true);launch()};ui.launchBtn=gb;
-  ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','👀 وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pick.choose(37);sm.remove()};ui.add(sm)}};
+  ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','{i:eye} وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pick.choose(37);sm.remove()};ui.add(sm)}};
   button('كمّل',next,false)}
  else{const gb=ui.add(el('button','go2','انطلق'));gb.type='button';gb.onclick=()=>{gb.disabled=true;launch()};button('كمّل',next,false)}
  const spd=RM?60:3;
@@ -1068,7 +1151,7 @@ const ferry2=(s,ui)=>{
 const bonus2=(s,ui)=>{ui.add(el('div','card','<h3>التحدي ده محتاج 3D</h3><p>اقفل «الوضع الخفيف» من الخريطة لو موبايلك يقدر، أو تخطّاه.</p>'));button('كمّل',next)};
 K.ferry=with3D(ferry3,ferry2);
 
-/* ---------- ⭐ climb through the hoop (1 unit = 25 m). speed 50 m/s ---------- */
+/* ---------- {i:star} climb through the hoop (1 unit = 25 m). speed 50 m/s ---------- */
 K.climb=with3D((s,ui)=>{
  const jt=SFX.jet();if(jt)jt.level(.5,.5);
  ui.mission('عدّي الطيارة من الحلقة','الحلقة على ارتفاع ٢٥٠ م، والطيارة بتوصلها بعد ١٠ ث. السرعة ٥٠ م/ث. يعني محتاج v<sub>y</sub> كام؟');
@@ -1090,7 +1173,7 @@ K.climb=with3D((s,ui)=>{
  const reset=()=>{t=0;n=0;hit=null;tg.setDrawRange(0,0);pl.position.copy(start);pl.rotation.set(0,0,rad(th||0));hoopM.color.copy(C3('#ff6b1a'));hoopM.emissive.copy(C3('#ff6b1a'))};
  const pk=chips(ui,'زاوية<br>الصعود',[15,30,45,60],v=>f(v,0)+'°',v=>{if(run)return;th=v;draw();reset()});ui.add(read);
  const gb=ui.add(el('button','go2','اطلع'));gb.type='button';gb.onclick=()=>{if(run)return;if(th==null)pk.choose(15);SFX.tap();run=true;pk.lock(true);reset();if(jt)jt.level(1,.3)};
- ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','👀 وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pk.choose(30);sm.remove()};ui.add(sm)}};
+ ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','{i:eye} وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pk.choose(30);sm.remove()};ui.add(sm)}};
  reset();
  const spd=RM?60:2.5;
  w.each((dt,now)=>{if(!run){pl.position.y=start.y+Math.sin(now/500)*.01;return}
@@ -1104,7 +1187,7 @@ K.climb=with3D((s,ui)=>{
  button('كمّل',next,false);
 },bonus2);
 
-/* ---------- ⭐ land in a crosswind (1 unit = 25 m) ---------- */
+/* ---------- {i:star} land in a crosswind (1 unit = 25 m) ---------- */
 K.land=with3D((s,ui)=>{
  const jt=SFX.jet();if(jt)jt.level(.7,.5);
  const VA=220,VW=40,P0=new THREE.Vector3(-6,1.4,0),kA=.018,ok=10.5;
@@ -1126,7 +1209,7 @@ K.land=with3D((s,ui)=>{
  const reset=()=>{t=0;n=0;tg.setDrawRange(0,0);pl.position.copy(P0)};
  const pk=chips(ui,'ميل<br>المقدمة',[0,5,ok,20],v=>f(v,v%1?1:0)+'°',v=>{if(run)return;h=v;calc();reset()});
  const gb=ui.add(el('button','go2','اهبط'));gb.type='button';gb.onclick=()=>{if(run)return;if(pk.v==null)pk.choose(0);SFX.tap();run=true;pk.lock(true);reset();if(jt)jt.level(1,.3)};
- ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','👀 وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pk.choose(ok);sm.remove()};ui.add(sm)}};
+ ui.onfail=k=>{if(k===1&&!ui.sc.querySelector('.showme')){const sm=el('button','link showme','{i:eye} وريني الحل');sm.type='button';sm.onclick=()=>{SFX.tap();pk.choose(ok);sm.remove()};ui.add(sm)}};
  calc();
  const D=14,spd=RM?60:.5;
  w.each((dt,now)=>{
@@ -1194,7 +1277,7 @@ K.rain=with3D(rain3,rain2);
 
 /* ============ spaced review ============ */
 const DAY=864e5,GAPS=[1,3,7,14],REVGEN={0:['res','time'],1:['comp','height'],2:['rain45','carsv']};
-const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'٣ أسئلة بأرقام جديدة',ico:'🔁',sc:c.rsc}:LV[c.l];
+const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'٣ أسئلة بأرقام جديدة',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
 function startReview(){
  const pool=Object.keys(REVGEN).filter(l=>S.lv[l]?.done).flatMap(l=>REVGEN[l]),picks=shuffle(pool).slice(0,3);
  const rsc=picks.map((g,i)=>({k:'keypad',gen:g,pk:g==='carsv'?'cars':g,chat:i===0?[['n','مراجعة سريعة! ٣ أسئلة بأرقام جديدة عشان اللي اتعلمته يثبت.']]:null}));
@@ -1202,42 +1285,42 @@ function startReview(){
 function reviewEnd(){
  SFX.stopAll();const c=S.cur,ok=c.order.length-c.mist;S.rev.step=Math.min(S.rev.step+1,GAPS.length-1);S.rev.due=Date.now()+GAPS[S.rev.step]*DAY;S.xp+=15;S.cur=null;save();
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
- stage.replaceChildren(el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div style="font-size:60px">🔁</div><h1>المراجعة خلصت!</h1><p style="margin:0;color:var(--mut)">${c.mist===0?'كله صح من أول مرة!':`${f(c.mist,0)} غلط اتصلّح.`} المراجعة الجاية بعد ${f(GAPS[S.rev.step],0)} ${GAPS[S.rev.step]===1?'يوم':'أيام'}.</p></div>`));
+ stage.replaceChildren(el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div style="font-size:60px">{i:repeat}</div><h1>المراجعة خلصت!</h1><p style="margin:0;color:var(--mut)">${c.mist===0?'كله صح من أول مرة!':`${f(c.mist,0)} غلط اتصلّح.`} المراجعة الجاية بعد ${f(GAPS[S.rev.step],0)} ${GAPS[S.rev.step]===1?'يوم':'أيام'}.</p></div>`));
  SFX.win();button('رجوع للخريطة',()=>{SFX.tap();home()})}
 
 /* ============ map / level end / finale ============ */
-const starTxt=n=>'★'.repeat(n)+`<i>${'★'.repeat(3-n)}</i>`;
+const starTxt=n=>[0,1,2].map(k=>ic('star',k<n?'on':'off')).join('');
 function home(){
  SFX.stopAll();examTimer();SND.energy(1);top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
  const open=l=>l===0||!!S.lv[l-1]?.done,nextL=LV.findIndex((_,l)=>!S.lv[l]?.done),all=nextL<0;
  const sc=el('section','screen',`<div class="hero" style="flex:none;gap:4px;padding:2px 0"><span class="badge">الفصل الأول • الميكانيكا</span><h1 style="font-size:23px">الدرس ١-١: متجهات السرعة والسرعة النسبية</h1></div>`);
  const map=el('div','map');
  LV.forEach((L,l)=>{const d=S.lv[l],lock=!open(l),now=!lock&&!d?.done&&l===(S.cur?S.cur.l:nextL);
-  const box=el('div','lvl',`<button type="button" class="node${d?.done?' done':''}${lock?' lock':''}${now?' now':''}" aria-label="${L.t}${lock?' (مقفول)':''}">${lock?'🔒':L.ico}${d?.bonus?'<span class="medal" title="خلّصت التحدي">⭐</span>':''}</button><div><b>${f(l+1,0)}. ${L.t}</b><small>${L.sub}</small><span class="st" aria-label="${d?.stars||0} من ٣ نجوم">${starTxt(d?.stars||0)}</span></div>`);
+  const box=el('div','lvl',`<button type="button" class="node${d?.done?' done':''}${lock?' lock':''}${now?' now':''}" aria-label="${L.t}${lock?' (مقفول)':''}">${lock?'{il:lock}':L.ico}${d?.bonus?'<span class="medal" title="خلّصت التحدي">{i:star}</span>':''}</button><div><b>${f(l+1,0)}. ${L.t}</b><small>${L.sub}</small><span class="st" aria-label="${d?.stars||0} من ٣ نجوم">${starTxt(d?.stars||0)}</span></div>`);
   const b=box.querySelector('button');if(lock)b.disabled=true;else b.onclick=()=>{SFX.tap();startLevel(l)};map.append(box)});
- if(S.rev&&!S.cur){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'🔁 مراجعة سريعة جاهزة: ٣ أسئلة':`🔁 المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.querySelector('.hero').after(rb)}
+ if(S.rev&&!S.cur){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة: ٣ أسئلة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.querySelector('.hero').after(rb)}
  sc.append(map);
- const pt=el('a','link','📄 اختبار ورقي قبل وبعد الدرس');pt.href='paper-test.html';pt.target='_blank';pt.rel='noopener';pt.style.textAlign='center';sc.append(pt);
- const lite=el('button','link',`🪶 الوضع الخفيف (من غير 3D): <b>${S.lite?'شغال':'مقفول'}</b>`);lite.type='button';lite.onclick=()=>{S.lite=!S.lite;save();SFX.tap();home()};sc.append(lite);
+ const pt=el('a','link','{i:file-text} اختبار ورقي قبل وبعد الدرس');pt.href='paper-test.html';pt.target='_blank';pt.rel='noopener';pt.style.textAlign='center';sc.append(pt);
+ const lite=el('button','link',`{i:feather} الوضع الخفيف (من غير 3D): <b>${S.lite?'شغال':'مقفول'}</b>`);lite.type='button';lite.onclick=()=>{S.lite=!S.lite;save();SFX.tap();home()};sc.append(lite);
  stage.replaceChildren(sc);
  const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
  if(S.cur)button(`كمّل «${lvOf(S.cur).t}»`,()=>{SFX.tap();show()});
- else if(all){const rs=el('button','link','ابدأ الدرس من الأول');rs.type='button';rs.onclick=()=>{const lt=S.lite;S=fresh();S.lite=lt;save();home()};sc.append(rs);button(`النتيجة: ${f(total,0)} من ${f(LV.length*3,0)} ★`,()=>{SFX.tap();finale()})}
+ else if(all){const rs=el('button','link','ابدأ الدرس من الأول');rs.type='button';rs.onclick=()=>{const lt=S.lite;S=fresh();S.lite=lt;save();home()};sc.append(rs);button(`النتيجة: ${f(total,0)} من ${f(LV.length*3,0)} {i:star}`,()=>{SFX.tap();finale()})}
  else button(`${nextL===0&&!S.lv[0]?'ابدأ':'المستوى الجاي'}: ${LV[nextL].t}`,()=>{SFX.tap();startLevel(nextL)});
 }
 function startLevel(l){if(!S.cur||S.cur.l!==l){S.cur={l,pos:0,order:LV[l].sc.map((_,i)=>i),mist:0,again:{}};S.params={}}save();show()}
 function levelEnd(){
  SFX.stopAll();const c=S.cur,L=LV[c.l],st=c.mist<=1?3:c.mist<=3?2:1,prev=S.lv[c.l]||{};if(!S.rev)S.rev={step:0,due:Date.now()+DAY};const used=c.real&&c.t0?Math.round((Date.now()-c.t0)/1000):null;S.lv[c.l]={stars:Math.max(prev.stars||0,st),done:true,bonus:!!(prev.bonus||c.bonus)};S.xp+=st*5;S.cur=null;save();
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
- const sc=el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div class="party">${face('n','cheer')}${face('y','cheer')}</div><h1>خلّصت «${L.t}»! ${L.ico}</h1><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}" style="animation-delay:${.2+i*.35}s">★</span>`).join('')}</div>
-  <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} إجابات غلط.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">⭐ وخلّصت التحدي الإضافي كمان!</p>':''}${used!=null?`<p style="margin:0;font-weight:700">⏱ خلّصت في ${f(Math.floor(used/60),0)} دقيقة و${f(used%60,0)} ثانية ${used<=EXAM_MIN*60?'— في الوقت!':`— الوقت كان ${f(EXAM_MIN,0)} دقايق`}</p>`:''}</div>`);
+ const sc=el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div class="party">${face('n','cheer')}${face('y','cheer')}</div><h1>خلّصت «${L.t}»! ${L.ico}</h1><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}" style="animation-delay:${.2+i*.35}s">${ic('star')}</span>`).join('')}</div>
+  <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} إجابات غلط.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">{i:star} وخلّصت التحدي الإضافي كمان!</p>':''}${used!=null?`<p style="margin:0;font-weight:700">{i:timer} خلّصت في ${f(Math.floor(used/60),0)} دقيقة و${f(used%60,0)} ثانية ${used<=EXAM_MIN*60?'— في الوقت!':`— الوقت كان ${f(EXAM_MIN,0)} دقايق`}</p>`:''}</div>`);
  stage.replaceChildren(sc);SND.energy(1);SFX.win();SND.voice('woo','n');[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>{SFX.tok(i*2);FX.confetti(innerWidth/2,innerHeight*.42,30)},250+i*350)});setTimeout(()=>FX.confetti(innerWidth/2,innerHeight*.3,70,1.4),1300);
  const all=LV.every((_,l)=>S.lv[l]?.done);
  button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
 }
 function finale(){
  top.hidden=false;top.classList.add('home');hud();const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
- const sc=el('section','screen',`<div class="hero" style="gap:10px"><h1>خلّصت الدرس! 🎉</h1>
+ const sc=el('section','screen',`<div class="hero" style="gap:10px"><h1>خلّصت الدرس! {il:trophy}</h1>
   <div class="stat"><div><small>النجوم</small><b style="color:#fcc419">${f(total,0)}/${f(LV.length*3,0)}</b></div><div><small>نقاط الخبرة</small><b style="color:var(--acc)">${f(S.xp,0)}</b></div></div>
   <div class="card"><h3>مستواك</h3><ul class="mast" style="list-style:none;padding:0">${LV.map((L,l)=>`<li><span>${L.sub}</span><span class="st">${starTxt(S.lv[l]?.stars||0)}</span></li>`).join('')}</ul></div>
   <div class="card"><h3>صندوق المعادلات</h3><p dir="ltr" style="text-align:center;line-height:2">v = √(v<sub>x</sub>² + v<sub>y</sub>²) &nbsp;•&nbsp; v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ<br>V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub></p></div></div>`);

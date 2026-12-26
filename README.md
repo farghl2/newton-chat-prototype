@@ -24,3 +24,7 @@ The script only generates new or changed messages and deletes recordings that ar
 chat (Duolingo-style): left/right chat, game sounds on interactions (no voice), 3D scenes
 for the Nile crossing, rain on a bus window and a crosswind landing (2D fallback), and
 2D for vector dragging, components and the pen-and-paper activity.
+
+### Credits
+- 3D object icons in `lesson-1-1/assets/3d/` are from [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT License, © Microsoft Corporation).
+- Line UI icons are drawn inline in the Lucide style (MIT).
