@@ -405,6 +405,22 @@ h1 .il{width:1.15em;height:1.15em;vertical-align:-.22em}
 @keyframes nTalk{to{transform:rotate(-9deg)}}
 .msg.n .av{border-radius:0;overflow:visible}
 @media(prefers-reduced-motion:reduce){.nouri *{animation:none!important}}
+.chap{text-align:center;padding:14px 10px 6px;flex:none}.chap small{display:block;font:700 13px Cairo,sans-serif;color:var(--brand)}.chap b{display:block;font:400 26px/1.25 Lalezar,Cairo,sans-serif;color:var(--ink)}.chap span{display:inline-block;margin-top:4px;font:700 12.5px Cairo,sans-serif;color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 12px}
+.chap.locked small{color:var(--mut)}.chap.locked b{color:var(--mut)}
+.chap+.unit{margin-top:6px}
+.soonl{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px;flex:none}
+.soon1{display:flex;align-items:center;gap:10px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:8px 12px;color:var(--mut);font:700 14px Cairo,sans-serif}
+.soon1 .sn{font:400 16px Lalezar,Cairo,sans-serif;min-width:34px;color:var(--mut)}.soon1 .st1{flex:1}.soon1 .i{width:16px;height:16px;opacity:.6}
+/* ---- 3D scene labels (HTML, always sharp) ---- */
+.t3{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:800 12px/1.35 Cairo,sans-serif;color:#14232e;background:rgba(255,255,255,.93);border-radius:8px;padding:1px 7px;box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:2;will-change:transform}
+.t3.big{font-size:13.5px;padding:2px 9px}
+.t3.goal{background:#e5484d;color:#fff}
+.t3.vx{background:#1677c4;color:#fff;font-size:14px}.t3.vy{background:#22a95a;color:#fff;font-size:14px}.t3.v{background:#ff8a00;color:#1f1300;font-size:14px}
+.edge3{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#e5484d;color:#fff;font:800 12.5px Cairo,sans-serif;border-radius:10px;padding:3px 9px;pointer-events:none;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.play.top3 .toast:not(.tip){top:8px;bottom:auto}.play.top3 .toast.tip{top:auto;bottom:8px}
+input[type=range][dir=ltr]{direction:ltr}
+.ride3{position:absolute;left:8px;top:8px;z-index:3;display:flex;align-items:center;gap:5px;background:#e5484d;color:#fff;border:0;border-bottom:3px solid #a3262a;border-radius:12px;padding:4px 11px;font:800 13px Cairo,sans-serif;cursor:pointer}.ride3 .i{width:16px;height:16px}
+.toast .i{width:18px;height:18px;vertical-align:-4px;display:inline-block}
 </style>
 </head>
 <body>
@@ -1373,6 +1389,163 @@ const rain3=(s,ui)=>{
 };
 
 K.rain=with3D(rain3,rain2);
+/* ============ side-view 3D kit: portrait-safe camera, crisp HTML labels, sky, textures, props ============ */
+/* frame3: fit box {x0,x1,y0,y1} (on the z=0 plane) in view for any aspect; the ground (y0) stays at the bottom and spare room goes to the sky */
+function frame3(c,a,b,o={}){const tilt=o.tilt??.1,pad=o.pad??1.08,t=Math.tan(c.fov*Math.PI/360),cx=(b.x0+b.x1)/2,hw=(b.x1-b.x0)/2*pad,hh=(b.y1-b.y0)/2*pad,d=Math.max(hh/t,hw/(t*a)),vh=d*t,cy=b.y0-(pad-1)*(b.y1-b.y0)/2+vh;
+ c.position.set(cx,cy+d*tilt,d);look3(c,cx,cy,0);c.far=d*4+300;c.updateProjectionMatrix()}
+/* tags3: HTML labels pinned to 3D points (always sharp, readable size, never blurred by distance) */
+function tags3(play,cam){const L=[],v=new THREE.Vector3();
+ return{add(html,cls=''){const d=el('div','t3 '+cls,html);play.append(d);const o={d,p:new THREE.Vector3(),on:true,at(x,y,z=0){this.p.set(x,y,z);return this},show(b){this.on=b;return this},html(h){d.innerHTML=h;return this}};L.push(o);return o},
+  upd(){const w=play.clientWidth,h=play.clientHeight;L.forEach(o=>{if(!o.on){o.d.style.display='none';return}v.copy(o.p).project(cam);const off=v.z>1||Math.abs(v.x)>1.05||Math.abs(v.y)>1.05;o.d.style.display=off?'none':'';if(!off)o.d.style.transform=`translate(${((v.x+1)/2*w).toFixed(1)}px,${((1-v.y)/2*h).toFixed(1)}px) translate(-50%,-50%)`})}}}
+function sky3(sc,top='#6fb7ea',bot='#e6f4fb'){sc.background=tex3(4,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,top);gr.addColorStop(1,bot);g.fillStyle=gr;g.fillRect(0,0,w,h)})}
+const rnd=Math.random;
+const TX={
+ grass:(rx,ry)=>tex3(256,256,(g,W,H)=>{g.fillStyle='#8cc152';g.fillRect(0,0,W,H);for(let i=0;i<1100;i++){g.fillStyle=rnd()<.5?'rgba(70,130,40,.35)':'rgba(200,230,130,.35)';g.fillRect(rnd()*W,rnd()*H,2,6)}},rx,ry),
+ farm:(rx,ry)=>tex3(256,256,(g,W,H)=>{const C=['#86bd4e','#a9d064','#74aa45','#cfd98c','#93c457','#b6cf6e'];for(let i=0;i<8;i++){g.fillStyle=C[i%6];g.fillRect(i*32,0,32,H)}g.fillStyle='rgba(50,90,25,.22)';for(let x=0;x<W;x+=8)g.fillRect(x,0,2,H)},rx,ry),
+ wood:(rx,ry,c='#b07a46')=>tex3(256,256,(g,W,H)=>{g.fillStyle=c;g.fillRect(0,0,W,H);for(let y=0;y<H;y+=32){g.fillStyle='rgba(0,0,0,.2)';g.fillRect(0,y,W,2);for(let i=0;i<6;i++){g.strokeStyle='rgba(80,40,10,.16)';g.lineWidth=1.5;g.beginPath();const yy=y+6+rnd()*22;g.moveTo(0,yy);g.bezierCurveTo(W*.3,yy-4,W*.6,yy+4,W,yy);g.stroke()}g.fillStyle='rgba(0,0,0,.16)';g.fillRect(((y/32)%2)*128+60,y,2,32)}},rx,ry),
+ rock:(rx,ry)=>tex3(256,256,(g,W,H)=>{const C=['#d2a56c','#bf8f5f','#e0b884','#ae7d50','#c99a62'];let y=0;while(y<H){const h=10+rnd()*26;g.fillStyle=C[Math.floor(rnd()*5)];g.fillRect(0,y,W,h);g.fillStyle='rgba(90,55,25,.25)';g.fillRect(0,y+h-2,W,2);y+=h}g.strokeStyle='rgba(70,40,20,.28)';g.lineWidth=2;for(let i=0;i<46;i++){g.beginPath();const x=rnd()*W,y2=rnd()*H;g.moveTo(x,y2);g.lineTo(x+(rnd()-.5)*18,y2+10+rnd()*22);g.stroke()}},rx,ry),
+ soil:(rx,ry)=>tex3(128,128,(g,W,H)=>{g.fillStyle='#8a6440';g.fillRect(0,0,W,H);for(let i=0;i<320;i++){g.fillStyle=`rgba(${rnd()<.5?'50,30,15':'180,140,95'},.35)`;g.fillRect(rnd()*W,rnd()*H,3,3)}},rx,ry),
+ water:(rx,ry)=>tex3(128,128,(g,W,H)=>{g.fillStyle='#3d9ad6';g.fillRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=3;for(let i=0;i<9;i++){const x=rnd()*W,y=rnd()*H;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+10,y-4,x+22,y);g.stroke()}},rx,ry)
+};
+const MT=(map,o)=>new THREE.MeshStandardMaterial(Object.assign({map,roughness:.9},o||{}));
+/* a slab of land with a visible earth front, so the ground reads as a strip at the bottom (no endless plane to the horizon) */
+function ground3(sc,x0,x1,z0,z1,top,depth=1.4){const soil=MT(TX.soil((x1-x0)/3,depth/1.5));const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,depth,z1-z0),[soil,soil,top,soil,soil,soil]);m.position.set((x0+x1)/2,-depth/2,(z0+z1)/2);m.receiveShadow=true;sc.add(m);return m}
+function cloud3(sc,x,y,z,s=1){const g=new THREE.Group(),m=M3('#ffffff',{roughness:1,emissive:C3('#ffffff'),emissiveIntensity:.35});[[0,0,1],[.95,.15,.8],[-.95,.05,.75],[.35,.55,.75]].forEach(([a,b,r])=>mesh3(new THREE.SphereGeometry(r,14,10),m,g,a,b,0,false));g.position.set(x,y,z);g.scale.set(s*1.5,s,s);sc.add(g);return g}
+function palm3(sc,x,z,h=3){const g=new THREE.Group(),tr=M3('#8a6440'),lf=M3('#3f8f3a');for(let i=0;i<5;i++)mesh3(new THREE.CylinderGeometry(.11-i*.008,.14-i*.008,h/5+.02,7),tr,g,i*i*.02,h/10+i*h/5,0);
+ for(let i=0;i<8;i++){const geo=new THREE.BoxGeometry(1.5,.05,.34);geo.translate(.75,0,0);const l=mesh3(geo,lf,g,.32,h,0);l.rotation.order='YXZ';l.rotation.y=i/8*Math.PI*2;l.rotation.z=-.5}g.position.set(x,0,z);sc.add(g);return g}
+function house3(sc,x,z,w=1.6,h=1.2,d=1.4,c='#d9b48a'){const g=new THREE.Group();box3(w,h,d,M3(c),g,0,h/2,0);box3(w+.12,.12,d+.12,M3('#b98f62'),g,0,h+.06,0);box3(.3,.55,.02,M3('#6b4a2e'),g,-w*.22,.27,d/2+.01,false);box3(.3,.3,.02,M3('#3a5a7a'),g,w*.22,h*.62,d/2+.01,false);g.position.set(x,0,z);sc.add(g);return g}
+function hill3(sc,x,z,r,col='#9cc98a'){const m=mesh3(new THREE.SphereGeometry(r,20,12),M3(col,{roughness:1}),sc,x,-r*.55,z,false);m.scale.set(1.6,1,1);return m}
+/* look3: aim the camera and remember the framing, so orbit3 can swing around it */
+function look3(c,x,y,z){c.lookAt(x,y,z);c.userData.look=new THREE.Vector3(x,y,z);c.userData.base=c.position.clone()}
+/* orbit3: drag empty space to swing the view (±30°); it eases back so the framing stays right */
+function orbit3(p,w){let yaw=0,dr=null;const c=w.cam,UP=new THREE.Vector3(0,1,0);
+ p.addEventListener('pointerdown',e=>{if(p._busy)return;dr={x:e.clientX,y0:yaw};try{p.setPointerCapture(e.pointerId)}catch{}});
+ p.addEventListener('pointermove',e=>{if(!dr)return;yaw=Math.max(-.55,Math.min(.55,dr.y0-(e.clientX-dr.x)/p.clientWidth*1.6))});
+ const up=()=>{dr=null;p._busy=false};p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
+ w.each(dt=>{if(!dr)yaw*=Math.pow(.03,dt);const L=c.userData.look,B=c.userData.base;if(!L||!B)return;const v=B.clone().sub(L).applyAxisAngle(UP,yaw);c.position.copy(L).add(v);c.lookAt(L)})}
+/* planePick: pointer → point on a plane (normal n, through n·p = d) */
+function planePick(p,cam,n,d){const rc=new THREE.Raycaster(),pl=new THREE.Plane(n.clone(),-d),v=new THREE.Vector2(),o=new THREE.Vector3();
+ return e=>{const r=p.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(v,cam);return rc.ray.intersectPlane(pl,o)?o.clone():null}}
+const grab=(p,e)=>{p._busy=true;try{p.setPointerCapture(e.pointerId)}catch{}};
+/* small dots marking where something was every Δt (the book's strobe photo) */
+function dots3(sc,col,r=.12,max=80){const m=M3(col,{emissive:C3(col),emissiveIntensity:.25}),geo=new THREE.SphereGeometry(r,10,8),pool=[];let n=0;
+ return{put(x,y,z=0){if(n>=max)return;let d=pool[n];if(!d){d=mesh3(geo,m,sc,0,0,0,false);pool.push(d)}d.visible=true;d.position.set(x,y,z);n++},clear(){pool.forEach(d=>d.visible=false);n=0},get n(){return n}}}
+
+/* ============ lesson 1-1 sims rebuilt in 3D (the 2D versions stay as the lite-mode fallback) ============ */
+/* top-down-ish camera that keeps a ground rectangle in view on any aspect */
+function frameTop(c,a,cx,cz,w,h,tilt=.75){const t=Math.tan(c.fov*Math.PI/360),d=Math.max(h*.62/t,w*.55/(t*a));c.position.set(cx,d*Math.sin(tilt+.35),cz+d*Math.cos(tilt+.35));look3(c,cx,0,cz);c.updateProjectionMatrix()}
+function boat3(par,col='#ffffff'){const g=new THREE.Group();par.add(g);const hull=new THREE.Shape();hull.moveTo(0,-.55);hull.quadraticCurveTo(.32,-.2,.3,.45);hull.lineTo(-.3,.45);hull.quadraticCurveTo(-.32,-.2,0,-.55);
+ const hm=mesh3(new THREE.ExtrudeGeometry(hull,{depth:.22,bevelEnabled:false}),M3('#8d5a2b'),g,0,.02,0);hm.rotation.x=Math.PI/2;hm.position.y=.24;box3(.36,.22,.4,M3(col),g,0,.34,.08);box3(.38,.05,.42,M3('#1677c4'),g,0,.47,.08);return g}
+function car3(par,col){const g=new THREE.Group();par.add(g);box3(1.1,.32,.56,M3(col,{roughness:.45}),g,0,.3,0);box3(.6,.26,.5,M3(col,{roughness:.45}),g,-.05,.58,0);box3(.58,.2,.52,M3('#bfe3ff',{roughness:.2}),g,-.05,.58,0,false);
+ [[-.36,.29],[.36,.29],[-.36,-.29],[.36,-.29]].forEach(([x,z])=>mesh3(new THREE.CylinderGeometry(.14,.14,.1,14),M3('#222'),g,x,.14,z).rotation.x=Math.PI/2);return g}
+/* pointer → point on a horizontal plane */
+function floorPick(p,cam,y=0){const rc=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),-y),v=new THREE.Vector2(),o=new THREE.Vector3();
+ return e=>{const r=p.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(v,cam);return rc.ray.intersectPlane(pl,o)?o.clone():null}}
+
+/* ---------- vector addition on the Nile: drag the current arrow head-to-tail ---------- */
+const vecadd3=(s,ui)=>{
+ ui.task('اسحب السهم الأحمر وحط ذيله عند راس الأخضر','الأخضر: العبّارة ٤ م/ث لقدام • الأحمر: التيار ٣ م/ث');
+ const p=ui.play('','top3'),Y=.14,O=new THREE.Vector3(0,Y,1.2),H=new THREE.Vector3(0,Y,-2.8);
+ const w=world3(p,{bg:'#8cc152',cam:[2,9,7],look:[1.5,0,-.8],fov:40,shadow:8,onfit:(a,c)=>frameTop(c,a,1.4,-.8,7.2,5.4,.45)}),sc=w.sc,tg=tags3(p,w.cam);
+ const wt=TX.water(6,4);const water=mesh3(new THREE.PlaneGeometry(30,5.6),MT(wt,{roughness:.25}),sc,0,0,-.9,false);water.rotation.x=-Math.PI/2;
+ [[-4.4,9],[2.6,4]].forEach(([z,d])=>{const b=box3(30,.3,d,MT(TX.grass(10,1)),sc,0,.1,z<0?-3.7-d/2+.0:1.9+d/2,false)});
+ [[-3.5,-5.2],[1.5,-5.6],[5.5,-5.1],[-2.5,3.6],[5,3.9]].forEach(([x,z])=>palm3(sc,x,z,1.3).scale.setScalar(.7));
+ const boat=boat3(sc);boat.position.set(O.x,0,O.z);boat.rotation.y=Math.PI;
+ const aG=arrow3(sc,'#22a95a','',2.4),aR=arrow3(sc,'#e5484d','',2.4),aB=arrow3(sc,'#1677c4','',2.6);aG.set(O,H.clone().sub(O));aB.hide();
+ const ring=mesh3(new THREE.TorusGeometry(.5,.06,8,32),new THREE.MeshBasicMaterial({color:C3('#22a95a')}),sc,H.x,Y,H.z,false);ring.rotation.x=Math.PI/2;
+ const tG=tg.add('العبّارة ٤ م/ث','big').at(-1.2,Y,-.8),tR=tg.add('التيار ٣ م/ث','big'),tB=tg.add('المحصلة ٥ م/ث','vx').show(false);
+ let tail=new THREE.Vector3(1.4,Y,.4),drag=null,ok=false;const CUR=new THREE.Vector3(3,0,0);
+ const put=()=>{aR.set(tail,CUR);tR.at(tail.x+1.5,Y,tail.z+.55)};put();
+ const pick=floorPick(p,w.cam,Y);
+ const onRed=q=>q&&q.x>tail.x-.6&&q.x<tail.x+3.4&&Math.abs(q.z-tail.z)<.8;
+ p.addEventListener('pointerdown',e=>{if(ok)return;const q=pick(e);if(!onRed(q))return;drag=q.sub(tail);SFX.pick();grab(p,e)});
+ p.addEventListener('pointermove',e=>{if(!drag)return;const q=pick(e);if(!q)return;tail.copy(q.sub(drag));tail.x=Math.max(-3,Math.min(2.5,tail.x));tail.z=Math.max(-3.6,Math.min(1.8,tail.z));tail.y=Y;put()});
+ const up=()=>{if(!drag)return;drag=null;if(tail.distanceTo(H)<.75)snap();else SFX.tap()};p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
+ let grow=-1,sail=-1;
+ const snap=()=>{ok=true;SFX.snap();help.remove();tail.copy(H);put();ring.visible=false;grow=0};
+ const help=ui.add(el('button','link','ركّبهم أوتوماتيك'));help.type='button';help.onclick=()=>{if(!ok)snap()};
+ let wo=0;
+ w.each(dt=>{wo+=dt*.12;wt.offset.x=-wo;ring.scale.setScalar(1+.12*Math.sin(performance.now()/250));
+  if(grow>=0&&grow<1){grow=Math.min(1,grow+dt*(RM?9:1.6));const E=new THREE.Vector3(3,0,-4).multiplyScalar(grow);aB.set(O,E);if(grow>=1){tB.show(true).at(1.5+.9,Y,-.8+.35);sail=0;ui.done('السهم الأزرق هو المحصلة: من ذيل الأول لراس التاني. العبّارة فعلاً بتمشي عليه!')}}
+  if(sail>=0&&sail<1){sail=Math.min(1,sail+dt*(RM?9:.35));boat.position.set(O.x+3*sail,0,O.z-4*sail)}
+  tg.upd()});
+ orbit3(p,w);
+ button('كمّل',next,false);
+};
+
+/* ---------- components: a plane taking off at angle θ; its velocity splits into vx (along the runway) and vy (straight up) ---------- */
+const comp3=(s,ui)=>{
+ ui.task('خلّي المركبة الرأسية vy = ٥٫٠ م/ث بالظبط','السرعة v = ١٠ م/ث. حرّك الزاوية θ.');
+ const p=ui.play('','top3'),k=.5,O=new THREE.Vector3(0,.35,0);
+ const w=world3(p,{bg:'#cfe8f5',cam:[2.5,3,12],look:[2.5,2.5,0],fov:32,shadow:8,onfit:(a,c)=>frame3(c,a,{x0:-1.6,x1:6.4,y0:-.7,y1:5.9},{tilt:.08})}),sc=w.sc,tg=tags3(p,w.cam);
+ sky3(sc);[[-2,7,-12,1.4],[6,8,-14,1.8]].forEach(a=>cloud3(sc,...a));hill3(sc,10,-26,9,'#b7d7a3');hill3(sc,-8,-24,7,'#a9cf95');
+ ground3(sc,-20,30,-10,3,MT(TX.grass(16,4)),1);
+ const rw=mesh3(new THREE.PlaneGeometry(30,2.2),MT(tex3(256,32,(g,W,H)=>{g.fillStyle='#4a5560';g.fillRect(0,0,W,H);g.fillStyle='#ffffff';for(let x=0;x<W;x+=32)g.fillRect(x,H/2-2,18,4)},8,1),{roughness:.8}),sc,4,.015,0,false);rw.rotation.x=-Math.PI/2;
+ box3(.5,2.2,.5,M3('#e8eef2'),sc,-4,1.1,-3);box3(.9,.5,.9,M3('#9fd0f0',{roughness:.2}),sc,-4,2.45,-3);
+ const pl=airliner(sc);pl.scale.setScalar(.75);pl.position.copy(O);
+ const aV=arrow3(sc,'#ff8a00','',2.8),aX=arrow3(sc,'#1677c4','',2.8),aY=arrow3(sc,'#22a95a','',2.8);
+ const gm=new THREE.MeshBasicMaterial({color:C3('#14232e'),transparent:true,opacity:.45}),gx=new THREE.Group(),gy=new THREE.Group();sc.add(gx,gy);for(let i=0;i<14;i++){mesh3(new THREE.BoxGeometry(.18,.035,.035),gm,gx,0,0,0,false);mesh3(new THREE.BoxGeometry(.035,.18,.035),gm,gy,0,0,0,false)}
+ const arc=dots3(sc,'#14232e',.045,40);
+ const tV=tg.add('v = ١٠','v'),tX=tg.add('','vx'),tY=tg.add('','vy'),tT=tg.add('θ');
+ const ctl=ui.add(el('div','ctrl',`<input type="range" dir="ltr" min="0" max="90" step="1" value="60" aria-label="الزاوية θ"><div class="read"><span>θ = <b data-a></b>°</span><span>v<sub>x</sub> = v cos θ = <b data-x></b></span><span data-yb>v<sub>y</sub> = v sin θ = <b data-y></b></span></div>`));
+ const r=ctl.querySelector('input');
+ const dash=(g,a,b)=>{const n=g.children.length;g.children.forEach((m,i)=>{const t=(i+.5)/n;m.position.lerpVectors(a,b,t);m.visible=a.distanceTo(b)>.3})};
+ const draw=()=>{const a=+r.value,th=a*Math.PI/180,vx=10*Math.cos(th),vy=10*Math.sin(th),X=new THREE.Vector3(vx*k,0,0),Yv=new THREE.Vector3(0,vy*k,0),V=X.clone().add(Yv),tip=O.clone().add(V);
+  aV.set(O,V);aX.set(O,X);aY.set(O,Yv);pl.rotation.z=th;
+  dash(gx,O.clone().add(Yv),tip);dash(gy,O.clone().add(X),tip);
+  arc.clear();for(let q=0;q<=a;q+=4){const t=q*Math.PI/180;arc.put(O.x+1.1*Math.cos(t),O.y+1.1*Math.sin(t),0)}
+  tV.at(tip.x+.35*Math.cos(th)+.25,tip.y+.35*Math.sin(th)+.2,0);tX.html('v<sub>x</sub> = '+f(vx)).show(vx>.6).at(O.x+vx*k/2,O.y-.45,0);tY.html('v<sub>y</sub> = '+f(vy)).show(vy>.6).at(O.x-.95,O.y+vy*k/2,0);tT.at(O.x+1.55*Math.cos(th/2),O.y+1.55*Math.sin(th/2),0);
+  ctl.querySelector('[data-a]').textContent=f(a,0);ctl.querySelector('[data-x]').textContent=f(vx);ctl.querySelector('[data-y]').textContent=f(vy);
+  const hit=Math.abs(vy-5)<.05;ctl.querySelector('[data-yb]').classList.toggle('hit',hit);if(hit)ui.done('بالظبط! عند θ = ٣٠°: vy = ١٠ × sin ٣٠° = ٥٫٠ م/ث')};
+ /* or grab the tip of the orange arrow and swing it */
+ const hd=mesh3(new THREE.SphereGeometry(.24,16,12),M3('#ff8a00',{emissive:C3('#ff8a00'),emissiveIntensity:.5}),sc,0,0,0,false),tG=tg.add('اسحب راس السهم','big');
+ const pZ=planePick(p,w.cam,new THREE.Vector3(0,0,1),0);let dg=false;
+ const tipAt=()=>{const th=+r.value*Math.PI/180;return O.clone().add(new THREE.Vector3(10*k*Math.cos(th),10*k*Math.sin(th),0))};
+ p.addEventListener('pointerdown',e=>{const q=pZ(e);if(!q||q.distanceTo(tipAt())>1.1)return;dg=true;grab(p,e);tG.show(false);SFX.pick()});
+ p.addEventListener('pointermove',e=>{if(!dg)return;const q=pZ(e);if(!q)return;const a=Math.round(Math.max(0,Math.min(90,Math.atan2(q.y-O.y,q.x-O.x)*180/Math.PI)));if(a!==+r.value){r.value=a;SFX.tick();draw()}});
+ const du=()=>{dg=false};p.addEventListener('pointerup',du);p.addEventListener('pointercancel',du);
+ r.oninput=()=>{SFX.tick();draw()};draw();
+ w.each(()=>{const T=tipAt();hd.position.copy(T);hd.scale.setScalar(dg?1.2:1+.15*Math.sin(performance.now()/220));tG.at(T.x+.5,T.y-.75,0);tg.upd()});orbit3(p,w);
+ button('كمّل',next,false);
+};
+
+/* ---------- relative velocity at a crossroads: see both cars moving, then pick the direction of V(BA) ---------- */
+const compass3=(s,ui)=>{
+ const P=param('cars'),ans=carsDir(P);
+ ui.task(carsText(P)+' اتجاه سرعة B بالنسبة لـ A؟','دوس على السهم.');
+ const p=ui.play('','top3');
+ let asp=1,ride=false,carA=null;const fitC=c=>frameTop(c,asp,ride&&carA?carA.position.x:0,ride&&carA?carA.position.z-.3:-.3,8.4,6.6,.45);
+ const w=world3(p,{bg:'#8cc152',cam:[0,10,7],look:[0,0,0],fov:40,shadow:9,onfit:(a,c)=>{asp=a;fitC(c)}}),sc=w.sc,tg=tags3(p,w.cam);
+ mesh3(new THREE.PlaneGeometry(40,40),MT(TX.grass(12,12)),sc,0,0,0,false).rotation.x=-Math.PI/2;
+ const road=(len,rot)=>{const m=mesh3(new THREE.PlaneGeometry(len,1.8),MT(tex3(256,32,(g,W,H)=>{g.fillStyle='#4a5560';g.fillRect(0,0,W,H);g.fillStyle='#ffd23f';for(let x=0;x<W;x+=32)g.fillRect(x,H/2-1.5,16,3)},len/4,1),{roughness:.85}),sc,0,.01,0,false);m.rotation.x=-Math.PI/2;m.rotation.z=rot;return m};
+ road(40,0);road(40,Math.PI/2).position.y=.012;
+ [[-3,-2.6],[3.2,-2.8],[-3.4,2.6],[3,2.8]].forEach(([x,z],i)=>i%2?palm3(sc,x,z,1.4).scale.setScalar(.7):house3(sc,x,z,1.2,.9,1.1,['#d9b48a','#e8d2ad'][i%2]));
+ const A=car3(sc,'#e5484d'),B=car3(sc,'#1677c4');carA=A;B.rotation.y=Math.PI/2*(P.by>0?1:-1);A.rotation.y=P.ax>0?0:Math.PI;
+ const aA=arrow3(sc,'#e5484d','',2.4),aB=arrow3(sc,'#1677c4','',2.4);
+ const tA=tg.add(`A • ${fn(P.a)} م/ث`,'goal'),tB=tg.add(`B • ${fn(P.b)} م/ث`,'vx');tg.add('N ↑ شمال','big').at(0,.1,-3.9);
+ const aR=arrow3(sc,'#22a95a','',2.6);aR.hide();const tR=tg.add('V<sub>BA</sub> • سرعة B زي ما A شايفها','vy').show(false);
+ const rb=el('button','ride3','{i:eye} اركب مع A');rb.type='button';rb.hidden=true;p.append(rb);
+ const setRide=on=>{ride=on;t=0;rb.innerHTML=icx(on?'{i:rotate-ccw} انزل من A':'{i:eye} اركب مع A');SFX.tap();if(!on){aR.hide();tR.show(false);fitC(w.cam)}};
+ rb.onclick=()=>setRide(!ride);rb.addEventListener('pointerdown',e=>e.stopPropagation());
+ const rc=new THREE.Raycaster(),nv=new THREE.Vector2();
+ p.addEventListener('pointerdown',e=>{if(rb.hidden)return;const r=p.getBoundingClientRect();nv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(nv,w.cam);if(rc.intersectObject(A,true).length){grab(p,e);setRide(!ride)}});
+ let t=0;
+ w.each(dt=>{t+=dt*(RM?0:.25);const xa=ride?((t*P.a)%24)-12:((t*P.a)%8)-4,zb=((t*P.b)%8)-4;
+  A.position.set(P.ax*xa,0,.45*P.ax);B.position.set(.45*P.by,0,-P.by*zb);
+  const pa=A.position.clone().setY(.95),pb=B.position.clone().setY(.95);const vs=2.2/Math.max(P.a,P.b);aA.set(pa,new THREE.Vector3(P.ax*P.a*vs,0,0));aB.set(pb,new THREE.Vector3(0,0,-P.by*P.b*vs));
+  tA.at(pa.x,2,pa.z);tB.at(pb.x,2,pb.z);
+  if(ride){fitC(w.cam);const vr=new THREE.Vector3(-P.ax*P.a*vs,0,-P.by*P.b*vs);aR.set(pb.clone().setY(1.25),vr);tR.show(true).at(pb.x+vr.x*.5,2.6,pb.z+vr.z*.5)}
+  tg.upd()});
+ orbit3(p,w);
+ const g=ui.add(el('div','cmp'));let sel=null;
+ [7,0,1,6,-1,2,5,4,3].forEach(i=>{if(i<0){g.append(el('div','c','N {i:arrow-up}'));return}const b=el('button','',ARR[i]);b.type='button';b.dataset.i=i;b.setAttribute('aria-label',DIR[i]);b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{SFX.sel();sel=i;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};g.append(b)});
+ button('تحقّق',()=>{const ok=sel===ans;g.querySelectorAll('button').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===ans)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});
+  rb.hidden=false;
+  grade(s,ok,`V(BA) = V(B) − V(A): خد سرعة B (${P.by>0?'شمال':'جنوب'}) وضيف عكس سرعة A (${P.ax>0?'غرب':'شرق'}) ← ${DIR[ans]}. دوس «اركب مع A» فوق وشوف بعينك.`,DIR[ans])},false);
+};
+K.vecadd=with3D(vecadd3,K.vecadd);K.comp=with3D(comp3,K.comp);K.compass=with3D(compass3,K.compass);
+
 
 
 /* ============ spaced review ============ */
@@ -1401,6 +1574,13 @@ const COURSE=[
  {id:'1-3',n:3,t:'حركة المقذوفات بزاوية',soon:1,col:'#5f6f7a',dark:'#46525a',
   levels:[{t:'زاوية القذف',ico:'ball'},{t:'أعلى نقطة',ico:'ball'},{t:'بشكل الامتحان',ico:'clipboard'}]}
 ];
+/* the book: الفصل الأول (الميكانيكا) 1-1 … 1-12, الفصل الثاني (الحركة الاهتزازية والموجات) 2-1 … 2-11 */
+const CHAPTERS=[
+ {n:1,ord:'الأول',t:'الميكانيكا',total:12,rest:[['1-4','عزم القوة'],['1-5','اتزان القوى'],['1-6','القدرة والكفاءة'],['1-7','كمية التحرك والدفع'],['1-8','حفظ كمية الحركة'],['1-9','كمية التحرك والطاقة الميكانيكية'],['1-10','الحركة الدائرية المنتظمة والقوة المركزية'],['1-11','الحركة الدائرية: الأفقية والرأسية'],['1-12','قوانين كبلر والجاذبية الكونية']]},
+ {n:2,ord:'الثاني',t:'الحركة الاهتزازية والموجات',total:11,rest:[['2-1','الحركة التوافقية البسيطة'],['2-2','البندول الزنبركي'],['2-3','البندول البسيط'],['2-4','الموجات الجيبية'],['2-5','تداخل الموجات والموجات الموقوفة'],['2-6','انكسار الموجات'],['2-7','تداخل موجات الصوت'],['2-8','تأثير دوبلر'],['2-9','انكسار الضوء والانعكاس الكلي الداخلي'],['2-10','العدسات والصور'],['2-11','تجربة الشق المزدوج ليونج']]}];
+const lnum=id=>'<bdi dir="ltr">'+id.split('-').map(x=>f(+x,0)).join('\u200e-\u200e')+'</bdi>';
+const chapHead=(c,done)=>{const h=el('div','chap'+(c.n>1?' locked':''),`<small>الفصل ${c.ord}</small><b>${c.t}</b><span>${c.n>1?`${f(c.total,0)} درس • قريباً`:`${f(done,0)} من ${f(c.total,0)} دروس خلصت`}</span>`);return h};
+const soonList=c=>{const l=el('div','soonl');c.rest.forEach(([id,t])=>l.append(el('div','soon1',`<span class="sn">${lnum(id)}</span><span class="st1">${t}</span>{i:lock}`)));return l};
 const THIS=COURSE.find(u=>u.id===LESSON_ID);
 const unitState=u=>{if(u===THIS)return S;try{return JSON.parse(localStorage.getItem(u.key)||'null')}catch{return null}};
 const unitDone=u=>{const st=unitState(u);return!!st&&u.levels.every((_,l)=>st.lv?.[l]?.done)};
@@ -1409,9 +1589,10 @@ function home(){
  SFX.stopAll();examTimer();SND.energy(1);top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
  const sc=el('section','screen cmap');let curNode=null,nextAction=null,nextLabel='';
  if(S.rev&&!S.cur){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة: ٣ أسئلة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
+ sc.append(chapHead(CHAPTERS[0],COURSE.filter(unitDone).length));
  COURSE.forEach((u,ui2)=>{
   const st=unitState(u),prevDone=ui2===0||unitDone(COURSE[ui2-1]),isThis=u===THIS,lv=st?.lv||{},doneN=u.levels.filter((_,l)=>lv[l]?.done).length,locked=u.soon||(!prevDone&&!isThis&&!doneN);
-  const ban=el('div','unit'+(locked?' locked':''),`<div><small>الوحدة ${f(u.n,0)} • الدرس ${f(1,0)}-${f(u.n,0)}</small><b>${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span>`);
+  const ban=el('div','unit'+(locked?' locked':''),`<div><small>الدرس ${lnum(u.id)}</small><b>${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span>`);
   ban.style.setProperty('--uc',u.col);ban.style.setProperty('--ud',u.dark);
   if(!u.soon&&!isThis&&!prevDone&&!doneN){const j=el('a','jump','اقفز هنا');j.href=u.href;ban.append(j)}
   sc.append(ban);
@@ -1426,11 +1607,12 @@ function home(){
    if(open)b.onclick=()=>{SFX.tap();if(isThis)startLevel(l);else location.href=`${u.href}?level=${l}`};else b.disabled=true;
    path.append(nd)});
   const done=u.levels.every((_,l)=>lv[l]?.done);
-  const tr=el('div','pn trophy'+(done?' done':' lock'),`<div class="pbtn"><img class="il" src="assets/3d/trophy.png" alt=""></div><div class="plab"><b>${done?'خلّصت الوحدة!':'آخر الوحدة'}</b></div>`);tr.style.transform=`translateX(${ZIG[u.levels.length%8]}px)`;
+  const tr=el('div','pn trophy'+(done?' done':' lock'),`<div class="pbtn"><img class="il" src="assets/3d/trophy.png" alt=""></div><div class="plab"><b>${done?'خلّصت الدرس!':'آخر الدرس'}</b></div>`);tr.style.transform=`translateX(${ZIG[u.levels.length%8]}px)`;
   if(done&&isThis){tr.querySelector('.pbtn').onclick=()=>{SFX.tap();finale()};tr.querySelector('.pbtn').style.cursor='pointer'}
   path.append(tr);
   if(isThis&&curNode){const m=el('div','pmas',face('n','happy'));path.append(m);m.style.top=(curNode.offsetTop||0)+'px'}
   sc.append(path)});
+ sc.append(soonList(CHAPTERS[0]));sc.append(chapHead(CHAPTERS[1],0));sc.append(soonList(CHAPTERS[1]));
  const ft=el('div','mapfoot');
  const pt=el('a','link','{i:file-text} اختبار ورقي قبل وبعد الدرس');pt.href='paper-test.html';pt.target='_blank';pt.rel='noopener';ft.append(pt);
  const lite=el('button','link',`{i:feather} الوضع الخفيف (من غير 3D): <b>${S.lite?'شغال':'مقفول'}</b>`);lite.type='button';lite.onclick=()=>{S.lite=!S.lite;save();SFX.tap();home()};ft.append(lite);
