@@ -4,83 +4,240 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1677c4">
-<title>دروس تفاعلية • تانية ثانوي</title>
+<title>ذاكر مع نوري • تانية ثانوي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem('lesson-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <style>
-:root{--bg:#fbfaf6;--panel:#fff;--ink:#14232e;--mut:#5f6f7a;--line:#e3e7ea;--soft:#f1f4f6;--brand:#1677c4;--branddk:#0f5c99;--acc:#ff8a00;--ok:#22a95a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b24;--panel:#172632;--ink:#eef3f6;--mut:#9fb1bd;--line:#26394a;--soft:#1d2f3d}}
-:root[data-theme=dark]{--bg:#0f1b24;--panel:#172632;--ink:#eef3f6;--mut:#9fb1bd;--line:#26394a;--soft:#1d2f3d}
+:root{--bg:#fbfaf6;--panel:#fff;--ink:#14232e;--mut:#5f6f7a;--line:#e3e7ea;--soft:#eef3f6;--band:#e3f0fb;--nile:#1677c4;--niled:#0f5c99;--sun:#ff8a00;--sund:#c96b00;--ok:#22a95a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b24;--panel:#172632;--ink:#eef3f6;--mut:#9fb1bd;--line:#26394a;--soft:#1d2f3d;--band:#132a3c}}
+:root[data-theme=dark]{--bg:#0f1b24;--panel:#172632;--ink:#eef3f6;--mut:#9fb1bd;--line:#26394a;--soft:#1d2f3d;--band:#132a3c}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:600 15px/1.6 Cairo,system-ui,sans-serif;min-height:100dvh}
-.wrap{max-width:560px;margin:auto;padding:max(18px,env(safe-area-inset-top)) 16px 32px;display:flex;flex-direction:column;gap:16px}
-h1{font:400 30px/1.25 Lalezar,Cairo,sans-serif}.sub{color:var(--mut);font-size:14px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.theme{border:0;background:var(--soft);color:var(--ink);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.st{background:var(--panel);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:0}
-.st img{width:34px;height:34px}.st b{font:400 22px/1.2 Lalezar,Cairo,sans-serif}.st small{color:var(--mut);font-size:12px}
-.cont{display:flex;align-items:center;gap:12px;background:var(--brand);color:#fff;border-radius:20px;border-bottom:5px solid var(--branddk);padding:14px;text-decoration:none}
-.cont[hidden]{display:none}.cont img{width:54px;height:54px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-.cont div{flex:1;min-width:0}.cont small{display:block;opacity:.85;font-size:12.5px}.cont b{display:block;font:400 19px/1.35 Lalezar,Cairo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cont .go{flex:none;background:#fff;color:var(--brand);border-radius:12px;padding:4px 14px;font:400 17px Lalezar,Cairo,sans-serif}
-h2{font:400 22px Lalezar,Cairo,sans-serif;margin-top:4px}
-.subj{display:flex;flex-direction:column;gap:12px}
-.card{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:14px;text-decoration:none;color:inherit;transition:transform .1s}
-.card:active{transform:translateY(3px);border-bottom-width:2px}
-.card .ic{width:72px;height:72px;flex:none;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent)}
-.card .ic img{width:54px;height:54px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
-.card .tx{flex:1;min-width:0}.card b{display:block;font:400 22px/1.2 Lalezar,Cairo,sans-serif;color:var(--c)}.card small{display:block;color:var(--mut);font-size:13px}
-.bar{height:9px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
-.card .arr{flex:none;width:12px;height:12px;border:solid var(--mut);border-width:0 3px 3px 0;transform:rotate(135deg);opacity:.6}
-.card.soon{opacity:.6;filter:grayscale(.6);pointer-events:none}.card.soon b{color:var(--mut)}
-.tag{display:inline-block;font:700 11.5px Cairo,sans-serif;background:var(--soft);color:var(--mut);border-radius:999px;padding:0 9px;margin-top:4px}
-.foot{text-align:center;color:var(--mut);font-size:13px}.foot a{color:var(--brand)}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.app{max-width:560px;margin:auto;padding-bottom:28px}
+/* top bar: same pills as inside the lessons */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:var(--bg)}
+.pill{display:flex;align-items:center;gap:4px;font:400 20px/1 Lalezar,Cairo,sans-serif;padding:4px 10px 4px 12px;border-radius:999px;background:var(--panel);border:2px solid var(--line)}
+.pill img{width:24px;height:24px}.pill.fire{color:var(--sun)}.pill.xp{color:#e0a800}
+.pill.fire img{animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-4deg)}}
+.sp{flex:1}.brand{font:400 21px/1 Lalezar,Cairo,sans-serif;color:var(--nile)}
+.ib{width:42px;height:42px;border:0;background:var(--panel);border:2px solid var(--line);color:var(--ink);border-radius:12px;cursor:pointer;display:grid;place-items:center}.ib svg{width:20px;height:20px}
+.wrap{padding:0 16px;display:flex;flex-direction:column;gap:16px}
+/* Nouri + speech bubble on a Nile band */
+.hero{display:flex;align-items:flex-end;gap:10px;background:var(--band);border-radius:24px;padding:14px 14px 0;margin-top:4px;overflow:hidden;min-height:132px}
+.hero .who{flex:none;width:112px;height:118px;margin-bottom:-6px}.hero .who svg{width:100%;height:100%}
+.say{position:relative;align-self:center;background:var(--panel);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px 18px 18px 6px;padding:10px 14px;font:700 15px/1.6 Cairo,sans-serif;margin-bottom:14px;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.say b{display:block;font:400 20px/1.3 Lalezar,Cairo,sans-serif;color:var(--nile)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}}
+/* today: daily goal ring + week */
+.today{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:12px 14px}
+.ring{position:relative;flex:none;width:86px;height:86px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}.ring .bg{stroke:var(--soft)}.ring .fg{stroke:var(--sun);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.8,.3,1)}
+.ring.full .fg{stroke:var(--ok)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring .c b{font:400 22px Lalezar,Cairo,sans-serif}.ring .c small{font:700 11px Cairo,sans-serif;color:var(--mut)}
+.tdx{flex:1;min-width:0}.tdx h3{font:400 19px/1.3 Lalezar,Cairo,sans-serif}.tdx p{font-size:13px;color:var(--mut)}
+.week{display:flex;gap:5px;margin-top:6px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11px Cairo,sans-serif;color:var(--mut)}
+.day i{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.day.on i{background:var(--sun)}.day.on i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.day.now i{box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 35%,transparent)}
+/* today's mission */
+.mis{position:relative;display:flex;align-items:center;gap:12px;background:var(--sun);color:#fff;border-radius:24px;border-bottom:6px solid var(--sund);padding:16px 14px;text-decoration:none;overflow:hidden;transition:transform .1s}
+.mis:active{transform:translateY(3px);border-bottom-width:3px}
+.mis .lv{flex:none;width:78px;height:78px;border-radius:22px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.mis .lv img{width:60px;height:60px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.mis .tx{flex:1;min-width:0}.mis small{display:block;font:700 12.5px Cairo,sans-serif;opacity:.92}
+.mis b{display:block;font:400 23px/1.25 Lalezar,Cairo,sans-serif}.mis .ls{display:block;font:700 13px/1.4 Cairo,sans-serif;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mis .go{position:absolute;inset-inline-end:14px;bottom:12px;background:#fff;color:var(--sund);border-radius:14px;border-bottom:4px solid #f1d2b0;padding:3px 18px;font:400 19px Lalezar,Cairo,sans-serif}
+.mis .tx{padding-bottom:30px}
+h2{font:400 23px Lalezar,Cairo,sans-serif;margin-top:2px}
+/* subject tiles */
+.tiles{display:flex;flex-direction:column;gap:14px}
+.tile{position:relative;display:block;background:var(--c);color:#fff;border-radius:26px;border-bottom:7px solid var(--cd);padding:18px 16px 16px;text-decoration:none;overflow:hidden;transition:transform .1s;min-height:150px}
+.tile:active{transform:translateY(3px);border-bottom-width:4px}
+.tile .big{position:absolute;inset-inline-end:-14px;top:-12px;width:132px;height:132px;opacity:.95;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));transform:rotate(10deg)}
+.tile .tx{margin-inline-end:104px}
+.tile b{display:block;font:400 30px/1.15 Lalezar,Cairo,sans-serif}.tile small{display:block;font:700 13px/1.5 Cairo,sans-serif;opacity:.92}
+.tile .nx{display:inline-block;margin-top:6px;background:rgba(255,255,255,.2);border-radius:10px;padding:2px 10px;font:700 12.5px Cairo,sans-serif}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.28)}
+.dots i.done{background:#fff}.dots i.cur{background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.45);animation:pulse 1.4s infinite}.dots i.soon{background:none;border:2px dashed rgba(255,255,255,.4)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,210,63,0)}}
+.soonrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font:700 13px Cairo,sans-serif}
+.soonrow span{display:flex;align-items:center;gap:5px;background:var(--soft);border-radius:999px;padding:3px 12px 3px 8px}.soonrow img{width:22px;height:22px;filter:grayscale(.5)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- Nouri the ibis: idle breathing, blinking, mood moves ---- */
+.nouri{overflow:visible}
+.nouri g{transform-box:view-box}
+.nouri .nbd{transform-origin:96px 164px;animation:nBreath 3.2s ease-in-out infinite}
+.nouri .ney{transform-origin:96px 78px;animation:nBlink 4.6s infinite}
+.nouri .nhd{transform-origin:96px 110px}
+.nouri.m-idle .nhd{animation:nTilt 6s ease-in-out infinite}
+.nouri.m-cheer .nall{animation:nHop .5s cubic-bezier(.3,1.6,.5,1) 3}
+.nouri.m-cheer .nwl{transform-origin:56px 104px;animation:nFlapL .22s ease-in-out 8 alternate}
+.nouri.m-cheer .nwr{transform-origin:136px 104px;animation:nFlapR .22s ease-in-out 8 alternate}
+.nouri.m-cheer .nsp{transform-origin:100px 60px;animation:nTw 1.2s ease-in-out infinite}
+.nouri.m-happy .nall{animation:nHop .55s cubic-bezier(.3,1.6,.5,1) 1}
+.nouri.m-sad .nhd{transform:rotate(-6deg) translateY(4px)}
+.nouri.m-sad .ntr{animation:nTear 1.8s ease-in infinite}
+.nouri.m-think .nhd{animation:nPonder 2.4s ease-in-out infinite}
+.nouri.m-think .ndots circle{animation:nDot 1.5s infinite both}
+.nouri.m-think .ndots circle:nth-child(2){animation-delay:.25s}.nouri.m-think .ndots circle:nth-child(3){animation-delay:.5s}
+.nouri.m-wow .nall{animation:nPop .4s cubic-bezier(.3,1.8,.5,1)}
+.msg.n .nouri .nbk,.nouri.talk .nbk{transform-origin:104px 94px;animation:nTalk .16s ease-in-out 8 alternate .2s}
+@keyframes nBreath{50%{transform:scale(1.025,.975)}}
+@keyframes nBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes nTilt{0%,70%,100%{transform:rotate(0)}78%,90%{transform:rotate(-7deg)}}
+@keyframes nHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
+@keyframes nFlapL{to{transform:rotate(-22deg)}}
+@keyframes nFlapR{to{transform:rotate(22deg)}}
+@keyframes nTw{50%{transform:scale(1.12);opacity:.7}}
+@keyframes nTear{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+@keyframes nPonder{50%{transform:rotate(5deg)}}
+@keyframes nDot{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes nPop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes nTalk{to{transform:rotate(-9deg)}}
+.msg.n .av{border-radius:0;overflow:visible}
+@media(prefers-reduced-motion:reduce){.nouri *{animation:none!importan
 </style>
 </head>
 <body>
-<main class="wrap">
- <div class="top"><div><h1 id="hi">أهلاً بيك!</h1><p class="sub">تانية ثانوي • البكالوريا المصرية</p></div><button class="theme" id="theme" type="button" aria-label="غيّر الإضاءة">◐</button></div>
- <div class="stats" id="stats"></div>
- <a class="cont" id="cont" hidden></a>
- <h2>تحب تذاكر إيه النهارده؟</h2>
- <div class="subj" id="subj"></div>
- <p class="foot">أول نسخة تجريبية: <a href="inertia/">درس القصور الذاتي</a></p>
-</main>
+<div class="app">
+ <header class="bar">
+  <span class="pill fire" title="أيام ورا بعض"><img src="assets/hub/fire.png" alt=""><span id="streak">0</span></span>
+  <span class="pill xp" title="نقاطك"><img src="assets/hub/star.png" alt=""><span id="xp">0</span></span>
+  <span class="sp"></span><span class="brand">ذاكر مع نوري</span>
+  <button class="ib" id="theme" type="button" aria-label="غيّر الإضاءة"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
+ </header>
+ <main class="wrap">
+  <section class="hero"><div class="who" id="nouri"></div><div class="say" id="say"></div></section>
+  <section class="today"><div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/></svg><div class="c"><b id="tdx">0</b><small id="tdg">من ٣٠</small></div></div>
+   <div class="tdx"><h3 id="tdh">هدف النهارده</h3><p id="tdp"></p><div class="week" id="week"></div></div></section>
+  <a class="mis" id="mis"></a>
+  <h2>المواد</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="soonrow" id="soon"></div>
+ </main>
+</div>
 <script>
-/* subjects: each lesson keeps its own progress in localStorage (key), this page only reads them */
-const PHYS=[{"id":"1-1","t":"متجهات السرعة والسرعة النسبية","href":"lesson-1-1/","key":"lesson-1-1-v3","n":4,"col":"#1677c4"},{"id":"1-2","t":"حركة المقذوفات الأفقية","href":"lesson-1-2/","key":"lesson-1-2-v1","n":3,"col":"#e07b00"},{"id":"1-3","t":"حركة المقذوفات بزاوية","href":"lesson-1-3/","key":"lesson-1-3-v1","n":3,"col":"#22a95a"},{"id":"1-4","t":"عزم القوة","href":"lesson-1-4/","key":"lesson-1-4-v1","n":3,"col":"#7048e8"},{"id":"1-5","t":"اتزان القوى","href":"lesson-1-5/","key":"lesson-1-5-v1","n":3,"col":"#0c8599"},{"id":"1-6","t":"القدرة والكفاءة","href":"lesson-1-6/","key":"lesson-1-6-v1","n":3,"col":"#e8590c"},{"id":"1-7","t":"كمية التحرك والدفع","href":"lesson-1-7/","key":"lesson-1-7-v1","n":3,"col":"#1c7ed6"},{"id":"1-8","t":"حفظ كمية الحركة","href":"lesson-1-8/","key":"lesson-1-8-v1","n":4,"col":"#2f9e44"},{"id":"1-9","t":"كمية التحرك والطاقة الميكانيكية","href":"lesson-1-9/","key":"lesson-1-9-v1","n":3,"col":"#c2255c"},{"id":"1-10","t":"الحركة الدائرية المنتظمة والقوة المركزية","href":"lesson-1-10/","key":"lesson-1-10-v1","n":3,"col":"#f08c00"},{"id":"1-11","t":"الحركة الدائرية: الأفقية والرأسية","href":"lesson-1-11/","key":"lesson-1-11-v1","n":3,"col":"#5c7cfa"},{"id":"1-12","t":"قوانين كبلر والجاذبية الكونية","href":"lesson-1-12/","key":"lesson-1-12-v1","n":3,"col":"#364fc7"},{"id":"2-1","t":"الحركة التوافقية البسيطة","href":"lesson-2-1/","key":"lesson-2-1-v1","n":3,"col":"#12b886"},{"id":"2-2","t":"البندول الزنبركي","href":"lesson-2-2/","key":"lesson-2-2-v1","n":3,"col":"#e64980"},{"id":"2-3","t":"البندول البسيط","href":"lesson-2-3/","key":"lesson-2-3-v1","n":3,"col":"#1098ad"}];
-const ENG=[{id:'1.1',t:'Social Media and Self-Image',href:'eng-1-1/',key:'eng-1-1-v2',n:9}];
+/* =================== characters with moods: idle • happy • cheer • think • wow • sad =================== */
+function face(w,mood='idle'){
+ const eyes={idle:'',happy:'h',cheer:'h',think:'u',wow:'o',sad:'s'}[mood]||'';
+ const mouth=(cx,cy,c)=>({idle:`<path d="M${cx-6} ${cy}q6 5 12 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+  happy:`<path d="M${cx-8} ${cy-1}q8 9 16 0z" fill="#3b0d0d"/><path d="M${cx-5} ${cy+3}q5 3 10 0" fill="#ff7b8a"/>`,
+  cheer:`<path d="M${cx-9} ${cy-2}q9 12 18 0z" fill="#3b0d0d"/><path d="M${cx-6} ${cy+3}q6 4 12 0" fill="#ff7b8a"/>`,
+  think:`<path d="M${cx-3} ${cy+1}h7" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,
+  wow:`<ellipse cx="${cx}" cy="${cy+1}" rx="4" ry="5" fill="#3b0d0d"/>`,
+  sad:`<path d="M${cx-6} ${cy+3}q6 -5 12 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`})[mood]||'';
+ const eye=(x,y,c='#1b1340')=>eyes==='h'?`<path d="M${x-4} ${y+1}q4 -5 8 0" stroke="${c}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`:
+  `<circle cx="${x}" cy="${y}" r="5.2" fill="#fff"/><circle cx="${x+(eyes==='u'?1:0)}" cy="${y+(eyes==='u'?-2:eyes==='s'?1:0)}" r="${eyes==='o'?3.2:2.6}" fill="${c}"/><circle cx="${x+1.2}" cy="${y-1.6}" r="1" fill="#fff"/>`;
+ const brows=(l,r,y)=>mood==='sad'?`<path d="M${l-5} ${y-1}l8 -3M${r+5} ${y-1}l-8 -3" stroke="#1b1340" stroke-width="2.4" stroke-linecap="round"/>`:mood==='wow'?`<path d="M${l-5} ${y-4}q5 -4 9 0M${r-4} ${y-4}q5 -4 9 0" stroke="#1b1340" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:mood==='think'?`<path d="M${l-4} ${y-3}l8 1M${r-4} ${y-4}q4 -3 8 0" stroke="#1b1340" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:'';
+ const spark=mood==='cheer'?`<g fill="#ffb21f"><path d="M6 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M58 6l1.5 3.5 3.5 1.5-3.5 1.5L58 16l-1.5-3.5L53 11l3.5-1.5z"/></g>`:'';
+ if(w==='n'){ /* Nouri: a Nile ibis (bird of Thoth, god of wisdom) in the Nile & Sun palette; parts carry classes so CSS can animate them */
+  const id='nb'+(face.n=(face.n||0)+1),m=mood,up=m==='cheer',hap=m==='happy',sad=m==='sad',think=m==='think',wow=m==='wow',open=up||wow||hap;
+  const wing=side=>{const rot=up?142:sad?-14:(think&&side<0)?62:0;
+   return `<g class="nw ${side>0?'nwl':'nwr'}"><g transform="${side<0?'translate(192 0) scale(-1 1)':''}"><g transform="rotate(${side>0?rot:-rot*-1} 56 104)">
+   <path d="M58 98C32 102 22 136 38 160C50 154 64 132 64 106Z" fill="url(#${id}w)"/>
+   <path d="M38 160C31 150 29 140 31 130C40 136 48 144 50 152C46 156 42 159 38 160Z" fill="#ff8a00"/>
+   <path d="M38 160C33 153 31 146 31 140C37 145 42 150 44 156Z" fill="#d96a00"/></g></g></g>`};
+  const eye=(x,y,k)=>{
+   if(up||hap) return `<path d="M${x-10} ${y+4}Q${x} ${y-10} ${x+10} ${y+4}" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
+   const px=think?-3:3,py=think?-5:1,ry=wow?17:15,rx=wow?14:12.5;
+   let s=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><circle cx="${x+px}" cy="${y+py}" r="${wow?6:7.5}" fill="#14202b"/><circle cx="${x+px+2.6}" cy="${y+py-3}" r="2.6" fill="#fff"/>`;
+   if(sad) s+=`<path d="M${x-15} ${y-16}L${x+15} ${y-16}L${x+15} ${y+(k?-8:-2)}L${x-15} ${y+(k?-2:-8)}Z" fill="url(#${id}h)"/>`;
+   if(think&&k) s+=`<path d="M${x-15} ${y-17}H${x+15}V${y-6}Q${x} ${y-2} ${x-15} ${y-6}Z" fill="url(#${id}h)"/>`;
+   return s};
+  return `<svg class="nouri m-${m}" viewBox="0 0 200 200"><defs>
+  <radialGradient id="${id}g" cx=".4" cy=".42" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset=".65" stop-color="#fff1d9"/><stop offset="1" stop-color="#f2d3a0"/></radialGradient>
+  <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f2d3a0"/></linearGradient>
+  <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fe0"/><stop offset="1" stop-color="#1462a8"/></linearGradient>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb21f"/><stop offset="1" stop-color="#e07b00"/></linearGradient>
+  <clipPath id="${id}c"><ellipse cx="96" cy="106" rx="54" ry="58"/></clipPath></defs>
+  <ellipse class="nsh" cx="98" cy="194" rx="38" ry="5" fill="#14202b" opacity=".13"/>
+  ${up?`<g class="nsp" fill="#ffb21f"><path d="M26 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M172 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M160 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>`:''}
+  ${think?`<g class="ndots" fill="#9fb1bd"><circle cx="160" cy="58" r="5"/><circle cx="172" cy="42" r="7"/><circle cx="186" cy="22" r="9"/></g>`:''}
+  <g class="nall">
+   <g stroke="#e98a00" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M84 160L82 176L86 191M108 160L110 176L106 191" stroke-width="6"/><path d="M74 194L86 191L96 195M98 195L106 191L118 194" stroke-width="5"/></g>
+   <g class="nbd">
+    ${up?'':wing(1)+wing(-1)}
+    <ellipse cx="96" cy="106" rx="54" ry="58" fill="url(#${id}g)" stroke="#e6bf86" stroke-width="2"/>
+    <g clip-path="url(#${id}c)"><path d="M28 96Q96 124 164 96V30H28Z" fill="url(#${id}h)"/><ellipse cx="74" cy="60" rx="20" ry="9" fill="#fff" opacity=".16" transform="rotate(-24 78 68)"/></g>
+    ${up?wing(1)+wing(-1):''}
+    <g class="nhd">
+     <path d="M88 50C84 34 92 24 100 28C96 34 98 42 102 48M96 49C98 38 108 34 114 40C108 42 104 46 104 52" fill="url(#${id}h)" stroke="#1462a8" stroke-width="2" stroke-linejoin="round"/>
+     <ellipse cx="64" cy="96" rx="8" ry="5" fill="#ff7a93" opacity=".55"/><ellipse cx="124" cy="96" rx="7" ry="5" fill="#ff7a93" opacity=".55"/>
+     <g class="ney">${eye(76,78,0)}${eye(114,78,1)}</g>
+     ${sad?`<path class="ntr" d="M68 96q-4 8 0 12q4-4 0-12z" fill="#5fb4ff"/>`:''}
+     ${open?`<path d="M100 100L130 106L108 117Z" fill="#e5484d"/><path d="M102 106C120 110 132 118 138 130" stroke="#b85a00" stroke-width="7" fill="none" stroke-linecap="round"/>`:''}
+     <g class="nbk"><g transform="rotate(${open?-10:sad?8:0} 104 94)"><path d="M98 86C128 79 156 92 168 122C170 129 162 132 159 125C148 104 128 100 102 106Z" fill="url(#${id}b)"/><path d="M106 88C132 85 152 96 162 116" stroke="#ffe08a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></g></g>
+    </g>
+   </g>
+  </g></svg>`}
+ /* Youssef: an Egyptian teen in a lime hoodie with a messy fringe */
+ const arms=mood==='cheer'?`<path d="M14 58l-6-16M50 58l6-16" stroke="#1677c4" stroke-width="7" stroke-linecap="round"/>`:'';
+ return `<svg viewBox="0 0 64 64">${spark}${arms}<path d="M10 66c2-14 10-20 22-20s20 6 22 20z" fill="#1677c4"/><path d="M24 47q8 8 16 0" fill="none" stroke="#0f5c99" stroke-width="3"/><circle cx="32" cy="30" r="15" fill="#e6b285"/><path d="M16 28c-1-12 7-17 16-17s18 5 16 16c-2-4-5-7-9-7l-2 4-3-4-4 4-2-4c-5 1-9 4-12 8z" fill="#2b1d16"/>${brows(26,38,27)}${eye(26.5,31,'#2b1d16')}${eye(37.5,31,'#2b1d16')}${mouth(32,38,'#2b1d16')}</svg>`}
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DATA={"P":[{"id":"1-1","t":"متجهات السرعة والسرعة النسبية","href":"lesson-1-1/","key":"lesson-1-1-v3","lv":[["عدّي النيل","ship"],["فكّ السرعة","plane"],["مين اللي بيتحرك؟","cloud-rain"],["بشكل الامتحان","clipboard"]]},{"id":"1-2","t":"حركة المقذوفات الأفقية","href":"lesson-1-2/","key":"lesson-1-2-v1","lv":[["عملتين على الترابيزة","coin"],["سرعة الهبوط","ball"],["بشكل الامتحان","clipboard"]]},{"id":"1-3","t":"حركة المقذوفات بزاوية","href":"lesson-1-3/","key":"lesson-1-3-v1","lv":[["أعلى نقطة","ball"],["أقصى ارتفاع والمدى","hand"],["بشكل الامتحان","clipboard"]]},{"id":"1-4","t":"عزم القوة","href":"lesson-1-4/","key":"lesson-1-4-v1","lv":[["ذراع العزم","coin"],["القوة المائلة والإشارة","hand"],["بشكل الامتحان","clipboard"]]},{"id":"1-5","t":"اتزان القوى","href":"lesson-1-5/","key":"lesson-1-5-v1","lv":[["الجسم الحر","hand"],["حلّل الشد","package"],["بشكل الامتحان","clipboard"]]},{"id":"1-6","t":"القدرة والكفاءة","href":"lesson-1-6/","key":"lesson-1-6-v1","lv":[["القدرة","package"],["الكفاءة","coin"],["بشكل الامتحان","clipboard"]]},{"id":"1-7","t":"كمية التحرك والدفع","href":"lesson-1-7/","key":"lesson-1-7-v1","lv":[["كمية التحرك والدفع","hand"],["زمن التصادم","ball"],["بشكل الامتحان","clipboard"]]},{"id":"1-8","t":"حفظ كمية الحركة","href":"lesson-1-8/","key":"lesson-1-8-v1","lv":[["القارب والرصيف","sailboat"],["تصادم على خط واحد","package"],["تصادم في مستوى","coin"],["بشكل الامتحان","clipboard"]]},{"id":"1-9","t":"كمية التحرك والطاقة الميكانيكية","href":"lesson-1-9/","key":"lesson-1-9-v1","lv":[["العربيتين بيلزقوا","package"],["مرن ولا غير مرن؟","ball"],["بشكل الامتحان","clipboard"]]},{"id":"1-10","t":"الحركة الدائرية المنتظمة والقوة المركزية","href":"lesson-1-10/","key":"lesson-1-10-v1","lv":[["الخيط اتقطع!","ball"],["القوة المركزية","hand"],["بشكل الامتحان","clipboard"]]},{"id":"1-11","t":"الحركة الدائرية: الأفقية والرأسية","href":"lesson-1-11/","key":"lesson-1-11-v1","lv":[["الدايرة الأفقية","ball"],["الدلو والدايرة الرأسية","hand"],["بشكل الامتحان","clipboard"]]},{"id":"1-12","t":"قوانين كبلر والجاذبية الكونية","href":"lesson-1-12/","key":"lesson-1-12-v1","lv":[["قوانين كبلر","plane"],["الجاذبية الكونية","package"],["بشكل الامتحان","clipboard"]]},{"id":"2-1","t":"الحركة التوافقية البسيطة","href":"lesson-2-1/","key":"lesson-2-1-v1","lv":[["قوة الاستعادة","hand"],["الزمن الدوري","package"],["بشكل الامتحان","clipboard"]]},{"id":"2-2","t":"البندول الزنبركي","href":"lesson-2-2/","key":"lesson-2-2-v1","lv":[["الزمن الدوري للزنبرك","coin"],["الزنبرك الرأسي","hand"],["بشكل الامتحان","clipboard"]]},{"id":"2-3","t":"البندول البسيط","href":"lesson-2-3/","key":"lesson-2-3-v1","lv":[["طول الخيط","ball"],["الكتلة والسعة","package"],["بشكل الامتحان","clipboard"]]}],"E":[{"id":"1.1","t":"Social Media and Self-Image","href":"eng-1-1/","key":"eng-1-1-v2","lv":[["Words 1","books"],["Words 2","books"],["Phrases","puzzle"],["Sentence by sentence","ear"],["Easy version","book"],["The broadcast","mic"],["Bias & hedging","magnifier"],["Write & speak","pencil"],["Exam practice","clipboard"]]}]};
 const SUBJ=[
- {id:'phys',name:'الفيزياء',icon:'atom',col:'#1677c4',total:23,lessons:PHYS,unit:'درس'},
- {id:'eng',name:'الإنجليزي',icon:'abc',col:'#0b84a5',total:20,lessons:ENG,unit:'درس'},
- {id:'chem',name:'الكيمياء',icon:'testtube',col:'#22a95a',soon:1},
- {id:'math',name:'الرياضيات',icon:'abacus',col:'#ff8a00',soon:1}
+ {id:'phys',name:'الفيزياء',icon:'atom',c:'#1677c4',cd:'#0f5c99',total:23,lessons:DATA.P},
+ {id:'eng',name:'الإنجليزي',icon:'abc',c:'#ff8a00',cd:'#c96b00',total:20,lessons:DATA.E}
 ];
-const f=(n)=>Number(n).toLocaleString('ar-EG');
-const state=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
-const done=L=>{const s=state(L.key);return!!s&&Array.from({length:L.n},(_,i)=>s.lv&&s.lv[i]&&s.lv[i].done).every(Boolean)};
-const started=L=>{const s=state(L.key);return!!s&&(s.cur||Object.keys(s.lv||{}).length)};
-let xp=0,doneN=0;for(const S of SUBJ)for(const L of S.lessons||[]){const s=state(L.key);if(s)xp+=s.xp||0;if(done(L))doneN++}
-/* streak: consecutive days with activity (lessons write activity-days) */
-const days=new Set(state('activity-days')||[]);let streak=0;const d=new Date();if(!days.has(d.toISOString().slice(0,10)))d.setDate(d.getDate()-1);while(days.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1)}
-const st=(icon,val,lab)=>`<div class="st"><img src="assets/hub/${icon}.png" alt=""><b>${val}</b><small>${lab}</small></div>`;
-document.getElementById('stats').innerHTML=st('fire',f(streak),streak===1?'يوم ورا بعض':'أيام ورا بعض')+st('star',f(xp),'نقطة')+st('trophy',f(doneN),doneN===1?'درس خلص':'دروس خلصت');
-/* continue where you stopped */
-const last=state('last-lesson');
-if(last&&last.href){const sub=SUBJ.find(S=>(S.lessons||[]).some(L=>last.href.includes(L.href)));const c=document.getElementById('cont');c.hidden=false;c.href=last.href;
- c.innerHTML=`<img src="assets/hub/${sub?sub.icon:'star'}.png" alt=""><div><small>كمّل من حيث وقفت${sub?' • '+sub.name:''}</small><b>${(last.t||'').replace(/^.*?—\s*/,'')}</b></div><span class="go">كمّل</span>`}
-else document.getElementById('hi').textContent='أهلاً بيك! يلا نبدأ';
-/* subject cards: open the lesson to continue (last one in this subject, else the first unfinished) */
-const box=document.getElementById('subj');
-for(const S of SUBJ){const a=document.createElement('a');a.className='card'+(S.soon?' soon':'');a.style.setProperty('--c',S.col);
- if(S.soon){a.innerHTML=`<div class="ic"><img src="assets/hub/${S.icon}.png" alt=""></div><div class="tx"><b>${S.name}</b><span class="tag">قريباً</span></div>`;box.append(a);continue}
- const L=S.lessons,dn=L.filter(done).length,lastIn=last&&L.find(x=>last.href.includes(x.href));
- const target=(lastIn&&!done(lastIn)?lastIn:null)||L.find(x=>!done(x))||L[0];a.href=target.href;
- a.innerHTML=`<div class="ic"><img src="assets/hub/${S.icon}.png" alt=""></div><div class="tx"><b>${S.name}</b><small>${f(L.length)} من ${f(S.total)} درس جاهزين • ${f(dn)} خلصوا</small><div class="bar"><i style="width:${Math.max(3,dn/L.length*100)}%"></i></div></div><span class="arr"></span>`;box.append(a)}
-document.getElementById('theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('lesson-theme',r.dataset.theme)}catch{}};
+const SOON=[['الكيمياء','testtube'],['الرياضيات','abacus']];
+const GOAL=30;
+const f=n=>Number(n).toLocaleString('ar-EG');
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+const st=L=>get(L.key);
+const lessonDone=L=>{const s=st(L);return!!s&&L.lv.every((_,i)=>s.lv&&s.lv[i]&&s.lv[i].done)};
+const nextLevel=L=>{const s=st(L);if(s&&s.cur&&typeof s.cur.l==='number')return s.cur.l;return L.lv.findIndex((_,i)=>!(s&&s.lv&&s.lv[i]&&s.lv[i].done))};
+/* totals */
+let xp=0,doneN=0;for(const S of SUBJ)for(const L of S.lessons){const s=st(L);if(s)xp+=s.xp||0;if(lessonDone(L))doneN++}
+const iso=d=>d.toISOString().slice(0,10),today=iso(new Date());
+/* points earned today = total now − total at the first visit today */
+let xd=get('xp-day');if(!xd||xd.d!==today){xd={d:today,base:xp};try{localStorage.setItem('xp-day',JSON.stringify(xd))}catch{}}
+const todayXp=Math.max(0,xp-xd.base);
+const days=new Set(get('activity-days')||[]);
+let streak=0;{const d=new Date();if(!days.has(iso(d)))d.setDate(d.getDate()-1);while(days.has(iso(d))){streak++;d.setDate(d.getDate()-1)}}
+const yest=(()=>{const d=new Date();d.setDate(d.getDate()-1);return iso(d)})();
+document.getElementById('streak').textContent=f(streak);document.getElementById('xp').textContent=f(xp);
+/* daily goal ring + this week */
+const ring=document.getElementById('ring'),pct=Math.min(1,todayXp/GOAL);
+requestAnimationFrame(()=>setTimeout(()=>{ring.querySelector('.fg').style.strokeDashoffset=264*(1-pct)},120));if(pct>=1)ring.classList.add('full');
+document.getElementById('tdx').textContent=f(todayXp);document.getElementById('tdg').textContent='من '+f(GOAL);
+document.getElementById('tdh').textContent=pct>=1?'هدف النهارده خلص!':'هدف النهارده';
+document.getElementById('tdp').textContent=pct>=1?'عاش! أي نقط زيادة بونص.':`فاضلك ${f(GOAL-todayXp)} نقطة • حوالي مستويين`;
+const DN=['ح','ن','ث','ر','خ','ج','س'];const wk=document.getElementById('week');
+for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const on=days.has(iso(d));wk.insertAdjacentHTML('beforeend',`<span class="day${on?' on':''}${k===0?' now':''}"><i></i>${DN[d.getDay()]}</span>`)}
+/* today's mission: the next level to play (last lesson first, else the first unfinished one) */
+const last=get('last-lesson');
+let subj=SUBJ.find(S=>last&&S.lessons.some(L=>last.href.includes(L.href)))||SUBJ[0];
+let L=subj.lessons.find(x=>last&&last.href.includes(x.href));if(!L||lessonDone(L))L=subj.lessons.find(x=>!lessonDone(x))||subj.lessons[0];
+const lv=Math.max(0,nextLevel(L)),lvName=(L.lv[lv]||L.lv[0])[0],lvIco=(L.lv[lv]||L.lv[0])[1];
+const mis=document.getElementById('mis');mis.href=`${L.href}?level=${lv}`;
+const started=!!(st(L)&&st(L).cur);
+mis.innerHTML=`<div class="lv"><img src="${L.href}assets/3d/${lvIco==='clipboard-check'?'clipboard':lvIco}.png" alt=""></div><div class="tx"><small>${started?'كمّل':'مهمة النهارده'} • ${subj.name}</small><b><bdi>${lvName}</bdi></b><span class="ls">الدرس <bdi dir="ltr">${L.id.split(/([-.])/).map(x=>/\d/.test(x)?f(+x):x).join('\u200e')}</bdi>: ${L.t}</span></div><span class="go">${started?'كمّل':'يلا'}</span>`;
+/* Nouri: what to say depends on the time and on the student's state */
+const h=new Date().getHours(),greet=h<12?'صباح الفل':h<17?'أهلاً بيك':'مساء الفل';
+let mood='happy',msg;
+if(!xp&&!days.size){msg=`<b>أهلاً! أنا نوري</b>هنذاكر سوا بالبلدي، خطوة خطوة. يلا نبدأ أول مهمة؟`}
+else if(pct>=1){mood='cheer';msg=`<b>عاش يا بطل!</b>خلّصت هدف النهارده. لو عايز تزوّد، المهمة الجاية مستنياك.`}
+else if(days.has(yest)&&!days.has(today)&&streak>0){mood='think';msg=`<b>${greet}!</b>عندك ${f(streak)} ${streak===1?'يوم':'أيام'} ورا بعض. ما تقطعهاش النهارده!`}
+else if(!days.has(yest)&&!days.has(today)&&days.size){mood='sad';msg=`<b>وحشتني!</b>يلا نرجع بمستوى واحد صغير، ٥ دقايق بس.`}
+else{msg=`<b>${greet}!</b>فاضلك ${f(GOAL-todayXp)} نقطة وتخلّص هدف النهارده.`}
+document.getElementById('nouri').innerHTML=face('n',mood);document.getElementById('say').innerHTML=msg;
+/* subject tiles: big colour, 3D icon, next lesson, one dot per lesson of the book */
+const tiles=document.getElementById('tiles');
+for(const S of SUBJ){const Ls=S.lessons,dn=Ls.filter(lessonDone).length,cur=Ls.find(x=>!lessonDone(x));const lastIn=last&&Ls.find(x=>last.href.includes(x.href)&&!lessonDone(x));const target=lastIn||cur||Ls[0];
+ const dots=Array.from({length:S.total},(_,i)=>{const x=Ls[i];if(!x)return'<i class="soon"></i>';return`<i class="${lessonDone(x)?'done':x===target?'cur':''}"></i>`}).join('');
+ tiles.insertAdjacentHTML('beforeend',`<a class="tile" href="${target.href}" style="--c:${S.c};--cd:${S.cd}"><img class="big" src="assets/hub/${S.icon}.png" alt=""><div class="tx"><b>${S.name}</b><small>${f(dn)} من ${f(Ls.length)} درس خلصوا • ${f(S.total-Ls.length)} قريباً</small><span class="nx">الجاي: <bdi>${target.t}</bdi></span></div><div class="dots">${dots}</div></a>`)}
+document.getElementById('soon').innerHTML='قريباً: '+SOON.map(([n,i])=>`<span><img src="assets/hub/${i}.png" alt="">${n}</span>`).join('');
+/* sound: a soft tap, same feel as the lessons */
+let ac=null;const tap=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(660,ac.currentTime);o.frequency.exponentialRampToValueAtTime(990,ac.currentTime+.08);g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.16);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.17)}catch{}};
+document.querySelectorAll('a.mis,a.tile').forEach(a=>a.addEventListener('click',e=>{tap();if(!RM){e.preventDefault();setTimeout(()=>location.href=a.href,140)}}));
+document.getElementById('theme').onclick=()=>{tap();const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('lesson-theme',r.dataset.theme)}catch{}};
 </script>
 </body>
 </html>
