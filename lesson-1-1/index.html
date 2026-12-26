@@ -355,10 +355,10 @@ const LV=[
   {k:'vecadd',chat:[['n','جرّب تركّبهم بإيدك.']]},
   {k:'worked',id:'w1',chat:[['n','ده مثال الكتاب المحلول. اتفرّج على الخطوات، وكمّل إنت آخر خطوة.']],steps:['المعطيات: القارب ٤٫٠ م/ث عمودي على الضفة، والتيار ٣٫٠ م/ث.','الرسم: السرعتين متعامدتين، فبيعملوا مثلث قائم ضلعاه ٤٫٠ و ٣٫٠.','القانون (فيثاغورث): <span dir="ltr">v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span>'],last:'<span dir="ltr">v = √(3.0² + 4.0²) = √25 = ?</span>',chips:['٧٫٠ م/ث','٥٫٠ م/ث','٢٥ م/ث','١٫٠ م/ث'],a:1,why:'√٢٥ = ٥٫٠ م/ث. المحصلة أكبر من كل ضلع لوحده، بس أصغر من مجموعهم (٧).'},
   {k:'decode',id:'d1',chat:[['n','قبل ما تحسب: اقرا المسألة وطلّع المعطيات. ودوس على أي كلمة تحتها خط لو مش فاهمها.']],text:'قارب سرعته {٤٫٠|م/ث} في الماء الساكن، ومقدمته عمودية على ضفة نهر سرعة تياره {٣٫٠|م/ث}. أوجد سرعة القارب بالنسبة للضفة.',slots:[{l:'سرعة القارب في المية',v:0,why:'جاي بعد «قارب سرعته … في الماء الساكن».'},{l:'سرعة التيار',v:1,why:'جاي بعد «سرعة تياره».'}],want:{opts:['سرعة القارب بالنسبة للضفة','سرعة التيار','زمن العبور'],a:0,why:'«أوجد سرعة القارب بالنسبة للضفة».'},ok:'المعطيات: ٤٫٠ م/ث و٣٫٠ م/ث، والمطلوب السرعة بالنسبة للضفة. كده المسألة بقت مثلث!'},
-  {k:'sketch',bg:'river',icon:'⛵',origin:[2,6],chat:[['n','دلوقتي ارسمها. الرسمة هي نص الحل.']],steps:[
-    {t:'ارسم سرعة القارب (٤ م/ث)',label:'٤',col:'#ff6b1a',from:'O',dir:'N',len:4,key:'b',wFrom:'سرعة القارب بتبدأ من القارب نفسه.',wDir:'القارب مقدمته عمودية على الضفة، يعني رايح للناحية التانية على طول ← لفوق.'},
-    {t:'ارسم سرعة التيار (٣ م/ث)',label:'٣',col:'#e8590c',from:'h:b',dir:'E',len:3,key:'c',wFrom:'«الراس للديل»: سهم التيار بيبدأ من راس سهم القارب.',wDir:'التيار ماشي مع النهر ← لليمين.'},
-    {t:'ارسم المحصلة (المطلوب)',label:'؟',col:'#1971c2',from:'O',to:'h:c',result:1,wFrom:'المحصلة بتبدأ من ديل أول سهم (عند القارب).',wDir:'المحصلة بتخلص عند راس آخر سهم (راس التيار).'}],
+  {k:'sketch',mode:'learn',bg:'river',icon:'⛵',origin:[2,6],chat:[['n','الرسمة هي نص الحل. هرسمها قدامك الأول، وبعدين إنت.']],steps:[
+    {t:'ارسم سرعة القارب (٤ م/ث)',label:'٤',col:'#ff6b1a',from:'O',dir:'N',len:4,key:'b',demo:'سهم القارب بيبدأ من القارب، ورايح للناحية التانية ← لفوق، وطوله ٤.',wFrom:'سرعة القارب بتبدأ من القارب نفسه.',wDir:'القارب مقدمته عمودية على الضفة، يعني رايح للناحية التانية على طول ← لفوق.'},
+    {t:'ارسم سرعة التيار (٣ م/ث)',label:'٣',col:'#e8590c',from:'h:b',dir:'E',len:3,key:'c',demo:'سهم التيار بيبدأ من راس سهم القارب (الراس للديل) ← لليمين مع النهر، وطوله ٣.',wFrom:'«الراس للديل»: سهم التيار بيبدأ من راس سهم القارب.',wDir:'التيار ماشي مع النهر ← لليمين.'},
+    {t:'ارسم المحصلة (المطلوب)',label:'؟',col:'#1971c2',from:'O',to:'h:c',result:1,demo:'المحصلة من ديل أول سهم لراس آخر سهم. دي المطلوب.',wFrom:'المحصلة بتبدأ من ديل أول سهم (عند القارب).',wDir:'المحصلة بتخلص عند راس آخر سهم (راس التيار).'}],
    done:'مثلث قائم: ضلعين معروفين (٤ و٣)، والوتر هو المطلوب ← فيثاغورث.'},
   {k:'mcq',id:'unit1',chat:[['n','الوحدة بتقولك الرقم ده إيه.']],q:'لو قسمت مسافة بالمتر (م) على زمن بالثانية (ث)، الناتج وحدته إيه؟',opts:['م/ث (سرعة)','م × ث','ث/م','م (مسافة)'],grid:0,a:0,why:'مسافة ÷ زمن = سرعة، والوحدة بتتقسم زي الأرقام: م ÷ ث = م/ث.'},
   {k:'keypad',gen:'res',chat:[['n','دورك. نفس الخطوات بأرقام تانية.']]},
@@ -373,7 +373,7 @@ const LV=[
   {k:'idea',html:'<h3>الفكرة</h3><p>أي سرعة مايلة نقدر نفكّها لـ [[مركبة|مركبتين]] متعامدتين: أفقية ورأسية.</p><p dir="ltr" style="text-align:center;font-weight:700">v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ</p><table class="tbl" style="margin-top:6px"><tr><th>θ</th><th>sin θ</th><th>cos θ</th></tr><tr><td>٣٠°</td><td>٠٫٥</td><td>٠٫٨٧</td></tr><tr><td>٦٠°</td><td>٠٫٨٧</td><td>٠٫٥</td></tr></table>'},
   {k:'worked',id:'w2',chat:[['n','مثال: طيارة بتطلع مايلة. هتعلى قد إيه؟']],steps:['المعطيات: السرعة ٥٠ م/ث بزاوية ٣٠° على الأفقي، والزمن ١٠ ث.','المركبة الرأسية: <span dir="ltr">v<sub>y</sub> = 50 × sin 30° = 50 × 0.5 = 25 m/s</span>','الارتفاع = المركبة الرأسية × الزمن.'],last:'<span dir="ltr">25 × 10 = ?</span>',chips:['٢٥٠ م','٥٠٠ م','٣٥ م','٤٣٣ م'],a:0,why:'الارتفاع = ٢٥ × ١٠ = ٢٥٠ م. اللي بيرفع الطيارة هو المركبة الرأسية بس.'},
   {k:'decode',id:'d2',chat:[['n','فكّ المسألة دي الأول. الوحدات هتفرّق بين الأرقام.']],text:'طائرة تصعد بسرعة {٥٠|م/ث} بزاوية {٣٠|°} على الأفقي لمدة {١٠|ث}. أوجد الارتفاع الذي تكتسبه.',slots:[{l:'السرعة v',v:0,why:'وحدته م/ث، يبقى سرعة.'},{l:'الزاوية θ',v:1,why:'وحدته °، يبقى زاوية.'},{l:'الزمن t',v:2,why:'وحدته ث، يبقى زمن.'}],want:{opts:['الارتفاع (م)','السرعة الأفقية (م/ث)','الزمن (ث)'],a:0,why:'«أوجد الارتفاع» والارتفاع مسافة بالمتر.'},ok:'v = ٥٠ م/ث، θ = ٣٠°، t = ١٠ ث، والمطلوب ارتفاع بالمتر.'},
-  {k:'sketch',bg:'axes',origin:[1,6],cols:8,chat:[['n','ارسم المركبتين للسهم البرتقالي (٥ م/ث بزاوية ٣٧°).']],pre:[{from:'O',to:[5,3],col:'#ff6b1a',label:'v = ٥',key:'v'}],steps:[
+  {k:'sketch',mode:'guided',bg:'axes',origin:[1,6],cols:8,chat:[['n','ارسم المركبتين للسهم البرتقالي (٥ م/ث بزاوية ٣٧°).']],pre:[{from:'O',to:[5,3],col:'#ff6b1a',label:'v = ٥',key:'v'}],steps:[
     {t:'ارسم المركبة الأفقية v<sub>x</sub>',label:'vx',col:'#1971c2',from:'O',to:[5,6],key:'x',wFrom:'المركبتين بيبدأوا من ديل السهم (نقطة الأصل).',wDir:'v<sub>x</sub> على محور x، لحد تحت راس السهم بالظبط.'},
     {t:'ارسم المركبة الرأسية v<sub>y</sub>',label:'vy',col:'#2b8a3e',from:'h:x',to:'h:v',wFrom:'v<sub>y</sub> بتبدأ من راس v<sub>x</sub>.',wDir:'v<sub>y</sub> بتطلع لفوق لحد راس السهم البرتقالي.'}],
    done:'v<sub>x</sub> = ٤ و v<sub>y</sub> = ٣: السهم = مجموع المركبتين، والمثلث قائم.'},
@@ -558,40 +558,83 @@ K.decode=(s,ui)=>{
  draw();
 };
 
-/* 'ارسم المسألة': draw the vector picture step by step. Tap where the arrow starts, then where it points.
-   Each arrow is checked right away with a specific hint; drawing mistakes don't cost stars. */
+/* 'ارسم المسألة' — taught like a teacher would, in up to 3 stages:
+   learn: ① Nouri draws it (watch) → ② draw it together (start glows + a dashed guide arrow) → ③ draw it alone
+   guided: ② only • solo (default): ③ only, the guide arrow appears as a hint after a mistake
+   Drawing = put a finger on the start and drag, like a pen. Arrows of given speeds keep their length and turn
+   with the finger (snapping to 8 directions); the resultant/components end where the finger lifts (snapping to the grid).
+   A tap on the start and then a tap on the target also works. Drawing mistakes never cost stars. */
 const DIRS={N:[0,-1],NE:[1,-1],E:[1,0],SE:[1,1],S:[0,1],SW:[-1,1],W:[-1,0],NW:[-1,-1]};
-const DIRN={N:'لفوق',E:'لليمين',W:'للشمال',S:'لتحت'};
 K.sketch=(s,ui)=>{
- const C=40,M=20,cols=s.cols||9,rows=s.rows||7,W=cols*C+2*M,H=rows*C+2*M,P=(x,y)=>[M+x*C,M+y*C];
- const head={O:s.origin},resolve=r=>Array.isArray(r)?r:r==='O'?s.origin:head[r.slice(2)];
+ const C=40,M=20,cols=s.cols||9,rows=s.rows||7,W=cols*C+2*M,H=rows*C+2*M,P=(x,y)=>[M+x*C,M+y*C],NS='http://www.w3.org/2000/svg';
+ /* the expected picture, computed once */
+ const exp={O:s.origin};(s.pre||[]).forEach(a=>{if(a.key)exp[a.key]=a.to});
+ const res=r=>Array.isArray(r)?r:r==='O'?s.origin:exp[r.slice(2)];
+ const plan=s.steps.map(st=>{const a=res(st.from),b=st.to?res(st.to):[a[0]+DIRS[st.dir][0]*st.len,a[1]+DIRS[st.dir][1]*st.len];if(st.key)exp[st.key]=b;return{a,b}});
+ /* only show grid dots around the drawing, and fade the scenery */
+ const all=[s.origin,...plan.flatMap(q=>[q.a,q.b]),...(s.pre||[]).map(a=>a.to)],bx0=Math.max(0,Math.min(...all.map(q=>q[0]))-1),bx1=Math.min(cols,Math.max(...all.map(q=>q[0]))+1),by0=Math.max(0,Math.min(...all.map(q=>q[1]))-1),by1=Math.min(rows,Math.max(...all.map(q=>q[1]))+1);
+ let dots='';for(let x=bx0;x<=bx1;x++)for(let y=by0;y<=by1;y++){const[a,b]=P(x,y);dots+=`<circle cx="${a}" cy="${b}" r="2.6" fill="currentColor" opacity=".35"/>`}
  const bgs={
-  river:()=>{const[ ,y0]=P(0,0.6),[ ,y1]=P(0,rows-.6);return `<rect x="0" y="0" width="${W}" height="${H}" fill="#7fa65a"/><rect x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="#3f8fb8"/><g opacity=".5" stroke="#fff" stroke-width="2"><line x1="${W-120}" y1="${H/2+40}" x2="${W-40}" y2="${H/2+40}" marker-end="url(#skw)"/></g><text x="${W-80}" y="${H/2+30}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">النهر ماشي كده</text>`},
+  river:()=>{const[,y0]=P(0,.6),[,y1]=P(0,rows-.6);return `<rect width="${W}" height="${H}" fill="#7fa65a"/><rect y="${y0}" width="${W}" height="${y1-y0}" fill="#3f8fb8"/><g stroke="#fff" stroke-width="2"><line x1="${W-118}" y1="${H/2+48}" x2="${W-36}" y2="${H/2+48}" marker-end="url(#skw)"/></g><text x="${W-78}" y="${H/2+38}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">النهر ماشي كده</text>`},
   cross:()=>`<rect width="${W}" height="${H}" fill="var(--panel)"/><text x="${W-26}" y="28" font-size="14" font-weight="800" fill="var(--mut)" text-anchor="middle">N ↑</text>`,
   axes:()=>{const[ox,oy]=P(...s.origin);return `<rect width="${W}" height="${H}" fill="var(--panel)"/><line x1="${ox}" y1="${oy}" x2="${W-8}" y2="${oy}" stroke="var(--mut)" stroke-width="1.5"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="8" stroke="var(--mut)" stroke-width="1.5"/><text x="${W-12}" y="${oy-6}" font-size="13" fill="var(--mut)">x</text><text x="${ox+6}" y="16" font-size="13" fill="var(--mut)">y</text>`}};
- let dots='';for(let x=0;x<=cols;x++)for(let y=0;y<=rows;y++){const[a,b]=P(x,y);dots+=`<circle cx="${a}" cy="${b}" r="2.2" fill="currentColor" opacity=".28"/>`}
- const cols8=['#ff6b1a','#d9480f','#1971c2','#2b8a3e','#7048e8'];
  const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${c}"/></marker>`;
- const p=ui.play(`<svg viewBox="0 0 ${W} ${H}"><defs>${mk('skw','#fff')}${s.steps.map((st,i)=>mk('sk'+i,st.col)).join('')}${(s.pre||[]).map((a,i)=>mk('pk'+i,a.col)).join('')}</defs>${bgs[s.bg]()}<g>${dots}</g><g id="pre"></g><g id="arrows"></g><circle id="pick" r="9" fill="none" stroke="var(--acc)" stroke-width="3" opacity="0"/><circle id="hintdot" r="12" fill="none" stroke="#fcc419" stroke-width="3" opacity="0"/>${s.icon?`<text id="ico" font-size="26" text-anchor="middle">${s.icon}</text>`:''}</svg>`);
- const svg=p.querySelector('svg'),ag=svg.querySelector('#arrows'),pick=svg.querySelector('#pick'),hd=svg.querySelector('#hintdot');
- if(s.icon){const[ix,iy]=P(...s.origin);const ic=svg.querySelector('#ico');ic.setAttribute('x',ix+(s.iconDx||0));ic.setAttribute('y',iy+30)}
- const line=(a,b,col,mid,label,dash)=>{const[x1,y1]=P(...a),[x2,y2]=P(...b),L=Math.hypot(x2-x1,y2-y1),sh=(L-6)/L;const g=document.createElementNS('http://www.w3.org/2000/svg','g');
-  g.innerHTML=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*sh}" y2="${y1+(y2-y1)*sh}" stroke="${col}" stroke-width="5" stroke-linecap="round" ${dash?'stroke-dasharray="8 6"':''} marker-end="url(#${mid})"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2}" dx="${y1===y2?0:(x2>=x1?12:-12)}" dy="${y1===y2?-10:4}" text-anchor="${y1===y2?'middle':(x2>=x1?'start':'end')}" font-size="14" font-weight="800" fill="${col}" paint-order="stroke" stroke="var(--panel)" stroke-width="4">${label}</text>`;return g};
- (s.pre||[]).forEach((a,i)=>{svg.querySelector('#pre').append(line(resolve(a.from),a.to,a.col,'pk'+i,a.label));if(a.key)head[a.key]=a.to});
- const steps=ui.add(el('div','skst'));let i=0,phase='start',st0=null,fails=0;
- const say=()=>{const st=s.steps[i];steps.innerHTML=`<b style="color:${st.col}">${f(i+1,0)}/${f(s.steps.length,0)} — ${st.t}</b><small>${phase==='start'?'دوس على النقطة اللي السهم بيبدأ منها':'دوس على النقطة اللي السهم بيشاور عليها'}</small>`};
- const flash=(msg)=>{fails++;SFX.no();const t=el('div','toast bad',msg);p.querySelectorAll('.toast').forEach(x=>x.remove());p.append(t);
-  if(fails>=2){const st=s.steps[i],pt=phase==='start'?resolve(st.from):(st.to?resolve(st.to):[st0[0]+DIRS[st.dir][0]*st.len,st0[1]+DIRS[st.dir][1]*st.len]);const[a,b]=P(...pt);hd.setAttribute('cx',a);hd.setAttribute('cy',b);hd.setAttribute('opacity',1)}};
- const nearest=e=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);const x=Math.round((q.x-M)/C),y=Math.round((q.y-M)/C);if(x<0||y<0||x>cols||y>rows)return null;const[a,b]=P(x,y);return Math.hypot(a-q.x,b-q.y)<C*.5?[x,y]:null};
+ const [ox,oy]=P(...s.origin);
+ const p=ui.play(`<svg viewBox="0 0 ${W} ${H}" style="touch-action:none"><defs>${mk('skw','#fff')}${s.steps.map((st,i)=>mk('sk'+i,st.col)).join('')}${(s.pre||[]).map((a,i)=>mk('pk'+i,a.col)).join('')}</defs>
+  <g opacity="${s.bg==='river'?.6:1}">${bgs[s.bg]()}</g><g>${dots}</g><g id="pre"></g><g id="ghost"></g><g id="arrows"></g><g id="prev"></g>
+  <circle cx="${ox}" cy="${oy}" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" opacity=".9"/>${s.icon?`<text x="${ox}" y="${oy}" dy=".35em" font-size="19" text-anchor="middle">${s.icon}</text>`:`<text x="${ox}" y="${oy}" dy=".35em" font-size="12" font-weight="800" text-anchor="middle" fill="var(--ink)">O</text>`}
+  <circle id="ring" r="13" fill="none" stroke="var(--acc)" stroke-width="3.5" opacity="0"><animate attributeName="r" values="11;19;11" dur="1.2s" repeatCount="indefinite"/></circle>
+  <text id="hand" font-size="30" opacity="0">👆</text></svg>`);
+ const svg=p.querySelector('svg'),G=id=>svg.querySelector('#'+id),ring=G('ring'),hand=G('hand');
+ const arrow=(a,b,col,mid,label,{dash,op=1,ends}={})=>{const[x1,y1]=P(...a),[x2,y2]=P(...b),L=Math.hypot(x2-x1,y2-y1)||1,sh=(L-6)/L,g=document.createElementNS(NS,'g');g.setAttribute('opacity',op);
+  const hor=Math.abs(y1-y2)<1;
+  g.innerHTML=`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*sh}" y2="${y1+(y2-y1)*sh}" stroke="${col}" stroke-width="5.5" stroke-linecap="round" ${dash?'stroke-dasharray="8 7"':''} marker-end="url(#${mid})"/>${label?`<text x="${(x1+x2)/2}" y="${(y1+y2)/2}" dx="${hor?0:(x2>=x1?13:-13)}" dy="${hor?-11:5}" text-anchor="${hor?'middle':(x2>=x1?'start':'end')}" font-size="15" font-weight="800" fill="${col}" paint-order="stroke" stroke="var(--panel)" stroke-width="4">${label}</text>`:''}${ends?`<text x="${x1}" y="${y1}" dx="${hor?0:-16}" dy="${hor?20:4}" text-anchor="end" font-size="12" font-weight="800" fill="var(--mut)">ديل</text><text x="${x2}" y="${y2}" dx="${hor?0:-16}" dy="${hor?-12:-6}" text-anchor="end" font-size="12" font-weight="800" fill="${col}">راس</text>`:''}`;return g};
+ (s.pre||[]).forEach((a,i)=>G('pre').append(arrow(res(a.from),a.to,a.col,'pk'+i,a.label)));
+ const cap=ui.add(el('div','skst'));const say=(b,sm)=>{cap.innerHTML=`<b style="color:${b.c||'var(--ink)'}">${b.t}</b>${sm?`<small>${sm}</small>`:''}`};
+ const showRing=pt=>{if(!pt){ring.setAttribute('opacity',0);return}const[a,b]=P(...pt);ring.setAttribute('cx',a);ring.setAttribute('cy',b);ring.setAttribute('opacity',1)};
+ const ghost=i=>{G('ghost').replaceChildren();if(i==null)return;const st=s.steps[i];G('ghost').append(arrow(plan[i].a,plan[i].b,st.col,'sk'+i,'',{dash:1,op:.45}))};
+ const mode=s.mode||'solo',stages=mode==='learn'?['demo','guided','solo']:mode==='guided'?['guided']:['solo'];
+ let si=0,i=0,phase='start',start=null,cand=null,drag=false,moved=false,fails=0,busy=false;
+ const n=s.steps.length,toast=(m,c='bad')=>{p.querySelectorAll('.toast').forEach(x=>x.remove());const t=el('div','toast '+c,m);p.append(t)};
+ const STAGE={demo:'① اتفرّج: نوري بيرسم',guided:'② ارسم معايا',solo:'③ ارسم لوحدك'};
+ const setup=()=>{const stg=stages[si],st=s.steps[i];phase='start';start=null;G('prev').replaceChildren();
+  showRing(stg==='guided'?plan[i].a:null);ghost(stg==='guided'?i:null);
+  say({t:`${STAGE[stg]} — ${f(i+1,0)}/${f(n,0)}: ${st.t}`,c:st.col},stg==='guided'?'حط صباعك على الدايرة اللي بتنوّر واسحب على السهم المنقّط':'حط صباعك على نقطة البداية واسحب في الاتجاه الصح')};
+ /* ① demo: a hand draws each arrow slowly with one sentence */
+ const demo=async()=>{busy=true;G('arrows').replaceChildren();button('دوري أرسم ✍️',()=>{},false);
+  for(let k=0;k<n&&document.body.contains(svg);k++){const st=s.steps[k],q=plan[k];say({t:`${STAGE.demo} — ${st.t}`,c:st.col},st.demo||'');
+   const[a1,b1]=P(...q.a),[a2,b2]=P(...q.b);hand.setAttribute('opacity',1);const g=arrow(q.a,q.a,st.col,'sk'+k,'');G('arrows').append(g);const ln=g.querySelector('line');
+   await new Promise(r=>setTimeout(r,RM?50:700));const t0=performance.now(),D=RM?1:1100;
+   await new Promise(r=>{(function anim(now){const t=Math.min(1,(now-t0)/D),x=a1+(a2-a1)*t,y=b1+(b2-b1)*t,L=Math.hypot(x-a1,y-b1),sh=L>8?(L-6)/L:0;ln.setAttribute('x2',a1+(x-a1)*sh);ln.setAttribute('y2',b1+(y-b1)*sh);hand.setAttribute('x',x-4);hand.setAttribute('y',y+30);if(t<1)requestAnimationFrame(anim);else r()})(t0)});
+   g.replaceWith(arrow(q.a,q.b,st.col,'sk'+k,st.label,{ends:k===0}));SFX.snap();await new Promise(r=>setTimeout(r,RM?50:1300))}
+  hand.setAttribute('opacity',0);busy=false;say({t:'شُفت؟ دلوقتي دورك.',c:'var(--ok)'},'هترسم نفس الرسمة، والدايرة اللي بتنوّر هتوريك تبدأ منين.');
+  const again=el('button','link','↺ شوفها تاني');again.type='button';again.onclick=()=>{again.remove();demo()};cap.append(again);
+  button('دوري أرسم ✍️',()=>{again.remove();SFX.tap();si++;i=0;G('arrows').replaceChildren();button('كمّل',next,false);setup()},true)};
+ const stageDone=()=>{const stg=stages[si];showRing(null);ghost(null);
+  if(si<stages.length-1){say({t:'برافو! دلوقتي لوحدك من غير الدايرة والسهم المنقّط.',c:'var(--ok)'},'لو غلطت، السهم المنقّط هيرجع يساعدك.');button('يلا ✍️',()=>{SFX.tap();si++;i=0;G('arrows').replaceChildren();button('كمّل',next,false);setup()},true)}
+  else{say({t:'✓ الرسمة جاهزة',c:'var(--ok)'},s.done);ui.done(null)}};
+ /* drawing */
+ const grab=e=>{try{svg.setPointerCapture(e.pointerId)}catch{}};
+ const toGrid=e=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[(q.x-M)/C,(q.y-M)/C]};
+ const near=g=>{const x=Math.round(g[0]),y=Math.round(g[1]);return Math.hypot(x-g[0],y-g[1])<.6?[x,y]:null};
  const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
- svg.addEventListener('click',e=>{if(i>=s.steps.length)return;const pt=nearest(e);if(!pt)return;const st=s.steps[i];
-  if(phase==='start'){if(!same(pt,resolve(st.from)))return flash(st.wFrom);SFX.tok(1);st0=pt;phase='end';const[a,b]=P(...pt);pick.setAttribute('cx',a);pick.setAttribute('cy',b);pick.setAttribute('opacity',1);hd.setAttribute('opacity',0);say();return}
-  let end;if(st.to){end=resolve(st.to);if(!same(pt,end))return flash(st.wDir)}
-  else{const dx=pt[0]-st0[0],dy=pt[1]-st0[1];if(!dx&&!dy)return;const d=['E','SE','S','SW','W','NW','N','NE'][((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8];
-   if(d!==st.dir)return flash(st.wDir);end=[st0[0]+DIRS[d][0]*st.len,st0[1]+DIRS[d][1]*st.len]}
-  ag.append(line(st0,end,st.col,'sk'+i,st.label,st.result));if(st.key)head[st.key]=end;SFX.snap();pick.setAttribute('opacity',0);hd.setAttribute('opacity',0);fails=0;p.querySelectorAll('.toast').forEach(x=>x.remove());
-  i++;phase='start';if(i<s.steps.length)say();else{steps.innerHTML=`<b style="color:var(--ok)">✓ الرسمة جاهزة</b><small>${s.done}</small>`;ui.done(null)}});
- say();button('كمّل',next,false);
+ const candidate=g=>{const st=s.steps[i];if(st.to){const x=Math.max(0,Math.min(cols,Math.round(g[0]))),y=Math.max(0,Math.min(rows,Math.round(g[1])));return same([x,y],start)?null:[x,y]}
+  const dx=g[0]-start[0],dy=g[1]-start[1];if(Math.hypot(dx,dy)<.35)return null;const d=['E','SE','S','SW','W','NW','N','NE'][((Math.round(Math.atan2(dy,dx)/(Math.PI/4))%8)+8)%8];return[start[0]+DIRS[d][0]*st.len,start[1]+DIRS[d][1]*st.len]};
+ const preview=()=>{G('prev').replaceChildren();if(cand){const st=s.steps[i];G('prev').append(arrow(start,cand,st.col,'sk'+i,st.label,{op:.85}))}};
+ const wrong=msg=>{fails++;SFX.no();toast(msg);G('prev').replaceChildren();phase='start';start=null;
+  if(stages[si]!=='demo'&&(stages[si]==='guided'||fails>=1)){ghost(i);showRing(plan[i].a)}};
+ const accept=()=>{const st=s.steps[i];G('prev').replaceChildren();G('arrows').append(arrow(start,cand,st.col,'sk'+i,st.label,{ends:mode==='learn'&&i===0}));SFX.snap();p.querySelectorAll('.toast').forEach(x=>x.remove());fails=0;i++;
+  if(i<n)setup();else stageDone()};
+ const finish=()=>{const st=s.steps[i];if(!cand)return;const ok=same(cand,plan[i].b);if(ok)accept();else wrong(st.wDir)};
+ svg.addEventListener('pointerdown',e=>{if(busy||i>=n||stages[si]==='demo')return;const g=toGrid(e),st=s.steps[i];
+  if(phase==='tapend'){cand=candidate(g);drag=true;moved=true;preview();grab(e);return}
+  const pt=near(g);if(!pt)return;if(!same(pt,plan[i].a))return wrong(st.wFrom);
+  start=pt;cand=null;drag=true;moved=false;phase='drag';SFX.tok(1);showRing(pt);grab(e)});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;const c=candidate(toGrid(e));if(c){moved=true;if(!same(c,cand)){cand=c;preview();SFX.tick()}}});
+ const up=()=>{if(!drag)return;drag=false;if(!moved||!cand){phase='tapend';say({t:`${STAGE[stages[si]]} — ${f(i+1,0)}/${f(n,0)}: ${s.steps[i].t}`,c:s.steps[i].col},'دلوقتي دوس (أو اسحب) ناحية الاتجاه اللي السهم رايح له');return}finish()};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',()=>{drag=false;G('prev').replaceChildren();phase='start'});
+ button('كمّل',next,false);
+ if(stages[0]==='demo')demo();else setup();
 };
 
 /* exam level: choose practice (with helpers) or exactly like the real exam (timer, no helpers) */
@@ -654,7 +697,7 @@ K.vecadd=(s,ui)=>{
  const put=()=>red.setAttribute('transform',`translate(${pos.x} ${pos.y})`);put();
  const pt=e=>{const m=svg.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return{x:q.x,y:q.y}};
  const near=q=>q.x>pos.x-24&&q.x<pos.x+3*U+16&&Math.abs(q.y-pos.y)<26;
- svg.addEventListener('pointerdown',e=>{if(ok)return;const q=pt(e);if(!near(q))return;drag={dx:q.x-pos.x,dy:q.y-pos.y};SFX.pick();svg.setPointerCapture(e.pointerId);red.style.cursor='grabbing'});
+ svg.addEventListener('pointerdown',e=>{if(ok)return;const q=pt(e);if(!near(q))return;drag={dx:q.x-pos.x,dy:q.y-pos.y};SFX.pick();try{svg.setPointerCapture(e.pointerId)}catch{}red.style.cursor='grabbing'});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const q=pt(e);pos={x:Math.max(10,Math.min(260,q.x-drag.dx)),y:Math.max(14,Math.min(222,q.y-drag.dy))};put()});
  const up=()=>{if(!drag)return;drag=null;red.style.cursor='grab';if(Math.hypot(pos.x-H.x,pos.y-H.y)<26)snap();else SFX.tap()};
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
