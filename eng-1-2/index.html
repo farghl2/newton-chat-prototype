@@ -550,6 +550,7 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .idea .il{width:26px;height:26px;vertical-align:-7px}
 .hubl{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font:700 13px Cairo,sans-serif;flex:none}.hubl::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
 .ordl{display:flex;flex-direction:column;gap:8px}.ords{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;font:600 14.5px/1.5 Nunito,Cairo,sans-serif;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.ords.empty{border-style:dashed;background:none;cursor:default}.ords .ordn{font:800 12px Nunito,sans-serif;color:#1677c4;text-transform:uppercase;letter-spacing:.04em}.ords.good{border-color:#22a95a;background:color-mix(in srgb,#22a95a 10%,var(--panel))}.ords.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 10%,var(--panel))}
+.vt{display:block;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.18);font:700 12.5px/1.6 Cairo,sans-serif;text-align:right}.rpbar{position:relative;height:22px;border-radius:999px;background:var(--soft);overflow:hidden}.rpbar i{position:absolute;inset:0 auto 0 0;background:#22a95a;border-radius:999px;transition:width .3s}.rpbar span{position:relative;display:block;text-align:center;font:800 12px/22px Cairo,sans-serif;color:var(--ink)}.rparea{display:flex;flex-direction:column;gap:10px}.wqbig.sm{min-height:96px;padding:14px}.rpm{text-align:center;color:var(--mut);font-weight:700;margin-top:-4px}.rpfix{text-align:center;font-weight:700;color:#e5484d;margin:0}.chk{display:flex;flex-direction:column;gap:8px}.chp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 12px;border-radius:14px;border:2px solid;border-bottom-width:4px;background:var(--panel);color:var(--ink);cursor:pointer;font:700 15.5px/1.5 Nunito,Cairo,sans-serif}.chp small{font:800 11.5px Cairo,sans-serif;opacity:.85;align-self:flex-end}.chp .cha{display:none;align-self:stretch;text-align:right;font:700 14px/1.6 Cairo,sans-serif;color:var(--mut)}.chp.open .cha{display:block}.chp.c0{border-color:#1677c4}.chp.c0 small{color:#1677c4}.chp.c1{border-color:#ff8a00}.chp.c1 small{color:#c96b00}.chp.c2{border-color:#22a95a}.chp.c2 small{color:#178a47}.chp.c3{border-color:#8b5cf6}.chp.c3 small{color:#7c4ddb}.chp.c4{border-color:#e5484d}.chp.c4 small{color:#c2353a}.chp:not(.open)::after{content:'دوس عشان المعنى';font:700 11px Cairo,sans-serif;color:var(--mut);align-self:flex-end}.chq{margin-top:6px}
 </style>
 </head>
 <body>
@@ -616,7 +617,7 @@ const ICONS={
 function ic(n,cls=''){return `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`}
 /* real 3D icons for objects (Microsoft Fluent 3D, MIT licence) stored in assets/3d; UI actions stay as line icons.
    write {il:name} in UI text, or call il(name) */
-const IL3D={wrench:'wrench',bicycle:'bicycle',scale:'scale',target:'target',mobile:'mobile',books:'books',puzzle:'puzzle',ear:'ear',book:'book',mic:'mic',magnifier:'magnifier',headphones:'headphones',phone:'phone',pencil:'pencil',speech:'speech',coin:'coin',ball:'ball',package:'package',ship:'ship',plane:'plane','cloud-rain':'cloud-rain','clipboard-check':'clipboard',sailboat:'sailboat',hand:'hand',lock:'lock',trophy:'trophy'};
+const IL3D={link:'link',wrench:'wrench',bicycle:'bicycle',scale:'scale',target:'target',mobile:'mobile',books:'books',puzzle:'puzzle',ear:'ear',book:'book',mic:'mic',magnifier:'magnifier',headphones:'headphones',phone:'phone',pencil:'pencil',speech:'speech',coin:'coin',ball:'ball',package:'package',ship:'ship',plane:'plane','cloud-rain':'cloud-rain','clipboard-check':'clipboard',sailboat:'sailboat',hand:'hand',lock:'lock',trophy:'trophy'};
 const il3=n=>'assets/3d/'+(IL3D[n]||n)+'.png';
 function il(n,cls=''){return `<img class="il ${cls}" src="${il3(n)}" alt="" draggable="false">`}
 function icx(h){return typeof h==='string'?h.replace(/\{il:([a-z-]+)\}/g,(m,n)=>il(n)).replace(/\{i:([a-z-]+)\}/g,(m,n)=>ic(n)):h}
@@ -686,26 +687,26 @@ const AV={
 /* ============ English 1.2 — Exploring Modern Lifestyles (book pp. 21–27), word → phrase → sentence → text ============ */
 /* the words the student learns and keeps (spaced review). e = picture, ar = Arabic, def = simple English, ex/exar = example */
 const VOCAB={
- lifestyle:{e:'house',ar:'أسلوب الحياة',def:'the way you live every day',ex:'A healthy lifestyle starts with small habits.',exar:'أسلوب الحياة الصحي بيبدأ بعادات صغيرة.'},
- habit:{e:'calendar',ar:'عادة',def:'something you do again and again',ex:'Reading before bed is a good habit.',exar:'القراية قبل النوم عادة كويسة.'},
+ lifestyle:{e:'house',tip:'طريقة يومك كلها: بتنام إمتى، بتاكل إيه، بتتحرك قد إيه.',ar:'أسلوب الحياة',def:'the way you live every day',ex:'A healthy lifestyle starts with small habits.',exar:'أسلوب الحياة الصحي بيبدأ بعادات صغيرة.'},
+ habit:{e:'calendar',tip:'حاجة بتعملها كل يوم من غير تفكير، زي إنك تمسك الموبايل أول ما تصحى.',ar:'عادة',def:'something you do again and again',ex:'Reading before bed is a good habit.',exar:'القراية قبل النوم عادة كويسة.'},
  diet:{e:'salad',ar:'الأكل اللي بتاكله / نظام غذائي',def:'the food you usually eat',ex:'A balanced diet keeps you healthy.',exar:'الأكل المتوازن بيحافظ على صحتك.'},
  exercise:{e:'bicycle',ar:'رياضة / يتمرّن',def:'moving your body to stay healthy',ex:'I exercise for an hour every day.',exar:'بتمرّن ساعة كل يوم.'},
- stress:{e:'weary',ar:'توتر / ضغط عصبي',def:'a feeling of worry because of problems',ex:'Exams can cause a lot of stress.',exar:'الامتحانات ممكن تسبّب توتر كبير.'},
- anxiety:{e:'anxious',ar:'قلق',def:'a strong feeling of worry or fear',ex:'Sleeping well can reduce anxiety.',exar:'النوم الكويس ممكن يقلّل القلق.'},
- mood:{e:'masks',ar:'مزاج',def:'how you feel at a certain time',ex:'Exercise puts me in a good mood.',exar:'الرياضة بتخلّي مزاجي حلو.'},
- concentration:{e:'brain',ar:'تركيز',def:'giving all your attention to one thing',ex:'Poor sleep affects my concentration.',exar:'قلة النوم بتأثّر على تركيزي.'},
- 'well-being':{e:'heart',ar:'الصحة والراحة (جسديًا ونفسيًا)',def:'a state of being comfortable, healthy, and happy',ex:'Sleep is important for your well-being.',exar:'النوم مهم لصحتك وراحتك.'},
- sedentary:{e:'couch',ar:'قليل الحركة',def:'involving little physical movement',ex:'Sitting at a screen all day is a sedentary habit.',exar:'القعدة قدّام الشاشة طول اليوم عادة قليلة الحركة.'},
- mindfulness:{e:'lotus',ar:'الوعي باللحظة (التأمّل والتركيز في الحاضر)',def:'paying careful attention to the present moment',ex:'Ten minutes of mindfulness can reduce stress.',exar:'عشر دقايق تأمّل وتركيز في اللحظة ممكن يقلّلوا التوتر.'},
- nutritionist:{e:'doctor',ar:'أخصائي تغذية',def:'a health expert who gives advice on what to eat',ex:'The nutritionist told me to eat more vegetables.',exar:'أخصائي التغذية قالّي آكل خضار أكتر.'},
- underestimated:{e:'chartdown',ar:'متقلّل من أهميته',def:'not valued enough',ex:'Sleep is often underestimated.',exar:'النوم غالبًا الناس بتقلّل من أهميته.'},
- measurable:{e:'ruler',ar:'ممكن نقيسه / ملحوظ',def:'noticeable, or able to be counted or seen',ex:'The study found a measurable change in stress.',exar:'الدراسة لقت تغيير ملحوظ في التوتر.'},
+ stress:{e:'weary',tip:'إحساسك ليلة الامتحان وإنت لسه ما خلّصتش المذاكرة.',ar:'توتر / ضغط عصبي',def:'a feeling of worry because of problems',ex:'Exams can cause a lot of stress.',exar:'الامتحانات ممكن تسبّب توتر كبير.'},
+ anxiety:{e:'anxious',tip:'لما تفضل قلقان ومش عارف تبطّل تفكير.',ar:'قلق',def:'a strong feeling of worry or fear',ex:'Sleeping well can reduce anxiety.',exar:'النوم الكويس ممكن يقلّل القلق.'},
+ mood:{e:'masks',tip:'إنت النهارده «مزاجك حلو» ولا «مقفول»؟ ده الـ mood.',ar:'مزاج',def:'how you feel at a certain time',ex:'Exercise puts me in a good mood.',exar:'الرياضة بتخلّي مزاجي حلو.'},
+ concentration:{e:'brain',tip:'لما تذاكر ومخك ما يسرحش في الموبايل.',ar:'تركيز',def:'giving all your attention to one thing',ex:'Poor sleep affects my concentration.',exar:'قلة النوم بتأثّر على تركيزي.'},
+ 'well-being':{e:'heart',tip:'إنك تبقى كويس جسمك ونفسيتك مع بعض، مش بس مش عيّان.',ar:'الصحة والراحة (جسديًا ونفسيًا)',def:'a state of being comfortable, healthy, and happy',ex:'Sleep is important for your well-being.',exar:'النوم مهم لصحتك وراحتك.'},
+ sedentary:{e:'couch',tip:'لما تقعد على الكنبة قدّام الشاشة ساعات من غير ما تتحرك.',ar:'قليل الحركة',def:'involving little physical movement',ex:'Sitting at a screen all day is a sedentary habit.',exar:'القعدة قدّام الشاشة طول اليوم عادة قليلة الحركة.'},
+ mindfulness:{e:'lotus',tip:'تقعد ٥ دقايق تركّز في نَفَسك وفي اللحظة دي، من غير موبايل.',ar:'الوعي باللحظة (التأمّل والتركيز في الحاضر)',def:'paying careful attention to the present moment',ex:'Ten minutes of mindfulness can reduce stress.',exar:'عشر دقايق تأمّل وتركيز في اللحظة ممكن يقلّلوا التوتر.'},
+ nutritionist:{e:'doctor',tip:'الدكتور اللي بيقولك تاكل إيه وما تاكلش إيه.',ar:'أخصائي تغذية',def:'a health expert who gives advice on what to eat',ex:'The nutritionist told me to eat more vegetables.',exar:'أخصائي التغذية قالّي آكل خضار أكتر.'},
+ underestimated:{e:'chartdown',tip:'لما تقول «النوم مش مهم» وهو في الحقيقة مهم جدًا.',ar:'متقلّل من أهميته',def:'not valued enough',ex:'Sleep is often underestimated.',exar:'النوم غالبًا الناس بتقلّل من أهميته.'},
+ measurable:{e:'ruler',tip:'تغيير تقدر تقيسه بالأرقام، زي إن وزنك نزل ٢ كيلو.',ar:'ممكن نقيسه / ملحوظ',def:'noticeable, or able to be counted or seen',ex:'The study found a measurable change in stress.',exar:'الدراسة لقت تغيير ملحوظ في التوتر.'},
  'processed food':{e:'fries',ar:'أكل مصنّع',def:'food changed with sugar, salt or chemicals to last longer',ex:'Try to eat less processed food.',exar:'حاول تاكل أكل مصنّع أقل.'},
- loneliness:{e:'pensive',ar:'الوحدة',def:'feeling sad because you are alone',ex:'Meeting friends can reduce loneliness.',exar:'مقابلة الصحاب ممكن تقلّل الإحساس بالوحدة.'},
+ loneliness:{e:'pensive',tip:'إحساس إنك لوحدك ومحدش جنبك، حتى لو حواليك ناس أونلاين.',ar:'الوحدة',def:'feeling sad because you are alone',ex:'Meeting friends can reduce loneliness.',exar:'مقابلة الصحاب ممكن تقلّل الإحساس بالوحدة.'},
  /* phrases (chunks): learned and used as one piece */
  'at least':{e:'stopwatch',ar:'على الأقل',def:'not less than',ex:'Teenagers need at least 60 minutes of activity a day.',exar:'المراهقين محتاجين ٦٠ دقيقة حركة على الأقل في اليوم.',chunk:1},
- 'be linked to':{e:'link',ar:'يكون مرتبط بـ',def:'to be connected with something',ex:'Poor sleep is linked to anxiety.',exar:'قلة النوم مرتبطة بالقلق.',chunk:1},
- 'cope with':{e:'shield',ar:'يتعامل مع / يقدر يتحمّل',def:'to deal with a difficult situation',ex:'Exercise helps me cope with stress.',exar:'الرياضة بتساعدني أتعامل مع التوتر.',chunk:1},
+ 'be linked to':{e:'link',tip:'السهر مرتبط بالتعب الصبح: لما ده يحصل، ده بيحصل معاه.',ar:'يكون مرتبط بـ',def:'to be connected with something',ex:'Poor sleep is linked to anxiety.',exar:'قلة النوم مرتبطة بالقلق.',chunk:1},
+ 'cope with':{e:'shield',tip:'لما يحصل ضغط وإنت تعرف تتعامل معاه وما تنهارش.',ar:'يتعامل مع / يقدر يتحمّل',def:'to deal with a difficult situation',ex:'Exercise helps me cope with stress.',exar:'الرياضة بتساعدني أتعامل مع التوتر.',chunk:1},
  'face to face':{e:'hug',ar:'وش لوش (في الحقيقة مش أونلاين)',def:'meeting in person, not through a screen',ex:'I like talking to my friends face to face.',exar:'بحب أكلّم صحابي وش لوش.',chunk:1}
 };
 const VKEYS=Object.keys(VOCAB);
@@ -811,7 +812,8 @@ const SCRIPTS={
   'A sedentary lifestyle is bad for your health.',
   'Sleep is often underestimated by teenagers.',
   'Teenagers following healthy habits improve their well-being.',
-  'Students who sleep well concentrate better.'
+  'Students who sleep well concentrate better.',
+  'I think sleep is the most important habit.'
  ],ar:[
   'بتمرّن ساعة على الأقل كل يوم.',
   'الوقت الكتير على الشاشة مرتبط بالنوم الوحش.',
@@ -820,7 +822,8 @@ const SCRIPTS={
   'أسلوب الحياة قليل الحركة وحش لصحتك.',
   'المراهقين غالبًا بيقلّلوا من أهمية النوم.',
   'المراهقين اللي ماشيين على عادات صحية بيحسّنوا صحتهم وراحتهم.',
-  'الطلبة اللي بيناموا كويس بيركّزوا أحسن.'
+  'الطلبة اللي بيناموا كويس بيركّزوا أحسن.',
+  'أنا شايف إن النوم أهم عادة.'
  ]}
 };
 /* the examples on the word cards, one recording (one sentence per word) */
@@ -828,90 +831,87 @@ SCRIPTS.ex={title:'Examples',voice:'en-US',s:VKEYS.map(k=>VOCAB[k].ex)};
 const EN=x=>`<span class="en" dir="ltr" lang="en">${x}</span>`;
 const LV=[
  {t:'كلمات ١',sub:'Words 1',ico:'{il:books}',sc:[
-  {k:'idea',chat:[['y','أنا بسهر على الموبايل لحد ٢ بالليل، والصبح بكون مش مركّز خالص في الحصة.'],['n','ده بالظبط موضوع الدرس! قبل ما نقرا نص الكتاب، هنتعلم الكلمات اللي هتقابلك فيه.']],html:'<h3>الدرس بيتكلم عن إيه؟</h3><p>{il:bicycle} عادات صحية: الرياضة، والأكل، والنوم، والوعي باللحظة.</p><p>{il:phone} وإزاي الشاشات والقعدة الكتير بيأثّروا على مزاجنا وتركيزنا.</p><p>{il:target} في آخر الدرس هتعرف تقرا نص الكتاب، وتستخدم نوع جملة جديد، وتكتب paragraph تحليلي بالإنجليزي.</p>'},
-  {k:'cards',words:['lifestyle','habit','diet','exercise']},
-  {k:'wq',w:'habit',mode:'en2ar'},
-  {k:'wq',w:'diet',mode:'listen'},
-  {k:'wq',w:'exercise',mode:'pic'},
-  {k:'cards',words:['stress','anxiety','mood','concentration']},
-  {k:'wq',w:'mood',mode:'listen'},
-  {k:'wq',w:'concentration',mode:'en2ar'},
-  {k:'wq',w:'anxiety',mode:'ar2en'},
-  {k:'match',chat:[['n','نثبّت الكلمات: وصّل كل كلمة بمعناها.']],pairs:[['lifestyle','أسلوب الحياة'],['habit','عادة'],['diet','الأكل / نظام غذائي'],['stress','توتر'],['concentration','تركيز']]}
+  {k:'idea',chat:[['y','أنا بسهر على الموبايل لحد ٢ بالليل، والصبح بكون مش مركّز خالص في الحصة.'],['n','ده بالظبط موضوع الدرس! هنبدأ بالكلمات، شوية شوية: ٧ كلمات بس في المستوى ده.']],html:'<h3>الدرس بيتكلم عن إيه؟</h3><p>{il:bicycle} عادات صحية: الرياضة، والأكل، والنوم.</p><p>{il:phone} وإزاي الشاشات والقعدة الكتير بيأثّروا على مزاجنا وتركيزنا.</p><p>{il:target} هنمشي خطوة خطوة: كلمات ← جمل قصيرة ← قطعة سهلة ← نص الكتاب.</p>'},
+  {k:'cards',words:['exercise','diet','processed food','nutritionist']},
+  {k:'rapid',words:['exercise','diet','processed food','nutritionist']},
+  {k:'cards',chat:[['n','كمان ٣ كلمات، وبعدين نلعب بالسبعة مع بعض.']],words:['habit','lifestyle','sedentary']},
+  {k:'rapid',words:['exercise','diet','processed food','nutritionist','habit','lifestyle','sedentary']},
+  {k:'match',pairs:[['exercise','رياضة'],['diet','الأكل / نظام غذائي'],['habit','عادة'],['lifestyle','أسلوب الحياة'],['sedentary','قليل الحركة']]}
  ]},
- {t:'كلمات الكتاب',sub:'Words 2',ico:'{il:books}',sc:[
-  {k:'cards',chat:[['n','دول الـ ٨ كلمات اللي الكتاب بيسأل عليهم. كل واحدة فيهم هتقابلك في النص.']],words:['well-being','sedentary','mindfulness','nutritionist']},
-  {k:'wq',w:'well-being',mode:'en2ar'},
-  {k:'wq',w:'sedentary',mode:'pic'},
-  {k:'wq',w:'nutritionist',mode:'listen'},
-  {k:'cards',words:['underestimated','measurable','processed food','loneliness']},
-  {k:'wq',w:'underestimated',mode:'en2ar'},
-  {k:'wq',w:'processed food',mode:'pic'},
-  {k:'wq',w:'measurable',mode:'listen'},
-  {k:'wq',w:'mindfulness',mode:'ar2en'},
-  {k:'match',chat:[['n','زي تمرين الكتاب بالظبط: وصّل الكلمة بمعناها بالإنجليزي.']],pairs:[['well-being','comfortable, healthy, and happy'],['sedentary','little physical movement'],['mindfulness','attention to the present moment'],['nutritionist','gives advice on what to eat'],['underestimated','not valued enough'],['measurable','able to be counted or seen']]}
+ {t:'كلمات ٢',sub:'Words 2',ico:'{il:books}',sc:[
+  {k:'cards',chat:[['n','الكلمات دي عن الإحساس. كل كارت فيه «يعني زي» بموقف من حياتك.']],words:['stress','anxiety','mood','loneliness']},
+  {k:'rapid',words:['stress','anxiety','mood','loneliness']},
+  {k:'cards',words:['concentration','well-being','mindfulness']},
+  {k:'rapid',words:['stress','anxiety','mood','loneliness','concentration','well-being','mindfulness']},
+  {k:'match',pairs:[['stress','توتر'],['mood','مزاج'],['loneliness','الوحدة'],['concentration','تركيز'],['well-being','الصحة والراحة']]}
  ]},
- {t:'التعبيرات',sub:'Phrases',ico:'{il:puzzle}',sc:[
-  {k:'cards',chat:[['n','الإنجليزي بيتقال قطع قطع، مش كلمة كلمة. احفظ التعبير كله.']],words:['at least','be linked to','cope with','face to face']},
-  {k:'build',si:0,extra:['last','in']},
-  {k:'wq',w:'be linked to',mode:'en2ar'},
-  {k:'build',si:1,extra:['with','from']},
-  {k:'wq',w:'cope with',mode:'listen'},
-  {k:'build',si:2,extra:['to','for']},
-  {k:'wq',w:'face to face',mode:'ar2en'},
-  {k:'build',si:3,extra:['by','eye']}
+ {t:'كلمات ٣',sub:'Words 3',ico:'{il:puzzle}',sc:[
+  {k:'cards',chat:[['n','آخر كلمتين، وبعدهم ٤ تعبيرات. التعبير بيتحفظ قطعة واحدة.']],words:['underestimated','measurable']},
+  {k:'cards',words:['at least','be linked to','cope with','face to face']},
+  {k:'rapid',words:['underestimated','measurable','at least','be linked to','cope with','face to face']},
+  {k:'build',si:0,extra:['last','in'],chat:[['n','ابني جملة بالتعبير.']]},
+  {k:'build',si:2,extra:['to','for']}
  ]},
- {t:'جملة جملة',sub:'Sentence by sentence',ico:'{il:ear}',sc:[
+ {t:'جمل قصيرة',sub:'Short sentences',ico:'{il:ear}',sc:[
+  {k:'rapid',reps:1,title:'إحماء',chat:[['n','إحماء سريع على كلمات من المستويات اللي فاتت.']],words:['exercise','sedentary','stress','mood','concentration','well-being','underestimated','cope with']},
   {k:'sent',i:0,mode:'meaning',chat:[['n','اسمع الجملة واختار معناها. تقدر تسمعها كذا مرة، وأبطأ كمان.']]},
   {k:'sent',i:1,mode:'gap',gap:'linked',pool:['good','helps','makes']},
   {k:'sent',i:2,mode:'meaning'},
   {k:'sent',i:3,mode:'gap',gap:'face',pool:['hand','eye','side']},
-  {k:'sent',i:4,mode:'meaning'},
   {k:'sent',i:5,mode:'gap',gap:'underestimated',pool:['measurable','sedentary','processed']},
   {k:'build',si:4,listen:1,extra:['good','are'],chat:[['n','آخر واحدة: اسمع ورتّب الجملة من غير ما تشوفها مكتوبة.']]}
  ]},
  {t:'القطعة السهلة',sub:'Easy version',ico:'{il:book}',sc:[
-  {k:'read',passage:'simple',arAlways:1,chat:[['n','دي نسخة سهلة من نص الكتاب، بالكلمات اللي اتعلمتها. اسمعها واقراها، ولو وقفت عند جملة، دوس «المعنى بالعربي».']],q:{t:'mcq',q:'What is the text mainly about?',opts:['Habits that keep teenagers healthy in body and mind','How to win a swimming competition','Why teenagers should stop going to school'],a:0,why:'القطعة كلها عن عادات صحية: رياضة، وأكل، ونوم، ووعي باللحظة، وصحاب.'}},
-  {k:'tfng',script:'simple',chat:[['n','صح، غلط، ولا مش مذكور؟ ولو صح أو غلط، دوس على الجملة اللي فيها الدليل.']],st:'Teenagers need at least sixty minutes of exercise a day.',a:'T',ev:[0],why:'<span class="en q" dir="ltr">“at least sixty minutes of exercise every day”</span>.'},
+  {k:'read',passage:'simple',arAlways:1,chat:[['n','دي نسخة سهلة من نص الكتاب، جملها قصيرة وبكلماتك. لو وقفت عند جملة، دوس «المعنى بالعربي».']],q:{t:'mcq',q:'What is the text mainly about?',opts:['Habits that keep teenagers healthy in body and mind','How to win a swimming competition','Why teenagers should stop going to school'],a:0,why:'القطعة كلها عن عادات صحية: رياضة، وأكل، ونوم، وصحاب.'}},
+  {k:'idea',chat:[['n','قبل الأسئلة الجاية: فيه نوع سؤال في الامتحان اسمه True / False / Not Given. نفهمه بالعربي.']],html:'<h3>True / False / Not Given</h3><p><span class="dotc ok"></span> <b>True</b>: النص بيقول نفس الكلام.</p><p><span class="dotc no"></span> <b>False</b>: النص بيقول عكسه.</p><p><b>Not Given</b>: النص ما اتكلمش عن الحتة دي خالص.</p><p>مثال: النص قال «أحمد بيحب الكورة».<br>«أحمد بيكره الكورة» ← <b>False</b><br>«أحمد بيحب التنس» ← <b>Not Given</b> (النص ما قالش حاجة عن التنس)</p>'},
+  {k:'tfng',script:'simple',chat:[['n','ولو صح أو غلط، دوس على الجملة اللي فيها الدليل.']],st:'Teenagers need at least sixty minutes of exercise a day.',a:'T',ev:[0],why:'<span class="en q" dir="ltr">“at least sixty minutes of exercise every day”</span>.'},
   {k:'tfng',script:'simple',st:'Teenagers need only five hours of sleep.',a:'F',ev:[5],why:'القطعة بتقول <span class="en q" dir="ltr">“eight to ten hours every night”</span>.'},
   {k:'read',passage:'simple',arAlways:1,q:{t:'mcq',q:'Why are many teenagers\' habits called "sedentary"?',opts:['Because they sit in front of screens for hours.','Because they eat a lot of fruit.','Because they walk to school.'],a:0,why:'sedentary = قليل الحركة: <span class="en q" dir="ltr">“they sit in front of screens for hours”</span>.'}},
-  {k:'tfng',script:'simple',st:'Mindfulness is more important than exercise.',a:'NG',why:'القطعة قالت إن الاتنين بيقلّلوا التوتر، بس ما قارنتش مين أهم.'},
+  {k:'tfng',script:'simple',st:'Mindfulness is more important than exercise.',a:'NG',why:'القطعة قالت إن الاتنين بيقلّلوا التوتر، بس ما قارنتش مين أهم. يعني Not Given.'},
   {k:'tfng',script:'simple',st:'Meeting friends face to face can help you cope with problems.',a:'T',ev:[7],why:'<span class="en q" dir="ltr">“help you cope with problems”</span>.'}
  ]},
+ {t:'الجمل الطويلة',sub:'Long sentences',ico:'{il:link}',sc:[
+  {k:'chunk',script:'read1',i:3,chat:[['n','جمل الكتاب طويلة. السر: نقسّمها قطع صغيرة، وكل قطعة بتجاوب سؤال (مين؟ عمل إيه؟ ليه؟).']],parts:[['What makes exercise particularly powerful','اللي بيخلّي الرياضة قوية أوي','إيه؟'],['is its effect on the brain:','هو تأثيرها على المخ:','هو إيه؟'],['physical activity causes the release of endorphins,','الحركة بتطلّع الإندورفين،','بيحصل إيه؟'],['chemicals that reduce feelings of stress and anxiety','مواد بتقلّل التوتر والقلق','الإندورفين ده إيه؟'],['at the same time as boosting mood and self-confidence.','وفي نفس الوقت بتحسّن المزاج والثقة بالنفس.','وكمان؟']]},
+  {k:'chunk',script:'read1',i:5,parts:[['Despite these well-documented benefits,','رغم الفوايد المعروفة دي،','رغم إيه؟'],['a landmark WHO-led study found','دراسة مهمة لمنظمة الصحة العالمية لقت','مين؟'],['that more than 80% of teenagers worldwide','إن أكتر من ٨٠٪ من المراهقين في العالم','مين؟'],['fail to meet the recommended daily activity levels,','ما بيوصلوش لمستوى الحركة المطلوب كل يوم،','حصل إيه؟'],['largely due to sedentary screen-based habits.','وأغلب السبب القعدة قدّام الشاشات.','ليه؟']]},
+  {k:'chunk',script:'read2',i:1,parts:[['Nutritionists advise','أخصائيين التغذية بينصحوا','مين؟ بيعمل إيه؟'],['that teenagers consume a varied range of','إن المراهقين ياكلوا أنواع كتير من','ياكلوا إيه؟'],['fruits, vegetables, whole grains, lean proteins, and healthy fats,','فاكهة وخضار وحبوب كاملة وبروتين ودهون صحية،','زي إيه؟'],['while limiting their intake of processed foods, too much sugar, and high-caffeine drinks.','ويقلّلوا الأكل المصنّع والسكر الكتير والكافيين.','ويقلّلوا إيه؟']]},
+  {k:'chunk',script:'read3',i:4,parts:[['Spending quality time with friends and family','إنك تقضّي وقت حلو مع صحابك وأهلك','إيه؟'],['— face to face rather than through screens —','— وش لوش مش من ورا الشاشات —','إزاي؟'],['has been shown to reduce loneliness','ثبت إنه بيقلّل الوحدة','بيعمل إيه؟'],['and build the emotional resilience','وبيبني المرونة النفسية','وكمان؟'],['needed to cope with life\'s pressures.','اللي محتاجها عشان تتعامل مع ضغوط الحياة.','ليه؟']]}
+ ]},
  {t:'نص الكتاب',sub:'The book\'s text',ico:'{il:magnifier}',sc:[
-  {k:'find',script:'read1',mode:'word',only:[2],chat:[['n','دلوقتي نص الكتاب الأصلي، جزء جزء. زي ما الكتاب بيطلب: دوّر على الأنشطة الصحية.']],task:'Tap the <b>healthy activities</b> in this sentence.',hint:'٣ أنشطة حركة بيتعملوا عشان الصحة. دوس على أي كلمة تقيلة عشان تعرف معناها.',targets:['cycling','swimming','walk'],why:'<span class="en q" dir="ltr">“cycling to school, swimming, or even a brisk walk”</span>.'},
-  {k:'read',passage:'read1',q:{t:'mcq',q:'Which sentence best summarizes the main idea of this paragraph?',opts:['Exercise is very good for body and mind, but most teenagers do not do enough.','Competitive sport is the only useful kind of exercise.','Teenagers should stop using screens completely.'],a:0,why:'الفقرة بتقول فوايد الرياضة (المخ والنوم والتركيز)، وبعدين إن أكتر من ٨٠٪ مش بيتحرّكوا كفاية.'}},
+  {k:'read',passage:'read1',chat:[['n','دلوقتي نص الكتاب الأصلي، جزء جزء. إنت عارف أغلب كلماته، ولو كلمة وقفتك دوس عليها.']],q:{t:'mcq',q:'Which sentence best summarizes the main idea of this paragraph?',opts:['Exercise is very good for body and mind, but most teenagers do not do enough.','Competitive sport is the only useful kind of exercise.','Teenagers should stop using screens completely.'],a:0,why:'الفقرة بتقول فوايد الرياضة (المخ والنوم والتركيز)، وبعدين إن أكتر من ٨٠٪ مش بيتحرّكوا كفاية.'}},
   {k:'tfng',script:'read1',st:'Teenagers who exercise regularly tend to concentrate better at school.',a:'T',ev:[4],why:'<span class="en q" dir="ltr">“report higher levels of concentration during school hours”</span>.'},
   {k:'tfng',script:'read1',st:'According to the WHO, most teenagers worldwide meet the recommended activity levels.',a:'F',ev:[5],why:'بالعكس: <span class="en q" dir="ltr">“more than 80% … fail to meet”</span> المستوى المطلوب.'},
-  {k:'read',passage:'read2',q:{t:'mcq',q:'According to the text, why is poor nutrition a problem for students?',opts:['It is linked to fatigue, poor concentration and mood changes, which affect school results.','It makes teenagers sleep too much.','It stops teenagers from doing competitive sport.'],a:0,why:'<span class="en q" dir="ltr">“linked to fatigue, difficulty concentrating, and mood changes … affect academic performance”</span>.'}},
+  {k:'read',passage:'read2',q:{t:'mcq',q:'According to the text, why is poor nutrition a problem for students?',opts:['It is linked to fatigue, poor concentration and mood changes.','It makes teenagers sleep too much.','It stops teenagers from doing sport.'],a:0,why:'<span class="en q" dir="ltr">“linked to fatigue, difficulty concentrating, and mood changes”</span>.'}},
   {k:'tfng',script:'read2',st:'Sleep has little connection to emotional well-being in teenagers.',a:'F',ev:[5,4],why:'قلة النوم مرتبطة بـ <span class="en q" dir="ltr">“symptoms of anxiety and depression”</span>، يعني ليه علاقة كبيرة.'},
-  {k:'read',passage:'read3',q:{t:'mcq',q:'What does "mindful consumption" mean in the text?',opts:['Being careful about the food, media, products and information we take in','Eating as little as possible','Buying only expensive products'],a:0,why:'<span class="en q" dir="ltr">“be conscious not only of what we eat, but also of the media, products, and information we absorb”</span>.'}},
-  {k:'tfng',script:'read3',st:'Mindful consumption only refers to food choices.',a:'F',ev:[5],why:'<span class="en q" dir="ltr">“not only of what we eat, but also of the media, products, and information”</span>.'}
+  {k:'read',passage:'read3',q:{t:'mcq',q:'What does "mindful consumption" mean in the text?',opts:['Being careful about the food, media and information we take in','Eating as little as possible','Buying only expensive products'],a:0,why:'<span class="en q" dir="ltr">“not only of what we eat, but also of the media, products, and information”</span>.'}},
+  {k:'tfng',script:'read3',st:'Mindful consumption only refers to food choices.',a:'F',ev:[5],why:'<span class="en q" dir="ltr">“not only of what we eat, but also of the media…”</span>.'}
  ]},
  {t:'القواعد',sub:'Grammar',ico:'{il:wrench}',sc:[
-  {k:'idea',chat:[['n','القاعدة دي بتخلّيك تحط معلومتين في جملة واحدة. نبدأ بالعربي.']],html:'<h3>جملتين في جملة واحدة</h3><p>«الطلبة <b>اللي بيناموا كويس</b> بيركّزوا أحسن.»</p><p>الجزء «اللي بيناموا كويس» بيوصف الطلبة. بالإنجليزي فيه طريقتين نعمل بيهم كده:</p><p><span class="dotc ok"></span> <b>Relative clause</b>: بـ <b>who</b> (للناس) أو <b>which</b> (للحاجات) أو <b>that</b> (للاتنين).</p><p><span class="dotc no"></span> <b>Participial phrase</b>: فعل بـ <b>-ing</b> أو <b>-ed</b> من غير who.</p>'},
-  {k:'idea',html:'<h3>Two ways, one meaning</h3><table class="tbl en" dir="ltr"><tr><th>Relative clause</th><th>Participial phrase</th></tr><tr><td>People <b class="hed">who eat</b> healthy food stay fit.</td><td>People <b class="hed">eating</b> healthy food stay fit.</td></tr><tr><td>Students <b class="hed">who sleep</b> well concentrate better.</td><td><b class="hed">Exercising</b> regularly, people reduce the risk of disease.</td></tr></table><p class="en" dir="ltr"><b>who / which / that</b> + verb → relative clause<br>verb<b>-ing</b> / verb<b>-ed</b> → participial phrase<br><small>(-ed: <i>Motivated by their goals, …</i>)</small></p>'},
-  {k:'mcq',en:1,chat:[['n','اختار الكلمة الصح في المكان الفاضي.']],q:'People ____ healthy food stay fit and active.',opts:['eating','eat','ate','eats'],grid:1,a:0,why:'مفيش who، فالفعل بيبقى بـ -ing: <span class="en q" dir="ltr">People eating healthy food…</span>'},
-  {k:'mcq',en:1,q:'Adolescents ____ sleep fewer than seven hours are more likely to report anxiety.',opts:['who','which','where','what'],grid:1,a:0,why:'Adolescents ناس، فبنستخدم <b>who</b>.'},
-  {k:'mcq',en:1,q:'Is <u>Exercising regularly</u> in "Exercising regularly, people reduce the risk of serious diseases" a participial phrase or a relative clause?',opts:['a participial phrase','a relative clause'],a:0,why:'بيبدأ بفعل بـ -ing ومفيهوش who/which/that.'},
-  {k:'build',si:7,extra:['which','sleeps'],chat:[['n','ابني جملة بـ relative clause.']]},
-  {k:'build',si:6,extra:['who','follows'],chat:[['n','ودلوقتي بـ participial phrase (من غير who).']]},
-  {k:'mcq',en:1,chat:[['n','تمرين الكتاب: ادمج الجملتين بـ participial phrase.']],q:'Teenagers follow healthy habits. As a result, they improve their well-being.',opts:['Following healthy habits, teenagers improve their well-being.','Teenagers follow healthy habits, they improve their well-being.','Followed healthy habits, teenagers improve their well-being.','Teenagers which follow healthy habits improve their well-being.'],a:0,why:'الفعل بيتحوّل لـ -ing في الأول: <span class="en q" dir="ltr">Following healthy habits, …</span> و«which» غلط للناس.'},
-  {k:'find',script:'read2',mode:'sentence',task:'Find the sentence with a <b>relative clause (who …)</b> in the text.',hint:'دوّر على who بعد كلمة بتوصف ناس.',targets:[5],why:'<span class="en q" dir="ltr">“teenagers who slept fewer than seven hours”</span>.'}
+  {k:'idea',chat:[['n','القاعدة دي بسيطة: «اللي» بالإنجليزي. نبدأ بالعربي.']],html:'<h3>«اللي» بالإنجليزي</h3><p>«الطلبة <b>اللي</b> بيناموا كويس بيركّزوا أحسن.»</p><p>«اللي» للناس = <b class="en" dir="ltr">who</b></p><p class="en" dir="ltr">Students <b class="hed">who</b> sleep well concentrate better.</p><p>«اللي» للحاجات = <b class="en" dir="ltr">which</b></p><p class="en" dir="ltr">Food <b class="hed">which</b> has a lot of sugar is bad for you.</p>'},
+  {k:'mcq',en:1,q:'Teenagers ____ sleep fewer than seven hours often feel anxious.',opts:['who','which'],a:0,why:'Teenagers ناس، فبنستخدم <b>who</b>.'},
+  {k:'build',si:7,extra:['which','sleeps'],chat:[['n','ابني الجملة بـ who.']]},
+  {k:'idea',html:'<h3>طريقة أقصر: من غير who</h3><p>ممكن تشيل <b class="en" dir="ltr">who</b> وتحط الفعل بـ <b class="en" dir="ltr">-ing</b>. المعنى هو هو:</p><p class="en" dir="ltr">People <s>who eat</s> healthy food stay fit.<br>People <b class="hed">eating</b> healthy food stay fit.</p><p><small>في الكتاب: جملة who/which اسمها <b class="en" dir="ltr">relative clause</b>، وجملة -ing اسمها <b class="en" dir="ltr">participial phrase</b>.</small></p>'},
+  {k:'mcq',en:1,q:'People ____ healthy food stay fit and active.',opts:['eating','eat','eats'],a:0,why:'مفيش who، فالفعل بيبقى بـ -ing: <span class="en q" dir="ltr">People eating healthy food…</span>'},
+  {k:'build',si:6,extra:['who','follows'],chat:[['n','ودلوقتي بـ -ing (من غير who).']]},
+  {k:'mcq',en:1,chat:[['n','تمرين الكتاب: اعمل الجملتين جملة واحدة بـ -ing.']],q:'Teenagers follow healthy habits. As a result, they improve their well-being.',opts:['Following healthy habits, teenagers improve their well-being.','Teenagers follow healthy habits, they improve their well-being.','Teenagers which follow healthy habits improve their well-being.'],a:0,why:'الفعل بيتحوّل لـ -ing في الأول: <span class="en q" dir="ltr">Following healthy habits, …</span> و«which» غلط للناس.'}
  ]},
- {t:'اكتب واتكلم',sub:'Write & speak',ico:'{il:pencil}',sc:[
-  {k:'idea',chat:[['n','الكتاب عايزك تكتب paragraph تحليلي من ٥ جمل. كل جملة ليها شغلانة.']],html:'<h3>Analytical paragraph = ٥ جمل</h3><p><b>١. Claim</b> رأيك الواضح.</p><p><b>٢. Reason</b> ليه بتقول كده.</p><p><b>٣. Evidence</b> دليل من النص أو مثال.</p><p><b>٤. Explanation</b> إزاي الدليل بيثبت رأيك.</p><p><b>٥. Conclusion</b> تأكيد رأيك في الآخر.</p>'},
-  {k:'order',labels:['Claim','Reason','Evidence','Explanation','Conclusion'],items:['Physical activity is more influential than diet in improving overall well-being.','This is because exercise directly affects both physical health and mental well-being.','According to the text, physical activity releases endorphins, which reduce stress and improve mood.','This shows that exercise not only improves physical health but also has a strong impact on mental well-being.','Therefore, physical activity plays a more significant role than diet in shaping overall well-being.'],hints:['Therefore','According to','This shows','This is because'],why:'الكلمات اللي في أول كل جملة بتقولك مكانها:<br><span class="en q" dir="ltr">claim → This is because → According to the text → This shows → Therefore</span>'},
+ {t:'الـ paragraph خطوة خطوة',sub:'Paragraph steps',ico:'{il:pencil}',sc:[
+  {k:'idea',chat:[['n','الكتابة هنبنيها خطوة خطوة: جملة رأي، وبعدين ٣ جمل، وبعدين ٥.']],html:'<h3>أول خطوة: جملة رأي</h3><p>ابدأ بـ <b class="en" dir="ltr">I think …</b> (أنا شايف إن …).</p><p class="en" dir="ltr">I think sleep is the most important habit.</p>'},
+  {k:'build',si:8,extra:['are','because']},
+  {k:'order',chat:[['n','دلوقتي ٣ جمل: رأي ← سبب ← دليل. رتّبهم.']],labels:['Claim','Reason','Evidence'],items:['I think sleep is the most important habit for teenagers.','This is because poor sleep is linked to anxiety.','According to the text, teenagers need eight to ten hours of sleep.'],why:'الكلمات اللي في أول كل جملة بتقولك مكانها:<br><span class="en q" dir="ltr">I think → This is because → According to the text</span>'},
+  {k:'idea',html:'<h3>الـ paragraph الكامل = ٥ جمل</h3><p>نفس الـ ٣ جمل، وزوّد جملتين:</p><p><b>١. Claim</b> رأيك ← <b>٢. Reason</b> السبب ← <b>٣. Evidence</b> الدليل</p><p><b>٤. Explanation</b> <span class="en" dir="ltr">This shows that …</span> (ده معناه إن …)</p><p><b>٥. Conclusion</b> <span class="en" dir="ltr">Therefore, …</span> (عشان كده …)</p>'},
+  {k:'order',labels:['Claim','Reason','Evidence','Explanation','Conclusion'],items:['Physical activity is more influential than diet in improving overall well-being.','This is because exercise directly affects both physical health and mental well-being.','According to the text, physical activity releases endorphins, which reduce stress and improve mood.','This shows that exercise not only improves physical health but also has a strong impact on mental well-being.','Therefore, physical activity plays a more significant role than diet in shaping overall well-being.'],why:'الكلمات اللي في أول كل جملة بتقولك مكانها:<br><span class="en q" dir="ltr">claim → This is because → According to the text → This shows → Therefore</span>'}
+ ]},
+ {t:'اكتب واتكلم',sub:'Write & speak',ico:'{il:mic}',sc:[
   {k:'jre',script:'read1',chat:[['n','دورك: ابني paragraph بنفسك. هتلاقي كلماتك فيه.']],q:'To what extent is physical activity important for reducing stress?',claims:[{t:'Physical activity can play an important role in reducing stress.',ok:1},{t:'Physical activity is the only thing that matters in life.',ok:0,why:'«the only thing» تعميم مطلق، ومش ماشي مع النص.'},{t:'Physical activity has no effect on stress.',ok:0,why:'النص بيقول العكس: الرياضة بتقلّل التوتر.'}],reasons:[{t:'because it has a direct effect on the brain.',ok:1},{t:'because swimming pools are expensive.',ok:0,why:'سبب مالوش علاقة بالتوتر.'},{t:'because many teenagers like football.',ok:0,why:'سبب مالوش علاقة بالسؤال.'}],ev:[3],evHint:'دوس على الجملة من النص اللي تدعم رأيك.',evFail:'الجملة دي مش بتثبت إن الرياضة بتقلّل التوتر.',evWhy:'الدليل: «physical activity causes the release of endorphins, chemicals that reduce feelings of stress».',evLead:'According to the text,',ph:'In my opinion, physical activity …'},
   {k:'speak',chat:[['n','اتكلم! سجّل رأيك في ٣٠ ثانية، واستخدم تعبير من اللي اتعلمتهم.']],q:'Which healthy habit is the most important for teenagers? Give a reason and an example.',model:'In my opinion, sleep is the most important habit for teenagers. This is because poor sleep is linked to anxiety and low concentration. For example, when I sleep at least eight hours, I can cope with stress much better.',look:['at least','linked to','cope with','because','for example','in my opinion']},
-  {k:'reflect',items:['Remembering the 16 new words','Understanding the book\'s text','Using who / -ing to combine sentences','Writing an analytical paragraph']}
+  {k:'reflect',items:['Remembering the 20 new words','Understanding long sentences','Using who / -ing','Writing a paragraph']}
  ]},
  {t:'بشكل الامتحان',sub:'Exam practice',ico:'{il:clipboard-check}',exam:1,sc:[
   {k:'examstart'},
   {k:'mcq',en:1,q:'Spending hours in front of a screen is a ____ habit.',opts:['sedentary','measurable','balanced','mindful'],grid:1,a:0,why:'sedentary = قليل الحركة.',bl:'كلمة معناها «قليل الحركة»؟'},
   {k:'mcq',en:1,q:'"Sleep is equally important, but it is often <u>underestimated</u>." The word <u>underestimated</u> means:',opts:['not valued enough','measured carefully','very expensive','easy to change'],grid:1,a:0,why:'underestimated = متقلّل من أهميته.',bl:'يعني إيه underestimated؟'},
-  {k:'mcq',en:1,q:'Choose the correct sentence.',opts:['Students who exercise regularly sleep more deeply.','Students which exercise regularly sleep more deeply.','Students exercise regularly who sleep more deeply.','Students exercised regularly who sleep more deeply.'],a:0,why:'للناس بنستخدم <b>who</b>، وبتيجي بعد الاسم على طول.',bl:'relative clause صح؟'},
-  {k:'mcq',en:1,q:'"____ by their health goals, many individuals choose a more active lifestyle."',opts:['Motivated','Motivating','Motivate','Motivates'],grid:1,a:0,why:'هما اتحمّسوا (passive)، فبنستخدم -ed: <span class="en q" dir="ltr">Motivated by…</span>',bl:'-ing ولا -ed؟'},
+  {k:'mcq',en:1,q:'Choose the correct sentence.',opts:['Students who exercise regularly sleep more deeply.','Students which exercise regularly sleep more deeply.','Students exercise regularly who sleep more deeply.'],a:0,why:'للناس بنستخدم <b>who</b>، وبتيجي بعد الاسم على طول.',bl:'أنهي جملة صح؟'},
+  {k:'match',chat:[['n','زي تمرين الكتاب: وصّل الكلمة بمعناها بالإنجليزي.']],pairs:[['well-being','comfortable, healthy, and happy'],['sedentary','little physical movement'],['mindfulness','attention to the present moment'],['nutritionist','gives advice on what to eat'],['underestimated','not valued enough']]},
   {k:'read',chat:[['n','قطعة زي الامتحان. اقراها وجاوب.']],passage:'omar',q:{t:'mcq',q:'Omar felt tired in the morning because he …',opts:['used his phone late and went to bed after midnight','walked to school every day','ate too much processed food','had too much homework'],a:0,why:'<span class="en q" dir="ltr">“he often went to bed after midnight”</span>.'}},
   {k:'tfng',script:'omar',st:'The school nurse noticed Omar\'s low marks.',a:'T',ev:[2],why:'<span class="en q" dir="ltr">“His school nurse, who had noticed his low marks”</span>.'},
   {k:'tfng',script:'omar',st:'Omar stopped using his phone completely.',a:'F',ev:[6],why:'<span class="en q" dir="ltr">“He still used his phone every day”</span>.'}
@@ -937,7 +937,7 @@ const deco=h=>{const seen=new Set();h=h.replace(/([0-9٠-٩][0-9٠-٩٫.,]*)\s*(
 const gloss=h=>icx(h).replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,k,t)=>`<button type="button" class="term" data-g="${k}">${t}</button>`);
 
 /* ============ state ============ */
-const KEY='eng-1-2-v1';
+const KEY='eng-1-2-v2';
 const fresh=()=>({xp:0,combo:0,lv:{},cur:null,params:{},lite:false});
 let S=fresh();
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.lv)S=Object.assign(fresh(),j)}catch{}
@@ -1076,6 +1076,9 @@ Object.assign(SFX,{
 function hud(){const c=S.cur,p=c?c.pos/c.order.length:0;$('#bar').style.width=(p*100)+'%';$('.prog').setAttribute('aria-valuenow',Math.round(p*100));
  $('#xp').textContent=f(S.xp,0);$('#cn').textContent=f(S.combo,0);$('#combo').hidden=S.combo<2}
 function button(label,fn,on=true){foot.className='foot';fb.innerHTML='';go.innerHTML=icx(label);go.disabled=!on;go.onclick=fn}
+const isRetry=()=>!!(S.cur&&S.cur.again&&S.cur.order&&S.cur.again[S.cur.order[S.cur.pos]]);
+/* on a retry keep the right option and one wrong one, and say so */
+const easier=(box,a,ui)=>{if(!isRetry())return;const bs=[...box.querySelectorAll('.opt')];if(bs.length<3)return;const wrong=shuffle(bs.filter(b=>+b.dataset.i!==a));wrong.slice(1).forEach(b=>b.hidden=true);box.classList.remove('g2');ui.add(el('p','hint','جرّب تاني: شيلنا الاختيارات الغلط، فاضل اتنين بس.'))};
 const ICON={ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.5 12.5 3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  no:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>',
  info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 7v1M12 11v6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>'};
@@ -1089,7 +1092,7 @@ function grade(s,ok,why,right){
  else{S.combo=0;c.mist++;SFX.no();FX.shake();if(!c.again[idx]){c.again[idx]=1;c.order.push(idx);const k=s.pk||s.gen;if(k)delete S.params[k]}}
  hud();flame();save();
  if(ok){sheet('ok',pick(PRAISE),why);SND.voice('yay',who%2?'n':'y')}
- else{SND.voice('oh','n');sheet('no',pick(OOPS),(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+(c.again[idx]===1&&c.order.lastIndexOf(idx)>c.pos?'<br><small>هيرجعلك سؤال شبهه بأرقام تانية في آخر المستوى.</small>':''));}
+ else{SND.voice('oh','n');sheet('no',pick(OOPS),(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+(c.again[idx]===1&&c.order.lastIndexOf(idx)>c.pos?'<br><small>هيرجعلك تاني في آخر المستوى، بشكل أسهل.</small>':''));}
 }
 function next(){SFX.next();const c=S.cur;c.pos++;save();
  if(c.pos>=c.order.length)return c.l==='R'?reviewEnd():levelEnd();
@@ -1142,7 +1145,7 @@ K.mcq=(s,ui)=>{
  const box=ui.add(el('div','opts'+(s.grid?' g2':'')));let sel=null;
  const idx=(S.cur&&S.cur.again[S.cur.order[S.cur.pos]])?shuffle(s.opts.map((_,i)=>i)):s.opts.map((_,i)=>i);
  idx.forEach((i,n)=>{const b=el('button','opt',`<span class="k">${f(n+1,0)}</span><span${s.en?' class="en" dir="ltr"':s.ltr?' dir="ltr"':''}>${s.opts[i]}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
-  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});easier(box,s.a,ui);
  button('تحقّق',()=>{const ok=sel===s.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===s.a)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});grade(s,ok,s.why,s.opts[s.a])},false);
 };
 
@@ -1783,7 +1786,7 @@ function enOptions(ui,s,Q,after){
  ui.add(el('div','task enq',EN(Q.q)));
  const box=ui.add(el('div','opts'+(Q.grid?' g2':'')));let sel=null;
  Q.opts.forEach((o,i)=>{const b=el('button','opt',`<span class="k">${f(i+1,0)}</span><span class="en" dir="ltr">${o}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
-  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});easier(box,Q.a,ui);
  button('تحقّق',()=>{const ok=sel===Q.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===Q.a)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});after&&after();grade(s,ok,Q.why,EN(Q.opts[Q.a]))},false)}
 
 K.poll=(s,ui)=>{
@@ -1919,6 +1922,52 @@ K.order=(s,ui)=>{
  button('تحقّق',()=>{const ok=put.every((i,n)=>i===n);slots.querySelectorAll('.ords').forEach((b,n)=>{b.disabled=true;b.classList.add(put[n]===n?'good':'bad')});
   if(!ok){put.length=0;s.items.forEach((_,i)=>put.push(i));setTimeout(()=>{draw();slots.querySelectorAll('.ords').forEach(b=>{b.disabled=true;b.classList.add('good')})},900)}
   grade(s,ok,s.why,null)},false)};
+
+/* quick round: many short questions on a few words (each word 2 times by default, in different ways);
+   a wrong word comes back a moment later with 2 choices and its tip; missed words go to the review */
+K.rapid=(s,ui)=>{
+ const W=s.words,reps=s.reps||2,MODES=['en2ar','listen','ar2en'];const q=[];
+ for(let r=0;r<reps;r++)shuffle(W).forEach((w,i)=>q.push({w,m:MODES[(r+i)%3],n:3}));
+ for(let i=1;i<q.length;i++)if(q[i].w===q[i-1].w){const j=q.findIndex((x,k)=>k>i&&x.w!==q[i].w);if(j>0)[q[i],q[j]]=[q[j],q[i]]}
+ let total=q.length,done=0,miss=0;const wrong=new Set();
+ ui.task(s.title||'جولة سريعة','جاوب بسرعة. اللي تغلط فيه هيرجعلك على طول بشكل أسهل.');
+ const prog=ui.add(el('div','rpbar','<i></i><span></span>'));const area=ui.add(el('div','rparea'));
+ const upd=()=>{prog.querySelector('i').style.width=(done/total*100)+'%';prog.querySelector('span').textContent=`${f(done,0)} / ${f(total,0)}`};
+ const ask=()=>{upd();
+  if(!q.length){if(wrong.size){S.weak=S.weak||{};wrong.forEach(w=>S.weak[w]=Date.now());save()}
+   grade(s,miss<=Math.max(1,Math.floor(total/6)),miss?`خلّصت الجولة بـ ${f(miss,0)} ${miss===1?'غلطة':'غلطات'}. الكلمات دي هترجعلك في المراجعة: ${[...wrong].map(w=>EN(w)).join('، ')}`:'كله صح من أول مرة!',null);return}
+  const it=q.shift(),v=VOCAB[it.w];
+  const pool=VKEYS.filter(k=>k!==it.w&&!!VOCAB[k].chunk===!!v.chunk),near=shuffle(pool.filter(k=>W.includes(k))),far=shuffle(pool.filter(k=>!W.includes(k)));
+  const keys=shuffle([it.w,...near.concat(far).slice(0,it.n-1)]),showEn=it.m==='ar2en';
+  area.innerHTML='';
+  if(it.m==='en2ar')area.append(el('div','wqbig sm',`<span class="en" dir="ltr">${it.w}</span>`));
+  else if(it.m==='ar2en')area.append(el('div','wqbig sm ar',`<span>${v.ar}</span>`));
+  else{area.append(el('div','wqbig sm',`<button type="button" class="wqs big">${spk}</button>`));area.querySelector('.wqs').onclick=()=>{SFX.tap();AUD.word(it.w)}}
+  area.append(el('small','rpm',{en2ar:'يعني إيه؟',ar2en:'إزاي تقولها بالإنجليزي؟',listen:'اسمع واختار المعنى'}[it.m]));
+  if(it.m!=='ar2en')setTimeout(()=>AUD.word(it.w),250);
+  if(it.n===2)area.append(el('p','hint',v.tip?'تلميح: '+v.tip:'فاضل اختيارين بس.'));
+  const box=el('div','opts g2');area.append(box);
+  keys.forEach(k=>{const b=el('button','opt',showEn?`<span class="en" dir="ltr">${k}</span>`:`<span>${VOCAB[k].ar}</span>`);b.type='button';
+   b.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    if(k===it.w){b.classList.add('good');SFX.ok(1);done++;setTimeout(ask,600)}
+    else{b.classList.add('bad');SFX.no();miss++;wrong.add(it.w);box.querySelectorAll('.opt').forEach((x,n)=>{if(keys[n]===it.w)x.classList.add('good')});
+     area.append(el('p','rpfix',`${EN('<b>'+it.w+'</b>')} = ${v.ar}`));if((it.t||0)<2){total++;q.splice(Math.min(q.length,2),0,{w:it.w,m:it.m==='ar2en'?'en2ar':'ar2en',n:2,t:(it.t||0)+1})}else done++;setTimeout(ask,1700)}};box.append(b)})};
+ button('كمّل الجولة الأول',()=>{},false);ask()};
+
+/* a long sentence in pieces: listen, tap each coloured piece (who? did what? why?) to see its meaning, then pick what the whole sentence means */
+K.chunk=(s,ui)=>{
+ const S0=SCRIPTS[s.script],full=S0.ar[s.i];
+ ui.task('جملة طويلة؟ نقسّمها','دوس على كل قطعة عشان تشوف معناها.');
+ const top=ui.add(el('div','wqbig sm',`<button type="button" class="wqs">${spk}</button><button type="button" class="chipb bdslow">أبطأ</button>`));
+ const say=r=>playSent(s.script,s.i,r);top.querySelector('.wqs').onclick=()=>{SFX.tap();say(1)};top.querySelector('.bdslow').onclick=()=>{SFX.tap();say(.8)};setTimeout(()=>say(1),400);
+ const box=ui.add(el('div','chk'));const seen=new Set();let sel=null,shown=false;
+ const quiz=()=>{if(shown)return;shown=true;ui.add(el('p','task chq','الجملة كلها معناها إيه؟'));
+  const others=shuffle(S0.ar.filter((_,j)=>j!==s.i)).slice(0,2),opts=shuffle([full,...others]),ob=ui.add(el('div','opts'));
+  opts.forEach((o,i)=>{const b=el('button','opt',`<span class="k">${f(i+1,0)}</span><span>${o}</span>`);b.type='button';b.dataset.o=o;b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=o;ob.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};ob.append(b)});
+  button('تحقّق',()=>{const ok=sel===full;ob.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(x.dataset.o===full)x.classList.add('good');else if(x.dataset.o===sel)x.classList.add('bad')});grade(s,ok,`${EN(plainEn(S0.s[s.i]))}<br><small>${full}</small>`,full)},false);
+  setTimeout(()=>ob.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50)};
+ s.parts.forEach(([en,ar,role],i)=>{const b=el('button','chp c'+(i%5),`<small>${role}</small><span class="en" dir="ltr">${en}</span><span class="cha">${ar}</span>`);b.type='button';b.onclick=()=>{SFX.tap();b.classList.add('open');seen.add(i);if(seen.size===s.parts.length)quiz()};box.append(b)});
+ button(`افتح القطع (${f(s.parts.length,0)})`,()=>{},false)};
 /* ============ word → phrase → sentence screens ============ */
 const arTxt=s=>`<span class="arx" dir="rtl">${s}</span>`;
 /* play one sentence of a recorded passage (e.g. the examples, or the practice sentences) */
@@ -1931,19 +1980,20 @@ K.cards=(s,ui)=>{
  ui.task(isChunk?'تعبيرات جديدة':'كلمات جديدة','دوس على كل كارت عشان تسمعه وتشوف مثال.');
  const box=ui.add(el('div','vcards')),seen=new Set();
  s.words.forEach(k=>{const v=VOCAB[k],ix=VKEYS.indexOf(k);
-  const c=el('button','vcard'+(isChunk?' chunk':''),`<img class="ve" src="assets/3d/${v.e}.png" alt=""><span class="vw en" dir="ltr">${k}</span><span class="va">${v.ar}</span><span class="vx"><span class="en" dir="ltr">${v.ex}</span><small>${v.exar}</small></span><span class="vs">${spk}</span>`);c.type='button';
+  const c=el('button','vcard'+(isChunk?' chunk':''),`<img class="ve" src="assets/3d/${v.e}.png" alt=""><span class="vw en" dir="ltr">${k}</span><span class="va">${v.ar}</span><span class="vx"><span class="en" dir="ltr">${v.ex}</span><small>${v.exar}</small>${v.tip?`<span class="vt">يعني زي: ${v.tip}</span>`:''}</span><span class="vs">${spk}</span>`);c.type='button';
   c.onclick=()=>{SFX.tap();box.querySelectorAll('.vcard').forEach(x=>x.classList.toggle('open',x===c));seen.add(k);c.classList.add('seen');
    AUD.word(k);setTimeout(()=>{if(c.classList.contains('open'))playSent('ex',ix)},1100);go.disabled=seen.size<s.words.length;if(seen.size===s.words.length)go.textContent='يلا نتمرّن'};box.append(c)});
  button(`افتح الكروت (${f(s.words.length,0)})`,()=>{SFX.tap();next()},false)};
 
 /* practise one word: en→ar, ar→en, listen→ar, picture→en. Distractors come from the same kind (word / phrase) */
 K.wq=(s,ui)=>{
- const v=VOCAB[s.w],pool=VKEYS.filter(k=>k!==s.w&&!!VOCAB[k].chunk===!!v.chunk);const others=shuffle(pool).slice(0,3);const keys=shuffle([s.w,...others]);
+ const v=VOCAB[s.w],pool=VKEYS.filter(k=>k!==s.w&&!!VOCAB[k].chunk===!!v.chunk);const others=shuffle(pool).slice(0,isRetry()?1:3);const keys=shuffle([s.w,...others]);
  const M=s.mode;
  if(M==='en2ar'){ui.task('يعني إيه؟');ui.add(el('div','wqbig',`<span class="en" dir="ltr">${s.w}</span><button type="button" class="wqs">${spk}</button>`))}
  else if(M==='ar2en'){ui.task('إزاي تقولها بالإنجليزي؟');ui.add(el('div','wqbig ar',`<span>${v.ar}</span>`))}
  else if(M==='listen'){ui.task('اسمع واختار المعنى');ui.add(el('div','wqbig',`<button type="button" class="wqs big">${spk}</button><button type="button" class="chipb wqslow">أبطأ</button>`))}
  else{ui.task('أنهي كلمة بتوصف الصورة؟');ui.add(el('div','wqbig pic',`<img class="ve" src="assets/3d/${v.e}.png" alt=""><small>${v.def}</small>`))}
+ if(isRetry())ui.add(el('p','hint',v.tip?'تلميح: '+v.tip:'جرّب تاني: فاضل اختيارين بس.'));
  const sp=ui.sc.querySelector('.wqs');if(sp){sp.onclick=()=>{SFX.tap();AUD.word(s.w)};if(M==='listen')setTimeout(()=>AUD.word(s.w),350)}
  const sl=ui.sc.querySelector('.wqslow');if(sl)sl.onclick=()=>{SFX.tap();TTS.stop();const a=new Audio(`audio/w-${slugW(s.w)}.mp3`);a.playbackRate=.7;a.play().catch(()=>{})};
  const showEn=M==='ar2en'||M==='pic';
@@ -1989,12 +2039,14 @@ K.sent=(s,ui)=>{
  button('تحقّق',()=>{const ok=sel&&sel.toLowerCase()===ans.toLowerCase();slot.classList.add(ok?'good':'bad');bank.querySelectorAll('.tok').forEach(x=>x.disabled=true);grade(s,ok,`${EN(t)}<br><small>${ar}</small>`,EN(ans))},false)};
 
 /* ============ spaced review ============ */
-const DAY=864e5,GAPS=[1,3,7,14],REVGEN={};
-const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'٣ أسئلة بأرقام جديدة',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
+const DAY=864e5,GAPS=[1,3,7,14],REVGEN={words:1};
+const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'كلمات اتعلمتها قبل كده',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
 function startReview(){
- const pool=Object.keys(REVGEN).filter(l=>S.lv[l]?.done).flatMap(l=>REVGEN[l]),picks=shuffle(pool).slice(0,3);
- const rsc=picks.map((g,i)=>({k:'keypad',gen:g,pk:g,chat:i===0?[['n','مراجعة سريعة! ٣ أسئلة بأرقام جديدة عشان اللي اتعلمته يثبت.']]:null}));
- S.cur={l:'R',pos:0,order:rsc.map((_,i)=>i),mist:0,again:{},rsc};S.params={};save();show()}
+ const all=[...new Set(LV.flatMap((L,l)=>S.lv[l]?.done?L.sc.filter(x=>x.k==='cards').flatMap(x=>x.words):[]))];
+ const weak=shuffle(all.filter(w=>S.weak&&S.weak[w])),rest=shuffle(all.filter(w=>!(S.weak&&S.weak[w]))),picks=[...weak,...rest].slice(0,8);
+ if(picks.length<3){home();return}
+ const rsc=[{k:'rapid',words:picks,reps:1,title:'مراجعة كلمات',chat:[['n','مراجعة سريعة على كلمات اتعلمتها قبل كده، عشان ما تنساهاش.']]}];
+ S.cur={l:'R',pos:0,order:[0],mist:0,again:{},rsc};S.params={};save();show()}
 function reviewEnd(){
  SFX.stopAll();const c=S.cur,ok=c.order.length-c.mist;S.rev.step=Math.min(S.rev.step+1,GAPS.length-1);S.rev.due=Date.now()+GAPS[S.rev.step]*DAY;S.xp+=15;S.cur=null;save();
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
@@ -2007,8 +2059,8 @@ const LESSON_ID='1.2';
 /* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
    progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
 const COURSE=[
- {id:'1.1',n:1,t:'Social Media and Self-Image',href:'../eng-1-1/',key:'eng-1-1-v2',col:'#0b84a5',dark:'#086a85',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Phrases',ico:'puzzle'},{t:'Sentence by sentence',ico:'ear'},{t:'Easy version',ico:'book'},{t:'The broadcast',ico:'mic'},{t:'Bias & hedging',ico:'magnifier'},{t:'Write & speak',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]},
- {id:'1.2',n:2,t:'Exploring Modern Lifestyles',href:'../eng-1-2/',key:'eng-1-2-v1',col:'#22a95a',dark:'#178a47',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Phrases',ico:'puzzle'},{t:'Sentence by sentence',ico:'ear'},{t:'Easy version',ico:'book'},{t:'The book\'s text',ico:'magnifier'},{t:'Grammar',ico:'wrench'},{t:'Write & speak',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]}
+ {id:'1.1',n:1,t:'Social Media and Self-Image',href:'../eng-1-1/',key:'eng-1-1-v3',col:'#0b84a5',dark:'#086a85',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s listening',ico:'headphones'},{t:'Bias & hedging',ico:'magnifier'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'1.2',n:2,t:'Exploring Modern Lifestyles',href:'../eng-1-2/',key:'eng-1-2-v2',col:'#22a95a',dark:'#178a47',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Grammar',ico:'wrench'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]}
 ];
 /* the book: الفصل الأول (الميكانيكا) 1-1 … 1-12, الفصل الثاني (الحركة الاهتزازية والموجات) 2-1 … 2-11 */
 const CHAPTERS=[
@@ -2039,7 +2091,7 @@ function home(){
  const toggle=(set,k)=>{set.has(k)?set.delete(k):set.add(k);MAPKEEP=sc.scrollTop;home()};
  const sc=el('section','screen cmap');let curNode=null,nextAction=null,nextLabel='';
  {const hb=el('a','hubl','كل المواد');hb.href='../';sc.append(hb)}
- if(S.rev&&!S.cur&&Object.keys(REVGEN).length){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة: ٣ أسئلة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
+ if(S.rev&&!S.cur&&Object.keys(REVGEN).length){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة كلمات جاهزة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
  CHAPTERS.forEach(c=>{
   const lessons=COURSE.filter(u=>chOf(u)===c.n),cOpen=MAPOPEN.c.has(c.n)&&lessons.length>0;
   sc.append(chapHead(c,lessons.filter(unitDone).length,cOpen,lessons.length?()=>toggle(MAPOPEN.c,c.n):null));

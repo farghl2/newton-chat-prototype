@@ -549,6 +549,7 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .dotc{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-inline-end:4px}.dotc.no{background:var(--no)}.dotc.ok{background:var(--ok)}
 .idea .il{width:26px;height:26px;vertical-align:-7px}
 .hubl{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font:700 13px Cairo,sans-serif;flex:none}.hubl::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
+.vt{display:block;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.18);font:700 12.5px/1.6 Cairo,sans-serif;text-align:right}.rpbar{position:relative;height:22px;border-radius:999px;background:var(--soft);overflow:hidden}.rpbar i{position:absolute;inset:0 auto 0 0;background:#22a95a;border-radius:999px;transition:width .3s}.rpbar span{position:relative;display:block;text-align:center;font:800 12px/22px Cairo,sans-serif;color:var(--ink)}.rparea{display:flex;flex-direction:column;gap:10px}.wqbig.sm{min-height:96px;padding:14px}.rpm{text-align:center;color:var(--mut);font-weight:700;margin-top:-4px}.rpfix{text-align:center;font-weight:700;color:#e5484d;margin:0}.chk{display:flex;flex-direction:column;gap:8px}.chp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 12px;border-radius:14px;border:2px solid;border-bottom-width:4px;background:var(--panel);color:var(--ink);cursor:pointer;font:700 15.5px/1.5 Nunito,Cairo,sans-serif}.chp small{font:800 11.5px Cairo,sans-serif;opacity:.85;align-self:flex-end}.chp .cha{display:none;align-self:stretch;text-align:right;font:700 14px/1.6 Cairo,sans-serif;color:var(--mut)}.chp.open .cha{display:block}.chp.c0{border-color:#1677c4}.chp.c0 small{color:#1677c4}.chp.c1{border-color:#ff8a00}.chp.c1 small{color:#c96b00}.chp.c2{border-color:#22a95a}.chp.c2 small{color:#178a47}.chp.c3{border-color:#8b5cf6}.chp.c3 small{color:#7c4ddb}.chp.c4{border-color:#e5484d}.chp.c4 small{color:#c2353a}.chp:not(.open)::after{content:'دوس عشان المعنى';font:700 11px Cairo,sans-serif;color:var(--mut);align-self:flex-end}.chq{margin-top:6px}
 </style>
 </head>
 <body>
@@ -615,7 +616,7 @@ const ICONS={
 function ic(n,cls=''){return `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`}
 /* real 3D icons for objects (Microsoft Fluent 3D, MIT licence) stored in assets/3d; UI actions stay as line icons.
    write {il:name} in UI text, or call il(name) */
-const IL3D={scale:'scale',target:'target',mobile:'mobile',books:'books',puzzle:'puzzle',ear:'ear',book:'book',mic:'mic',magnifier:'magnifier',headphones:'headphones',phone:'phone',pencil:'pencil',speech:'speech',coin:'coin',ball:'ball',package:'package',ship:'ship',plane:'plane','cloud-rain':'cloud-rain','clipboard-check':'clipboard',sailboat:'sailboat',hand:'hand',lock:'lock',trophy:'trophy'};
+const IL3D={link:'link',scale:'scale',target:'target',mobile:'mobile',books:'books',puzzle:'puzzle',ear:'ear',book:'book',mic:'mic',magnifier:'magnifier',headphones:'headphones',phone:'phone',pencil:'pencil',speech:'speech',coin:'coin',ball:'ball',package:'package',ship:'ship',plane:'plane','cloud-rain':'cloud-rain','clipboard-check':'clipboard',sailboat:'sailboat',hand:'hand',lock:'lock',trophy:'trophy'};
 const il3=n=>'assets/3d/'+(IL3D[n]||n)+'.png';
 function il(n,cls=''){return `<img class="il ${cls}" src="${il3(n)}" alt="" draggable="false">`}
 function icx(h){return typeof h==='string'?h.replace(/\{il:([a-z-]+)\}/g,(m,n)=>il(n)).replace(/\{i:([a-z-]+)\}/g,(m,n)=>ic(n)):h}
@@ -686,26 +687,26 @@ const AV={
 /* the words the student learns and keeps (spaced review). e = picture, ar = Arabic, def = simple English, ex/exar = example */
 const VOCAB={
  'social media':{e:'mobile',ar:'السوشيال ميديا',def:'websites and apps for sharing with people',ex:'I use social media every day.',exar:'بستخدم السوشيال ميديا كل يوم.'},
- platform:{e:'puzzle',ar:'منصّة (تطبيق أو موقع)',def:'an app or website people use',ex:'Instagram is an image-based platform.',exar:'إنستجرام منصّة قايمة على الصور.'},
+ platform:{e:'puzzle',tip:'إنستجرام وتيك توك ويوتيوب: كل واحد فيهم platform.',ar:'منصّة (تطبيق أو موقع)',def:'an app or website people use',ex:'Instagram is an image-based platform.',exar:'إنستجرام منصّة قايمة على الصور.'},
  post:{e:'outbox',ar:'ينشر / منشور',def:'to put a photo or message online',ex:'She posts a photo every morning.',exar:'هي بتنشر صورة كل يوم الصبح.'},
  filter:{e:'palette',ar:'فلتر',def:'an effect that changes how a photo looks',ex:'He used a filter to make the photo look better.',exar:'استخدم فلتر عشان الصورة تبان أحلى.'},
- perfect:{e:'sparkles',ar:'مثالي / كامل',def:'with nothing wrong at all',ex:'Her life looks perfect online.',exar:'حياتها شكلها مثالي أونلاين.'},
- compare:{e:'scale',ar:'يقارن',def:'to look at how two things are the same or different',ex:'Don\'t compare your life with others.',exar:'ما تقارنش حياتك بحياة غيرك.'},
- 'self-esteem':{e:'biceps',ar:'تقدير الذات',def:'how much you value yourself',ex:'Sport can improve your self-esteem.',exar:'الرياضة ممكن تحسّن تقديرك لنفسك.'},
- pressure:{e:'persevering',ar:'ضغط',def:'a feeling that you must do something',ex:'Teenagers feel pressure to look perfect.',exar:'المراهقين بيحسّوا بضغط إنهم يبانوا مثاليين.'},
- curated:{e:'framed',ar:'متنقّي ومتظبّط بعناية',def:'carefully chosen and arranged',ex:'Online profiles are often curated.',exar:'البروفايلات أونلاين غالبًا متنقّية بعناية.'},
- reality:{e:'globe',ar:'الواقع / الحقيقة',def:'how things really are',ex:'Social media is not always reality.',exar:'السوشيال ميديا مش دايمًا الحقيقة.'},
- survey:{e:'barchart',ar:'استطلاع رأي',def:'questions asked to many people',ex:'The survey asked one thousand teenagers.',exar:'الاستطلاع سأل ألف مراهق.'},
- symptoms:{e:'thermometer',ar:'أعراض',def:'signs that something is wrong',ex:'Stress can have many symptoms.',exar:'التوتر ممكن يكون ليه أعراض كتير.'},
- link:{e:'link',ar:'علاقة / ارتباط',def:'a connection between two things',ex:'There is a link between sleep and mood.',exar:'فيه علاقة بين النوم والمزاج.'},
- proof:{e:'receipt',ar:'دليل قاطع',def:'facts that show something is definitely true',ex:'We have no proof that it works.',exar:'معندناش دليل قاطع إنه بينفع.'},
- bias:{e:'target',ar:'انحياز',def:'an unfair, one-sided opinion',ex:'This article shows bias against teenagers.',exar:'المقالة دي فيها انحياز ضد المراهقين.'},
- evidence:{e:'magnifier',ar:'دليل',def:'facts that support an idea',ex:'Give evidence from the text.',exar:'هات دليل من النص.'},
+ perfect:{e:'sparkles',tip:'حاجة مفيهاش أي غلطة، زي صورة بفلتر شكلها «مثالي».',ar:'مثالي / كامل',def:'with nothing wrong at all',ex:'Her life looks perfect online.',exar:'حياتها شكلها مثالي أونلاين.'},
+ compare:{e:'scale',tip:'لما تقول «فلان عنده موبايل أحسن مني».',ar:'يقارن',def:'to look at how two things are the same or different',ex:'Don\'t compare your life with others.',exar:'ما تقارنش حياتك بحياة غيرك.'},
+ 'self-esteem':{e:'biceps',tip:'إنت شايف نفسك إزاي؟ كويس ولا أقل من غيرك؟',ar:'تقدير الذات',def:'how much you value yourself',ex:'Sport can improve your self-esteem.',exar:'الرياضة ممكن تحسّن تقديرك لنفسك.'},
+ pressure:{e:'persevering',tip:'إحساس إنك لازم تعمل حاجة عشان الناس، زي إنك تنزّل صورة «حلوة».',ar:'ضغط',def:'a feeling that you must do something',ex:'Teenagers feel pressure to look perfect.',exar:'المراهقين بيحسّوا بضغط إنهم يبانوا مثاليين.'},
+ curated:{e:'framed',tip:'زي لما تختار أحلى ٣ صور من ٥٠ وتنزّلهم بس.',ar:'متنقّي ومتظبّط بعناية',def:'carefully chosen and arranged',ex:'Online profiles are often curated.',exar:'البروفايلات أونلاين غالبًا متنقّية بعناية.'},
+ reality:{e:'globe',tip:'الحقيقة زي ما هي، من غير فلتر.',ar:'الواقع / الحقيقة',def:'how things really are',ex:'Social media is not always reality.',exar:'السوشيال ميديا مش دايمًا الحقيقة.'},
+ survey:{e:'barchart',tip:'لما يسألوا ألف طالب نفس الأسئلة ويجمعوا الإجابات.',ar:'استطلاع رأي',def:'questions asked to many people',ex:'The survey asked one thousand teenagers.',exar:'الاستطلاع سأل ألف مراهق.'},
+ symptoms:{e:'thermometer',tip:'العلامات اللي بتقولك فيه مشكلة، زي الحرارة لما تبقى عيّان.',ar:'أعراض',def:'signs that something is wrong',ex:'Stress can have many symptoms.',exar:'التوتر ممكن يكون ليه أعراض كتير.'},
+ link:{e:'link',tip:'السهر والتعب الصبح ليهم علاقة ببعض.',ar:'علاقة / ارتباط',def:'a connection between two things',ex:'There is a link between sleep and mood.',exar:'فيه علاقة بين النوم والمزاج.'},
+ proof:{e:'receipt',tip:'دليل أكيد ١٠٠٪، مش مجرد كلام أو احتمال.',ar:'دليل قاطع',def:'facts that show something is definitely true',ex:'We have no proof that it works.',exar:'معندناش دليل قاطع إنه بينفع.'},
+ bias:{e:'target',tip:'لما حد يحكم على حاجة من ناحية واحدة بس، من غير عدل.',ar:'انحياز',def:'an unfair, one-sided opinion',ex:'This article shows bias against teenagers.',exar:'المقالة دي فيها انحياز ضد المراهقين.'},
+ evidence:{e:'magnifier',tip:'المعلومة اللي بتثبت كلامك، زي «النص بيقول…».',ar:'دليل',def:'facts that support an idea',ex:'Give evidence from the text.',exar:'هات دليل من النص.'},
  /* phrases (chunks): learned and used as one piece */
  'spend time on':{e:'hourglass',ar:'يقضي وقت في / على',def:'to use your time doing something',ex:'I spend two hours on Instagram every day.',exar:'بقضي ساعتين على إنستجرام كل يوم.',chunk:1},
  'compare yourself with':{e:'mirror',ar:'تقارن نفسك بـ',def:'to judge yourself against other people',ex:'Don\'t compare yourself with others.',exar:'ما تقارنش نفسك بغيرك.',chunk:1},
- 'feel worse about yourself':{e:'disappointed',ar:'تحسّ إنك أسوأ',def:'to feel bad about who you are',ex:'I feel worse about myself after scrolling.',exar:'بحسّ إني أسوأ بعد ما أقلّب.',chunk:1},
- 'have an effect on':{e:'collision',ar:'يأثّر على',def:'to change something',ex:'Social media can have an effect on how we feel.',exar:'السوشيال ميديا ممكن تأثّر على إحساسنا.',chunk:1}
+ 'feel worse about yourself':{e:'disappointed',tip:'لما تقفل الموبايل وتحس إنك أقل من الناس.',ar:'تحسّ إنك أسوأ',def:'to feel bad about who you are',ex:'I feel worse about myself after scrolling.',exar:'بحسّ إني أسوأ بعد ما أقلّب.',chunk:1},
+ 'have an effect on':{e:'collision',tip:'السهر بيأثّر على تركيزك.',ar:'يأثّر على',def:'to change something',ex:'Social media can have an effect on how we feel.',exar:'السوشيال ميديا ممكن تأثّر على إحساسنا.',chunk:1}
 };
 const VKEYS=Object.keys(VOCAB);
 /* glossary for tapping words in English text: [Arabic, simple English] */
@@ -783,14 +784,16 @@ const SCRIPTS={
   'Don\'t compare yourself with others.',
   'Social media can have an effect on how we feel.',
   'I feel worse about myself after scrolling.',
-  'Online photos are not always reality.'
+  'Online photos are not always reality.',
+  'I think social media is not always real.'
  ],ar:[
   'بقضي ساعتين على إنستجرام كل يوم.',
   'هي بتنشر أحلى صورها بس.',
   'ما تقارنش نفسك بغيرك.',
   'السوشيال ميديا ممكن تأثّر على إحساسنا.',
   'بحسّ إني أسوأ بعد ما أقلّب.',
-  'الصور أونلاين مش دايمًا الحقيقة.'
+  'الصور أونلاين مش دايمًا الحقيقة.',
+  'أنا شايف إن السوشيال ميديا مش دايمًا حقيقية.'
  ]},
  post:{title:'Social Media Post',voice:'en-US',s:[
   'I woke up at 5 am, went on a 10-km run, prepared an amazing green smoothie, and still had time for a full skincare {routine}.',
@@ -805,80 +808,77 @@ SCRIPTS.ex={title:'Examples',voice:'en-US',s:VKEYS.map(k=>VOCAB[k].ex)};
 const EN=x=>`<span class="en" dir="ltr" lang="en">${x}</span>`;
 const LV=[
  {t:'كلمات ١',sub:'Words 1',ico:'{il:books}',sc:[
-  {k:'idea',chat:[['y','أنا بقضي ساعات على إنستجرام، وساعات بحسّ إن حياة الناس أحلى من حياتي.'],['n','ده بالظبط موضوع الدرس! قبل ما نسمع البرنامج الإذاعي، هنتعلم الكلمات اللي هتقابلك فيه.']],html:'<h3>الدرس بيتكلم عن إيه؟</h3><p>{il:phone} السوشيال ميديا بتورّينا حياة «مثالية»: صور بفلاتر، وأحلى اللحظات بس.</p><p>{il:scale} ولما نقارن حياتنا العادية بالصور دي، ممكن نحسّ إننا أقل.</p><p>{il:target} في آخر الدرس هتعرف تسمع برنامج إذاعي عن الموضوع ده، وتكتشف الكلام المنحاز، وتكتب رأيك بالإنجليزي.</p>'},
+  {k:'idea',chat:[['y','أنا بقضي ساعات على إنستجرام، وساعات بحسّ إن حياة الناس أحلى من حياتي.'],['n','ده بالظبط موضوع الدرس! هنبدأ بالكلمات، شوية شوية: ٧ كلمات بس في المستوى ده.']],html:'<h3>الدرس بيتكلم عن إيه؟</h3><p>{il:phone} السوشيال ميديا بتورّينا حياة «مثالية»: صور بفلاتر، وأحلى اللحظات بس.</p><p>{il:scale} ولما نقارن حياتنا العادية بالصور دي، ممكن نحسّ إننا أقل.</p><p>{il:target} هنمشي خطوة خطوة: كلمات ← جمل قصيرة ← قطعة سهلة ← البرنامج الإذاعي.</p>'},
   {k:'cards',words:['social media','platform','post','filter']},
-  {k:'wq',w:'platform',mode:'en2ar'},
-  {k:'wq',w:'post',mode:'listen'},
-  {k:'wq',w:'filter',mode:'ar2en'},
-  {k:'cards',words:['perfect','compare','self-esteem','pressure']},
-  {k:'wq',w:'compare',mode:'listen'},
-  {k:'wq',w:'self-esteem',mode:'en2ar'},
-  {k:'wq',w:'pressure',mode:'pic'},
-  {k:'match',chat:[['n','نثبّت الكلمات: وصّل كل كلمة بمعناها.']],pairs:[['social media','السوشيال ميديا'],['platform','منصّة'],['perfect','مثالي'],['compare','يقارن'],['pressure','ضغط']]}
+  {k:'rapid',words:['social media','platform','post','filter']},
+  {k:'cards',chat:[['n','كمان ٣ كلمات، وبعدين نلعب بالسبعة مع بعض.']],words:['perfect','compare','survey']},
+  {k:'rapid',words:['social media','platform','post','filter','perfect','compare','survey']},
+  {k:'match',pairs:[['social media','السوشيال ميديا'],['platform','منصّة'],['perfect','مثالي'],['compare','يقارن'],['survey','استطلاع رأي']]}
  ]},
  {t:'كلمات ٢',sub:'Words 2',ico:'{il:books}',sc:[
-  {k:'cards',chat:[['n','كمان ٨ كلمات، ودول هيقابلوك في البرنامج الإذاعي.']],words:['curated','reality','survey','symptoms']},
-  {k:'wq',w:'curated',mode:'en2ar'},
-  {k:'wq',w:'survey',mode:'listen'},
-  {k:'wq',w:'reality',mode:'ar2en'},
-  {k:'cards',words:['link','proof','bias','evidence']},
-  {k:'wq',w:'proof',mode:'en2ar'},
-  {k:'wq',w:'bias',mode:'listen'},
-  {k:'wq',w:'evidence',mode:'pic'},
-  {k:'wq',w:'symptoms',mode:'ar2en'},
-  {k:'match',pairs:[['curated','متنقّي بعناية'],['survey','استطلاع رأي'],['symptoms','أعراض'],['link','علاقة'],['evidence','دليل']]}
+  {k:'cards',chat:[['n','الكلمات دي أصعب شوية. كل كارت فيه «يعني زي» بموقف من حياتك.']],words:['self-esteem','pressure','reality','symptoms']},
+  {k:'rapid',words:['self-esteem','pressure','reality','symptoms']},
+  {k:'cards',words:['link','proof','evidence']},
+  {k:'rapid',words:['self-esteem','pressure','reality','symptoms','link','proof','evidence']},
+  {k:'match',pairs:[['self-esteem','تقدير الذات'],['pressure','ضغط'],['reality','الواقع'],['link','علاقة'],['evidence','دليل']]}
  ]},
- {t:'التعبيرات',sub:'Phrases',ico:'{il:puzzle}',sc:[
-  {k:'cards',chat:[['n','الإنجليزي بيتقال قطع قطع، مش كلمة كلمة. احفظ التعبير كله.']],words:['spend time on','compare yourself with','feel worse about yourself','have an effect on']},
-  {k:'build',si:0,extra:['in','at']},
-  {k:'wq',w:'have an effect on',mode:'en2ar'},
-  {k:'build',si:2,extra:['to','your']},
-  {k:'wq',w:'feel worse about yourself',mode:'listen'},
-  {k:'build',si:3,extra:['about','in']},
-  {k:'wq',w:'compare yourself with',mode:'ar2en'},
-  {k:'build',si:4,extra:['better','on']}
+ {t:'كلمات ٣',sub:'Words 3',ico:'{il:puzzle}',sc:[
+  {k:'cards',chat:[['n','آخر كلمتين، وبعدهم ٤ تعبيرات. التعبير بيتحفظ قطعة واحدة.']],words:['curated','bias']},
+  {k:'cards',words:['spend time on','compare yourself with','feel worse about yourself','have an effect on']},
+  {k:'rapid',words:['curated','bias','spend time on','compare yourself with','feel worse about yourself','have an effect on']},
+  {k:'build',si:0,extra:['in','at'],chat:[['n','ابني جملة بالتعبير.']]},
+  {k:'build',si:2,extra:['to','your']}
  ]},
- {t:'جملة جملة',sub:'Sentence by sentence',ico:'{il:ear}',sc:[
+ {t:'جمل قصيرة',sub:'Short sentences',ico:'{il:ear}',sc:[
+  {k:'rapid',reps:1,title:'إحماء',chat:[['n','إحماء سريع على كلمات من المستويات اللي فاتت.']],words:['post','perfect','compare','self-esteem','pressure','reality','proof','bias']},
   {k:'sent',i:0,mode:'meaning',chat:[['n','اسمع الجملة واختار معناها. تقدر تسمعها كذا مرة، وأبطأ كمان.']]},
   {k:'sent',i:1,mode:'gap'},
   {k:'sent',i:2,mode:'meaning'},
   {k:'sent',i:3,mode:'gap'},
-  {k:'sent',i:4,mode:'meaning'},
   {k:'sent',i:5,mode:'gap'},
   {k:'build',si:5,listen:1,extra:['never','is'],chat:[['n','آخر واحدة: اسمع ورتّب الجملة من غير ما تشوفها مكتوبة.']]}
  ]},
  {t:'القطعة السهلة',sub:'Easy version',ico:'{il:book}',sc:[
-  {k:'listen',script:'simple',arAlways:1,chat:[['n','دي نسخة سهلة من البرنامج الإذاعي، بالكلمات اللي اتعلمتها. لو وقفت عند جملة، دوس «المعنى بالعربي».']],q:{t:'mcq',q:'What is the text mainly about?',opts:['How social media photos can make teenagers feel about themselves','How to take better photos with filters','Why teenagers should stop using their phones'],a:0,why:'القطعة كلها عن إن الصور «المثالية» بتخلّي المراهقين يقارنوا نفسهم ويحسّوا إنهم أقل.'}},
+  {k:'listen',script:'simple',arAlways:1,chat:[['n','دي نسخة سهلة من البرنامج الإذاعي، جملها قصيرة وبكلماتك. لو وقفت عند جملة، دوس «المعنى بالعربي».']],q:{t:'mcq',q:'What is the text mainly about?',opts:['How social media photos can make teenagers feel about themselves','How to take better photos with filters','Why teenagers should stop using their phones'],a:0,why:'القطعة كلها عن إن الصور «المثالية» بتخلّي المراهقين يقارنوا نفسهم ويحسّوا إنهم أقل.'}},
   {k:'listen',script:'simple',arAlways:1,q:{t:'mcq',q:'Why do people\'s lives look perfect online?',opts:['Because they post only their best photos and use filters.','Because their lives are really perfect.','Because they never use social media.'],a:0,why:'<span class="en q" dir="ltr">“many people post only their best photos… They use filters”</span>.'}},
-  {k:'tfng',script:'simple',chat:[['n','صح، غلط، ولا مش مذكور؟ ولو صح أو غلط، دوس على الجملة اللي فيها الدليل.']],st:'Teenagers often compare themselves with others.',a:'T',ev:[4],why:'<span class="en q" dir="ltr">“they often compare themselves with others”</span>.'},
+  {k:'idea',chat:[['n','قبل الأسئلة الجاية: فيه نوع سؤال في الامتحان اسمه True / False / Not Given. نفهمه بالعربي.']],html:'<h3>True / False / Not Given</h3><p><span class="dotc ok"></span> <b>True</b>: النص بيقول نفس الكلام.</p><p><span class="dotc no"></span> <b>False</b>: النص بيقول عكسه.</p><p><b>Not Given</b>: النص ما اتكلمش عن الحتة دي خالص.</p><p>مثال: النص قال «أحمد بيحب الكورة».<br>«أحمد بيكره الكورة» ← <b>False</b><br>«أحمد بيحب التنس» ← <b>Not Given</b> (النص ما قالش حاجة عن التنس)</p>'},
+  {k:'tfng',script:'simple',chat:[['n','ولو صح أو غلط، دوس على الجملة اللي فيها الدليل.']],st:'Teenagers often compare themselves with others.',a:'T',ev:[4],why:'<span class="en q" dir="ltr">“they often compare themselves with others”</span>.'},
   {k:'tfng',script:'simple',st:'The survey proved that social media causes low self-esteem.',a:'F',ev:[6],why:'القطعة بتقول <span class="en q" dir="ltr">“it is not proof”</span>. يعني لقوا علاقة بس، مش دليل قاطع.'},
   {k:'listen',script:'simple',arAlways:1,q:{t:'blank',pre:'Some teenagers feel',post:'about themselves when they spend a lot of time on these apps.',bank:['worse','better','happy'],a:0,why:'«feel worse about themselves» = بيحسّوا إنهم أسوأ. ده التعبير اللي اتعلمته!'}},
-  {k:'tfng',script:'simple',st:'Most teenagers use filters on every photo.',a:'NG',why:'القطعة قالت إن الناس بتستخدم فلاتر، بس ما قالتش «أغلب المراهقين» ولا «كل صورة».'}
+  {k:'tfng',script:'simple',st:'Most teenagers use filters on every photo.',a:'NG',why:'القطعة قالت إن الناس بتستخدم فلاتر، بس ما قالتش «أغلب المراهقين» ولا «كل صورة». يعني Not Given.'}
  ]},
- {t:'البرنامج الإذاعي',sub:'The book\'s listening',ico:'{il:mic}',sc:[
-  {k:'listen',script:'broadcast',chat:[['n','دلوقتي البرنامج الأصلي بتاع الكتاب. هتلاقي فيه كلماتك. أول مرة: اسمع للفكرة العامة بس.']],q:{t:'mcq',q:'According to the recording, how have social media platforms changed over the past decade?',opts:['They changed from places to chat with friends into highly curated stages.','They became places where people share only honest, everyday moments.','They lost most of their teenage users.'],a:0,why:'أول جملتين: زمان كانت للدردشة، ودلوقتي بقت <span class="en q" dir="ltr">“highly curated stages”</span>.'}},
+ {t:'الجمل الطويلة',sub:'Long sentences',ico:'{il:link}',sc:[
+  {k:'chunk',script:'broadcast',i:1,chat:[['n','جمل البرنامج الإذاعي طويلة. السر: نقسّمها قطع صغيرة، وكل قطعة بتجاوب سؤال (مين؟ عمل إيه؟ ليه؟).']],parts:[['Today,','النهارده،','إمتى؟'],['image-based platforms','المنصّات اللي قايمة على الصور','مين؟'],['have turned into highly curated stages,','بقت زي مسارح متظبّطة بعناية،','بقت إيه؟'],['where people perform','الناس بتمثّل فيها','بيعملوا إيه؟'],['carefully constructed versions of their lives.','نسخة متصنّعة من حياتهم.','بيمثّلوا إيه؟']]},
+  {k:'chunk',script:'broadcast',i:4,parts:[['Now','دلوقتي','إمتى؟'],['the gap between ordinary people and celebrities','الفرق بين الناس العادية والنجوم','إيه؟'],['is much smaller,','بقى أصغر بكتير،','بقى عامل إزاي؟'],['because the perfect lives on our screens','لأن الحياة المثالية اللي على شاشاتنا','ليه؟'],['belong to classmates, neighbours and friends.','بتاعة زمايلنا وجيراننا وصحابنا.','بتاعة مين؟']]},
+  {k:'chunk',script:'broadcast',i:6,parts:[['The problem is that','المشكلة إن','إيه؟'],['viewers','اللي بيتفرّجوا','مين؟'],['instinctively treat the highlight reel','بيعتبروا أحلى اللقطات تلقائيًا','بيعملوا إيه؟'],['as a complete and accurate picture of reality.','صورة كاملة وحقيقية للواقع.','على إنها إيه؟']]},
+  {k:'chunk',script:'broadcast',i:8,parts:[['Recent studies suggest that','دراسات حديثة بتقول إن','مين قال؟'],['teenagers who spend more than three hours a day','المراهقين اللي بيقضّوا أكتر من ٣ ساعات في اليوم','مين؟'],['on image-based platforms','على منصّات الصور','فين؟'],['are twice as likely','احتمالهم الضعف','إيه اللي بيحصل؟'],['to report symptoms of low self-esteem.','إنهم يحسّوا بأعراض قلة تقدير الذات.','يحسّوا بإيه؟']]}
+ ]},
+ {t:'البرنامج الإذاعي',sub:'The book\'s listening',ico:'{il:headphones}',sc:[
+  {k:'listen',script:'broadcast',chat:[['n','دلوقتي البرنامج الأصلي بتاع الكتاب. إنت عارف كلماته وجمله الطويلة. أول مرة: اسمع للفكرة العامة بس.']],q:{t:'mcq',q:'According to the recording, how have social media platforms changed over the past decade?',opts:['They changed from places to chat with friends into highly curated stages.','They became places where people share only honest, everyday moments.','They lost most of their teenage users.'],a:0,why:'أول جملتين: زمان كانت للدردشة، ودلوقتي بقت <span class="en q" dir="ltr">“highly curated stages”</span>.'}},
   {k:'listen',script:'broadcast',q:{t:'mcq',q:'What percentage of heavy users reported symptoms of low self-esteem?',opts:['about 14%','about 40%','about 80%'],grid:1,a:1,why:'<span class="en q" dir="ltr">“around forty percent of these heavy users”</span>.'}},
   {k:'listen',script:'broadcast',q:{t:'mcq',q:'What term do psychologists use for the selective posting of perfect moments?',opts:['social comparison','media literacy','the highlight-reel effect'],a:2,why:'<span class="en q" dir="ltr">“Psychologists call this … the highlight-reel effect”</span>.'}},
   {k:'listen',script:'broadcast',chat:[['n','تاني مرة: ركّز في التفاصيل وكمّل الجملة.']],q:{t:'blank',pre:'The gap between ordinary people and celebrities is',post:'on social media compared to traditional media.',bank:['much smaller','much wider','exactly the same'],a:0,why:'<span class="en q" dir="ltr">“the gap … is much smaller”</span>: الحياة «المثالية» دلوقتي بتاعة زمايلك مش النجوم.'}},
   {k:'listen',script:'broadcast',q:{t:'blank',pre:'Viewers instinctively treat the highlight reel as a',post:'and accurate picture of reality.',bank:['complete','funny','false','short'],a:0,why:'<span class="en q" dir="ltr">“a complete and accurate picture of reality”</span>.'}},
   {k:'listen',script:'broadcast',deep:1,chat:[['n','تالت مرة بالسرعة الحقيقية: ليه المذيع اختار الكلمات دي؟']],q:{t:'mcq',q:'Why does the recording describe social media as "highly curated stages"?',opts:['Because people choose and edit what they show, so we see a performance, not real life.','Because most videos online are filmed on real theatre stages.','Because social media helps teenagers become actors.'],a:0,why:'«stage» = مسرح يعني عرض، و«curated» = متنقّي. يعني اللي بنشوفه مش الحقيقة كاملة.'}},
-  {k:'listen',script:'broadcast',deep:1,q:{t:'mcq',q:'"Twice as likely" — what extra information would make this statistic more convincing?',opts:['How many teenagers were studied, and whether other causes were checked.','The name of the radio presenter.','How many photos the teenagers posted.'],a:0,why:'المذيع نفسه قال <span class="en q" dir="ltr">“a link, not proof of cause”</span>. محتاجين حجم العيّنة والأسباب التانية.'}},
-  {k:'find',script:'broadcast',mode:'sentence',task:'Find the <b>rhetorical question</b> in the broadcast.',hint:'سؤال بيتسأل عشان يخلّيك تفكّر، مش عشان حد يجاوب.',targets:[7],why:'<span class="en q" dir="ltr">“Isn\'t it strange that…?”</span> المذيع مش مستني إجابة، عايزك تفكّر.'}
+  {k:'find',script:'broadcast',mode:'sentence',task:'Find the <b>rhetorical question</b> in the broadcast.',hint:'سؤال بيتسأل عشان يخلّيك تفكّر، مش عشان حد يجاوب. دوّر على علامة الاستفهام.',targets:[7],why:'<span class="en q" dir="ltr">“Isn\'t it strange that…?”</span> المذيع مش مستني إجابة، عايزك تفكّر.'}
  ]},
  {t:'اكتشف الانحياز',sub:'Bias & hedging',ico:'{il:magnifier}',sc:[
-  {k:'idea',chat:[['n','قبل الإنجليزي: الانحياز بيحصل بالعربي كمان. بص على المثالين دول.']],html:'<h3>يعني إيه انحياز؟</h3><p><span class="dotc no"></span> «<b>كل</b> المدرسين بيدّوا واجبات كتير <b>دايمًا</b>.» ← تعميم وتأكيد زيادة، يعني منحاز.</p><p><span class="dotc ok"></span> «<b>بعض</b> المدرسين <b>ممكن</b> يدّوا واجبات كتير.» ← أدق ومحايد.</p><p>الفرق في كلمات زي: <b>كل، دايمًا، أبدًا</b> (منحاز) و<b>بعض، ممكن، غالبًا</b> (محايد). بالإنجليزي اسمها <b>hedging</b>.</p>'},
-  {k:'idea',html:'<h3>Biased → Neutral</h3><table class="tbl en" dir="ltr"><tr><th>Biased</th><th>Neutral + hedging</th></tr><tr><td><b class="abs">Everyone</b> knows exercise is essential.</td><td><b class="hed">Many studies suggest</b> that regular exercise is important.</td></tr><tr><td>Social media <b class="abs">destroys</b> teenagers\' confidence.</td><td>Social media <b class="hed">may affect some</b> teenagers\' self-esteem.</td></tr></table><p><b class="abs">all, every, never, always, destroys</b> ← منحاز<br><b class="hed">may, might, could, some, many, suggest</b> ← محايد</p>'},
-  {k:'bias',chat:[['n','دوس على الكلمة المنحازة واختار بديل، وراقب المؤشر.']],parts:['Social media ',{o:['completely controls','can influence','may shape'],b:[2,0,0]},' the way ',{o:['all young people','some young people','many young people'],b:[2,0,0]},' think.'],why:'<span class="en q" dir="ltr">“Social media can influence the way some young people think.”</span>'},
-  {k:'bias',parts:[{o:['Teenagers','Some teenagers','Many teenagers'],b:[1,0,0]},' ',{o:['waste all their time','may spend too much time','spend a lot of time'],b:[2,0,0]},' on social media.'],why:'<span class="en q" dir="ltr">“Some teenagers may spend too much time on social media.”</span>'},
-  {k:'find',script:'post',mode:'word',feed:1,chat:[['n','ده بوست حقيقي الشكل. دوّر على الكلمات المطلقة.']],task:'Tap all the <b>absolute words</b> in the post.',hint:'كلمات بتقول الحاجة «بثقة كاملة»: كل، أبدًا، دايمًا…',targets:['Every','NO','always'],why:'<span class="en q" dir="ltr">“Every successful person”، “NO excuses”، “always”</span> ← تعميم بثقة كاملة.'},
-  {k:'find',script:'post',mode:'word',feed:1,task:'The writer uses ONE <b>hedging</b> word. Tap it.',hint:'كلمة بتخلّي الكلام أقل تأكيدًا.',targets:['may'],why:'<span class="en q" dir="ltr">“you may feel less successful”</span> ← الكلمة الوحيدة اللي فيها تحفّظ.'},
-  {k:'mcq',en:1,q:'Which technique is "Do I really need this?"',opts:['a rhetorical question','an intensifier','a hedging word','an absolute word'],grid:1,a:0,why:'سؤال مش مستني إجابة، معمول عشان القارئ يفكّر.'},
-  {k:'tfng',script:'broadcast',st:'Researchers have proved that social media causes low self-esteem.',a:'F',ev:[10],why:'<span class="en q" dir="ltr">“it shows a link, not proof of cause”</span>.'}
+  {k:'idea',chat:[['n','قبل الإنجليزي: الانحياز بيحصل بالعربي كمان. بص على المثالين دول.']],html:'<h3>يعني إيه انحياز؟</h3><p><span class="dotc no"></span> «<b>كل</b> المدرسين بيدّوا واجبات كتير <b>دايمًا</b>.» ← تعميم، يعني منحاز.</p><p><span class="dotc ok"></span> «<b>بعض</b> المدرسين <b>ممكن</b> يدّوا واجبات كتير.» ← أدق ومحايد.</p><p>الفرق في كلمات زي: <b>كل، دايمًا، أبدًا</b> (منحاز) و<b>بعض، ممكن، غالبًا</b> (محايد).</p>'},
+  {k:'idea',html:'<h3>نفس الكلمات بالإنجليزي</h3><table class="tbl en" dir="ltr"><tr><th>منحاز</th><th>محايد</th></tr><tr><td><b class="abs">all</b> (كل)</td><td><b class="hed">some</b> (بعض)</td></tr><tr><td><b class="abs">always</b> (دايمًا)</td><td><b class="hed">often</b> (غالبًا)</td></tr><tr><td><b class="abs">never</b> (أبدًا)</td><td><b class="hed">may</b> (ممكن)</td></tr></table><p class="en" dir="ltr"><b class="abs">All</b> teenagers <b class="abs">always</b> use their phones.<br>→ <b class="hed">Some</b> teenagers <b class="hed">often</b> use their phones.</p><p><small>في الكتاب: كلمات «ممكن/بعض» اسمها <b class="en" dir="ltr">hedging words</b>، وكلمات «كل/دايمًا» اسمها <b class="en" dir="ltr">absolute words</b>.</small></p>'},
+  {k:'bias',chat:[['n','دوس على الكلمة المنحازة واختار بديل، وراقب المؤشر.']],parts:[{o:['All teenagers','Some teenagers','Many teenagers'],b:[1,0,0]},' ',{o:['always use','often use','may use'],b:[1,0,0]},' their phones at night.'],why:'<span class="en q" dir="ltr">“Some teenagers often use their phones at night.”</span>'},
+  {k:'bias',parts:['Social media ',{o:['completely controls','can influence','may shape'],b:[2,0,0]},' the way ',{o:['all young people','some young people','many young people'],b:[2,0,0]},' think.'],why:'<span class="en q" dir="ltr">“Social media can influence the way some young people think.”</span>'},
+  {k:'find',script:'post',mode:'word',feed:1,chat:[['n','ده بوست شكله حقيقي. دوّر على الكلمات المنحازة.']],task:'Tap all the <b>absolute words</b> (every, no, always…) in the post.',hint:'كلمات زي «كل، مفيش، دايمًا». فيه ٣.',targets:['Every','NO','always'],why:'<span class="en q" dir="ltr">“Every successful person”، “NO excuses”، “always”</span> ← تعميم بثقة كاملة.'},
+  {k:'find',script:'post',mode:'word',feed:1,task:'The writer uses ONE <b>hedging</b> word (like may). Tap it.',hint:'كلمة معناها «ممكن».',targets:['may'],why:'<span class="en q" dir="ltr">“you may feel less successful”</span> ← الكلمة الوحيدة اللي فيها تحفّظ.'}
  ]},
- {t:'اكتب واتكلم',sub:'Write & speak',ico:'{il:pencil}',sc:[
-  {k:'jre',script:'post',chat:[['n','هتكتب paragraph بطريقة JRE: رأي ← سبب ← دليل. هتلاقي كلماتك فيه.']],q:'To what extent does social media give a realistic picture of life?',claims:[{t:'Social media often gives an unrealistic picture of life.',ok:1},{t:'Social media always lies about everything.',ok:0,why:'«always» و«everything» كلمات مطلقة، يعني رأي منحاز.'},{t:'Social media gives a completely realistic picture of life.',ok:0,why:'«completely» كلمة مطلقة، ومش ماشية مع الدليل.'}],reasons:[{t:'because people tend to post only their best moments.',ok:1},{t:'because phones have very good cameras.',ok:0,why:'سبب مالوش علاقة بإن الصورة واقعية ولا لأ.'},{t:'because many teenagers enjoy sport.',ok:0,why:'سبب مالوش علاقة بالسؤال.'}],ev:[0,2],evWhy:'الدليل الأقوى: «5 am… amazing smoothie… full skincare routine» أو «Every successful person…».'},
+ {t:'الـ paragraph خطوة خطوة',sub:'Paragraph steps',ico:'{il:pencil}',sc:[
+  {k:'idea',chat:[['n','الكتابة هنبنيها خطوة خطوة: جملة رأي الأول، وبعدين ٣ جمل.']],html:'<h3>أول خطوة: جملة رأي</h3><p>ابدأ بـ <b class="en" dir="ltr">I think …</b> (أنا شايف إن …).</p><p class="en" dir="ltr">I think social media is not always real.</p><p>وخلّي رأيك محايد: استخدم <b class="en" dir="ltr">often / some / may</b> بدل <b class="en" dir="ltr">always / all</b>.</p>'},
+  {k:'build',si:6,extra:['never','are']},
+  {k:'order',chat:[['n','دلوقتي ٣ جمل: رأي ← سبب ← دليل. رتّبهم.']],labels:['Claim','Reason','Evidence'],items:['I think social media often shows an unrealistic picture of life.','This is because people usually post only their best moments.','For example, many photos are changed with filters.'],why:'الكلمات اللي في أول كل جملة بتقولك مكانها:<br><span class="en q" dir="ltr">I think → This is because → For example</span>'}
+ ]},
+ {t:'اكتب واتكلم',sub:'Write & speak',ico:'{il:mic}',sc:[
+  {k:'jre',script:'post',chat:[['n','دورك: ابني paragraph بطريقة JRE: رأي ← سبب ← دليل من البوست.']],q:'To what extent does social media give a realistic picture of life?',claims:[{t:'Social media often gives an unrealistic picture of life.',ok:1},{t:'Social media always lies about everything.',ok:0,why:'«always» و«everything» كلمات مطلقة، يعني رأي منحاز.'},{t:'Social media gives a completely realistic picture of life.',ok:0,why:'«completely» كلمة مطلقة، ومش ماشية مع الدليل.'}],reasons:[{t:'because people tend to post only their best moments.',ok:1},{t:'because phones have very good cameras.',ok:0,why:'سبب مالوش علاقة بإن الصورة واقعية ولا لأ.'},{t:'because many teenagers enjoy sport.',ok:0,why:'سبب مالوش علاقة بالسؤال.'}],ev:[0,2],evWhy:'الدليل الأقوى: «5 am… amazing smoothie… full skincare routine» أو «Every successful person…».'},
   {k:'speak',chat:[['n','اتكلم! سجّل رأيك في ٣٠ ثانية، واستخدم تعبير من اللي اتعلمتهم.']],q:'Does social media make you compare yourself with others? Give a reason and an example.',model:'In my opinion, social media can make some teenagers compare themselves with others. This is because people usually post only their best photos. For example, when I spend a lot of time on Instagram, I sometimes feel worse about myself.',look:['compare','spend','feel worse','may','some','because','for example']},
-  {k:'reflect',items:['Remembering the 16 new words','Understanding the broadcast','Using hedging words (may, some…)']}
+  {k:'reflect',items:['Remembering the 20 new words','Understanding long sentences','Using hedging words (may, some…)']}
  ]},
  {t:'بشكل الامتحان',sub:'Exam practice',ico:'{il:clipboard-check}',exam:1,sc:[
   {k:'examstart'},
@@ -911,7 +911,7 @@ const deco=h=>{const seen=new Set();h=h.replace(/([0-9٠-٩][0-9٠-٩٫.,]*)\s*(
 const gloss=h=>icx(h).replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,k,t)=>`<button type="button" class="term" data-g="${k}">${t}</button>`);
 
 /* ============ state ============ */
-const KEY='eng-1-1-v2';
+const KEY='eng-1-1-v3';
 const fresh=()=>({xp:0,combo:0,lv:{},cur:null,params:{},lite:false});
 let S=fresh();
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.lv)S=Object.assign(fresh(),j)}catch{}
@@ -1050,6 +1050,9 @@ Object.assign(SFX,{
 function hud(){const c=S.cur,p=c?c.pos/c.order.length:0;$('#bar').style.width=(p*100)+'%';$('.prog').setAttribute('aria-valuenow',Math.round(p*100));
  $('#xp').textContent=f(S.xp,0);$('#cn').textContent=f(S.combo,0);$('#combo').hidden=S.combo<2}
 function button(label,fn,on=true){foot.className='foot';fb.innerHTML='';go.innerHTML=icx(label);go.disabled=!on;go.onclick=fn}
+const isRetry=()=>!!(S.cur&&S.cur.again&&S.cur.order&&S.cur.again[S.cur.order[S.cur.pos]]);
+/* on a retry keep the right option and one wrong one, and say so */
+const easier=(box,a,ui)=>{if(!isRetry())return;const bs=[...box.querySelectorAll('.opt')];if(bs.length<3)return;const wrong=shuffle(bs.filter(b=>+b.dataset.i!==a));wrong.slice(1).forEach(b=>b.hidden=true);box.classList.remove('g2');ui.add(el('p','hint','جرّب تاني: شيلنا الاختيارات الغلط، فاضل اتنين بس.'))};
 const ICON={ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.5 12.5 3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  no:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>',
  info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 7v1M12 11v6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>'};
@@ -1063,7 +1066,7 @@ function grade(s,ok,why,right){
  else{S.combo=0;c.mist++;SFX.no();FX.shake();if(!c.again[idx]){c.again[idx]=1;c.order.push(idx);const k=s.pk||s.gen;if(k)delete S.params[k]}}
  hud();flame();save();
  if(ok){sheet('ok',pick(PRAISE),why);SND.voice('yay',who%2?'n':'y')}
- else{SND.voice('oh','n');sheet('no',pick(OOPS),(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+(c.again[idx]===1&&c.order.lastIndexOf(idx)>c.pos?'<br><small>هيرجعلك سؤال شبهه بأرقام تانية في آخر المستوى.</small>':''));}
+ else{SND.voice('oh','n');sheet('no',pick(OOPS),(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+(c.again[idx]===1&&c.order.lastIndexOf(idx)>c.pos?'<br><small>هيرجعلك تاني في آخر المستوى، بشكل أسهل.</small>':''));}
 }
 function next(){SFX.next();const c=S.cur;c.pos++;save();
  if(c.pos>=c.order.length)return c.l==='R'?reviewEnd():levelEnd();
@@ -1116,7 +1119,7 @@ K.mcq=(s,ui)=>{
  const box=ui.add(el('div','opts'+(s.grid?' g2':'')));let sel=null;
  const idx=(S.cur&&S.cur.again[S.cur.order[S.cur.pos]])?shuffle(s.opts.map((_,i)=>i)):s.opts.map((_,i)=>i);
  idx.forEach((i,n)=>{const b=el('button','opt',`<span class="k">${f(n+1,0)}</span><span${s.en?' class="en" dir="ltr"':s.ltr?' dir="ltr"':''}>${s.opts[i]}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
-  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});easier(box,s.a,ui);
  button('تحقّق',()=>{const ok=sel===s.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===s.a)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});grade(s,ok,s.why,s.opts[s.a])},false);
 };
 
@@ -1757,7 +1760,7 @@ function enOptions(ui,s,Q,after){
  ui.add(el('div','task enq',EN(Q.q)));
  const box=ui.add(el('div','opts'+(Q.grid?' g2':'')));let sel=null;
  Q.opts.forEach((o,i)=>{const b=el('button','opt',`<span class="k">${f(i+1,0)}</span><span class="en" dir="ltr">${o}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
-  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+  b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});easier(box,Q.a,ui);
  button('تحقّق',()=>{const ok=sel===Q.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===Q.a)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});after&&after();grade(s,ok,Q.why,EN(Q.opts[Q.a]))},false)}
 
 K.poll=(s,ui)=>{
@@ -1882,6 +1885,52 @@ K.reflect=(s,ui)=>{
  s.items.forEach((t,i)=>{const r=el('div','rfi',`<b class="en" dir="ltr">${t}</b>`);const sg=el('div','seg');[['واثق','ok'],['تقريبًا','mid'],['محتاج تدريب','no']].forEach(([lab,k])=>{const b=el('button','',lab);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();vals[i]=k;sg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=Object.keys(vals).length<s.items.length};sg.append(b)});r.append(sg);box.append(r)});
  button('حفظ',()=>{S.reflect=Object.assign(S.reflect||{},{[LESSON_ID]:vals});save();const weak=s.items.filter((_,i)=>vals[i]==='no');ui.done(weak.length?'هنرجعلك في: '+weak.map(w=>EN(w)).join('، '):'جامد! هنثبّتهم بالمراجعة.')},false)};
 
+
+/* quick round: many short questions on a few words (each word 2 times by default, in different ways);
+   a wrong word comes back a moment later with 2 choices and its tip; missed words go to the review */
+K.rapid=(s,ui)=>{
+ const W=s.words,reps=s.reps||2,MODES=['en2ar','listen','ar2en'];const q=[];
+ for(let r=0;r<reps;r++)shuffle(W).forEach((w,i)=>q.push({w,m:MODES[(r+i)%3],n:3}));
+ for(let i=1;i<q.length;i++)if(q[i].w===q[i-1].w){const j=q.findIndex((x,k)=>k>i&&x.w!==q[i].w);if(j>0)[q[i],q[j]]=[q[j],q[i]]}
+ let total=q.length,done=0,miss=0;const wrong=new Set();
+ ui.task(s.title||'جولة سريعة','جاوب بسرعة. اللي تغلط فيه هيرجعلك على طول بشكل أسهل.');
+ const prog=ui.add(el('div','rpbar','<i></i><span></span>'));const area=ui.add(el('div','rparea'));
+ const upd=()=>{prog.querySelector('i').style.width=(done/total*100)+'%';prog.querySelector('span').textContent=`${f(done,0)} / ${f(total,0)}`};
+ const ask=()=>{upd();
+  if(!q.length){if(wrong.size){S.weak=S.weak||{};wrong.forEach(w=>S.weak[w]=Date.now());save()}
+   grade(s,miss<=Math.max(1,Math.floor(total/6)),miss?`خلّصت الجولة بـ ${f(miss,0)} ${miss===1?'غلطة':'غلطات'}. الكلمات دي هترجعلك في المراجعة: ${[...wrong].map(w=>EN(w)).join('، ')}`:'كله صح من أول مرة!',null);return}
+  const it=q.shift(),v=VOCAB[it.w];
+  const pool=VKEYS.filter(k=>k!==it.w&&!!VOCAB[k].chunk===!!v.chunk),near=shuffle(pool.filter(k=>W.includes(k))),far=shuffle(pool.filter(k=>!W.includes(k)));
+  const keys=shuffle([it.w,...near.concat(far).slice(0,it.n-1)]),showEn=it.m==='ar2en';
+  area.innerHTML='';
+  if(it.m==='en2ar')area.append(el('div','wqbig sm',`<span class="en" dir="ltr">${it.w}</span>`));
+  else if(it.m==='ar2en')area.append(el('div','wqbig sm ar',`<span>${v.ar}</span>`));
+  else{area.append(el('div','wqbig sm',`<button type="button" class="wqs big">${spk}</button>`));area.querySelector('.wqs').onclick=()=>{SFX.tap();AUD.word(it.w)}}
+  area.append(el('small','rpm',{en2ar:'يعني إيه؟',ar2en:'إزاي تقولها بالإنجليزي؟',listen:'اسمع واختار المعنى'}[it.m]));
+  if(it.m!=='ar2en')setTimeout(()=>AUD.word(it.w),250);
+  if(it.n===2)area.append(el('p','hint',v.tip?'تلميح: '+v.tip:'فاضل اختيارين بس.'));
+  const box=el('div','opts g2');area.append(box);
+  keys.forEach(k=>{const b=el('button','opt',showEn?`<span class="en" dir="ltr">${k}</span>`:`<span>${VOCAB[k].ar}</span>`);b.type='button';
+   b.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    if(k===it.w){b.classList.add('good');SFX.ok(1);done++;setTimeout(ask,600)}
+    else{b.classList.add('bad');SFX.no();miss++;wrong.add(it.w);box.querySelectorAll('.opt').forEach((x,n)=>{if(keys[n]===it.w)x.classList.add('good')});
+     area.append(el('p','rpfix',`${EN('<b>'+it.w+'</b>')} = ${v.ar}`));if((it.t||0)<2){total++;q.splice(Math.min(q.length,2),0,{w:it.w,m:it.m==='ar2en'?'en2ar':'ar2en',n:2,t:(it.t||0)+1})}else done++;setTimeout(ask,1700)}};box.append(b)})};
+ button('كمّل الجولة الأول',()=>{},false);ask()};
+
+/* a long sentence in pieces: listen, tap each coloured piece (who? did what? why?) to see its meaning, then pick what the whole sentence means */
+K.chunk=(s,ui)=>{
+ const S0=SCRIPTS[s.script],full=S0.ar[s.i];
+ ui.task('جملة طويلة؟ نقسّمها','دوس على كل قطعة عشان تشوف معناها.');
+ const top=ui.add(el('div','wqbig sm',`<button type="button" class="wqs">${spk}</button><button type="button" class="chipb bdslow">أبطأ</button>`));
+ const say=r=>playSent(s.script,s.i,r);top.querySelector('.wqs').onclick=()=>{SFX.tap();say(1)};top.querySelector('.bdslow').onclick=()=>{SFX.tap();say(.8)};setTimeout(()=>say(1),400);
+ const box=ui.add(el('div','chk'));const seen=new Set();let sel=null,shown=false;
+ const quiz=()=>{if(shown)return;shown=true;ui.add(el('p','task chq','الجملة كلها معناها إيه؟'));
+  const others=shuffle(S0.ar.filter((_,j)=>j!==s.i)).slice(0,2),opts=shuffle([full,...others]),ob=ui.add(el('div','opts'));
+  opts.forEach((o,i)=>{const b=el('button','opt',`<span class="k">${f(i+1,0)}</span><span>${o}</span>`);b.type='button';b.dataset.o=o;b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=o;ob.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};ob.append(b)});
+  button('تحقّق',()=>{const ok=sel===full;ob.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(x.dataset.o===full)x.classList.add('good');else if(x.dataset.o===sel)x.classList.add('bad')});grade(s,ok,`${EN(plainEn(S0.s[s.i]))}<br><small>${full}</small>`,full)},false);
+  setTimeout(()=>ob.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),50)};
+ s.parts.forEach(([en,ar,role],i)=>{const b=el('button','chp c'+(i%5),`<small>${role}</small><span class="en" dir="ltr">${en}</span><span class="cha">${ar}</span>`);b.type='button';b.onclick=()=>{SFX.tap();b.classList.add('open');seen.add(i);if(seen.size===s.parts.length)quiz()};box.append(b)});
+ button(`افتح القطع (${f(s.parts.length,0)})`,()=>{},false)};
 /* ============ word → phrase → sentence screens ============ */
 const arTxt=s=>`<span class="arx" dir="rtl">${s}</span>`;
 /* play one sentence of a recorded passage (e.g. the examples, or the practice sentences) */
@@ -1894,19 +1943,20 @@ K.cards=(s,ui)=>{
  ui.task(isChunk?'تعبيرات جديدة':'كلمات جديدة','دوس على كل كارت عشان تسمعه وتشوف مثال.');
  const box=ui.add(el('div','vcards')),seen=new Set();
  s.words.forEach(k=>{const v=VOCAB[k],ix=VKEYS.indexOf(k);
-  const c=el('button','vcard'+(isChunk?' chunk':''),`<img class="ve" src="assets/3d/${v.e}.png" alt=""><span class="vw en" dir="ltr">${k}</span><span class="va">${v.ar}</span><span class="vx"><span class="en" dir="ltr">${v.ex}</span><small>${v.exar}</small></span><span class="vs">${spk}</span>`);c.type='button';
+  const c=el('button','vcard'+(isChunk?' chunk':''),`<img class="ve" src="assets/3d/${v.e}.png" alt=""><span class="vw en" dir="ltr">${k}</span><span class="va">${v.ar}</span><span class="vx"><span class="en" dir="ltr">${v.ex}</span><small>${v.exar}</small>${v.tip?`<span class="vt">يعني زي: ${v.tip}</span>`:''}</span><span class="vs">${spk}</span>`);c.type='button';
   c.onclick=()=>{SFX.tap();box.querySelectorAll('.vcard').forEach(x=>x.classList.toggle('open',x===c));seen.add(k);c.classList.add('seen');
    AUD.word(k);setTimeout(()=>{if(c.classList.contains('open'))playSent('ex',ix)},1100);go.disabled=seen.size<s.words.length;if(seen.size===s.words.length)go.textContent='يلا نتمرّن'};box.append(c)});
  button(`افتح الكروت (${f(s.words.length,0)})`,()=>{SFX.tap();next()},false)};
 
 /* practise one word: en→ar, ar→en, listen→ar, picture→en. Distractors come from the same kind (word / phrase) */
 K.wq=(s,ui)=>{
- const v=VOCAB[s.w],pool=VKEYS.filter(k=>k!==s.w&&!!VOCAB[k].chunk===!!v.chunk);const others=shuffle(pool).slice(0,3);const keys=shuffle([s.w,...others]);
+ const v=VOCAB[s.w],pool=VKEYS.filter(k=>k!==s.w&&!!VOCAB[k].chunk===!!v.chunk);const others=shuffle(pool).slice(0,isRetry()?1:3);const keys=shuffle([s.w,...others]);
  const M=s.mode;
  if(M==='en2ar'){ui.task('يعني إيه؟');ui.add(el('div','wqbig',`<span class="en" dir="ltr">${s.w}</span><button type="button" class="wqs">${spk}</button>`))}
  else if(M==='ar2en'){ui.task('إزاي تقولها بالإنجليزي؟');ui.add(el('div','wqbig ar',`<span>${v.ar}</span>`))}
  else if(M==='listen'){ui.task('اسمع واختار المعنى');ui.add(el('div','wqbig',`<button type="button" class="wqs big">${spk}</button><button type="button" class="chipb wqslow">أبطأ</button>`))}
  else{ui.task('أنهي كلمة بتوصف الصورة؟');ui.add(el('div','wqbig pic',`<img class="ve" src="assets/3d/${v.e}.png" alt=""><small>${v.def}</small>`))}
+ if(isRetry())ui.add(el('p','hint',v.tip?'تلميح: '+v.tip:'جرّب تاني: فاضل اختيارين بس.'));
  const sp=ui.sc.querySelector('.wqs');if(sp){sp.onclick=()=>{SFX.tap();AUD.word(s.w)};if(M==='listen')setTimeout(()=>AUD.word(s.w),350)}
  const sl=ui.sc.querySelector('.wqslow');if(sl)sl.onclick=()=>{SFX.tap();TTS.stop();const a=new Audio(`audio/w-${slugW(s.w)}.mp3`);a.playbackRate=.7;a.play().catch(()=>{})};
  const showEn=M==='ar2en'||M==='pic';
@@ -1952,12 +2002,14 @@ K.sent=(s,ui)=>{
  button('تحقّق',()=>{const ok=sel&&sel.toLowerCase()===ans.toLowerCase();slot.classList.add(ok?'good':'bad');bank.querySelectorAll('.tok').forEach(x=>x.disabled=true);grade(s,ok,`${EN(t)}<br><small>${ar}</small>`,EN(ans))},false)};
 
 /* ============ spaced review ============ */
-const DAY=864e5,GAPS=[1,3,7,14],REVGEN={};
-const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'٣ أسئلة بأرقام جديدة',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
+const DAY=864e5,GAPS=[1,3,7,14],REVGEN={words:1};
+const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'كلمات اتعلمتها قبل كده',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
 function startReview(){
- const pool=Object.keys(REVGEN).filter(l=>S.lv[l]?.done).flatMap(l=>REVGEN[l]),picks=shuffle(pool).slice(0,3);
- const rsc=picks.map((g,i)=>({k:'keypad',gen:g,pk:g,chat:i===0?[['n','مراجعة سريعة! ٣ أسئلة بأرقام جديدة عشان اللي اتعلمته يثبت.']]:null}));
- S.cur={l:'R',pos:0,order:rsc.map((_,i)=>i),mist:0,again:{},rsc};S.params={};save();show()}
+ const all=[...new Set(LV.flatMap((L,l)=>S.lv[l]?.done?L.sc.filter(x=>x.k==='cards').flatMap(x=>x.words):[]))];
+ const weak=shuffle(all.filter(w=>S.weak&&S.weak[w])),rest=shuffle(all.filter(w=>!(S.weak&&S.weak[w]))),picks=[...weak,...rest].slice(0,8);
+ if(picks.length<3){home();return}
+ const rsc=[{k:'rapid',words:picks,reps:1,title:'مراجعة كلمات',chat:[['n','مراجعة سريعة على كلمات اتعلمتها قبل كده، عشان ما تنساهاش.']]}];
+ S.cur={l:'R',pos:0,order:[0],mist:0,again:{},rsc};S.params={};save();show()}
 function reviewEnd(){
  SFX.stopAll();const c=S.cur,ok=c.order.length-c.mist;S.rev.step=Math.min(S.rev.step+1,GAPS.length-1);S.rev.due=Date.now()+GAPS[S.rev.step]*DAY;S.xp+=15;S.cur=null;save();
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
@@ -1970,8 +2022,8 @@ const LESSON_ID='1.1';
 /* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
    progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
 const COURSE=[
- {id:'1.1',n:1,t:'Social Media and Self-Image',href:'../eng-1-1/',key:'eng-1-1-v2',col:'#0b84a5',dark:'#086a85',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Phrases',ico:'puzzle'},{t:'Sentence by sentence',ico:'ear'},{t:'Easy version',ico:'book'},{t:'The broadcast',ico:'mic'},{t:'Bias & hedging',ico:'magnifier'},{t:'Write & speak',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]},
- {id:'1.2',n:2,t:'Exploring Modern Lifestyles',href:'../eng-1-2/',key:'eng-1-2-v1',col:'#22a95a',dark:'#178a47',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Phrases',ico:'puzzle'},{t:'Sentence by sentence',ico:'ear'},{t:'Easy version',ico:'book'},{t:'The book\'s text',ico:'magnifier'},{t:'Grammar',ico:'wrench'},{t:'Write & speak',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]}
+ {id:'1.1',n:1,t:'Social Media and Self-Image',href:'../eng-1-1/',key:'eng-1-1-v3',col:'#0b84a5',dark:'#086a85',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s listening',ico:'headphones'},{t:'Bias & hedging',ico:'magnifier'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'1.2',n:2,t:'Exploring Modern Lifestyles',href:'../eng-1-2/',key:'eng-1-2-v2',col:'#22a95a',dark:'#178a47',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Grammar',ico:'wrench'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]}
 ];
 /* the book: الفصل الأول (الميكانيكا) 1-1 … 1-12, الفصل الثاني (الحركة الاهتزازية والموجات) 2-1 … 2-11 */
 const CHAPTERS=[
@@ -2002,7 +2054,7 @@ function home(){
  const toggle=(set,k)=>{set.has(k)?set.delete(k):set.add(k);MAPKEEP=sc.scrollTop;home()};
  const sc=el('section','screen cmap');let curNode=null,nextAction=null,nextLabel='';
  {const hb=el('a','hubl','كل المواد');hb.href='../';sc.append(hb)}
- if(S.rev&&!S.cur&&Object.keys(REVGEN).length){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة: ٣ أسئلة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
+ if(S.rev&&!S.cur&&Object.keys(REVGEN).length){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة كلمات جاهزة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
  CHAPTERS.forEach(c=>{
   const lessons=COURSE.filter(u=>chOf(u)===c.n),cOpen=MAPOPEN.c.has(c.n)&&lessons.length>0;
   sc.append(chapHead(c,lessons.filter(unitDone).length,cOpen,lessons.length?()=>toggle(MAPOPEN.c,c.n):null));
