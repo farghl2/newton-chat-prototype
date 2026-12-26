@@ -4,7 +4,7 @@ Duolingo-style interactive lessons in Egyptian Arabic, built on the Ministry tex
 
 - **`index.html`** — the subjects home page: streak, points, lessons finished, "continue where you stopped", and one card per subject. It only reads each lesson's saved progress (localStorage); lessons write `last-lesson` and `activity-days` when opened.
 - **Physics** — `lesson-1-1/` … `lesson-1-12/`, `lesson-2-1/` … `lesson-2-3/` (one shared map grouped by chapter). How to build a lesson: [LESSON-BUILD-WORKFLOW.md](LESSON-BUILD-WORKFLOW.md), UX rules: [LESSON-UX-PLAYBOOK.md](LESSON-UX-PLAYBOOK.md).
-- **English** — `eng-1-1/` (word → phrase → sentence → passage, recorded audio in `eng-1-1/audio/`, regenerate with `tools/gen-english-audio.mjs`).
+- **English** — `eng-1-1/`, `eng-1-2/` (word → phrase → sentence → passage, recorded audio in each lesson's `audio/`, regenerate with `tools/gen-english-audio.mjs`).
 - **`inertia/`** — the first prototype (inertia / Newton's first law as a chat); its voice-over is in `audio/`.
 
 ## First prototype: درس القصور الذاتي
