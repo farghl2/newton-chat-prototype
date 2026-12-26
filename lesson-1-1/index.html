@@ -342,6 +342,36 @@ h1 .il{width:1.1em;height:1.1em;vertical-align:-.2em}
 .node .il{width:48px;height:48px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 .node.lock .il{width:36px;height:36px;filter:grayscale(1) opacity(.55)}
 h1 .il{width:1.15em;height:1.15em;vertical-align:-.22em}
+/* ---- course map (Duolingo-style path) ---- */
+.cmap{gap:0;padding-bottom:28px}
+.cmap>.revb{margin-top:6px}
+.unit{display:flex;align-items:center;gap:10px;background:var(--uc);color:#fff;border-radius:18px;border-bottom:5px solid var(--ud);padding:10px 14px;margin:14px 0 4px;flex:none;position:relative}
+.unit>div{flex:1}.unit small{display:block;font:700 12.5px/1.4 Cairo,sans-serif;opacity:.9}.unit b{display:block;font:400 20px/1.3 Lalezar,Cairo,sans-serif}
+.ubar{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:6px;overflow:hidden}.ubar i{display:block;height:100%;background:#fff;border-radius:4px}
+.ucount{font:400 19px Lalezar,Cairo,sans-serif;flex:none}
+.unit.locked{background:var(--soft);color:var(--mut);border-bottom-color:var(--line)}.unit.locked .ubar{background:var(--line)}
+.jump{position:absolute;inset-inline-end:12px;bottom:-15px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:1px 12px;font:400 15px Lalezar,Cairo,sans-serif;text-decoration:none}
+.upath{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 0 6px;flex:none}
+.pn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pn.now{margin-top:28px}
+.pbtn{width:78px;height:78px;border-radius:50%;border:0;border-bottom:8px solid var(--ud);background:var(--uc);display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .1s;padding:0}
+.pbtn:active{transform:translateY(4px);border-bottom-width:4px}
+.pbtn .il{width:48px;height:48px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pn.lock .pbtn{background:var(--soft);border-bottom-color:var(--line);cursor:default}.pn.lock .pbtn .i{width:30px;height:30px;color:var(--mut)}
+.pn.done .pbtn{box-shadow:0 0 0 4px #ffc21a}
+.pchk{position:absolute;bottom:-6px;inset-inline-end:-4px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;border:2px solid var(--panel)}.pchk .i{width:15px;height:15px}
+.pn.now .pbtn{animation:pulse3 1.6s infinite}
+@keyframes pulse3{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--uc) 45%,transparent)}50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--uc) 0%,transparent)}}
+.bubble{position:absolute;top:-40px;background:var(--panel);color:var(--uc);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:1px 16px;font:400 18px Lalezar,Cairo,sans-serif;animation:bob 1.4s ease-in-out infinite;white-space:nowrap;z-index:2}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.plab{text-align:center;max-width:150px}.plab b{display:block;font:700 13.5px/1.4 Cairo,sans-serif;color:var(--ink)}.pn.lock .plab b{color:var(--mut)}
+.plab .st .i{width:15px;height:15px}
+.pn.trophy .pbtn{background:var(--soft);border-bottom-color:var(--line);width:64px;height:64px;cursor:default}.pn.trophy.done .pbtn{background:#ffe8a8;border-bottom-color:#e0a800}
+.pn.trophy .pbtn .il{width:40px;height:40px}.pn.trophy.lock .il{filter:grayscale(1) opacity(.45)}
+.pmas{position:absolute;width:74px;height:74px;pointer-events:none;animation:bob 2s ease-in-out infinite}.pmas svg{width:100%;height:100%;overflow:visible}
+.mapfoot{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:12px;flex:none}
+@media(prefers-reduced-motion:reduce){.bubble,.pmas{animation:none}}
 </style>
 </head>
 <body>
@@ -707,7 +737,7 @@ function next(){SFX.next();const c=S.cur;c.pos++;save();
 function mistakesIntro(n){
  SFX.stopAll();hud();
  const sc=el('section','screen',`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mcard"><div class="mface">${face('n','happy')}</div><h2 id="mtitle">يلا نصلّح الأخطاء!</h2>
-  <p>عندك <b>${f(n,0)}</b> ${n===1?'سؤال غلطت فيه':n<=10?'أسئلة غلطت فيهم':'سؤال غلطت فيهم'}. هنحلّهم تاني بأرقام جديدة، والمرة دي هتجيبهم.</p>
+  <p>عندك ${n===2?'':`<b>${f(n,0)}</b> `}${n===1?'سؤال غلطت فيه':n===2?'سؤالين غلطت فيهم':n<=10?'أسئلة غلطت فيهم':'سؤال غلطت فيهم'}. هنحلّهم تاني بأرقام جديدة، والمرة دي هتجيبهم.</p>
   <div class="mcount">${Array.from({length:Math.min(n,8)},()=>ic('repeat')).join('')}</div></div></div>`);
  stage.replaceChildren(sc);SFX.info();SND.voice('woo','n');SND.energy(.6);
  button('يلا بينا',()=>{SFX.tap();show()});go.focus({preventScroll:true})}
@@ -1290,24 +1320,65 @@ function reviewEnd(){
 
 /* ============ map / level end / finale ============ */
 const starTxt=n=>[0,1,2].map(k=>ic('star',k<n?'on':'off')).join('');
+const LESSON_ID='1-1';
+/* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
+   progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
+const COURSE=[
+ {id:'1-1',n:1,t:'متجهات السرعة والسرعة النسبية',href:'../lesson-1-1/',key:'lesson-1-1-v3',col:'#1677c4',dark:'#0f5c99',
+  levels:[{t:'عدّي النيل',ico:'ship'},{t:'فكّ السرعة',ico:'plane'},{t:'مين اللي بيتحرك؟',ico:'cloud-rain'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-2',n:2,t:'حركة المقذوفات الأفقية',href:'../lesson-1-2/',key:'lesson-1-2-v1',col:'#e07b00',dark:'#a85c00',
+  levels:[{t:'عملتين على الترابيزة',ico:'coin'},{t:'سرعة الهبوط',ico:'ball'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-3',n:3,t:'حركة المقذوفات بزاوية',soon:1,col:'#5f6f7a',dark:'#46525a',
+  levels:[{t:'زاوية القذف',ico:'ball'},{t:'أعلى نقطة',ico:'ball'},{t:'بشكل الامتحان',ico:'clipboard'}]}
+];
+const THIS=COURSE.find(u=>u.id===LESSON_ID);
+const unitState=u=>{if(u===THIS)return S;try{return JSON.parse(localStorage.getItem(u.key)||'null')}catch{return null}};
+const unitDone=u=>{const st=unitState(u);return!!st&&u.levels.every((_,l)=>st.lv?.[l]?.done)};
+const ZIG=[0,56,84,56,0,-56,-84,-56];
 function home(){
  SFX.stopAll();examTimer();SND.energy(1);top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
- const open=l=>l===0||!!S.lv[l-1]?.done,nextL=LV.findIndex((_,l)=>!S.lv[l]?.done),all=nextL<0;
- const sc=el('section','screen',`<div class="hero" style="flex:none;gap:4px;padding:2px 0"><span class="badge">الفصل الأول • الميكانيكا</span><h1 style="font-size:23px">الدرس ١-١: متجهات السرعة والسرعة النسبية</h1></div>`);
- const map=el('div','map');
- LV.forEach((L,l)=>{const d=S.lv[l],lock=!open(l),now=!lock&&!d?.done&&l===(S.cur?S.cur.l:nextL);
-  const box=el('div','lvl',`<button type="button" class="node${d?.done?' done':''}${lock?' lock':''}${now?' now':''}" aria-label="${L.t}${lock?' (مقفول)':''}">${lock?'{il:lock}':L.ico}${d?.bonus?'<span class="medal" title="خلّصت التحدي">{i:star}</span>':''}</button><div><b>${f(l+1,0)}. ${L.t}</b><small>${L.sub}</small><span class="st" aria-label="${d?.stars||0} من ٣ نجوم">${starTxt(d?.stars||0)}</span></div>`);
-  const b=box.querySelector('button');if(lock)b.disabled=true;else b.onclick=()=>{SFX.tap();startLevel(l)};map.append(box)});
- if(S.rev&&!S.cur){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة: ٣ أسئلة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.querySelector('.hero').after(rb)}
- sc.append(map);
- const pt=el('a','link','{i:file-text} اختبار ورقي قبل وبعد الدرس');pt.href='paper-test.html';pt.target='_blank';pt.rel='noopener';pt.style.textAlign='center';sc.append(pt);
- const lite=el('button','link',`{i:feather} الوضع الخفيف (من غير 3D): <b>${S.lite?'شغال':'مقفول'}</b>`);lite.type='button';lite.onclick=()=>{S.lite=!S.lite;save();SFX.tap();home()};sc.append(lite);
+ const sc=el('section','screen cmap');let curNode=null,nextAction=null,nextLabel='';
+ if(S.rev&&!S.cur){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة: ٣ أسئلة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
+ COURSE.forEach((u,ui2)=>{
+  const st=unitState(u),prevDone=ui2===0||unitDone(COURSE[ui2-1]),isThis=u===THIS,lv=st?.lv||{},doneN=u.levels.filter((_,l)=>lv[l]?.done).length,locked=u.soon||(!prevDone&&!isThis&&!doneN);
+  const ban=el('div','unit'+(locked?' locked':''),`<div><small>الوحدة ${f(u.n,0)} • الدرس ${f(1,0)}-${f(u.n,0)}</small><b>${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span>`);
+  ban.style.setProperty('--uc',u.col);ban.style.setProperty('--ud',u.dark);
+  if(!u.soon&&!isThis&&!prevDone&&!doneN){const j=el('a','jump','اقفز هنا');j.href=u.href;ban.append(j)}
+  sc.append(ban);
+  const path=el('div','upath');path.style.setProperty('--uc',u.col);path.style.setProperty('--ud',u.dark);
+  u.levels.forEach((L,l)=>{
+   const d=lv[l],open=!locked&&(l===0||!!lv[l-1]?.done),isCur=isThis&&S.cur&&S.cur.l===l,now=!u.soon&&open&&!d?.done&&!curNode;
+   const nd=el('div','pn'+(d?.done?' done':'')+(open?'':' lock')+(now||isCur?' now':''));nd.style.transform=`translateX(${ZIG[l%8]}px)`;
+   const b=el('button','pbtn',open?`<img class="il" src="assets/3d/${L.ico}.png" alt="">`+(d?.done?'<span class="pchk">{i:check}</span>':''):'{i:lock}');b.type='button';b.setAttribute('aria-label',`${u.t}: ${L.t}${open?'':' (مقفول)'}`);
+   nd.append(b);nd.append(el('div','plab',`<b>${L.t}</b>${d?.done?`<span class="st">${starTxt(d.stars||0)}</span>`:''}`));
+   if(now||isCur){nd.prepend(el('div','bubble',isCur?'كمّل':'ابدأ'));curNode=nd;
+    nextLabel=`${isCur?'كمّل':'ابدأ'}: ${L.t}`;nextAction=()=>isThis?(isCur?show():startLevel(l)):(location.href=`${u.href}?level=${l}`)}
+   if(open)b.onclick=()=>{SFX.tap();if(isThis)startLevel(l);else location.href=`${u.href}?level=${l}`};else b.disabled=true;
+   path.append(nd)});
+  const done=u.levels.every((_,l)=>lv[l]?.done);
+  const tr=el('div','pn trophy'+(done?' done':' lock'),`<div class="pbtn"><img class="il" src="assets/3d/trophy.png" alt=""></div><div class="plab"><b>${done?'خلّصت الوحدة!':'آخر الوحدة'}</b></div>`);tr.style.transform=`translateX(${ZIG[u.levels.length%8]}px)`;
+  if(done&&isThis){tr.querySelector('.pbtn').onclick=()=>{SFX.tap();finale()};tr.querySelector('.pbtn').style.cursor='pointer'}
+  path.append(tr);
+  if(isThis&&curNode){const m=el('div','pmas',face('n','happy'));path.append(m);m.style.top=(curNode.offsetTop||0)+'px'}
+  sc.append(path)});
+ const ft=el('div','mapfoot');
+ const pt=el('a','link','{i:file-text} اختبار ورقي قبل وبعد الدرس');pt.href='paper-test.html';pt.target='_blank';pt.rel='noopener';ft.append(pt);
+ const lite=el('button','link',`{i:feather} الوضع الخفيف (من غير 3D): <b>${S.lite?'شغال':'مقفول'}</b>`);lite.type='button';lite.onclick=()=>{S.lite=!S.lite;save();SFX.tap();home()};ft.append(lite);
+ if(unitDone(THIS)){const rs=el('button','link','ابدأ الدرس ده من الأول');rs.type='button';rs.onclick=()=>{const lt=S.lite;S=fresh();S.lite=lt;save();home()};ft.append(rs)}
+ sc.append(ft);
  stage.replaceChildren(sc);
- const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
+ /* keep the mascot next to the current node, and bring that node into view */
+ const pm=sc.querySelector('.pmas');if(pm&&curNode){pm.style.top=(curNode.offsetTop+10)+'px';const off=parseFloat(curNode.style.transform.replace(/[^-\d.]/g,''))||0;if(off>0){pm.style.left='4px';pm.style.right='auto'}else{pm.style.right='4px';pm.style.left='auto'}}
+ /* bring the current level into view by scrolling the map only (not the page) */
+ stage.scrollTop=0;if(curNode)requestAnimationFrame(()=>{const r=curNode.getBoundingClientRect(),q=sc.getBoundingClientRect();sc.scrollTop+=r.top-q.top-sc.clientHeight/2+r.height/2});
  if(S.cur)button(`كمّل «${lvOf(S.cur).t}»`,()=>{SFX.tap();show()});
- else if(all){const rs=el('button','link','ابدأ الدرس من الأول');rs.type='button';rs.onclick=()=>{const lt=S.lite;S=fresh();S.lite=lt;save();home()};sc.append(rs);button(`النتيجة: ${f(total,0)} من ${f(LV.length*3,0)} {i:star}`,()=>{SFX.tap();finale()})}
- else button(`${nextL===0&&!S.lv[0]?'ابدأ':'المستوى الجاي'}: ${LV[nextL].t}`,()=>{SFX.tap();startLevel(nextL)});
+ else if(nextAction)button(nextLabel,()=>{SFX.tap();nextAction()});
+ else button('النتيجة',()=>{SFX.tap();finale()});
 }
+/* opened from another lesson's map with ?level=n */
+function openFromLink(){const q=new URLSearchParams(location.search),l=+q.get('level');if(!q.has('level'))return false;history.replaceState(null,'',location.pathname);
+ if(Number.isInteger(l)&&LV[l]&&(l===0||S.lv[l-1]?.done||S.cur?.l===l)){startLevel(l);return true}return false}
+
 function startLevel(l){if(!S.cur||S.cur.l!==l){S.cur={l,pos:0,order:LV[l].sc.map((_,i)=>i),mist:0,again:{}};S.params={}}save();show()}
 function levelEnd(){
  SFX.stopAll();const c=S.cur,L=LV[c.l],st=c.mist<=1?3:c.mist<=3?2:1,prev=S.lv[c.l]||{};if(!S.rev)S.rev={step:0,due:Date.now()+DAY};const used=c.real&&c.t0?Math.round((Date.now()-c.t0)/1000):null;S.lv[c.l]={stars:Math.max(prev.stars||0,st),done:true,bonus:!!(prev.bonus||c.bonus)};S.xp+=st*5;S.cur=null;save();
@@ -1324,14 +1395,14 @@ function finale(){
   <div class="stat"><div><small>النجوم</small><b style="color:#fcc419">${f(total,0)}/${f(LV.length*3,0)}</b></div><div><small>نقاط الخبرة</small><b style="color:var(--acc)">${f(S.xp,0)}</b></div></div>
   <div class="card"><h3>مستواك</h3><ul class="mast" style="list-style:none;padding:0">${LV.map((L,l)=>`<li><span>${L.sub}</span><span class="st">${starTxt(S.lv[l]?.stars||0)}</span></li>`).join('')}</ul></div>
   <div class="card"><h3>صندوق المعادلات</h3><p dir="ltr" style="text-align:center;line-height:2">v = √(v<sub>x</sub>² + v<sub>y</sub>²) &nbsp;•&nbsp; v<sub>x</sub> = v cos θ &nbsp;•&nbsp; v<sub>y</sub> = v sin θ<br>V<sub>AB</sub> = V<sub>B</sub> − V<sub>A</sub></p></div></div>`);
- stage.replaceChildren(sc);button('رجوع للخريطة',()=>{SFX.tap();home()});
+ stage.replaceChildren(sc);const nx=el('a','link','الدرس الجاي: ١-٢ حركة المقذوفات الأفقية ←');nx.href='../lesson-1-2/';nx.style.textAlign='center';sc.querySelector('.hero').append(nx);button('رجوع للخريطة',()=>{SFX.tap();home()});
 }
 $('#quit').onclick=()=>{save();home()};
 /* light/dark: starts from the device setting, the learner's choice is remembered */
 {const b=$('#thm'),root=document.documentElement,isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
  const sync=()=>{const d=isDark();b.setAttribute('aria-label',d?'خلّيه فاتح':'خلّيه غامق');b.title=b.getAttribute('aria-label');document.querySelector('meta[name=theme-color]').content=d?'#0f1b24':'#1677c4'};
  b.onclick=()=>{SFX.tap();root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('lesson-theme',root.dataset.theme)}catch{}sync()};sync()}
-home();
+if(!openFromLink())home();
 }
 </script>
 </body>
