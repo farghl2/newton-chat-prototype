@@ -15,7 +15,7 @@ import path from 'node:path';
 import {MsEdgeTTS, OUTPUT_FORMAT} from 'msedge-tts';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'inertia', 'index.html'), 'utf8');
 
 /* ---- keep these two in sync with index.html ---- */
 const voiceKey = (w, x) => { let h = 0x811c9dc5; const s = w + '|' + x; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };

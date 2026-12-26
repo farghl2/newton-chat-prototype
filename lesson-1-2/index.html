@@ -440,6 +440,7 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .soonh span{flex:1;text-align:start}.soonh .i{width:16px;height:16px;opacity:.6}
 .mapfab{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;background:#1677c4;color:#fff;border:0;border-bottom:4px solid #0f5c99;border-radius:999px;padding:5px 16px;font:400 16px Lalezar,Cairo,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
 .mapfab[hidden]{display:none}
+.hubl{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font:700 13px Cairo,sans-serif;flex:none}.hubl::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
 </style>
 </head>
 <body>
@@ -819,7 +820,10 @@ function mistakesIntro(n){
  button('يلا بينا',()=>{SFX.tap();show()});go.focus({preventScroll:true})}
 
 /* ============ screen builder ============ */
+/* tell the subjects home page: last lesson opened + days with activity (for the streak) */
+function trackVisit(){try{const d=new Date().toISOString().slice(0,10);localStorage.setItem('last-lesson',JSON.stringify({href:location.pathname.replace(/[^/]*$/,''),t:document.title,at:Date.now()}));const A=JSON.parse(localStorage.getItem('activity-days')||'[]');if(A[A.length-1]!==d){A.push(d);localStorage.setItem('activity-days',JSON.stringify(A.slice(-90)))}}catch{}}
 function show(){
+ trackVisit();
  SFX.stopAll();const c=S.cur,s=lvOf(c).sc[c.order[c.pos]];examTimer();SND.energy(['keypad','decode','sketch','worked','fix','compass','mcq','fill'].includes(s.k)?.3:.7);top.hidden=false;top.classList.remove('home');foot.hidden=false;hud();
  const sc=el('section','screen');
  if(s.chat){const ch=el('div','chat');s.chat.forEach(([w,x],i)=>{const m=el('div','msg '+w,`<div class="av">${face(w,/؟/.test(x)?'think':/!/.test(x)?'happy':'idle')}</div><div class="b"><span class="who">${AV[w].n}</span>${gloss(x)}</div>`);m.style.animationDelay=(RM?0:i*.25)+'s';ch.append(m)});sc.append(ch)}
@@ -1663,6 +1667,7 @@ const ZIG=[0,56,84,56,0,-56,-84,-56];
 /* what is open on the map (kept while the page is open) */
 const MAPOPEN={l:new Set(),c:new Set(),soon:new Set(),init:false};let MAPKEEP=null;
 function home(){
+ trackVisit();
  SFX.stopAll();examTimer();SND.energy(1);top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
  const chOf=u=>u.ch||1,at=COURSE.indexOf(THIS);
  /* the lesson to point at: THIS page's lesson first (that is why the student opened it); when it is finished, the next unfinished one */
@@ -1670,6 +1675,7 @@ function home(){
  if(!MAPOPEN.init){MAPOPEN.init=true;[THIS,F].forEach(u=>{MAPOPEN.l.add(u.id);MAPOPEN.c.add(chOf(u))})}
  const toggle=(set,k)=>{set.has(k)?set.delete(k):set.add(k);MAPKEEP=sc.scrollTop;home()};
  const sc=el('section','screen cmap');let curNode=null,nextAction=null,nextLabel='';
+ {const hb=el('a','hubl','كل المواد');hb.href='../';sc.append(hb)}
  if(S.rev&&!S.cur){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة: ٣ أسئلة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
  CHAPTERS.forEach(c=>{
   const lessons=COURSE.filter(u=>chOf(u)===c.n),cOpen=MAPOPEN.c.has(c.n)&&lessons.length>0;
