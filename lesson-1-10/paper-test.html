@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار ورقي — الدرس ١-١٠ الحركة الدائرية المنتظمة والقوة المركزية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a16;--mut:#6c6254;--line:#d9ccb4;--teal:#0f5e6e;--acc:#ff6b1a}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe6;color:var(--ink);font:16px/1.8 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.bar{position:sticky;top:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px;background:#0d4d5b}
+.bar button{min-height:44px;padding:0 16px;border-radius:12px;border:0;font:800 15px Cairo,sans-serif;cursor:pointer;background:#fff;color:var(--teal)}
+.bar button[aria-pressed=true]{background:var(--acc);color:#1d1a16}
+.page{max-width:760px;margin:16px auto;background:#fff;padding:28px 32px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font:800 22px/1.3 Cairo,sans-serif;margin:0}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);margin:6px 0 14px;font-size:14px}
+.fill{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.fill span{border-bottom:1.5px dotted var(--mut);padding-bottom:2px;font-size:14px;color:var(--mut)}
+.how{background:#f7f2e8;border-radius:8px;padding:8px 14px;font-size:14.5px;margin-bottom:12px}
+ol.q{padding-inline-start:22px;margin:0}
+ol.q>li{margin:0 0 6px;padding-bottom:6px}
+.work{height:150px;border:1.5px dashed var(--line);border-radius:8px;margin:6px 0 4px;position:relative}
+.work::after{content:"المعطيات • الرسمة • القانون والتعويض";position:absolute;top:6px;inset-inline-start:10px;font-size:12px;color:#b9ad97}
+.ans{font-size:14px;color:var(--mut)}
+.key{display:none;margin-top:18px;border-top:2px solid var(--ink);padding-top:10px}
+.key.on{display:block}
+.key li{font-size:15px}
+.score{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.score th,.score td{border:1px solid var(--line);padding:6px;text-align:center}
+.v{display:none}.v.on{display:block}
+@media print{body{background:#fff}.bar{display:none}.page{box-shadow:none;margin:0;max-width:none;padding:0}.work{height:170px}ol.q>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="bar" role="toolbar" aria-label="اختيار النموذج">
+  <button type="button" data-v="A" aria-pressed="true">نموذج (أ) — قبل الدرس</button>
+  <button type="button" data-v="B" aria-pressed="false">نموذج (ب) — بعد الدرس</button>
+  <button type="button" id="keyb" aria-pressed="false">إجابات المدرس</button>
+  <button type="button" onclick="print()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>اطبع</button>
+</div>
+
+<div class="page">
+ <h1>اختبار ورقي قصير — الحركة الدائرية المنتظمة والقوة المركزية</h1>
+ <div class="meta"><span>الزمن: ١٥ دقيقة</span><span>π = ٣٫١٤ — آلة حاسبة مسموحة</span><span id="vname">نموذج (أ) — قبل الدرس</span></div>
+ <div class="fill"><span>الاسم:</span><span>الفصل:</span><span>التاريخ:</span></div>
+ <div class="how">في كل مسألة: اكتب <b>المعطيات بوحداتها</b>، <b>ارسم</b> الدائرة واتجاه السرعة والقوة، اكتب <b>القانون وعوّض</b>، وبعدين الناتج بوحدته.<br>
+ <small>للمدرس: الطالب يحل نموذج (أ) قبل ما يلعب الدرس، ونموذج (ب) بعده. نفس المهارات بأرقام مختلفة، فالفرق بين الدرجتين هو اللي بيقيس هل اللعبة نفعت فعلاً.</small></div>
+
+ <div class="v on" data-v="A">
+  <ol class="q">
+   <li>يتحرك جسم حركة دائرية منتظمة، فيُتم ٢٠ دورة خلال ٥٫٠ ث على دائرة نصف قطرها ٠٫٢٠ م. أوجد (أ) الزمن الدوري (ب) التردد (ج) السرعة الزاوية (د) السرعة الخطية.<div class="work"></div><div class="ans">الناتج: (أ) ........ (ب) ........ (ج) ........ (د) ........</div></li>
+   <li>رُبطت كرة كتلتها ٠٫٥٠ كجم بخيط طوله ٢٫٠ م، وتتحرك حركة دائرية منتظمة على سطح أفقي أملس بسرعة زاوية ٣٫٠ راد/ث. أوجد (أ) سرعتها الخطية (ب) عجلتها المركزية (ج) الشد في الخيط.<div class="work"></div><div class="ans">الناتج: (أ) ............ (ب) ............ (ج) ............</div></li>
+   <li>كرة كتلتها ٠٫٥٠ كجم مربوطة بنابض طوله الطبيعي ٠٫١٥ م وثابته ٢٠ نيوتن/م، تدور على سطح أفقي أملس فيصبح طول النابض ٠٫٢٥ م. أوجد (أ) قوة النابض (ب) سرعة الكرة.<div class="work"></div><div class="ans">الناتج: (أ) ............ (ب) ............</div></li>
+   <li>جسم يتحرك عكس عقارب الساعة على دائرة. ارسم عند نقطة على الدائرة اتجاه سرعته واتجاه عجلته، واكتب العلاقة بينهما.<div class="work"></div><div class="ans">الناتج: ............</div></li>
+   <li>كرة تدور في دائرة أفقية بخيط، ثم انقطع الخيط فجأة. في أي اتجاه تتحرك الكرة؟ ولماذا لا توجد «قوة طاردة مركزية» على الكرة؟<div class="work"></div><div class="ans">الناتج: ............</div></li>
+  </ol>
+  <div class="key" data-k>
+   <h3>إجابات نموذج (أ)</h3>
+   <ol>
+    <li>T = ٥٫٠ ÷ ٢٠ = ٠٫٢٥ ث • f = ٤٫٠ هرتز • ω = 2π ÷ T ≈ ٢٥٫١ راد/ث • v = ω r ≈ ٥٫٠ م/ث</li>
+    <li>v = ω r = ٦٫٠ م/ث • a = ω² r = ١٨ م/ث² • T = m ω² r = ٩٫٠ نيوتن</li>
+    <li>x = ٠٫١٠ م ← F = kx = ٢٫٠ نيوتن • F = m v² ÷ r (r = ٠٫٢٥ م) ← v = ١٫٠ م/ث</li>
+    <li>السرعة على المماس في اتجاه الدوران، والعجلة نحو المركز: متعامدتان.</li>
+    <li>على المماس عند نقطة القطع (خط مستقيم)، لأن القوة المركزية اختفت ولا توجد قوة أخرى. الشد الذي نشعر به في اليد هو شد الخيط لليد، وليس قوة على الكرة.</li>
+   </ol>
+  </div>
+ </div>
+
+ <div class="v" data-v="B">
+  <ol class="q">
+   <li>يتحرك جسم حركة دائرية منتظمة، فيُتم ١٠ دورات خلال ٢٫٠ ث على دائرة نصف قطرها ٠٫٤٠ م. أوجد (أ) الزمن الدوري (ب) التردد (ج) السرعة الزاوية (د) السرعة الخطية.<div class="work"></div><div class="ans">الناتج: (أ) ........ (ب) ........ (ج) ........ (د) ........</div></li>
+   <li>جسم كتلته ٣٫٠ كجم يتحرك في دائرة نصف قطرها ٢٫٠ م بسرعة ثابتة، فيصنع دورة كاملة خلال ٤٫٠ ث. أوجد (أ) سرعته الزاوية (ب) سرعته الخطية (ج) عجلته المركزية (د) القوة المركزية.<div class="work"></div><div class="ans">الناتج: (أ) ........ (ب) ........ (ج) ........ (د) ........</div></li>
+   <li>كرة كتلتها ٠٫٠٨٠ كجم مربوطة بنابض طوله الطبيعي ٠٫١٣ م وثابته ٦٠ نيوتن/م، تدور على سطح أفقي أملس فيصبح طول النابض ٠٫١٥ م. أوجد (أ) قوة النابض (ب) سرعة الكرة (ج) سرعتها الزاوية.<div class="work"></div><div class="ans">الناتج: (أ) ............ (ب) ............ (ج) ............</div></li>
+   <li>كرة كتلتها ٠٫٥٠ كجم مربوطة بنابض طوله الطبيعي ٠٫١٠ م وثابته ٣٠ نيوتن/م، تدور على سطح أفقي أملس بسرعة زاوية ٦٫٠ راد/ث. أوجد استطالة النابض.<div class="work"></div><div class="ans">الناتج: ............</div></li>
+   <li>لماذا لا تبذل القوة المركزية أي شغل على جسم يتحرك بسرعة ثابتة في دائرة؟<div class="work"></div><div class="ans">الناتج: ............</div></li>
+  </ol>
+  <div class="key" data-k>
+   <h3>إجابات نموذج (ب)</h3>
+   <ol>
+    <li>T = ٠٫٢٠ ث • f = ٥٫٠ هرتز • ω = 2π ÷ ٠٫٢٠ ≈ ٣١٫٤ راد/ث • v = ω r ≈ ١٢٫٦ م/ث</li>
+    <li>ω = 2π ÷ ٤٫٠ = ١٫٥٧ راد/ث • v = ω r = ٣٫١٤ م/ث • a = v² ÷ r ≈ ٤٫٩٣ م/ث² • F = ma ≈ ١٤٫٨ نيوتن</li>
+    <li>x = ٠٫٠٢٠ م ← F = ١٫٢ نيوتن • v² = F r ÷ m = ١٫٢ × ٠٫١٥ ÷ ٠٫٠٨٠ = ٢٫٢٥ ← v = ١٫٥ م/ث • ω = v ÷ r = ١٠ راد/ث</li>
+    <li>kx = m ω² (L₀ + x) ← ٣٠x = ١٨(٠٫١٠ + x) ← x = ٠٫١٥ م</li>
+    <li>القوة المركزية عمودية دائمًا على اتجاه الحركة (السرعة على المماس)، فلا تغيّر مقدار السرعة ولا تبذل شغلًا.</li>
+   </ol>
+  </div>
+ </div>
+
+ <div class="key" data-k>
+  <h3>درجات الطالب (للمدرس)</h3>
+  <p style="margin:0;font-size:14px;color:var(--mut)">درجتين لكل مسألة: درجة للخطوات (معطيات + رسمة + قانون) ودرجة للناتج بوحدته.</p>
+  <table class="score"><tr><th>المسألة</th><th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th><th>المجموع /١٠</th></tr>
+   <tr><td>قبل (أ)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+   <tr><td>بعد (ب)</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+ </div>
+</div>
+<script>
+{const bs=[...document.querySelectorAll('[data-v]').values()].filter(b=>b.tagName==='BUTTON'),key=document.getElementById('keyb');
+ bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('div.v').forEach(v=>v.classList.toggle('on',v.dataset.v===b.dataset.v));document.getElementById('vname').textContent=b.textContent});
+ key.onclick=()=>{const on=key.getAttribute('aria-pressed')!=='true';key.setAttribute('aria-pressed',on);document.querySelectorAll('[data-k]').forEach(k=>k.classList.toggle('on',on))}}
+</script>
+</body>
+</html>
