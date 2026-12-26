@@ -372,6 +372,39 @@ h1 .il{width:1.15em;height:1.15em;vertical-align:-.22em}
 .pmas{position:absolute;width:74px;height:74px;pointer-events:none;animation:bob 2s ease-in-out infinite}.pmas svg{width:100%;height:100%;overflow:visible}
 .mapfoot{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:12px;flex:none}
 @media(prefers-reduced-motion:reduce){.bubble,.pmas{animation:none}}
+/* ---- Nouri the ibis: idle breathing, blinking, mood moves ---- */
+.nouri{overflow:visible}
+.nouri g{transform-box:view-box}
+.nouri .nbd{transform-origin:96px 164px;animation:nBreath 3.2s ease-in-out infinite}
+.nouri .ney{transform-origin:96px 78px;animation:nBlink 4.6s infinite}
+.nouri .nhd{transform-origin:96px 110px}
+.nouri.m-idle .nhd{animation:nTilt 6s ease-in-out infinite}
+.nouri.m-cheer .nall{animation:nHop .5s cubic-bezier(.3,1.6,.5,1) 3}
+.nouri.m-cheer .nwl{transform-origin:56px 104px;animation:nFlapL .22s ease-in-out 8 alternate}
+.nouri.m-cheer .nwr{transform-origin:136px 104px;animation:nFlapR .22s ease-in-out 8 alternate}
+.nouri.m-cheer .nsp{transform-origin:100px 60px;animation:nTw 1.2s ease-in-out infinite}
+.nouri.m-happy .nall{animation:nHop .55s cubic-bezier(.3,1.6,.5,1) 1}
+.nouri.m-sad .nhd{transform:rotate(-6deg) translateY(4px)}
+.nouri.m-sad .ntr{animation:nTear 1.8s ease-in infinite}
+.nouri.m-think .nhd{animation:nPonder 2.4s ease-in-out infinite}
+.nouri.m-think .ndots circle{animation:nDot 1.5s infinite both}
+.nouri.m-think .ndots circle:nth-child(2){animation-delay:.25s}.nouri.m-think .ndots circle:nth-child(3){animation-delay:.5s}
+.nouri.m-wow .nall{animation:nPop .4s cubic-bezier(.3,1.8,.5,1)}
+.msg.n .nouri .nbk,.nouri.talk .nbk{transform-origin:104px 94px;animation:nTalk .16s ease-in-out 8 alternate .2s}
+@keyframes nBreath{50%{transform:scale(1.025,.975)}}
+@keyframes nBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes nTilt{0%,70%,100%{transform:rotate(0)}78%,90%{transform:rotate(-7deg)}}
+@keyframes nHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
+@keyframes nFlapL{to{transform:rotate(-22deg)}}
+@keyframes nFlapR{to{transform:rotate(22deg)}}
+@keyframes nTw{50%{transform:scale(1.12);opacity:.7}}
+@keyframes nTear{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+@keyframes nPonder{50%{transform:rotate(5deg)}}
+@keyframes nDot{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes nPop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes nTalk{to{transform:rotate(-9deg)}}
+.msg.n .av{border-radius:0;overflow:visible}
+@media(prefers-reduced-motion:reduce){.nouri *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -632,9 +665,46 @@ function face(w,mood='idle'){
   `<circle cx="${x}" cy="${y}" r="5.2" fill="#fff"/><circle cx="${x+(eyes==='u'?1:0)}" cy="${y+(eyes==='u'?-2:eyes==='s'?1:0)}" r="${eyes==='o'?3.2:2.6}" fill="${c}"/><circle cx="${x+1.2}" cy="${y-1.6}" r="1" fill="#fff"/>`;
  const brows=(l,r,y)=>mood==='sad'?`<path d="M${l-5} ${y-1}l8 -3M${r+5} ${y-1}l-8 -3" stroke="#1b1340" stroke-width="2.4" stroke-linecap="round"/>`:mood==='wow'?`<path d="M${l-5} ${y-4}q5 -4 9 0M${r-4} ${y-4}q5 -4 9 0" stroke="#1b1340" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:mood==='think'?`<path d="M${l-4} ${y-3}l8 1M${r-4} ${y-4}q4 -3 8 0" stroke="#1b1340" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:'';
  const spark=mood==='cheer'?`<g fill="#ffb21f"><path d="M6 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M58 6l1.5 3.5 3.5 1.5-3.5 1.5L58 16l-1.5-3.5L53 11l3.5-1.5z"/></g>`:'';
- if(w==='n'){ /* Nouri: an orange atom buddy with a cyan orbit and cool shades on the head */
-  const arms=mood==='cheer'?`<path d="M14 40l-8-12M50 40l8-12" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/>`:mood==='think'?`<path d="M44 46q8 0 6-8" stroke="#ff8a1f" stroke-width="5" fill="none" stroke-linecap="round"/>`:'';
-  return `<svg viewBox="0 0 64 64">${spark}${arms}<ellipse cx="32" cy="34" rx="29" ry="10" fill="none" stroke="#4fb3ff" stroke-width="3" transform="rotate(-24 32 34)"/><circle cx="32" cy="34" r="19" fill="url(#ng)"/><defs><radialGradient id="ng" cx=".35" cy=".3"><stop offset="0" stop-color="#ffc06b"/><stop offset="1" stop-color="#ff6b1a"/></radialGradient></defs><rect x="17" y="16" width="30" height="7" rx="3.5" fill="#1b1340"/><circle cx="25" cy="19.5" r="4.6" fill="#14232e"/><circle cx="39" cy="19.5" r="4.6" fill="#14232e"/>${brows(26,38,29)}${eye(26,32)}${eye(38,32)}<circle cx="20" cy="40" r="3" fill="#e5484d" opacity=".35"/><circle cx="44" cy="40" r="3" fill="#e5484d" opacity=".35"/>${mouth(32,41,'#3b0d0d')}<path d="M46 52a29 10 -24 0 0 7-4" stroke="#4fb3ff" stroke-width="3" fill="none"/></svg>`}
+ if(w==='n'){ /* Nouri: a Nile ibis (bird of Thoth, god of wisdom) in the Nile & Sun palette; parts carry classes so CSS can animate them */
+  const id='nb'+(face.n=(face.n||0)+1),m=mood,up=m==='cheer',hap=m==='happy',sad=m==='sad',think=m==='think',wow=m==='wow',open=up||wow||hap;
+  const wing=side=>{const rot=up?142:sad?-14:(think&&side<0)?62:0;
+   return `<g class="nw ${side>0?'nwl':'nwr'}"><g transform="${side<0?'translate(192 0) scale(-1 1)':''}"><g transform="rotate(${side>0?rot:-rot*-1} 56 104)">
+   <path d="M58 98C32 102 22 136 38 160C50 154 64 132 64 106Z" fill="url(#${id}w)"/>
+   <path d="M38 160C31 150 29 140 31 130C40 136 48 144 50 152C46 156 42 159 38 160Z" fill="#ff8a00"/>
+   <path d="M38 160C33 153 31 146 31 140C37 145 42 150 44 156Z" fill="#d96a00"/></g></g></g>`};
+  const eye=(x,y,k)=>{
+   if(up||hap) return `<path d="M${x-10} ${y+4}Q${x} ${y-10} ${x+10} ${y+4}" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
+   const px=think?-3:3,py=think?-5:1,ry=wow?17:15,rx=wow?14:12.5;
+   let s=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><circle cx="${x+px}" cy="${y+py}" r="${wow?6:7.5}" fill="#14202b"/><circle cx="${x+px+2.6}" cy="${y+py-3}" r="2.6" fill="#fff"/>`;
+   if(sad) s+=`<path d="M${x-15} ${y-16}L${x+15} ${y-16}L${x+15} ${y+(k?-8:-2)}L${x-15} ${y+(k?-2:-8)}Z" fill="url(#${id}h)"/>`;
+   if(think&&k) s+=`<path d="M${x-15} ${y-17}H${x+15}V${y-6}Q${x} ${y-2} ${x-15} ${y-6}Z" fill="url(#${id}h)"/>`;
+   return s};
+  return `<svg class="nouri m-${m}" viewBox="0 0 200 200"><defs>
+  <radialGradient id="${id}g" cx=".4" cy=".42" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset=".65" stop-color="#fff1d9"/><stop offset="1" stop-color="#f2d3a0"/></radialGradient>
+  <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f2d3a0"/></linearGradient>
+  <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fe0"/><stop offset="1" stop-color="#1462a8"/></linearGradient>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb21f"/><stop offset="1" stop-color="#e07b00"/></linearGradient>
+  <clipPath id="${id}c"><ellipse cx="96" cy="106" rx="54" ry="58"/></clipPath></defs>
+  <ellipse class="nsh" cx="98" cy="194" rx="38" ry="5" fill="#14202b" opacity=".13"/>
+  ${up?`<g class="nsp" fill="#ffb21f"><path d="M26 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M172 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M160 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>`:''}
+  ${think?`<g class="ndots" fill="#9fb1bd"><circle cx="160" cy="58" r="5"/><circle cx="172" cy="42" r="7"/><circle cx="186" cy="22" r="9"/></g>`:''}
+  <g class="nall">
+   <g stroke="#e98a00" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M84 160L82 176L86 191M108 160L110 176L106 191" stroke-width="6"/><path d="M74 194L86 191L96 195M98 195L106 191L118 194" stroke-width="5"/></g>
+   <g class="nbd">
+    ${up?'':wing(1)+wing(-1)}
+    <ellipse cx="96" cy="106" rx="54" ry="58" fill="url(#${id}g)" stroke="#e6bf86" stroke-width="2"/>
+    <g clip-path="url(#${id}c)"><path d="M28 96Q96 124 164 96V30H28Z" fill="url(#${id}h)"/><ellipse cx="74" cy="60" rx="20" ry="9" fill="#fff" opacity=".16" transform="rotate(-24 78 68)"/></g>
+    ${up?wing(1)+wing(-1):''}
+    <g class="nhd">
+     <path d="M88 50C84 34 92 24 100 28C96 34 98 42 102 48M96 49C98 38 108 34 114 40C108 42 104 46 104 52" fill="url(#${id}h)" stroke="#1462a8" stroke-width="2" stroke-linejoin="round"/>
+     <ellipse cx="64" cy="96" rx="8" ry="5" fill="#ff7a93" opacity=".55"/><ellipse cx="124" cy="96" rx="7" ry="5" fill="#ff7a93" opacity=".55"/>
+     <g class="ney">${eye(76,78,0)}${eye(114,78,1)}</g>
+     ${sad?`<path class="ntr" d="M68 96q-4 8 0 12q4-4 0-12z" fill="#5fb4ff"/>`:''}
+     ${open?`<path d="M100 100L130 106L108 117Z" fill="#e5484d"/><path d="M102 106C120 110 132 118 138 130" stroke="#b85a00" stroke-width="7" fill="none" stroke-linecap="round"/>`:''}
+     <g class="nbk"><g transform="rotate(${open?-10:sad?8:0} 104 94)"><path d="M98 86C128 79 156 92 168 122C170 129 162 132 159 125C148 104 128 100 102 106Z" fill="url(#${id}b)"/><path d="M106 88C132 85 152 96 162 116" stroke="#ffe08a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></g></g>
+    </g>
+   </g>
+  </g></svg>`}
  /* Youssef: an Egyptian teen in a lime hoodie with a messy fringe */
  const arms=mood==='cheer'?`<path d="M14 58l-6-16M50 58l6-16" stroke="#1677c4" stroke-width="7" stroke-linecap="round"/>`:'';
  return `<svg viewBox="0 0 64 64">${spark}${arms}<path d="M10 66c2-14 10-20 22-20s20 6 22 20z" fill="#1677c4"/><path d="M24 47q8 8 16 0" fill="none" stroke="#0f5c99" stroke-width="3"/><circle cx="32" cy="30" r="15" fill="#e6b285"/><path d="M16 28c-1-12 7-17 16-17s18 5 16 16c-2-4-5-7-9-7l-2 4-3-4-4 4-2-4c-5 1-9 4-12 8z" fill="#2b1d16"/>${brows(26,38,27)}${eye(26.5,31,'#2b1d16')}${eye(37.5,31,'#2b1d16')}${mouth(32,38,'#2b1d16')}</svg>`}
