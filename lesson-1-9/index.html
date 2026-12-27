@@ -446,6 +446,7 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .hubl{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font:700 13px Cairo,sans-serif;flex:none}.hubl::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
 </style>
 <script src="../analytics.js"></script>
+<script src="../ads.js"></script>
 </head>
 <body>
 <div id="app">
@@ -1754,7 +1755,7 @@ function levelEnd(){
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
  const sc=el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div class="party">${face('n','cheer')}${face('y','cheer')}</div><h1>خلّصت «${L.t}»! ${L.ico}</h1><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}" style="animation-delay:${.2+i*.35}s">${ic('star')}</span>`).join('')}</div>
   <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} إجابات غلط.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">{i:star} وخلّصت التحدي الإضافي كمان!</p>':''}${used!=null?`<p style="margin:0;font-weight:700">{i:timer} خلّصت في ${f(Math.floor(used/60),0)} دقيقة و${f(used%60,0)} ثانية ${used<=EXAM_MIN*60?'— في الوقت!':`— الوقت كان ${f(EXAM_MIN,0)} دقايق`}</p>`:''}</div>`);
- stage.replaceChildren(sc);SND.energy(1);SFX.win();SND.voice('woo','n');[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>{SFX.tok(i*2);FX.confetti(innerWidth/2,innerHeight*.42,30)},250+i*350)});setTimeout(()=>FX.confetti(innerWidth/2,innerHeight*.3,70,1.4),1300);
+ stage.replaceChildren(sc);(window.adSlot||function(){})(sc);SND.energy(1);SFX.win();SND.voice('woo','n');[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>{SFX.tok(i*2);FX.confetti(innerWidth/2,innerHeight*.42,30)},250+i*350)});setTimeout(()=>FX.confetti(innerWidth/2,innerHeight*.3,70,1.4),1300);
  const all=LV.every((_,l)=>S.lv[l]?.done);
  button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
 }

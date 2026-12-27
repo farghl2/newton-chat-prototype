@@ -550,8 +550,11 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .idea .il{width:26px;height:26px;vertical-align:-7px}
 .hubl{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:4px 0 2px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--ink);text-decoration:none;font:700 13px Cairo,sans-serif;flex:none}.hubl::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
 .vt{display:block;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.18);font:700 12.5px/1.6 Cairo,sans-serif;text-align:right}.rpbar{position:relative;height:22px;border-radius:999px;background:var(--soft);overflow:hidden}.rpbar i{position:absolute;inset:0 auto 0 0;background:#22a95a;border-radius:999px;transition:width .3s}.rpbar span{position:relative;display:block;text-align:center;font:800 12px/22px Cairo,sans-serif;color:var(--ink)}.rparea{display:flex;flex-direction:column;gap:10px}.wqbig.sm{min-height:96px;padding:14px}.rpm{text-align:center;color:var(--mut);font-weight:700;margin-top:-4px}.rpfix{text-align:center;font-weight:700;color:#e5484d;margin:0}.chk{display:flex;flex-direction:column;gap:8px}.chp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 12px;border-radius:14px;border:2px solid;border-bottom-width:4px;background:var(--panel);color:var(--ink);cursor:pointer;font:700 15.5px/1.5 Nunito,Cairo,sans-serif}.chp small{font:800 11.5px Cairo,sans-serif;opacity:.85;align-self:flex-end}.chp .cha{display:none;align-self:stretch;text-align:right;font:700 14px/1.6 Cairo,sans-serif;color:var(--mut)}.chp.open .cha{display:block}.chp.c0{border-color:#1677c4}.chp.c0 small{color:#1677c4}.chp.c1{border-color:#ff8a00}.chp.c1 small{color:#c96b00}.chp.c2{border-color:#22a95a}.chp.c2 small{color:#178a47}.chp.c3{border-color:#8b5cf6}.chp.c3 small{color:#7c4ddb}.chp.c4{border-color:#e5484d}.chp.c4 small{color:#c2353a}.chp:not(.open)::after{content:'دوس عشان المعنى';font:700 11px Cairo,sans-serif;color:var(--mut);align-self:flex-end}.chq{margin-top:6px}
+.rpfb{padding:12px 14px;border-radius:16px;border:2px solid;display:flex;flex-direction:column;gap:6px;animation:pop .25s ease-out}.rpfb.ok{border-color:#22a95a;background:color-mix(in srgb,#22a95a 9%,var(--panel))}.rpfb.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 8%,var(--panel))}.rph{font-weight:800}.rpfb.ok .rph{color:#178a47}.rpfb.bad .rph{color:#c2353a}.rpx{display:flex;flex-direction:column;gap:2px;font-weight:700}.rpx small{color:var(--mut);font-weight:600}.rpt{font-size:13.5px;padding:6px 10px;border-radius:10px;background:var(--soft)}.rpsay{align-self:flex-start;display:inline-flex;align-items:center;gap:4px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
 </style>
 <script src="../analytics.js"></script>
+<script src="../ads.js"></script>
 </head>
 <body>
 <div id="app">
@@ -1714,7 +1717,7 @@ const AUD=(()=>{let cur=null,tok=0;
  const stop=()=>{tok++;if(cur){try{cur.pause()}catch{}cur=null}TTS.stop()};
  const one=(src,rate,my,done,fb)=>{const a=new Audio(src);a.playbackRate=rate;cur=a;let fired=false;const fin=f=>{if(fired||my!==tok)return;fired=true;f()};a.onended=()=>fin(done);a.onerror=()=>fin(fb);const pr=a.play();if(pr)pr.catch(()=>fin(fb))};
  return{stop,
-  word(w){stop();const my=tok;one(`audio/w-${slugW(w)}.mp3`,1,my,()=>{},()=>TTS.say(w,{lang:'en-US',rate:.85}))},
+  word(w,onend){stop();const my=tok;const end=()=>{if(my===tok&&onend)onend()};one(`audio/w-${slugW(w)}.mp3`,1,my,end,()=>TTS.say(w,{lang:'en-US',rate:.85,onend:end}))},
   model(i,text){stop();const my=tok;one(`audio/m-${i}.mp3`,1,my,()=>{},()=>TTS.say(text,{lang:'en-GB',rate:.95}))},
   /* a passage = one continuous recording + sentence start times (audio/<key>.json) */
   seq(key,list,o={}){stop();const my=tok;
@@ -1724,7 +1727,13 @@ const AUD=(()=>{let cur=null,tok=0;
     const st=T.starts,from=o.from||0,end=o.to!=null&&o.to+1<st.length?st[o.to+1]:Infinity;
     const a=new Audio(`audio/${key}.mp3#t=${st[from]||0}`);cur=a;a.playbackRate=o.rate||1;let i=-1,done=false;
     const fin=ok=>{if(done||my!==tok)return;done=true;try{a.pause()}catch{}cur=null;ok?o.ondone&&o.ondone():perSentence()};
-    a.ontimeupdate=()=>{if(my!==tok)return;const t=a.currentTime;if(t>=end-.08)return fin(true);let k=from;while(k+1<st.length&&t>=st[k+1]-.05)k++;if(k!==i){i=k;o.onsent&&o.onsent(k)}};
+    /* a short silence at the end of each sentence (0.7 s at learning speed, 0.35 s at real speed), timed from the sentence start times */
+    const gap=(o.rate||1)>1?350:700,rate=o.rate||1,lastS=Math.min(st.length-1,o.to??Infinity);let held=false,tm=null;i=from;
+    const hold=nx=>{if(done||my!==tok||held)return;const t=a.currentTime;if(t<st[nx]-.3){arm();return}held=true;a.pause();
+     setTimeout(()=>{if(done||my!==tok)return;i=nx;o.onsent&&o.onsent(nx);try{a.currentTime=Math.max(0,st[nx]-.06)}catch{}held=false;const pr=a.play();if(pr)pr.catch(()=>fin(false))},gap)};
+    const arm=()=>{clearTimeout(tm);const nx=i+1;if(done||my!==tok||nx>lastS)return;tm=setTimeout(()=>hold(nx),Math.max(0,(st[nx]-.12-a.currentTime)/rate*1000))};
+    let te=null;const armEnd=()=>{clearTimeout(te);if(end!==Infinity)te=setTimeout(()=>{if(!held)fin(true)},Math.max(0,(end-.1-a.currentTime)/rate*1000))};
+    a.onplaying=()=>{arm();armEnd()};a.ontimeupdate=()=>{if(my!==tok)return;if(a.currentTime>=end-.1)fin(true)};
     a.onended=()=>fin(true);a.onerror=()=>fin(false);o.onsent&&o.onsent(from);const pr=a.play();if(pr)pr.catch(()=>fin(false))})}}})();
 const TIMES={};const times=key=>TIMES[key]||(TIMES[key]=fetch(`audio/${key}.json`).then(r=>r.ok?r.json():null).catch(()=>null));
 const plainEn=s=>s.replace(/[{}]/g,'');
@@ -1897,7 +1906,7 @@ K.rapid=(s,ui)=>{
  ui.task(s.title||'جولة سريعة','جاوب بسرعة. اللي تغلط فيه هيرجعلك على طول بشكل أسهل.');
  const prog=ui.add(el('div','rpbar','<i></i><span></span>'));const area=ui.add(el('div','rparea'));
  const upd=()=>{prog.querySelector('i').style.width=(done/total*100)+'%';prog.querySelector('span').textContent=`${f(done,0)} / ${f(total,0)}`};
- const ask=()=>{upd();
+ const ask=()=>{upd();button('جاوب الأول',()=>{},false);
   if(!q.length){if(wrong.size){S.weak=S.weak||{};wrong.forEach(w=>S.weak[w]=Date.now());save()}
    grade(s,miss<=Math.max(1,Math.floor(total/6)),miss?`خلّصت الجولة بـ ${f(miss,0)} ${miss===1?'غلطة':'غلطات'}. الكلمات دي هترجعلك في المراجعة: ${[...wrong].map(w=>EN(w)).join('، ')}`:'كله صح من أول مرة!',null);return}
   const it=q.shift(),v=VOCAB[it.w];
@@ -1910,12 +1919,17 @@ K.rapid=(s,ui)=>{
   area.append(el('small','rpm',{en2ar:'يعني إيه؟',ar2en:'إزاي تقولها بالإنجليزي؟',listen:'اسمع واختار المعنى'}[it.m]));
   if(it.m!=='ar2en')setTimeout(()=>AUD.word(it.w),250);
   if(it.n===2)area.append(el('p','hint',v.tip?'تلميح: '+v.tip:'فاضل اختيارين بس.'));
+  /* after each answer: the meaning, the example sentence (heard) and, when wrong, the tip; then the student taps Next */
+  const fb=ok=>{const ix=VKEYS.indexOf(it.w);const c=el('div','rpfb '+(ok?'ok':'bad'),`<div class="rph">${ok?'صح!':'الإجابة الصح:'} ${EN('<b>'+it.w+'</b>')} = ${v.ar}</div><div class="rpx">${EN(v.ex)}<small>${v.exar}</small></div>${!ok&&v.tip?`<div class="rpt">يعني زي: ${v.tip}</div>`:''}<button type="button" class="chipb rpsay">${spk} اسمع المثال</button>`);
+   area.append(c);c.querySelector('.rpsay').onclick=()=>{SFX.tap();if(ix>=0)playSent('ex',ix)};setTimeout(()=>{if(ix>=0)playSent('ex',ix)},ok?500:900);
+   setTimeout(()=>c.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'}),60);
+   button(q.length?'التالي':'شوف النتيجة',()=>{SFX.tap();AUD.stop();ask()},true)};
   const box=el('div','opts g2');area.append(box);
   keys.forEach(k=>{const b=el('button','opt',showEn?`<span class="en" dir="ltr">${k}</span>`:`<span>${VOCAB[k].ar}</span>`);b.type='button';
    b.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
-    if(k===it.w){b.classList.add('good');SFX.ok(1);done++;setTimeout(ask,600)}
+    if(k===it.w){b.classList.add('good');SFX.ok(1);done++;setTimeout(ask,700)}
     else{b.classList.add('bad');SFX.no();miss++;wrong.add(it.w);box.querySelectorAll('.opt').forEach((x,n)=>{if(keys[n]===it.w)x.classList.add('good')});
-     area.append(el('p','rpfix',`${EN('<b>'+it.w+'</b>')} = ${v.ar}`));if((it.t||0)<2){total++;q.splice(Math.min(q.length,2),0,{w:it.w,m:it.m==='ar2en'?'en2ar':'ar2en',n:2,t:(it.t||0)+1})}else done++;setTimeout(ask,1700)}};box.append(b)})};
+     if((it.t||0)<2){total++;q.splice(Math.min(q.length,2),0,{w:it.w,m:it.m==='ar2en'?'en2ar':'ar2en',n:2,t:(it.t||0)+1})}else done++;fb(false)}};box.append(b)})};
  button('كمّل الجولة الأول',()=>{},false);ask()};
 
 /* a long sentence in pieces: listen, tap each coloured piece (who? did what? why?) to see its meaning, then pick what the whole sentence means */
@@ -1946,7 +1960,7 @@ K.cards=(s,ui)=>{
  s.words.forEach(k=>{const v=VOCAB[k],ix=VKEYS.indexOf(k);
   const c=el('button','vcard'+(isChunk?' chunk':''),`<img class="ve" src="assets/3d/${v.e}.png" alt=""><span class="vw en" dir="ltr">${k}</span><span class="va">${v.ar}</span><span class="vx"><span class="en" dir="ltr">${v.ex}</span><small>${v.exar}</small>${v.tip?`<span class="vt">يعني زي: ${v.tip}</span>`:''}</span><span class="vs">${spk}</span>`);c.type='button';
   c.onclick=()=>{SFX.tap();box.querySelectorAll('.vcard').forEach(x=>x.classList.toggle('open',x===c));seen.add(k);c.classList.add('seen');
-   AUD.word(k);setTimeout(()=>{if(c.classList.contains('open'))playSent('ex',ix)},1100);go.disabled=seen.size<s.words.length;if(seen.size===s.words.length)go.textContent='يلا نتمرّن'};box.append(c)});
+   AUD.word(k,()=>setTimeout(()=>{if(c.classList.contains('open'))playSent('ex',ix)},700));go.disabled=seen.size<s.words.length;if(seen.size===s.words.length)go.textContent='يلا نتمرّن'};box.append(c)});
  button(`افتح الكروت (${f(s.words.length,0)})`,()=>{SFX.tap();next()},false)};
 
 /* practise one word: en→ar, ar→en, listen→ar, picture→en. Distractors come from the same kind (word / phrase) */
@@ -2024,11 +2038,12 @@ const LESSON_ID='1.1';
    progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
 const COURSE=[
  {id:'1.1',n:1,t:'Social Media and Self-Image',href:'../eng-1-1/',key:'eng-1-1-v3',col:'#0b84a5',dark:'#086a85',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s listening',ico:'headphones'},{t:'Bias & hedging',ico:'magnifier'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]},
- {id:'1.2',n:2,t:'Exploring Modern Lifestyles',href:'../eng-1-2/',key:'eng-1-2-v2',col:'#22a95a',dark:'#178a47',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Grammar',ico:'wrench'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]}
+ {id:'1.2',n:2,t:'Exploring Modern Lifestyles',href:'../eng-1-2/',key:'eng-1-2-v2',col:'#22a95a',dark:'#178a47',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Grammar',ico:'wrench'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'1.3',n:3,t:'Whose Responsibility Is It?',href:'../eng-1-3/',key:'eng-1-3-v1',col:'#ff8a00',dark:'#c96b00',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Think & judge',ico:'scale'},{t:'Writing steps',ico:'pencil'},{t:'Speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]}
 ];
 /* the book: الفصل الأول (الميكانيكا) 1-1 … 1-12, الفصل الثاني (الحركة الاهتزازية والموجات) 2-1 … 2-11 */
 const CHAPTERS=[
- {n:1,ord:'Concept 1',t:'Well-being • Living Well in a Complex World',total:4,rest:[['1.3','Whose Responsibility Is It?'],['1.4','Understanding Mental Health']]},
+ {n:1,ord:'Concept 1',t:'Well-being • Living Well in a Complex World',total:4,rest:[['1.4','Understanding Mental Health']]},
  {n:2,ord:'Concept 2',t:'Experiences • Leisure Time',total:4,rest:[['2.1','Screen Time and Young People'],['2.2','Creative Arts as Leisure Activities'],['2.3','Sport and Physical Activity as Leisure'],['2.4','Not Exactly a Relaxing Day'],['A','Consolidation Review A']]},
  {n:3,ord:'Concept 3',t:'Identity • Echoes of the Past',total:4,rest:[['3.1','Sites of Memory'],['3.2','The Museum as a Storyteller'],['3.3','The Viral Past'],['3.4','Social Media and Historical Events']]},
  {n:4,ord:'Concept 4',t:'Consumption and Choice • The Power of Choice',total:4,rest:[['4.1','Food Waste'],['4.2','Beyond the Brand'],['4.3','Digital Consumption'],['4.4','Black Friday and Sales Culture'],['B','Consolidation Review B']]},
@@ -2118,7 +2133,7 @@ function levelEnd(){
  top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
  const sc=el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div class="party">${face('n','cheer')}${face('y','cheer')}</div><h1>خلّصت «${L.t}»! ${L.ico}</h1><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}" style="animation-delay:${.2+i*.35}s">${ic('star')}</span>`).join('')}</div>
   <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'غلطة واحدة بس.':`${f(c.mist,0)} إجابات غلط.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">{i:star} وخلّصت التحدي الإضافي كمان!</p>':''}${used!=null?`<p style="margin:0;font-weight:700">{i:timer} خلّصت في ${f(Math.floor(used/60),0)} دقيقة و${f(used%60,0)} ثانية ${used<=EXAM_MIN*60?'— في الوقت!':`— الوقت كان ${f(EXAM_MIN,0)} دقايق`}</p>`:''}</div>`);
- stage.replaceChildren(sc);SND.energy(1);SFX.win();SND.voice('woo','n');[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>{SFX.tok(i*2);FX.confetti(innerWidth/2,innerHeight*.42,30)},250+i*350)});setTimeout(()=>FX.confetti(innerWidth/2,innerHeight*.3,70,1.4),1300);
+ stage.replaceChildren(sc);(window.adSlot||function(){})(sc);SND.energy(1);SFX.win();SND.voice('woo','n');[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>{SFX.tok(i*2);FX.confetti(innerWidth/2,innerHeight*.42,30)},250+i*350)});setTimeout(()=>FX.confetti(innerWidth/2,innerHeight*.3,70,1.4),1300);
  const all=LV.every((_,l)=>S.lv[l]?.done);
  button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
 }

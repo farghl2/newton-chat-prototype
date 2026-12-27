@@ -43,7 +43,7 @@ const words = new Set(Object.keys(GLOSS));
 for (const L of LV) for (const s of L.sc) if (s.k === 'match') s.pairs.forEach(p => words.add(p[0].toLowerCase()));
 for (const w of words) jobs.push({file: `w-${slug(w)}.mp3`, text: w, v: VOICE.word});
 let mi = 0;
-for (const L of LV) for (const s of L.sc) if (s.k === 'speak' && s.model) jobs.push({file: `m-${mi++}.mp3`, text: s.model, v: VOICE.model});
+for (const L of LV) for (const s of L.sc) if ((s.k === 'speak' || s.k === 'speak3') && s.model) jobs.push({file: `m-${mi++}.mp3`, text: s.model, v: VOICE.model});
 
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 async function synth(v, text, wantTimes) {
