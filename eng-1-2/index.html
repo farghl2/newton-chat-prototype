@@ -1740,11 +1740,15 @@ const TTS=(()=>{const ss=window.speechSynthesis;let voices=[],tok=0;const load=(
   seq(list,o={}){const my=++tok;if(ss)ss.cancel();let i=o.from||0;const step=()=>{if(my!==tok)return;if(i>=list.length||(o.to!=null&&i>o.to)){o.ondone&&o.ondone();return}o.onsent&&o.onsent(i);say(list[i],{lang:o.lang,rate:o.rate,onend:()=>{if(my!==tok)return;i++;step()}})};step()}}})();
 /* --- recorded audio (audio/*.mp3, made by tools/gen-english-audio.mjs); the device voice is only the backup --- */
 const slugW=w=>w.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* where the voice ends in a recording (the files end with a silent tail); measured once per file */
+const SPEECH={};const speechEnd=src=>SPEECH[src]||(SPEECH[src]=fetch(src).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(!b)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;const ac=speechEnd.ac||(speechEnd.ac=new AC());return new Promise(res=>ac.decodeAudioData(b,res,()=>res(null)))}).then(buf=>{if(!buf)return null;const d=buf.getChannelData(0);let i=d.length-1;while(i>0&&Math.abs(d[i])<0.015)i--;return Math.min(buf.duration,i/buf.sampleRate+0.06)}).catch(()=>null));
 const AUD=(()=>{let cur=null,tok=0;
  const stop=()=>{tok++;if(cur){try{cur.pause()}catch{}cur=null}TTS.stop()};
  const one=(src,rate,my,done,fb)=>{const a=new Audio(src);a.playbackRate=rate;cur=a;let fired=false;const fin=f=>{if(fired||my!==tok)return;fired=true;f()};a.onended=()=>fin(done);a.onerror=()=>fin(fb);const pr=a.play();if(pr)pr.catch(()=>fin(fb))};
  return{stop,
-  word(w,onend){stop();const my=tok;const end=()=>{if(my===tok&&onend)onend()};one(`audio/w-${slugW(w)}.mp3`,1,my,end,()=>TTS.say(w,{lang:'en-US',rate:.85,onend:end}))},
+  word(w,onend){stop();const my=tok;let fired=false;const end=()=>{if(fired||my!==tok||!onend)return;fired=true;onend()};const src=`audio/w-${slugW(w)}.mp3`;one(src,1,my,end,()=>TTS.say(w,{lang:'en-US',rate:.85,onend:end}));
+   /* the recordings end with silence: finish as soon as the voice stops, not when the file ends */
+   if(onend)speechEnd(src).then(t=>{if(t==null||fired||my!==tok||!cur)return;const a=cur;const wait=()=>{if(fired||my!==tok)return;const left=t-a.currentTime;if(a.currentTime>0&&left<=0.02)end();else setTimeout(wait,Math.max(15,left*1000))};wait()})},
   model(i,text){stop();const my=tok;one(`audio/m-${i}.mp3`,1,my,()=>{},()=>TTS.say(text,{lang:'en-GB',rate:.95}))},
   /* a passage = one continuous recording + sentence start times (audio/<key>.json) */
   seq(key,list,o={}){stop();const my=tok;
@@ -1998,7 +2002,7 @@ K.cards=(s,ui)=>{
  s.words.forEach(k=>{const v=VOCAB[k],ix=VKEYS.indexOf(k);
   const c=el('button','vcard'+(isChunk?' chunk':''),`<img class="ve" src="assets/3d/${v.e}.png" alt=""><span class="vw en" dir="ltr">${k}</span><span class="va">${v.ar}</span><span class="vx"><span class="en" dir="ltr">${v.ex}</span><small>${v.exar}</small>${v.tip?`<span class="vt">يعني زي: ${v.tip}</span>`:''}</span><span class="vs">${spk}</span>`);c.type='button';
   c.onclick=()=>{SFX.tap();box.querySelectorAll('.vcard').forEach(x=>x.classList.toggle('open',x===c));seen.add(k);c.classList.add('seen');
-   AUD.word(k,()=>setTimeout(()=>{if(c.classList.contains('open'))playSent('ex',ix)},700));go.disabled=seen.size<s.words.length;if(seen.size===s.words.length)go.textContent='يلا نتمرّن'};box.append(c)});
+   AUD.word(k,()=>setTimeout(()=>{if(c.classList.contains('open'))playSent('ex',ix)},250));go.disabled=seen.size<s.words.length;if(seen.size===s.words.length)go.textContent='يلا نتمرّن'};box.append(c)});
  button(`افتح الكروت (${f(s.words.length,0)})`,()=>{SFX.tap();next()},false)};
 
 /* practise one word: en→ar, ar→en, listen→ar, picture→en. Distractors come from the same kind (word / phrase) */
