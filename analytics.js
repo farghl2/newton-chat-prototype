@@ -9,9 +9,14 @@
  *   review_start    the spaced review is opened       {lesson, subject}
  *   lesson_complete every level of the lesson is done {lesson, subject}
  * No names, emails or answers are sent: only lesson and level numbers.
+ *
+ * Microsoft Clarity (heatmaps, session replays) is loaded here too, under the same rules:
+ * never on localhost. Project "homepage" (nouri.farghl.com) in clarity.microsoft.com.
+ * Text masking is set in the Clarity project (Settings → Masking), not in this file.
  */
 (function () {
   var GA_ID = 'G-W0Y60TQ3PJ';           // property "Interactive Lessons (farghl2.github.io)"
+  var CLARITY_ID = 'zzs6igopl9';        // Clarity project "homepage" (https://nouri.farghl.com)
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]ga=1/.test(location.search);
   var on = /^G-[A-Z0-9]+$/.test(GA_ID) && !local;
 
@@ -27,6 +32,17 @@
     for (var k in params || {}) p[k] = params[k];
     window.gtag('event', name, p);
   };
+  if (local) return;
+
+  if (/^[a-z0-9]+$/.test(CLARITY_ID)) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
+    window.clarity('set', 'subject', page.subject);
+    window.clarity('set', 'lesson', page.lesson);
+  }
   if (!on) return;
 
   window.dataLayer = window.dataLayer || [];
