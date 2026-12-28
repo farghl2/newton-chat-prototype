@@ -118,8 +118,6 @@ h2{font:400 23px Lalezar,Cairo,sans-serif;margin-top:2px}
 .prof{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--nile);cursor:pointer}
 .prof svg{width:20px;height:20px}
 .plan{display:flex;align-items:center;gap:8px;width:100%;margin:-4px 0 2px;padding:9px 12px;border-radius:14px;border:2px dashed var(--line);background:none;color:var(--ink);font:700 13px Cairo,sans-serif;cursor:pointer;text-align:right}.plan img{width:26px;height:26px}.plan span{flex:1}.plan u{color:var(--nile);text-decoration:none;font-weight:800}
-h2.oth{font-size:19px;color:var(--mut);margin-top:6px}h2.oth small{font:700 12px Cairo,sans-serif}
-.tiles.oth .tile{opacity:.82}
 body.obon{overflow:hidden}
 .ob{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
 .ob[hidden]{display:none}
@@ -158,8 +156,6 @@ body.obon{overflow:hidden}
   <h2>المواد</h2>
   <button class="plan" id="plan" type="button"></button>
   <div class="tiles" id="tiles"></div>
-  <h2 class="oth" id="othh" hidden>مواد تانية <small>مش في منهجك</small></h2>
-  <div class="tiles oth" id="tiles2"></div>
   <div class="soonrow" id="soon"></div>
   <a class="foot" href="privacy/">سياسة الخصوصية</a>
  </main>
@@ -231,6 +227,7 @@ const SUBJ=[
  {id:'prog',name:'البرمجة والذكاء الاصطناعي',icon:'laptop',c:'#5b3cc4',cd:'#432b95',total:14,lessons:DATA.G}
 ];
 const SOON=[['الكيمياء','testtube'],['الرياضيات','abacus']];
+const ICON_OF=n=>OPT.SUBICON[n]||'books';
 const GOAL=30;
 const f=n=>Number(n).toLocaleString('ar-EG');
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
@@ -258,9 +255,18 @@ function inPlan(id,p){if(!p)return 0;
   if(p.sys==='bac')return (p.year==='2'&&p.track==='med'&&p.elective==='الفيزياء')||(p.year==='3'&&p.track==='eng')?1:2;
   return p.track&&p.track.startsWith('sci')?1:2}
  return 2}
+/* subjects not built yet that are in this student's curriculum (only what we know for sure; no guessing) */
+function soonFor(p){if(!p)return SOON.map(x=>x[0]);const built=ALLS.map(S=>S.name);let L=[];
+ if(p.year==='1')L=['الرياضيات'];
+ else if(p.sys==='amma'){if(p.track==='sci')L=['الكيمياء','الرياضيات'];else if(p.track==='sci_bio')L=['الكيمياء'];else if(p.track==='sci_math')L=['الكيمياء','الرياضيات']}
+ else if(p.year==='2'&&p.elective)L=[p.elective];
+ return L.filter(n=>!built.includes(n))}
+/* only the student's own subjects are shown; the others stay out of sight */
+const ALLS=[...SUBJ];
 SUBJ.sort((a,b)=>inPlan(a.id,PROF)-inPlan(b.id,PROF));
+for(let i=SUBJ.length-1;i>=0;i--)if(inPlan(SUBJ[i].id,PROF)===2)SUBJ.splice(i,1);
 /* totals */
-let xp=0,doneN=0;for(const S of SUBJ)for(const L of S.lessons){const s=st(L);if(s)xp+=s.xp||0;if(lessonDone(L))doneN++}
+let xp=0,doneN=0;for(const S of ALLS)for(const L of S.lessons){const s=st(L);if(s)xp+=s.xp||0;if(lessonDone(L))doneN++}
 const iso=d=>d.toISOString().slice(0,10),today=iso(new Date());
 /* points earned today = total now − total at the first visit today */
 let xd=get('xp-day');if(!xd||xd.d!==today){xd={d:today,base:xp};try{localStorage.setItem('xp-day',JSON.stringify(xd))}catch{}}
@@ -295,12 +301,12 @@ else if(!days.has(yest)&&!days.has(today)&&days.size){mood='sad';msg=`<b>وحش�
 else{msg=`<b>${greet}!</b>فاضلك ${f(GOAL-todayXp)} نقطة وتخلّص هدف النهارده.`}
 document.getElementById('nouri').innerHTML=face('n',mood);document.getElementById('say').innerHTML=msg;
 /* subject tiles: big colour, 3D icon, next lesson, one dot per lesson of the book */
-const tiles=document.getElementById('tiles'),tiles2=document.getElementById('tiles2');
-for(const S of SUBJ){const box=inPlan(S.id,PROF)===2?tiles2:tiles;if(box===tiles2)document.getElementById('othh').hidden=false;const Ls=S.lessons,dn=Ls.filter(lessonDone).length,cur=Ls.find(x=>!lessonDone(x));const lastIn=last&&Ls.find(x=>last.href.includes(x.href)&&!lessonDone(x));const target=lastIn||cur||Ls[0];
+const tiles=document.getElementById('tiles');
+for(const S of SUBJ){const box=tiles;const Ls=S.lessons,dn=Ls.filter(lessonDone).length,cur=Ls.find(x=>!lessonDone(x));const lastIn=last&&Ls.find(x=>last.href.includes(x.href)&&!lessonDone(x));const target=lastIn||cur||Ls[0];
  const dots=Array.from({length:S.total},(_,i)=>{const x=Ls[i];if(!x)return'<i class="soon"></i>';return`<i class="${lessonDone(x)?'done':x===target?'cur':''}"></i>`}).join('');
  box.insertAdjacentHTML('beforeend',`<a class="tile" href="${target.href}" style="--c:${S.c};--cd:${S.cd}"><img class="big" src="assets/hub/${S.icon}.png" alt=""><div class="tx"><b>${S.name}</b><small>${f(dn)} من ${f(Ls.length)} درس خلصوا • ${f(S.total-Ls.length)} قريباً</small><span class="nx">الجاي: <bdi>${target.t}</bdi></span></div><div class="dots">${dots}</div></a>`)}
 (window.adSlot||function(){})(document.querySelector('main.wrap'));
-document.getElementById('soon').innerHTML='قريباً: '+SOON.map(([n,i])=>`<span><img src="assets/hub/${i}.png" alt="">${n}</span>`).join('');
+{const sn=soonFor(PROF),el=document.getElementById('soon');el.hidden=!sn.length;el.innerHTML=sn.length?(PROF?'قريباً في منهجك: ':'قريباً: ')+sn.map(n=>`<span><img src="assets/hub/${ICON_OF(n)}.png" alt="">${n}</span>`).join(''):''}
 /* sound: a soft tap, same feel as the lessons */
 let ac=null;const tap=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(660,ac.currentTime);o.frequency.exponentialRampToValueAtTime(990,ac.currentTime+.08);g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.16);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.17)}catch{}};
 document.querySelectorAll('a.mis,a.tile').forEach(a=>a.addEventListener('click',e=>{tap();if(!RM){e.preventDefault();setTimeout(()=>location.href=a.href,140)}}));
