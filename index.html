@@ -22,7 +22,7 @@ body{background:var(--bg);color:var(--ink);font:600 15px/1.6 Cairo,system-ui,san
 .pill img{width:24px;height:24px}.pill.fire{color:var(--sun)}.pill.xp{color:#e0a800}
 .pill.fire img{animation:flick 1.6s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-4deg)}}
-.sp{flex:1}.brand{font:400 21px/1 Lalezar,Cairo,sans-serif;color:var(--nile)}
+.sp{flex:1}.brand{font:400 21px/1 Lalezar,Cairo,sans-serif;color:var(--nile);white-space:nowrap}@media(max-width:380px){.brand{font-size:18px}.bar{gap:6px}}
 .ib{width:42px;height:42px;border:0;background:var(--panel);border:2px solid var(--line);color:var(--ink);border-radius:12px;cursor:pointer;display:grid;place-items:center}.ib svg{width:20px;height:20px}
 .wrap{padding:0 16px;display:flex;flex-direction:column;gap:16px}
 /* Nouri + speech bubble on a Nile band */
@@ -103,7 +103,40 @@ h2{font:400 23px Lalezar,Cairo,sans-serif;margin-top:2px}
 @keyframes nPop{0%{transform:scale(.85)}100%{transform:scale(1)}}
 @keyframes nTalk{to{transform:rotate(-9deg)}}
 .msg.n .av{border-radius:0;overflow:visible}
-@media(prefers-reduced-motion:reduce){.nouri *{animation:none!importan
+@media(prefers-reduced-motion:reduce){.nouri *{animation:none!important}}
+.obg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.obg.g3{grid-template-columns:repeat(3,1fr)}
+.obk{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:132px;padding:14px 10px 12px;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;cursor:pointer;color:var(--ink);font-family:Cairo,sans-serif;transition:transform .08s}
+.obk:active{transform:translateY(2px)}
+.obk img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.15))}
+.obk b{font:800 15px/1.35 Cairo,sans-serif}.obk small{font:600 11.5px/1.4 Cairo,sans-serif;color:var(--mut)}
+.obn{font:400 40px/1 Lalezar,Cairo,sans-serif;color:var(--nile)}
+.obg.g3 .obk{min-height:112px}.obg.g3 .obk img{width:46px;height:46px}
+.obk.sel{border-color:var(--nile);background:color-mix(in srgb,var(--nile) 9%,var(--panel))}
+.obck{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}
+.obk.sel .obck{border-color:var(--nile);background:var(--nile)}.obk.sel .obck::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+/* top-bar profile button and the setup screen */
+.prof{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--nile);cursor:pointer}
+.prof svg{width:20px;height:20px}
+.plan{display:flex;align-items:center;gap:8px;width:100%;margin:-4px 0 2px;padding:9px 12px;border-radius:14px;border:2px dashed var(--line);background:none;color:var(--ink);font:700 13px Cairo,sans-serif;cursor:pointer;text-align:right}.plan img{width:26px;height:26px}.plan span{flex:1}.plan u{color:var(--nile);text-decoration:none;font-weight:800}
+h2.oth{font-size:19px;color:var(--mut);margin-top:6px}h2.oth small{font:700 12px Cairo,sans-serif}
+.tiles.oth .tile{opacity:.82}
+body.obon{overflow:hidden}
+.ob{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 18px 24px;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.ob[hidden]{display:none}
+.obp{display:flex;gap:6px;margin-bottom:10px}.obp i{flex:1;height:7px;border-radius:7px;background:var(--line)}.obp i.on{background:var(--nile)}
+.obt{display:flex;justify-content:space-between;min-height:28px}
+.obl{background:none;border:0;color:var(--mut);font:700 14px Cairo,sans-serif;cursor:pointer;padding:4px 0}
+.obq{font:400 28px/1.3 Lalezar,Cairo,sans-serif;margin-top:6px}.obh{color:var(--mut);font-size:14px;margin:2px 0 16px}
+.obo{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font:700 16px Cairo,sans-serif;color:var(--ink)}
+.obo small{display:block;font:600 12.5px Cairo,sans-serif;color:var(--mut)}
+.obo.sel{border-color:var(--nile);background:color-mix(in srgb,var(--nile) 10%,var(--panel))}
+.obb{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;font:400 22px Lalezar,Cairo,sans-serif;background:var(--soft);color:var(--ink)}
+.obb.b-bac{background:#e3f0fb;color:#0f5c99}.obb.b-amma{background:#fff1e0;color:#9a4e00}.obb.b-t0{background:#fde8ea;color:#b4232c}.obb.b-t1{background:#e3f0fb;color:#0f5c99}.obb.b-t2{background:#fff1e0;color:#9a4e00}.obb.b-t3{background:#e9f7ee;color:#178a47}.obb.b-e{background:#fff1e0;color:#9a4e00}
+.obe2{color:#e5484d;font-weight:700;font-size:14px;min-height:22px}
+.obgo{margin-top:auto;width:100%;border:0;border-radius:18px;padding:13px;font:400 22px Lalezar,Cairo,sans-serif;color:#fff;background:var(--sun);border-bottom:6px solid var(--sund);cursor:pointer}
+.obs{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:4px 16px}.obs div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:700}.obs div:last-child{border:0}.obs span{color:var(--mut);font-weight:600}
+.obc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}.obc b{font:700 13px Cairo,sans-serif;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--nile) 12%,var(--panel));color:var(--nile)}
+.obe{align-self:center;margin-top:8px}
 </style>
 <script src="analytics.js"></script>
 <script src="ads.js"></script>
@@ -114,6 +147,7 @@ h2{font:400 23px Lalezar,Cairo,sans-serif;margin-top:2px}
   <span class="pill fire" title="أيام ورا بعض"><img src="assets/hub/fire.png" alt=""><span id="streak">0</span></span>
   <span class="pill xp" title="نقاطك"><img src="assets/hub/star.png" alt=""><span id="xp">0</span></span>
   <span class="sp"></span><span class="brand">ذاكر مع نوري</span>
+  <button class="prof" id="prof" type="button" aria-label="اختياراتك: النظام والسنة والمسار"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z M6 10.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <button class="ib" id="theme" type="button" aria-label="غيّر الإضاءة"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg></button>
  </header>
  <main class="wrap">
@@ -122,10 +156,14 @@ h2{font:400 23px Lalezar,Cairo,sans-serif;margin-top:2px}
    <div class="tdx"><h3 id="tdh">هدف النهارده</h3><p id="tdp"></p><div class="week" id="week"></div></div></section>
   <a class="mis" id="mis"></a>
   <h2>المواد</h2>
+  <button class="plan" id="plan" type="button"></button>
   <div class="tiles" id="tiles"></div>
+  <h2 class="oth" id="othh" hidden>مواد تانية <small>مش في منهجك</small></h2>
+  <div class="tiles oth" id="tiles2"></div>
   <div class="soonrow" id="soon"></div>
   <a class="foot" href="privacy/">سياسة الخصوصية</a>
  </main>
+ <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obq"></div>
 </div>
 <script>
 /* =================== characters with moods: idle • happy • cheer • think • wow • sad =================== */
@@ -186,10 +224,11 @@ function face(w,mood='idle'){
  return `<svg viewBox="0 0 64 64">${spark}${arms}<path d="M10 66c2-14 10-20 22-20s20 6 22 20z" fill="#1677c4"/><path d="M24 47q8 8 16 0" fill="none" stroke="#0f5c99" stroke-width="3"/><circle cx="32" cy="30" r="15" fill="#e6b285"/><path d="M16 28c-1-12 7-17 16-17s18 5 16 16c-2-4-5-7-9-7l-2 4-3-4-4 4-2-4c-5 1-9 4-12 8z" fill="#2b1d16"/>${brows(26,38,27)}${eye(26.5,31,'#2b1d16')}${eye(37.5,31,'#2b1d16')}${mouth(32,38,'#2b1d16')}</svg>`}
 
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DATA={"P": [{"id": "1-1", "t": "متجهات السرعة والسرعة النسبية", "href": "lesson-1-1/", "key": "lesson-1-1-v3", "lv": [["عدّي النيل", "ship"], ["فكّ السرعة", "plane"], ["مين اللي بيتحرك؟", "cloud-rain"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-2", "t": "حركة المقذوفات الأفقية", "href": "lesson-1-2/", "key": "lesson-1-2-v1", "lv": [["عملتين على الترابيزة", "coin"], ["سرعة الهبوط", "ball"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-3", "t": "حركة المقذوفات بزاوية", "href": "lesson-1-3/", "key": "lesson-1-3-v1", "lv": [["أعلى نقطة", "ball"], ["أقصى ارتفاع والمدى", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-4", "t": "عزم القوة", "href": "lesson-1-4/", "key": "lesson-1-4-v1", "lv": [["ذراع العزم", "coin"], ["القوة المائلة والإشارة", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-5", "t": "اتزان القوى", "href": "lesson-1-5/", "key": "lesson-1-5-v1", "lv": [["الجسم الحر", "hand"], ["حلّل الشد", "package"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-6", "t": "القدرة والكفاءة", "href": "lesson-1-6/", "key": "lesson-1-6-v1", "lv": [["القدرة", "package"], ["الكفاءة", "coin"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-7", "t": "كمية التحرك والدفع", "href": "lesson-1-7/", "key": "lesson-1-7-v1", "lv": [["كمية التحرك والدفع", "hand"], ["زمن التصادم", "ball"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-8", "t": "حفظ كمية الحركة", "href": "lesson-1-8/", "key": "lesson-1-8-v1", "lv": [["القارب والرصيف", "sailboat"], ["تصادم على خط واحد", "package"], ["تصادم في مستوى", "coin"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-9", "t": "كمية التحرك والطاقة الميكانيكية", "href": "lesson-1-9/", "key": "lesson-1-9-v1", "lv": [["العربيتين بيلزقوا", "package"], ["مرن ولا غير مرن؟", "ball"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-10", "t": "الحركة الدائرية المنتظمة والقوة المركزية", "href": "lesson-1-10/", "key": "lesson-1-10-v1", "lv": [["الخيط اتقطع!", "ball"], ["القوة المركزية", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-11", "t": "الحركة الدائرية: الأفقية والرأسية", "href": "lesson-1-11/", "key": "lesson-1-11-v1", "lv": [["الدايرة الأفقية", "ball"], ["الدلو والدايرة الرأسية", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-12", "t": "قوانين كبلر والجاذبية الكونية", "href": "lesson-1-12/", "key": "lesson-1-12-v1", "lv": [["قوانين كبلر", "plane"], ["الجاذبية الكونية", "package"], ["بشكل الامتحان", "clipboard"]]}, {"id": "2-1", "t": "الحركة التوافقية البسيطة", "href": "lesson-2-1/", "key": "lesson-2-1-v1", "lv": [["قوة الاستعادة", "hand"], ["الزمن الدوري", "package"], ["بشكل الامتحان", "clipboard"]]}, {"id": "2-2", "t": "البندول الزنبركي", "href": "lesson-2-2/", "key": "lesson-2-2-v1", "lv": [["الزمن الدوري للزنبرك", "coin"], ["الزنبرك الرأسي", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "2-3", "t": "البندول البسيط", "href": "lesson-2-3/", "key": "lesson-2-3-v1", "lv": [["طول الخيط", "ball"], ["الكتلة والسعة", "package"], ["بشكل الامتحان", "clipboard"]]}], "E": [{"id": "1.1", "t": "Social Media and Self-Image", "href": "eng-1-1/", "key": "eng-1-1-v3", "lv": [["Words 1", "books"], ["Words 2", "books"], ["Words 3", "puzzle"], ["Short sentences", "ear"], ["Easy version", "book"], ["Long sentences", "link"], ["The book's listening", "headphones"], ["Bias & hedging", "magnifier"], ["Paragraph steps", "pencil"], ["Write & speak", "mic"], ["Exam practice", "clipboard-check"]]}, {"id": "1.2", "t": "Exploring Modern Lifestyles", "href": "eng-1-2/", "key": "eng-1-2-v2", "lv": [["Words 1", "books"], ["Words 2", "books"], ["Words 3", "puzzle"], ["Short sentences", "ear"], ["Easy version", "book"], ["Long sentences", "link"], ["The book's text", "magnifier"], ["Grammar", "wrench"], ["Paragraph steps", "pencil"], ["Write & speak", "mic"], ["Exam practice", "clipboard-check"]]}, {"id": "1.3", "t": "Whose Responsibility Is It?", "href": "eng-1-3/", "key": "eng-1-3-v1", "lv": [["Words 1", "books"], ["Words 2", "books"], ["Words 3", "puzzle"], ["Short sentences", "ear"], ["Easy version", "book"], ["Long sentences", "link"], ["The book's text", "magnifier"], ["Think & judge", "scale"], ["Writing steps", "pencil"], ["Speak", "mic"], ["Exam practice", "clipboard-check"]]}]};
+const DATA={"P": [{"id": "1-1", "t": "متجهات السرعة والسرعة النسبية", "href": "lesson-1-1/", "key": "lesson-1-1-v3", "lv": [["عدّي النيل", "ship"], ["فكّ السرعة", "plane"], ["مين اللي بيتحرك؟", "cloud-rain"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-2", "t": "حركة المقذوفات الأفقية", "href": "lesson-1-2/", "key": "lesson-1-2-v1", "lv": [["عملتين على الترابيزة", "coin"], ["سرعة الهبوط", "ball"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-3", "t": "حركة المقذوفات بزاوية", "href": "lesson-1-3/", "key": "lesson-1-3-v1", "lv": [["أعلى نقطة", "ball"], ["أقصى ارتفاع والمدى", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-4", "t": "عزم القوة", "href": "lesson-1-4/", "key": "lesson-1-4-v1", "lv": [["ذراع العزم", "coin"], ["القوة المائلة والإشارة", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-5", "t": "اتزان القوى", "href": "lesson-1-5/", "key": "lesson-1-5-v1", "lv": [["الجسم الحر", "hand"], ["حلّل الشد", "package"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-6", "t": "القدرة والكفاءة", "href": "lesson-1-6/", "key": "lesson-1-6-v1", "lv": [["القدرة", "package"], ["الكفاءة", "coin"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-7", "t": "كمية التحرك والدفع", "href": "lesson-1-7/", "key": "lesson-1-7-v1", "lv": [["كمية التحرك والدفع", "hand"], ["زمن التصادم", "ball"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-8", "t": "حفظ كمية الحركة", "href": "lesson-1-8/", "key": "lesson-1-8-v1", "lv": [["القارب والرصيف", "sailboat"], ["تصادم على خط واحد", "package"], ["تصادم في مستوى", "coin"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-9", "t": "كمية التحرك والطاقة الميكانيكية", "href": "lesson-1-9/", "key": "lesson-1-9-v1", "lv": [["العربيتين بيلزقوا", "package"], ["مرن ولا غير مرن؟", "ball"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-10", "t": "الحركة الدائرية المنتظمة والقوة المركزية", "href": "lesson-1-10/", "key": "lesson-1-10-v1", "lv": [["الخيط اتقطع!", "ball"], ["القوة المركزية", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-11", "t": "الحركة الدائرية: الأفقية والرأسية", "href": "lesson-1-11/", "key": "lesson-1-11-v1", "lv": [["الدايرة الأفقية", "ball"], ["الدلو والدايرة الرأسية", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-12", "t": "قوانين كبلر والجاذبية الكونية", "href": "lesson-1-12/", "key": "lesson-1-12-v1", "lv": [["قوانين كبلر", "plane"], ["الجاذبية الكونية", "package"], ["بشكل الامتحان", "clipboard"]]}, {"id": "2-1", "t": "الحركة التوافقية البسيطة", "href": "lesson-2-1/", "key": "lesson-2-1-v1", "lv": [["قوة الاستعادة", "hand"], ["الزمن الدوري", "package"], ["بشكل الامتحان", "clipboard"]]}, {"id": "2-2", "t": "البندول الزنبركي", "href": "lesson-2-2/", "key": "lesson-2-2-v1", "lv": [["الزمن الدوري للزنبرك", "coin"], ["الزنبرك الرأسي", "hand"], ["بشكل الامتحان", "clipboard"]]}, {"id": "2-3", "t": "البندول البسيط", "href": "lesson-2-3/", "key": "lesson-2-3-v1", "lv": [["طول الخيط", "ball"], ["الكتلة والسعة", "package"], ["بشكل الامتحان", "clipboard"]]}], "E": [{"id": "1.1", "t": "Social Media and Self-Image", "href": "eng-1-1/", "key": "eng-1-1-v3", "lv": [["Words 1", "books"], ["Words 2", "books"], ["Words 3", "puzzle"], ["Short sentences", "ear"], ["Easy version", "book"], ["Long sentences", "link"], ["The book's listening", "headphones"], ["Bias & hedging", "magnifier"], ["Paragraph steps", "pencil"], ["Write & speak", "mic"], ["Exam practice", "clipboard-check"]]}, {"id": "1.2", "t": "Exploring Modern Lifestyles", "href": "eng-1-2/", "key": "eng-1-2-v2", "lv": [["Words 1", "books"], ["Words 2", "books"], ["Words 3", "puzzle"], ["Short sentences", "ear"], ["Easy version", "book"], ["Long sentences", "link"], ["The book's text", "magnifier"], ["Grammar", "wrench"], ["Paragraph steps", "pencil"], ["Write & speak", "mic"], ["Exam practice", "clipboard-check"]]}, {"id": "1.3", "t": "Whose Responsibility Is It?", "href": "eng-1-3/", "key": "eng-1-3-v1", "lv": [["Words 1", "books"], ["Words 2", "books"], ["Words 3", "puzzle"], ["Short sentences", "ear"], ["Easy version", "book"], ["Long sentences", "link"], ["The book's text", "magnifier"], ["Think & judge", "scale"], ["Writing steps", "pencil"], ["Speak", "mic"], ["Exam practice", "clipboard-check"]]}], "G": [{"id": "1-1", "t": "تطور تكنولوجيا المعلومات والتحول الاجتماعي", "href": "prog-1-1/", "key": "prog-1-1-v1", "lv": [["البداية", "target"], ["مصطلحات ١", "books"], ["مصطلحات ٢", "books"], ["معمل خط الزمن", "hourglass"], ["معمل قانون مور", "chart"], ["التحوّلات الخمسة", "speech"], ["التقنيات الناشئة", "car"], ["فكّر كمهندس", "scale"], ["بشكل الامتحان", "clipboard"]]}, {"id": "1-2", "t": "كيف يعمل الذكاء الاصطناعي", "href": "prog-1-2/", "key": "prog-1-2-v1", "lv": [["البداية", "robot"], ["مصطلحات ١", "books"], ["مصطلحات ٢", "books"], ["قواعد ولا تعلّم؟", "filebox"], ["معمل الدواير", "puzzle"], ["بيانات التدريب", "seedling"], ["صنّف التطبيقات", "magnifier"], ["فكّر كمهندس", "scale"], ["بشكل الامتحان", "clipboard"]]}]};
 const SUBJ=[
  {id:'phys',name:'الفيزياء',icon:'atom',c:'#1677c4',cd:'#0f5c99',total:23,lessons:DATA.P},
- {id:'eng',name:'الإنجليزي',icon:'abc',c:'#ff8a00',cd:'#c96b00',total:20,lessons:DATA.E}
+ {id:'eng',name:'الإنجليزي',icon:'abc',c:'#ff8a00',cd:'#c96b00',total:20,lessons:DATA.E},
+ {id:'prog',name:'البرمجة والذكاء الاصطناعي',icon:'laptop',c:'#5b3cc4',cd:'#432b95',total:14,lessons:DATA.G}
 ];
 const SOON=[['الكيمياء','testtube'],['الرياضيات','abacus']];
 const GOAL=30;
@@ -198,6 +237,28 @@ const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{retur
 const st=L=>get(L.key);
 const lessonDone=L=>{const s=st(L);return!!s&&L.lv.every((_,i)=>s.lv&&s.lv[i]&&s.lv[i].done)};
 const nextLevel=L=>{const s=st(L);if(s&&s.cur&&typeof s.cur.l==='number')return s.cur.l;return L.lv.findIndex((_,i)=>!(s&&s.lv&&s.lv[i]&&s.lv[i].done))};
+/* ============ the student's profile: system, year, track, elective (saved on this device; changeable from the top bar) ============ */
+const PKEY='student-profile';
+const OPT={
+ sys:[['bac','البكالوريا المصرية','النظام الجديد: مسارات ومادة تخصص','gradcap'],['amma','الثانوية العامة','النظام المعروف: علمي وأدبي','school']],
+ year:[['1','أولى ثانوي'],['2','تانية ثانوي'],['3','تالتة ثانوي']],
+ bac:[['med','الطب وعلوم الحياة',['الفيزياء','الرياضيات'],'stethoscope'],['eng','الهندسة وعلوم الحاسب',['الكيمياء','البرمجة والذكاء الاصطناعي'],'laptop'],['biz','الأعمال',['المحاسبة','إدارة الأعمال'],'briefcase'],['art','الآداب والفنون',['علم النفس','اللغة الأجنبية التانية'],'palette']],
+ SUBICON:{'الفيزياء':'atom','الرياضيات':'abacus','الكيمياء':'testtube','البرمجة والذكاء الاصطناعي':'laptop','المحاسبة':'moneybag','إدارة الأعمال':'briefcase','علم النفس':'brain','اللغة الأجنبية التانية':'abc'},
+ amma2:[['sci','علمي',null,'testtube'],['lit','أدبي',null,'books']],amma3:[['sci_bio','علمي علوم',null,'dna'],['sci_math','علمي رياضة',null,'ruler'],['lit','أدبي',null,'books']]
+};
+let PROF=get(PKEY);
+const trackList=p=>p.sys==='bac'?OPT.bac:(p.year==='3'?OPT.amma3:OPT.amma2);
+const trackName=p=>{const t=p.track&&trackList(p).find(x=>x[0]===p.track);return t?t[1]:''};
+const profLabel=p=>!p?'اختار سنتك':[OPT.year.find(y=>y[0]===p.year)[1].replace(' ثانوي',''),p.sys==='bac'?'بكالوريا':'ثانوية عامة',trackName(p)].filter(Boolean).join(' • ');
+/* is this subject in the student's curriculum? 0 = yes (for everyone in that year), 1 = yes (their track), 2 = not in it */
+function inPlan(id,p){if(!p)return 0;
+ if(id==='eng')return 0;
+ if(id==='prog')return p.sys==='bac'&&p.year==='2'&&p.track==='eng'&&p.elective==='البرمجة والذكاء الاصطناعي'?1:2;
+ if(id==='phys'){if(p.year==='1')return 0;
+  if(p.sys==='bac')return (p.year==='2'&&p.track==='med'&&p.elective==='الفيزياء')||(p.year==='3'&&p.track==='eng')?1:2;
+  return p.track&&p.track.startsWith('sci')?1:2}
+ return 2}
+SUBJ.sort((a,b)=>inPlan(a.id,PROF)-inPlan(b.id,PROF));
 /* totals */
 let xp=0,doneN=0;for(const S of SUBJ)for(const L of S.lessons){const s=st(L);if(s)xp+=s.xp||0;if(lessonDone(L))doneN++}
 const iso=d=>d.toISOString().slice(0,10),today=iso(new Date());
@@ -234,16 +295,47 @@ else if(!days.has(yest)&&!days.has(today)&&days.size){mood='sad';msg=`<b>وحش�
 else{msg=`<b>${greet}!</b>فاضلك ${f(GOAL-todayXp)} نقطة وتخلّص هدف النهارده.`}
 document.getElementById('nouri').innerHTML=face('n',mood);document.getElementById('say').innerHTML=msg;
 /* subject tiles: big colour, 3D icon, next lesson, one dot per lesson of the book */
-const tiles=document.getElementById('tiles');
-for(const S of SUBJ){const Ls=S.lessons,dn=Ls.filter(lessonDone).length,cur=Ls.find(x=>!lessonDone(x));const lastIn=last&&Ls.find(x=>last.href.includes(x.href)&&!lessonDone(x));const target=lastIn||cur||Ls[0];
+const tiles=document.getElementById('tiles'),tiles2=document.getElementById('tiles2');
+for(const S of SUBJ){const box=inPlan(S.id,PROF)===2?tiles2:tiles;if(box===tiles2)document.getElementById('othh').hidden=false;const Ls=S.lessons,dn=Ls.filter(lessonDone).length,cur=Ls.find(x=>!lessonDone(x));const lastIn=last&&Ls.find(x=>last.href.includes(x.href)&&!lessonDone(x));const target=lastIn||cur||Ls[0];
  const dots=Array.from({length:S.total},(_,i)=>{const x=Ls[i];if(!x)return'<i class="soon"></i>';return`<i class="${lessonDone(x)?'done':x===target?'cur':''}"></i>`}).join('');
- tiles.insertAdjacentHTML('beforeend',`<a class="tile" href="${target.href}" style="--c:${S.c};--cd:${S.cd}"><img class="big" src="assets/hub/${S.icon}.png" alt=""><div class="tx"><b>${S.name}</b><small>${f(dn)} من ${f(Ls.length)} درس خلصوا • ${f(S.total-Ls.length)} قريباً</small><span class="nx">الجاي: <bdi>${target.t}</bdi></span></div><div class="dots">${dots}</div></a>`)}
+ box.insertAdjacentHTML('beforeend',`<a class="tile" href="${target.href}" style="--c:${S.c};--cd:${S.cd}"><img class="big" src="assets/hub/${S.icon}.png" alt=""><div class="tx"><b>${S.name}</b><small>${f(dn)} من ${f(Ls.length)} درس خلصوا • ${f(S.total-Ls.length)} قريباً</small><span class="nx">الجاي: <bdi>${target.t}</bdi></span></div><div class="dots">${dots}</div></a>`)}
 (window.adSlot||function(){})(document.querySelector('main.wrap'));
 document.getElementById('soon').innerHTML='قريباً: '+SOON.map(([n,i])=>`<span><img src="assets/hub/${i}.png" alt="">${n}</span>`).join('');
 /* sound: a soft tap, same feel as the lessons */
 let ac=null;const tap=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(660,ac.currentTime);o.frequency.exponentialRampToValueAtTime(990,ac.currentTime+.08);g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.16);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.17)}catch{}};
 document.querySelectorAll('a.mis,a.tile').forEach(a=>a.addEventListener('click',e=>{tap();if(!RM){e.preventDefault();setTimeout(()=>location.href=a.href,140)}}));
 document.getElementById('theme').onclick=()=>{tap();const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('lesson-theme',r.dataset.theme)}catch{}};
+
+/* ============ setup screen: first visit, or from the profile button ============ */
+(function(){const ob=document.getElementById('ob'),pb=document.getElementById('prof'),plan=document.getElementById('plan');
+ plan.innerHTML=PROF?`<img src="assets/hub/${PROF.sys==='bac'?'gradcap':'school'}.png" alt=""><span>منهجك: ${profLabel(PROF)}</span><u>غيّر</u>`:'<img src="assets/hub/gradcap.png" alt=""><span>اختار سنتك ومسارك</span><u>اختار</u>';
+ let P,step;const needTrack=()=>P.year&&P.year!=='1',needEl=()=>P.sys==='bac'&&P.year==='2';
+ const steps=()=>['sys','year'].concat(needTrack()?['track']:[]).concat(needEl()?['elective']:[]).concat(['done']);
+ const op=(k,v,title,sub,icon,num)=>`<button type="button" class="obk${P[k]===v?' sel':''}" data-k="${k}" data-v="${v}" aria-pressed="${P[k]===v}">${num?`<span class="obn">${num}</span>`:`<img src="assets/hub/${icon}.png" alt="">`}<b>${title}</b>${sub?`<small>${sub}</small>`:''}<i class="obck" aria-hidden="true"></i></button>`;
+ function draw(){const S=steps(),cur=S[step];let h=`<div class="obp">${S.slice(0,-1).map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+  h+=`<div class="obt">${step>0&&cur!=='done'?'<button type="button" class="obl" data-back="1">→ رجوع</button>':'<span></span>'}${PROF?'<button type="button" class="obl" data-close="1">إلغاء</button>':''}</div>`;
+  if(cur==='sys')h+=`<p class="obq" id="obq">إنت في أنهي نظام؟</p><p class="obh">عشان نوريك الدروس اللي في منهجك الأول.</p>`+`<div class="obg">${OPT.sys.map(o=>op('sys',o[0],o[1],o[2],o[3])).join('')}</div>`;
+  if(cur==='year')h+=`<p class="obq" id="obq">إنت في سنة كام؟</p><p class="obh">${P.sys==='bac'?'البكالوريا المصرية':'الثانوية العامة'}</p>`+`<div class="obg g3">${OPT.year.map(o=>op('year',o[0],o[1].replace(' ثانوي',''),o[0]==='1'&&P.sys==='bac'?'تمهيدية':'ثانوي','',f(+o[0]))).join('')}</div>`;
+  if(cur==='track')h+=`<p class="obq" id="obq">${P.sys==='bac'?'اختار مسارك':'اختار شعبتك'}</p><p class="obh">تقدر تغيّره بعدين من فوق.</p>`+`<div class="obg${trackList(P).length===3?' g3':''}">${trackList(P).map(o=>op('track',o[0],o[1],o[2]?o[2].join(' أو '):'',o[3])).join('')}</div>`;
+  if(cur==='elective'){const t=trackList(P).find(x=>x[0]===P.track);h+=`<p class="obq" id="obq">مادة التخصص بتاعتك؟</p><p class="obh">${t[1]}: بتختار مادة واحدة في تانية.</p>`+`<div class="obg">${t[2].map(n=>op('elective',n,n,'',OPT.SUBICON[n])).join('')}</div>`}
+  if(cur==='done'){const subs=['العربي','الإنجليزي'].concat(P.sys==='bac'?['التاريخ']:[]).concat(P.elective?[P.elective]:[]);
+   h+=`<p class="obq" id="obq">تمام، جاهزين!</p><p class="obh">هنوريك مواد منهجك الأول. اختياراتك محفوظة على الجهاز ده.</p><div class="obs"><div><span>النظام</span>${P.sys==='bac'?'البكالوريا المصرية':'الثانوية العامة'}</div><div><span>السنة</span>${OPT.year.find(y=>y[0]===P.year)[1]}</div>${trackName(P)?`<div><span>${P.sys==='bac'?'المسار':'الشعبة'}</span>${trackName(P)}</div>`:''}${P.elective?`<div><span>التخصص</span>${P.elective}</div>`:''}</div>
+    <div class="obc">${subs.map(x=>`<b>${x}</b>`).join('')}</div><button type="button" class="obgo" data-save="1">يلا نبدأ</button><button type="button" class="obl obe" data-edit="1">غيّر اختياراتك</button>`}
+  else h+=`<p class="obe2" id="obe" aria-live="polite"></p><button type="button" class="obgo" data-next="1">كمّل</button>`;
+  ob.innerHTML=h;const first=ob.querySelector('.obk.sel,.obk,.obgo');first&&first.focus({preventScroll:true})}
+ const open=()=>{P=Object.assign({sys:null,year:null,track:null,elective:null},PROF||{});step=0;ob.hidden=false;document.body.classList.add('obon');draw()};
+ const close=()=>{ob.hidden=true;document.body.classList.remove('obon');pb.focus()};
+ ob.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tap();const S=steps();
+  if(b.dataset.k){P[b.dataset.k]=b.dataset.v;if(b.dataset.k==='sys'||b.dataset.k==='year'){P.track=null;P.elective=null}if(b.dataset.k==='track')P.elective=null;draw();return}
+  if(b.dataset.back){step=Math.max(0,step-1);draw();return}
+  if(b.dataset.close){close();return}
+  if(b.dataset.edit){step=0;draw();return}
+  if(b.dataset.next){if(!P[S[step]]){ob.querySelector('#obe').textContent='اختار حاجة الأول';return}step++;draw();return}
+  if(b.dataset.save){const out={sys:P.sys,year:P.year,track:needTrack()?P.track:null,elective:needEl()?P.elective:null,at:Date.now()};
+   try{localStorage.setItem(PKEY,JSON.stringify(out))}catch{}(window.track||function(){})('profile_set',{system:out.sys,year:out.year,track:out.track||'none',elective:out.elective||'none'});location.reload()}});
+ ob.addEventListener('keydown',e=>{if(e.key==='Escape'&&PROF)close()});
+ pb.onclick=plan.onclick=()=>{tap();open()};
+ if(!PROF)open()})();
 </script>
 </body>
 </html>
