@@ -36,9 +36,10 @@ const VOICE = {
   model: {name: 'en-US-AvaMultilingualNeural', rate: '-10%'},
 };
 
-/* each passage is ONE continuous recording; sentence start times come from the service's word timings */
+/* each passage is ONE continuous recording; sentence start times come from the service's word timings.
+   A passage can pick its own voice with tts:{name, rate} in SCRIPTS (e.g. a second speaker in a listening task) */
 const jobs = [];
-for (const [key, sc] of Object.entries(SCRIPTS)) jobs.push({file: `${key}.mp3`, times: `${key}.json`, sentences: sc.s.map(plain), v: VOICE[key] || VOICE.default});
+for (const [key, sc] of Object.entries(SCRIPTS)) jobs.push({file: `${key}.mp3`, times: `${key}.json`, sentences: sc.s.map(plain), v: sc.tts || VOICE[key] || VOICE.default});
 const words = new Set(Object.keys(GLOSS));
 for (const L of LV) for (const s of L.sc) if (s.k === 'match') s.pairs.forEach(p => words.add(p[0].toLowerCase()));
 for (const w of words) jobs.push({file: `w-${slug(w)}.mp3`, text: w, v: VOICE.word});
