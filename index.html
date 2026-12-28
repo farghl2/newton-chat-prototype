@@ -135,6 +135,9 @@ body.obon{overflow:hidden}
 .obs{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:4px 16px}.obs div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:700}.obs div:last-child{border:0}.obs span{color:var(--mut);font-weight:600}
 .obc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}.obc b{font:700 13px Cairo,sans-serif;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--nile) 12%,var(--panel));color:var(--nile)}
 .obe{align-self:center;margin-top:8px}
+.obin{width:100%;box-sizing:border-box;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px 16px;font:700 20px Cairo,sans-serif;color:var(--ink);text-align:right;outline:none}
+.obin:focus{border-color:var(--nile)}
+.obni{display:block;width:72px;height:72px;margin:6px auto 12px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.15))}
 </style>
 <script src="analytics.js"></script>
 <script src="ads.js"></script>
@@ -238,6 +241,7 @@ const lessonDone=L=>{const s=st(L);return!!s&&L.lv.every((_,i)=>s.lv&&s.lv[i]&&s
 const nextLevel=L=>{const s=st(L);if(s&&s.cur&&typeof s.cur.l==='number')return s.cur.l;return L.lv.findIndex((_,i)=>!(s&&s.lv&&s.lv[i]&&s.lv[i].done))};
 /* ============ the student's profile: system, year, track, elective (saved on this device; changeable from the top bar) ============ */
 const PKEY='student-profile';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),cleanName=t=>String(t||'').replace(/[<>\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,20);
 const OPT={
  sys:[['bac','البكالوريا المصرية','النظام الجديد: مسارات ومادة تخصص','gradcap'],['amma','الثانوية العامة','النظام المعروف: علمي وأدبي','school']],
  year:[['1','أولى ثانوي'],['2','تانية ثانوي'],['3','تالتة ثانوي']],
@@ -305,12 +309,12 @@ mis.innerHTML=`<div class="lv"><img src="${L.href}assets/3d/${lvIco==='clipboard
 }
 /* Nouri: what to say depends on the time and on the student's state */
 const h=new Date().getHours(),greet=h<12?'صباح الفل':h<17?'أهلاً بيك':'مساء الفل';
-let mood='happy',msg;
-if(!xp&&!days.size){msg=`<b>أهلاً! أنا نوري</b>هنذاكر سوا بالبلدي، خطوة خطوة. يلا نبدأ أول مهمة؟`}
-else if(pct>=1){mood='cheer';msg=`<b>عاش يا بطل!</b>خلّصت هدف النهارده. لو عايز تزوّد، المهمة الجاية مستنياك.`}
-else if(days.has(yest)&&!days.has(today)&&streak>0){mood='think';msg=`<b>${greet}!</b>عندك ${f(streak)} ${streak===1?'يوم':'أيام'} ورا بعض. ما تقطعهاش النهارده!`}
-else if(!days.has(yest)&&!days.has(today)&&days.size){mood='sad';msg=`<b>وحشتني!</b>يلا نرجع بمستوى واحد صغير، ٥ دقايق بس.`}
-else{msg=`<b>${greet}!</b>فاضلك ${f(GOAL-todayXp)} نقطة وتخلّص هدف النهارده.`}
+let mood='happy',msg;const NM=PROF&&PROF.name?cleanName(PROF.name):'',ya=NM?` يا ${esc(NM)}`:'';
+if(!xp&&!days.size){msg=`<b>أهلاً${ya}! أنا نوري</b>هنذاكر سوا بالبلدي، خطوة خطوة. يلا نبدأ أول مهمة؟`}
+else if(pct>=1){mood='cheer';msg=`<b>عاش${NM?ya:' يا بطل'}!</b>خلّصت هدف النهارده. لو عايز تزوّد، المهمة الجاية مستنياك.`}
+else if(days.has(yest)&&!days.has(today)&&streak>0){mood='think';msg=`<b>${greet}${ya}!</b>عندك ${f(streak)} ${streak===1?'يوم':'أيام'} ورا بعض. ما تقطعهاش النهارده!`}
+else if(!days.has(yest)&&!days.has(today)&&days.size){mood='sad';msg=`<b>وحشتني${ya}!</b>يلا نرجع بمستوى واحد صغير، ٥ دقايق بس.`}
+else{msg=`<b>${greet}${ya}!</b>فاضلك ${f(GOAL-todayXp)} نقطة وتخلّص هدف النهارده.`}
 document.getElementById('nouri').innerHTML=face('n',mood);document.getElementById('say').innerHTML=msg;
 /* subject tiles: big colour, 3D icon, next lesson, one dot per lesson of the book */
 const tiles=document.getElementById('tiles');
@@ -328,7 +332,7 @@ document.getElementById('theme').onclick=()=>{tap();const r=document.documentEle
 (function(){const ob=document.getElementById('ob'),pb=document.getElementById('prof'),plan=document.getElementById('plan');
  plan.innerHTML=PROF?`<img src="assets/hub/${PROF.sys==='bac'?'gradcap':'school'}.png" alt=""><span>منهجك: ${profLabel(PROF)}</span><u>غيّر</u>`:'<img src="assets/hub/gradcap.png" alt=""><span>اختار سنتك ومسارك</span><u>اختار</u>';
  let P,step;const needTrack=()=>P.year&&P.year!=='1',needEl=()=>P.sys==='bac'&&P.year==='2';
- const steps=()=>['sys','year'].concat(needTrack()?['track']:[]).concat(needEl()?['elective']:[]).concat(['done']);
+ const steps=()=>['sys','year'].concat(needTrack()?['track']:[]).concat(needEl()?['elective']:[]).concat(['name','done']);
  const op=(k,v,title,sub,icon,num)=>`<button type="button" class="obk${P[k]===v?' sel':''}" data-k="${k}" data-v="${v}" aria-pressed="${P[k]===v}">${num?`<span class="obn">${num}</span>`:`<img src="assets/hub/${icon}.png" alt="">`}<b>${title}</b>${sub?`<small>${sub}</small>`:''}<i class="obck" aria-hidden="true"></i></button>`;
  function draw(){const S=steps(),cur=S[step];let h=`<div class="obp">${S.slice(0,-1).map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
   h+=`<div class="obt">${step>0&&cur!=='done'?'<button type="button" class="obl" data-back="1">→ رجوع</button>':'<span></span>'}${PROF?'<button type="button" class="obl" data-close="1">إلغاء</button>':''}</div>`;
@@ -336,22 +340,24 @@ document.getElementById('theme').onclick=()=>{tap();const r=document.documentEle
   if(cur==='year')h+=`<p class="obq" id="obq">إنت في سنة كام؟</p><p class="obh">${P.sys==='bac'?'البكالوريا المصرية':'الثانوية العامة'}</p>`+`<div class="obg g3">${OPT.year.map(o=>op('year',o[0],o[1].replace(' ثانوي',''),o[0]==='1'&&P.sys==='bac'?'تمهيدية':'ثانوي','',f(+o[0]))).join('')}</div>`;
   if(cur==='track')h+=`<p class="obq" id="obq">${P.sys==='bac'?'اختار مسارك':'اختار شعبتك'}</p><p class="obh">تقدر تغيّره بعدين من فوق.</p>`+`<div class="obg${trackList(P).length===3?' g3':''}">${trackList(P).map(o=>op('track',o[0],o[1],o[2]?o[2].join(' أو '):'',o[3])).join('')}</div>`;
   if(cur==='elective'){const t=trackList(P).find(x=>x[0]===P.track);h+=`<p class="obq" id="obq">مادة التخصص بتاعتك؟</p><p class="obh">${t[1]}: بتختار مادة واحدة في تانية.</p>`+`<div class="obg">${t[2].map(n=>op('elective',n,n,'',OPT.SUBICON[n])).join('')}</div>`}
+  if(cur==='name')h+=`<img class="obni" src="assets/hub/gradcap.png" alt=""><p class="obq" id="obq">آخر حاجة: اسمك إيه؟</p><p class="obh">نوري هيناديك بيه. بيتحفظ على الجهاز ده بس.</p><input class="obin" id="obname" type="text" maxlength="20" autocomplete="given-name" enterkeyhint="next" placeholder="اكتب اسمك" aria-labelledby="obq" value="${esc(P.name||'')}">`;
   if(cur==='done'){const subs=['العربي','الإنجليزي'].concat(P.sys==='bac'?['التاريخ']:[]).concat(P.elective?[P.elective]:[]);
-   h+=`<p class="obq" id="obq">تمام، جاهزين!</p><p class="obh">هنوريك مواد منهجك الأول. اختياراتك محفوظة على الجهاز ده.</p><div class="obs"><div><span>النظام</span>${P.sys==='bac'?'البكالوريا المصرية':'الثانوية العامة'}</div><div><span>السنة</span>${OPT.year.find(y=>y[0]===P.year)[1]}</div>${trackName(P)?`<div><span>${P.sys==='bac'?'المسار':'الشعبة'}</span>${trackName(P)}</div>`:''}${P.elective?`<div><span>التخصص</span>${P.elective}</div>`:''}</div>
+   h+=`<p class="obq" id="obq">تمام، جاهزين!</p><p class="obh">هنوريك مواد منهجك الأول. اختياراتك محفوظة على الجهاز ده.</p><div class="obs">${P.name?`<div><span>الاسم</span><bdi>${esc(P.name)}</bdi></div>`:''}<div><span>النظام</span>${P.sys==='bac'?'البكالوريا المصرية':'الثانوية العامة'}</div><div><span>السنة</span>${OPT.year.find(y=>y[0]===P.year)[1]}</div>${trackName(P)?`<div><span>${P.sys==='bac'?'المسار':'الشعبة'}</span>${trackName(P)}</div>`:''}${P.elective?`<div><span>التخصص</span>${P.elective}</div>`:''}</div>
     <div class="obc">${subs.map(x=>`<b>${x}</b>`).join('')}</div><button type="button" class="obgo" data-save="1">يلا نبدأ</button><button type="button" class="obl obe" data-edit="1">غيّر اختياراتك</button>`}
   else h+=`<p class="obe2" id="obe" aria-live="polite"></p><button type="button" class="obgo" data-next="1">كمّل</button>`;
-  ob.innerHTML=h;const first=ob.querySelector('.obk.sel,.obk,.obgo');first&&first.focus({preventScroll:true})}
- const open=()=>{P=Object.assign({sys:null,year:null,track:null,elective:null},PROF||{});step=0;ob.hidden=false;document.body.classList.add('obon');draw()};
+  ob.innerHTML=h;const first=ob.querySelector('#obname,.obk.sel,.obk,.obgo');first&&first.focus({preventScroll:true})}
+ const open=()=>{P=Object.assign({sys:null,year:null,track:null,elective:null,name:''},PROF||{});step=0;ob.hidden=false;document.body.classList.add('obon');draw()};
  const close=()=>{ob.hidden=true;document.body.classList.remove('obon');pb.focus()};
  ob.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tap();const S=steps();
   if(b.dataset.k){P[b.dataset.k]=b.dataset.v;if(b.dataset.k==='sys'||b.dataset.k==='year'){P.track=null;P.elective=null}if(b.dataset.k==='track')P.elective=null;draw();return}
   if(b.dataset.back){step=Math.max(0,step-1);draw();return}
   if(b.dataset.close){close();return}
   if(b.dataset.edit){step=0;draw();return}
-  if(b.dataset.next){if(!P[S[step]]){ob.querySelector('#obe').textContent='اختار حاجة الأول';return}step++;draw();return}
-  if(b.dataset.save){const out={sys:P.sys,year:P.year,track:needTrack()?P.track:null,elective:needEl()?P.elective:null,at:Date.now()};
+  if(b.dataset.next){if(S[step]==='name'){P.name=cleanName(ob.querySelector('#obname').value);if(P.name.length<2){ob.querySelector('#obe').textContent='اكتب اسمك الأول';return}}else if(!P[S[step]]){ob.querySelector('#obe').textContent='اختار حاجة الأول';return}step++;draw();return}
+  if(b.dataset.save){const out={name:P.name||'',sys:P.sys,year:P.year,track:needTrack()?P.track:null,elective:needEl()?P.elective:null,at:Date.now()};
    try{localStorage.setItem(PKEY,JSON.stringify(out))}catch{}(window.track||function(){})('profile_set',{system:out.sys,year:out.year,track:out.track||'none',elective:out.elective||'none'});location.reload()}});
- ob.addEventListener('keydown',e=>{if(e.key==='Escape'&&PROF)close()});
+ ob.addEventListener('input',e=>{if(e.target.id==='obname'){P.name=e.target.value;const er=ob.querySelector('#obe');er&&(er.textContent='')}});
+ ob.addEventListener('keydown',e=>{if(e.key==='Escape'&&PROF)close();if(e.key==='Enter'&&e.target.id==='obname'){e.preventDefault();ob.querySelector('[data-next]').click()}});
  pb.onclick=plan.onclick=()=>{tap();open()};
  if(!PROF)open()})();
 </script>
