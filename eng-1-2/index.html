@@ -313,7 +313,7 @@ h1,.task,.go,.fb b,.badge,.mis,.lvl b,.who,.node,.card h3,.kd .v,.bigst,.pill,.t
 .party{display:flex;justify-content:center;gap:8px}.party svg{width:96px;height:96px;animation:jump .7s cubic-bezier(.3,1.6,.5,1) both}
 .party svg+svg{animation-delay:.15s}
 .revb.due{background:var(--band);border-bottom-color:#0f5c99}
-@media(prefers-reduced-motion:reduce){.fb .mas,.party svg,.bigst span{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.fb .mas,.party svg,.bigst span{animation:none!important}.bigst span{opacity:1!important;transform:none!important}}
 
 .i{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none;display:inline-block}
 .mis>span:first-child .i{width:22px;height:22px}
@@ -1155,7 +1155,7 @@ const K={};
 K.mcq=(s,ui)=>{
  const real=S.cur&&S.cur.real;if(s.en)ui.add(el('div','task enq',EN(s.q)));else ui.task(real?s.q:deco(s.q));if(s.bl&&!real)bl(ui,s.q,s.bl);if(s.fig)ui.play(FIG[s.fig],'fig');
  const box=ui.add(el('div','opts'+(s.grid?' g2':'')));let sel=null;
- const idx=(S.cur&&S.cur.again[S.cur.order[S.cur.pos]])?shuffle(s.opts.map((_,i)=>i)):s.opts.map((_,i)=>i);
+ const idx=shuffle(s.opts.map((_,i)=>i));
  idx.forEach((i,n)=>{const b=el('button','opt',`<span class="k">${f(n+1,0)}</span><span${s.en?' class="en" dir="ltr"':s.ltr?' dir="ltr"':''}>${s.opts[i]}</span>`);b.type='button';b.dataset.i=i;b.setAttribute('aria-pressed','false');
   b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});easier(box,s.a,ui);
  button('تحقّق',()=>{const ok=sel===s.a;box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false');if(+x.dataset.i===s.a)x.classList.add('good');else if(+x.dataset.i===sel)x.classList.add('bad')});grade(s,ok,s.why,s.opts[s.a])},false);
