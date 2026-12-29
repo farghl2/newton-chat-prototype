@@ -20,11 +20,15 @@
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]ga=1/.test(location.search);
   var on = /^G-[A-Z0-9]+$/.test(GA_ID) && !local;
 
-  /* which lesson this page is: "lesson-1-3" → physics 1-3, "eng-1-2" → english 1.2, home page → "home" */
+  /* which lesson this page is: "lesson-1-3" → physics 1-3, "eng-1-2" → english 1.2, home page → "home".
+     The other subjects are found by the start of the folder name and keep the folder as the lesson ("math-1-1" → math, math-1-1).
+     A new subject needs a line in SUBJECTS. */
+  var SUBJECTS = {'eng-amma': 'english_amma', 'prog': 'programming', 'math': 'math', 'amma-pure': 'math_pure', 'amma-app': 'math_app'};
   var folder = (location.pathname.match(/\/([^/]+)\/(?:index\.html)?$/) || [])[1] || '';
   var m = folder.match(/^(lesson|eng)-(\d+)-(\d+)$/);
+  var other = SUBJECTS[folder.replace(/(-\d+)+$/, '')];
   var page = m ? {subject: m[1] === 'eng' ? 'english' : 'physics', lesson: m[2] + (m[1] === 'eng' ? '.' : '-') + m[3]}
-               : {subject: folder === 'inertia' ? 'physics' : 'home', lesson: folder || 'home'};
+               : {subject: other || (folder === 'inertia' ? 'physics' : 'home'), lesson: folder || 'home'};
 
   window.track = function (name, params) {
     if (!on) return;
