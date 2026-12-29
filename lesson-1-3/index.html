@@ -212,7 +212,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
 .term.unit{border-bottom-style:solid;border-bottom-width:1px;color:inherit;font-weight:800}
 .task.plain{color:var(--teal)}
 .card.prob p{margin:0;font-size:16px;line-height:2}
-.tk{border:2px solid var(--info);border-bottom-width:4px;background:var(--infobg);color:var(--info);border-radius:10px;padding:0 8px;font:800 15px Cairo,sans-serif;cursor:pointer;margin:0 2px}
+.tk{display:inline-block;border:2px solid var(--info);border-bottom-width:4px;background:var(--infobg);color:var(--info);border-radius:10px;padding:0 8px;font:800 15px Cairo,sans-serif;margin:0 2px}
 .tk[aria-pressed=true]{background:var(--info);color:#fff}
 .tk.used{opacity:.35;text-decoration:line-through}
 .slots{display:grid;gap:6px;flex:none}
@@ -221,6 +221,12 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center
 .slot2{min-width:96px;min-height:42px;border-radius:10px;border:2px dashed var(--info);background:var(--infobg);font:800 15px Cairo,sans-serif;cursor:pointer}
 .slot2.full{border-style:solid;background:var(--panel)}
 .slot2.good{border-color:var(--ok);background:var(--okbg)}.slot2.bad{border-color:var(--no);background:var(--nobg)}
+.tk.on{background:var(--info);color:#fff}
+.tk.ping{animation:tkping .5s ease}@keyframes tkping{40%{transform:scale(1.18)}}
+.slotrow.pick{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}
+.seg.picks{flex-wrap:wrap}.seg.picks button{min-height:42px;font:800 15px Cairo,sans-serif}
+.seg.picks button.taken{opacity:.45}
+.slotrow.pick.good{border-color:var(--ok);background:var(--okbg)}.slotrow.pick.bad{border-color:var(--no);background:var(--nobg)}
 .seg.wants,.seg.units{flex-wrap:wrap}
 .seg.wants{flex-direction:column;gap:5px}.seg.wants button{font-size:14px;min-height:38px;flex:none;width:100%}
 .seg.units button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
@@ -901,23 +907,22 @@ K.keypad=(s,ui)=>{
 function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const b=el('button','link blb','{i:message-circle} قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
  b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=deco(plain?ar:fus);t.classList.toggle('plain',plain);b.innerHTML=icx(plain?'{i:book-open} رجّعها فصحى':'{i:message-circle} قولها بالبلدي')};t.after(b)}
 
-/* 'فكّ المسألة': put each number of the problem in its place, then pick what's asked */
+/* 'فكّ المسألة': under each slot, pick its number from the problem (the number lights up in the text), then pick what's asked */
 K.decode=(s,ui)=>{
- ui.task('فكّ المسألة','دوس على رقم من المسألة، وبعدين على الخانة بتاعته. الوحدة بتساعدك!');
- const toks=[];let html=deco(s.text.replace(/\{(.+?)\|(.+?)\}/g,(m,n,u)=>{toks.push({n,u});return `\u0001${toks.length-1}\u0001`}));
- html=html.replace(/\u0001(\d+)\u0001/g,(m,i)=>`<button type="button" class="tk" data-k="${i}">${toks[i].n} ${toks[i].u}</button>`);
+ ui.task('فكّ المسألة','لكل خانة، اختار الرقم بتاعها من المسألة. الوحدة بتساعدك!');
+ const toks=[];let html=deco(s.text.replace(/\{(.+?)\|(.*?)\}/g,(m,n,u)=>{toks.push({n,u});return `\u0001${toks.length-1}\u0001`}));
+ const tl=i=>`${toks[i].n} ${toks[i].u}`.trim();
+ html=html.replace(/\u0001(\d+)\u0001/g,(m,i)=>`<span class="tk" data-k="${i}">${tl(+i)}</span>`);
  const card=ui.add(el('div','card prob',`<p>${html}</p>`));
- const grid=ui.add(el('div','slots'));const fill=s.slots.map(()=>null);let sel=null;
- const sl=s.slots.map((o,i)=>{const b=el('div','slotrow',`<span>${o.l}</span><button type="button" class="slot2" data-i="${i}">؟</button>`);grid.append(b);return b.querySelector('button')});
+ const grid=ui.add(el('div','slots'));const fill=s.slots.map(()=>null);
+ const rows=s.slots.map((o,i)=>{const r=el('div','slotrow pick',`<span>${o.l}</span><div class="seg picks" role="group" aria-label="${o.l}">${toks.map((_,k)=>`<button type="button" data-k="${k}" aria-pressed="false"><bdi>${tl(k)}</bdi></button>`).join('')}</div>`);grid.append(r);return r});
  const want=ui.add(el('div','row',`<span class="lbl">المطلوب</span><div class="seg wants">${s.want.opts.map((t,i)=>`<button type="button" data-w="${i}" aria-pressed="false">${t}</button>`).join('')}</div>`));let w=null;
  const ready=()=>{go.disabled=fill.includes(null)||w==null};
- const draw=()=>{sl.forEach((b,i)=>{b.textContent=fill[i]==null?'؟':`${toks[fill[i]].n} ${toks[fill[i]].u}`;b.classList.toggle('full',fill[i]!=null)});card.querySelectorAll('.tk').forEach(t=>{t.classList.toggle('used',fill.includes(+t.dataset.k));t.setAttribute('aria-pressed',sel===+t.dataset.k)});ready()};
- card.querySelectorAll('.tk').forEach(t=>t.onclick=()=>{if(t.disabled)return;SFX.sel();const kk=+t.dataset.k;if(fill.includes(kk)){fill[fill.indexOf(kk)]=null;sel=kk}else sel=sel===kk?null:kk;draw()});
- sl.forEach((b,i)=>b.onclick=()=>{if(b.disabled)return;if(sel!=null){SFX.tok(i);const was=fill.indexOf(sel);if(was>=0)fill[was]=null;fill[i]=sel;sel=null}else if(fill[i]!=null){SFX.tap();sel=fill[i];fill[i]=null}draw()});
+ const draw=()=>{rows.forEach((r,i)=>{r.classList.toggle('full',fill[i]!=null);r.querySelectorAll('[data-k]').forEach(b=>{const k=+b.dataset.k;b.setAttribute('aria-pressed',fill[i]===k);b.classList.toggle('taken',fill[i]!==k&&fill.includes(k))})});card.querySelectorAll('.tk').forEach(t=>t.classList.toggle('on',fill.includes(+t.dataset.k)));ready()};
+ rows.forEach((r,i)=>r.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const k=+b.dataset.k;if(fill[i]===k){SFX.tap();fill[i]=null}else{SFX.tok(i);const was=fill.indexOf(k);if(was>=0)fill[was]=null;fill[i]=k;const t=card.querySelector(`.tk[data-k="${k}"]`);if(t&&!RM){t.classList.remove('ping');void t.offsetWidth;t.classList.add('ping')}}draw()}));
  want.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{if(b.disabled)return;SFX.sel();w=+b.dataset.w;want.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
- button('تحقّق',()=>{const bad=[];s.slots.forEach((o,i)=>{const okI=fill[i]===o.v;sl[i].classList.add(okI?'good':'bad');if(!okI)bad.push(`«${o.l}» = ${toks[o.v].n} ${toks[o.v].u}: ${o.why}`)});const wOk=w===s.want.a;
+ button('تحقّق',()=>{const bad=[];s.slots.forEach((o,i)=>{const okI=fill[i]===o.v;rows[i].classList.add(okI?'good':'bad');rows[i].querySelectorAll('[data-k]').forEach(b=>{b.disabled=true;if(+b.dataset.k===o.v)b.classList.add('done')});if(!okI)bad.push(`«${o.l}» = ${tl(o.v)}: ${o.why}`)});const wOk=w===s.want.a;
   if(!wOk)bad.push(`المطلوب: ${s.want.opts[s.want.a]} ← ${s.want.why}`);want.querySelectorAll('[data-w]').forEach(b=>{b.disabled=true;if(+b.dataset.w===s.want.a)b.classList.add('done')});
-  [...card.querySelectorAll('.tk'),...sl].forEach(b=>b.disabled=true);
   grade(s,!bad.length,bad.length?bad.join('<br>'):s.ok,'')},false);
  draw();
 };
