@@ -1,0 +1,66 @@
+/* Every screen size, for the home page and all the lessons. Loaded last, after each page's own styles (which are the phone layout).
+   lessons  tablet (700+): the same single column, wider and larger
+            laptop (900+), or a phone turned sideways: the drawing stands beside the words and the controls
+            big monitor (1600+): wider and larger again
+   home     tablet/laptop: cards side by side */
+
+/* ============ lessons ============ */
+@media(min-width:600px){
+ #app{max-width:none;border:0;--w:660px}
+ #app>.top{padding-inline:max(14px,calc((100% - var(--t,var(--w)))/2))}
+ #app>.foot{padding-inline:max(16px,calc((100% - 660px)/2))}
+ #stage>.screen{padding-inline:max(16px,calc((100% - var(--w))/2));scrollbar-width:thin}
+}
+@media(min-width:700px) and (min-height:600px){
+ #stage .b{font-size:17px}#stage .task{font-size:19px}#stage .hint{font-size:15.5px}
+ #stage .opt{font-size:17.5px;min-height:58px}#stage .g2 .opt{font-size:19px}
+ #stage .av{width:46px;height:46px}
+}
+/* (a drawing still hidden behind a «توقّع» question does not count yet)
+   two columns: whatever is drawn goes to its own column, everything else keeps its order in the first one */
+@media(min-width:900px),(min-width:600px) and (max-height:520px) and (orientation:landscape){
+ #app{--t:1120px}/* the top bar keeps one width, so it does not jump between screens */
+ #app:has(#stage>.screen>.play:not([hidden])):not(:has(#stage>.screen>.play~.play)){--w:1120px}
+ #stage>.screen:has(>.play:not([hidden])):not(:has(>.play~.play)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:repeat(24,min-content) 1fr;column-gap:26px;row-gap:0;align-items:start}
+ #stage>.screen:has(>.play:not([hidden])):not(:has(>.play~.play))>:not(.play){margin-bottom:10px}
+ #stage>.screen:not(:has(>.play~.play))>.play{grid-column:2;grid-row:1/-1;position:sticky;top:0;align-self:stretch;height:auto;min-height:0;max-height:calc(100dvh - 164px);contain:size}
+ /* drawings and tools that have their own height */
+ #stage>.screen:not(:has(>.play~.play))>.play:is(.gp,.pas,.bld,.sml,.prz,.mach,.fig){align-self:start;contain:none}
+ #stage>.screen>.play.gp svg{max-height:calc(100dvh - 190px)}
+}
+/* laptop windows are short: keep Nouri's words there, unlike on a short phone */
+@media(min-width:900px) and (min-height:560px){#stage .screen:has(>.play:not([hidden]))>.chat{display:flex}}
+/* a phone on its side: give the height to the lesson */
+@media(min-width:600px) and (max-height:520px){
+ #app>.top{padding-block:4px 2px}#app>.foot{padding-block:6px 8px}#app .go{min-height:42px;font-size:19px}
+ #stage>.screen>.play.gp svg{max-height:calc(100dvh - 125px)}
+ #stage .keys button{min-height:36px}#stage .keys:not(.k5){grid-template-columns:repeat(6,1fr)}
+ #stage>.screen:not(:has(>.play~.play))>.play{max-height:calc(100dvh - 124px)}
+}
+@media(min-width:1600px) and (min-height:850px){
+ #app{--w:760px;--t:1400px}#app:has(#stage>.screen>.play:not([hidden])):not(:has(#stage>.screen>.play~.play)){--w:1400px}
+ #app>.foot{padding-inline:max(16px,calc((100% - 760px)/2))}
+ #stage .b{font-size:19px}#stage .task{font-size:22px}#stage .hint{font-size:17px}#stage .card{font-size:19px}
+ #stage .opt{font-size:20px;min-height:66px}#stage .g2 .opt{font-size:22px}#stage .keys button{min-height:58px;font-size:26px}
+}
+@media(hover:hover){#stage .opt:not(:disabled):not(.good):not(.bad):hover{border-color:var(--info)}}
+
+/* ============ home page ============ */
+.app .ob{box-shadow:0 0 0 100vmax var(--bg)}
+@media(min-width:760px){
+ .app{max-width:1120px}
+ .app .bar{padding-inline:24px}
+ .app .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 24px}
+ .app .wrap>*{grid-column:1/-1}
+ .app .hero{grid-column:1;margin-top:0}.app .today{grid-column:2}
+ .app .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .app .foot{justify-self:center}
+ .app .plan{margin:0}
+}
+@media(min-width:1040px){.app .tiles{grid-template-columns:repeat(3,1fr)}.app .tile{min-height:190px}}
+@media(min-width:1600px){.app{max-width:1360px}}
+@media(hover:hover){.app .tile:hover:not(:active),.app .mis:hover:not(:active){transform:translateY(-3px)}}
+/* short laptop windows: a two-row keypad keeps the whole question in view */
+@media(min-width:900px) and (max-height:720px){#stage>.screen:not(:has(>.play:not([hidden])))>.keys:not(.k5){grid-template-columns:repeat(6,1fr)}}
+/* very narrow phones */
+@media(max-width:340px){#stage .sec{padding:0 9px}}

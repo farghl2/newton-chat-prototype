@@ -553,7 +553,9 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .vt{display:block;margin-top:6px;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.18);font:700 12.5px/1.6 Cairo,sans-serif;text-align:right}.rpbar{position:relative;height:22px;border-radius:999px;background:var(--soft);overflow:hidden}.rpbar i{position:absolute;inset:0 auto 0 0;background:#22a95a;border-radius:999px;transition:width .3s}.rpbar span{position:relative;display:block;text-align:center;font:800 12px/22px Cairo,sans-serif;color:var(--ink)}.rparea{display:flex;flex-direction:column;gap:10px}.wqbig.sm{min-height:96px;padding:14px}.rpm{text-align:center;color:var(--mut);font-weight:700;margin-top:-4px}.rpfix{text-align:center;font-weight:700;color:#e5484d;margin:0}.chk{display:flex;flex-direction:column;gap:8px}.chp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 12px;border-radius:14px;border:2px solid;border-bottom-width:4px;background:var(--panel);color:var(--ink);cursor:pointer;font:700 15.5px/1.5 Nunito,Cairo,sans-serif}.chp small{font:800 11.5px Cairo,sans-serif;opacity:.85;align-self:flex-end}.chp .cha{display:none;align-self:stretch;text-align:right;font:700 14px/1.6 Cairo,sans-serif;color:var(--mut)}.chp.open .cha{display:block}.chp.c0{border-color:#1677c4}.chp.c0 small{color:#1677c4}.chp.c1{border-color:#ff8a00}.chp.c1 small{color:#c96b00}.chp.c2{border-color:#22a95a}.chp.c2 small{color:#178a47}.chp.c3{border-color:#8b5cf6}.chp.c3 small{color:#7c4ddb}.chp.c4{border-color:#e5484d}.chp.c4 small{color:#c2353a}.chp:not(.open)::after{content:'دوس عشان المعنى';font:700 11px Cairo,sans-serif;color:var(--mut);align-self:flex-end}.chq{margin-top:6px}
 .rpfb{padding:12px 14px;border-radius:16px;border:2px solid;display:flex;flex-direction:column;gap:6px;animation:pop .25s ease-out}.rpfb.ok{border-color:#22a95a;background:color-mix(in srgb,#22a95a 9%,var(--panel))}.rpfb.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 8%,var(--panel))}.rph{font-weight:800}.rpfb.ok .rph{color:#178a47}.rpfb.bad .rph{color:#c2353a}.rpx{display:flex;flex-direction:column;gap:2px;font-weight:700}.rpx small{color:var(--mut);font-weight:600}.rpt{font-size:13.5px;padding:6px 10px;border-radius:10px;background:var(--soft)}.rpsay{align-self:flex-start;display:inline-flex;align-items:center;gap:4px}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.ordl{display:flex;flex-direction:column;gap:8px}.ords{display:flex;flex-direction:column;align-items:stretch;gap:2px;text-align:left;font:600 14.5px/1.5 Nunito,Cairo,sans-serif;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.ords.empty{border-style:dashed;background:none;cursor:default}.ords .ordn{font:800 12px Nunito,sans-serif;color:#1677c4;text-transform:uppercase;letter-spacing:.04em}.ords.good{border-color:#22a95a;background:color-mix(in srgb,#22a95a 10%,var(--panel))}.ords.bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 10%,var(--panel))}
 </style>
+<link rel="stylesheet" href="../responsive.css">
 <script src="../analytics.js"></script>
 <script src="../ads.js"></script>
 </head>
@@ -2000,6 +2002,17 @@ K.build=(s,ui)=>{
  tiles.forEach((t,i)=>{const b=el('button','tok',t);b.type='button';b.dataset.i=i;b.onclick=()=>{if(picked.includes(i))return;SFX.tok(picked.length%4);picked.push(i);draw()};bank.append(b)});draw();
  button('تحقّق',()=>{const got=picked.map(i=>tiles[i]).join(' ').toLowerCase(),ok=got===words.join(' ').toLowerCase();line.classList.add(ok?'good':'bad');bank.querySelectorAll('.tok').forEach(b=>b.disabled=true);line.querySelectorAll('.tok').forEach(b=>b.disabled=true);say();
   grade(s,ok,`${EN(target)}<br><small>${ar}</small>`,EN(target))},false)};
+
+/* order: put the sentences of a paragraph in the right order (tap a sentence → it goes to the next empty slot; tap a slot to take it back) */
+K.order=(s,ui)=>{
+ ui.task('رتّب الـ paragraph','دوس على الجمل بالترتيب:<br>'+EN(s.labels.join(' → ')));
+ const slots=ui.add(el('div','ordl'));const bank=ui.add(el('div','opts'));const mix=shuffle(s.items.map((_,i)=>i));const put=[];
+ const draw=()=>{slots.innerHTML='';s.labels.forEach((lab,n)=>{const i=put[n];const b=el('button','ords'+(i==null?' empty':''),`<span class="ordn en" dir="ltr">${n+1}. ${lab}</span>${i==null?'':`<span class="en" dir="ltr">${s.items[i]}</span>`}`);b.type='button';b.dataset.n=n;b.onclick=()=>{if(i==null||b.disabled)return;SFX.tap();put.splice(n,1);draw()};slots.append(b)});
+  bank.querySelectorAll('.opt').forEach(b=>b.hidden=put.includes(+b.dataset.i));go.disabled=put.length<s.items.length};
+ mix.forEach(i=>{const b=el('button','opt',`<span class="en" dir="ltr">${s.items[i]}</span>`);b.type='button';b.dataset.i=i;b.onclick=()=>{if(put.includes(i))return;SFX.tok(put.length%4);put.push(i);draw()};bank.append(b)});draw();
+ button('تحقّق',()=>{const ok=put.every((i,n)=>i===n);slots.querySelectorAll('.ords').forEach((b,n)=>{b.disabled=true;b.classList.add(put[n]===n?'good':'bad')});
+  if(!ok){put.length=0;s.items.forEach((_,i)=>put.push(i));setTimeout(()=>{draw();slots.querySelectorAll('.ords').forEach(b=>{b.disabled=true;b.classList.add('good')})},900)}
+  grade(s,ok,s.why,null)},false)};
 
 /* sentence by sentence: listen, then pick its meaning, or fill the missing word */
 K.sent=(s,ui)=>{
