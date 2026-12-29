@@ -255,21 +255,21 @@ const trackName=p=>{const t=p.track&&trackList(p).find(x=>x[0]===p.track);return
 const profLabel=p=>!p?'اختار سنتك':[OPT.year.find(y=>y[0]===p.year)[1].replace(' ثانوي',''),p.sys==='bac'?'بكالوريا':'ثانوية عامة',trackName(p)].filter(Boolean).join(' • ');
 /* is this subject in the student's curriculum? 0 = yes (for everyone in that year), 1 = yes (their track), 2 = not in it */
 function inPlan(id,p){if(!p)return 0;
- /* English: the Baccalaureate book (eng-1-x) for bac students; the General Secondary book (eng-amma-x) for ثانوية عامة, تانية ثانوي */
- if(id==='eng')return p.sys==='bac'?0:2;
+ /* English: the Baccalaureate book (eng-1-x) for bac, تانية ثانوي; the General Secondary book (eng-amma-x) for ثانوية عامة, تانية ثانوي */
+ if(id==='eng')return p.sys==='bac'&&p.year==='2'?0:2;
  if(id==='eng_amma')return p.sys==='amma'&&p.year==='2'?0:2;
  if(id==='math')return p.sys==='bac'&&p.year==='2'&&p.track==='med'&&p.elective==='الرياضيات'?1:2;
  if(id==='prog')return p.sys==='bac'&&p.year==='2'&&p.track==='eng'&&p.elective==='البرمجة والذكاء الاصطناعي'?1:2;
- if(id==='phys'){if(p.year==='1')return 0;
-  if(p.sys==='bac')return (p.year==='2'&&p.track==='med'&&p.elective==='الفيزياء')||(p.year==='3'&&p.track==='eng')?1:2;
-  return p.track&&p.track.startsWith('sci')?1:2}
+ /* the physics lessons follow the Baccalaureate book of تانية ثانوي only */
+ if(id==='phys')return p.sys==='bac'&&p.year==='2'&&p.track==='med'&&p.elective==='الفيزياء'?1:2;
  return 2}
 /* subjects not built yet that are in this student's curriculum (only what we know for sure; no guessing) */
 function soonFor(p){if(!p)return SOON.map(x=>x[0]);const built=ALLS.filter(S=>inPlan(S.id,p)<2).map(S=>S.name);let L=[];
- if(p.year==='1')L=['الرياضيات'];
- else if(p.sys==='amma'){if(p.track==='sci')L=['الكيمياء','الرياضيات'];else if(p.track==='sci_bio')L=['الكيمياء'];else if(p.track==='sci_math')L=['الكيمياء','الرياضيات']}
+ if(p.year==='1')L=['الفيزياء','الرياضيات'];
+ else if(p.sys==='amma'){if(p.track==='sci')L=['الفيزياء','الكيمياء','الرياضيات'];else if(p.track==='sci_bio')L=['الفيزياء','الكيمياء'];else if(p.track==='sci_math')L=['الفيزياء','الكيمياء','الرياضيات']}
  else if(p.year==='2'&&p.elective)L=[p.elective];
- if(p.sys==='amma'&&p.year!=='2')L=['الإنجليزي',...L];
+ else if(p.year==='3'&&p.track==='eng')L=['الفيزياء'];
+ if(p.year!=='2')L=['الإنجليزي',...L];
  return L.filter(n=>!built.includes(n))}
 /* only the student's own subjects are shown; the others stay out of sight */
 const ALLS=[...SUBJ];
@@ -310,7 +310,9 @@ mis.innerHTML=`<div class="lv"><img src="${L.href}assets/3d/${lvIco==='clipboard
 /* Nouri: what to say depends on the time and on the student's state */
 const h=new Date().getHours(),greet=h<12?'صباح الفل':h<17?'أهلاً بيك':'مساء الفل';
 let mood='happy',msg;const NM=PROF&&PROF.name?cleanName(PROF.name):'',ya=NM?` يا ${esc(NM)}`:'';
-if(!xp&&!days.size){msg=`<b>أهلاً${ya}! أنا نوري</b>هنذاكر سوا بالبلدي، خطوة خطوة. يلا نبدأ أول مهمة؟`}
+/* no lessons for this year yet: do not invite the student to a mission that is not there */
+if(!SUBJ.length){msg=`<b>أهلاً${ya}! أنا نوري</b>دروس سنتك لسه بتتجهّز، وأول ما تخلص هتلاقيها هنا.`}
+else if(!xp&&!days.size){msg=`<b>أهلاً${ya}! أنا نوري</b>هنذاكر سوا بالبلدي، خطوة خطوة. يلا نبدأ أول مهمة؟`}
 else if(pct>=1){mood='cheer';msg=`<b>عاش${NM?ya:' يا بطل'}!</b>خلّصت هدف النهارده. لو عايز تزوّد، المهمة الجاية مستنياك.`}
 else if(days.has(yest)&&!days.has(today)&&streak>0){mood='think';msg=`<b>${greet}${ya}!</b>عندك ${f(streak)} ${streak===1?'يوم':'أيام'} ورا بعض. ما تقطعهاش النهارده!`}
 else if(!days.has(yest)&&!days.has(today)&&days.size){mood='sad';msg=`<b>وحشتني${ya}!</b>يلا نرجع بمستوى واحد صغير، ٥ دقايق بس.`}
