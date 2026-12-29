@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1677c4">
+<script>try{const t=localStorage.getItem('lesson-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<title>العربي ١-١ — إعمال العقل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Nunito:wght@600;700;800&family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#fbf6ee;--ink:#1d1a16;--panel:#fff;--soft:#f2e8d8;--line:#e4d6bf;--teal:#0f5e6e;--band:#0d4d5b;--acc:#ff6b1a;--accd:#c94f0b;--mut:#6c6254;
+ --ok:#2b8a3e;--okd:#1e6b2f;--okbg:#e3f6e7;--no:#d9480f;--nod:#a8380b;--nobg:#fde7dc;--info:#1971c2;--infod:#145a9c;--infobg:#e3efff;--yb:#dff0f2;--grid:#ece3d4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11171b;--ink:#f2ece2;--panel:#1a2228;--soft:#22303a;--line:#2d3a43;--teal:#62c3d3;--mut:#a59c8f;--okbg:#16301f;--nobg:#3a1f14;--infobg:#132a40;--yb:#173640;--grid:#24313a}}
+:root[data-theme=dark]{--bg:#11171b;--ink:#f2ece2;--panel:#1a2228;--soft:#22303a;--line:#2d3a43;--teal:#62c3d3;--mut:#a59c8f;--okbg:#16301f;--nobg:#3a1f14;--infobg:#132a40;--yb:#173640;--grid:#24313a}
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{height:100vh;height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+@media(min-width:600px){#app{border-inline:1px solid var(--line)}}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 6px}
+.top[hidden]{display:none}
+.ib{width:42px;height:42px;flex:none;border:0;background:none;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.ib:hover{background:var(--soft)}.ib svg{width:24px;height:24px}
+.prog{flex:1;height:14px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .45s cubic-bezier(.3,.7,.4,1.2)}
+.pill{display:flex;align-items:center;gap:3px;font:800 15px Cairo,sans-serif;flex:none}
+.pill.combo{color:var(--acc)}.pill.combo[hidden]{display:none}
+.pill svg{width:20px;height:20px}
+.snd .x{display:none}.snd[aria-pressed=true] .w{display:none}.snd[aria-pressed=true] .x{display:inline}
+.mute{align-self:center;display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--mut);font:700 14px Cairo,sans-serif;cursor:pointer;padding:8px}.mute svg{width:20px;height:20px}
+
+/* screen */
+#stage{flex:1;min-height:0;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:6px 16px 10px;overflow-y:auto;animation:in .38s cubic-bezier(.2,.8,.3,1)}
+@keyframes in{from{opacity:0;transform:translateX(-28px)}}
+.chat{display:flex;flex-direction:column;gap:8px;flex:none}
+.msg{display:flex;align-items:flex-end;gap:8px;max-width:94%;animation:pop .35s both}
+.msg.n{align-self:flex-start}
+.msg.y{align-self:flex-end;flex-direction:row-reverse}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.av{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden}
+.av svg{display:block;width:100%;height:100%}
+.b{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:7px 13px 8px;font-size:15.5px;line-height:1.65}
+.n .b{border-end-start-radius:5px}
+.y .b{background:var(--yb);border-color:transparent;border-end-end-radius:5px}
+.who{display:block;font:700 12px/1.5 Cairo,sans-serif;color:var(--teal)}
+.task{margin:2px 0 0;font:700 17px/1.5 Cairo,sans-serif;flex:none}
+.hint{margin:-4px 0 0;font-size:14px;color:var(--mut);flex:none}
+sub{font-size:.7em}
+
+/* option cards */
+.opts{display:grid;gap:9px;flex:none}
+.opts.g2{grid-template-columns:1fr 1fr}
+.opt{min-height:54px;padding:9px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--panel);font:600 16px/1.45 "IBM Plex Sans Arabic",sans-serif;text-align:start;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .08s}
+.opt:active{transform:translateY(2px)}
+.opt .k{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font:700 13px Cairo,sans-serif;color:var(--mut)}
+.opt[aria-pressed=true]{border-color:var(--info);background:var(--infobg)}
+.opt[aria-pressed=true] .k{border-color:var(--info);color:var(--info)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--no);background:var(--nobg)}
+.opt:disabled{cursor:default}
+.g2 .opt{justify-content:center;text-align:center;font:700 18px Cairo,sans-serif}
+.g2 .opt .k{display:none}
+
+/* sim area */
+.play{flex:1 1 0;min-height:150px;border-radius:18px;background:var(--panel);border:2px solid var(--line);overflow:hidden;position:relative;touch-action:none}
+.play svg{display:block;width:100%;height:100%;direction:ltr;user-select:none;-webkit-user-select:none}
+.fig{flex:0 1 150px;min-height:84px;touch-action:auto}
+.toast{position:absolute;bottom:8px;inset-inline:8px;background:var(--ok);color:#fff;font:700 14px/1.5 Cairo,sans-serif;border-radius:12px;padding:5px 12px;text-align:center;animation:pop .3s both,fade .5s 4s forwards;pointer-events:none}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+.ctrl{display:flex;flex-direction:column;gap:8px;flex:none}
+.row{display:flex;gap:8px;align-items:center}
+.lbl{font:700 14px/1.3 Cairo,sans-serif;color:var(--mut);flex:none;text-align:center}
+.seg{display:flex;gap:6px;flex:1}
+.seg button,.sec{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font:700 15px Cairo,sans-serif;cursor:pointer;padding:0 8px}
+.seg button[aria-pressed=true]{border-color:var(--info);background:var(--infobg);color:var(--info)}
+.seg button.done::after{content:"";display:inline-block;width:6px;height:11px;border:solid var(--ok);border-width:0 3px 3px 0;transform:rotate(45deg);margin-inline-start:7px;vertical-align:2px}
+.sec{flex:none;background:var(--teal);border-color:var(--band);color:#fff;padding:0 18px}
+.sec:disabled{opacity:.45;cursor:default}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--acc);touch-action:pan-y}
+.read{display:flex;gap:6px;flex-wrap:wrap}
+.read span{background:var(--soft);border-radius:10px;padding:2px 10px;font-size:14px}
+.read b{font:800 15px Cairo,sans-serif}
+.read .hit{background:var(--okbg);color:var(--ok)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center;flex:none}
+.tbl th{font:700 12.5px Cairo,sans-serif;color:var(--mut);padding:2px}
+.tbl td{border-top:1px solid var(--line);padding:3px 2px;font:700 14px Cairo,sans-serif}
+.tbl td.c{color:var(--ok)}
+
+/* order / fill */
+.ans{min-height:58px;border-bottom:2px solid var(--line);display:flex;flex-direction:column;gap:6px;padding-bottom:8px;flex:none}
+.bank{display:flex;flex-direction:column;gap:7px;flex:none}
+.tok{min-height:46px;padding:6px 12px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font:600 15.5px/1.4 "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-align:start;display:flex;gap:8px;align-items:center}
+.tok i{font:800 14px Cairo,sans-serif;font-style:normal;color:var(--info);width:18px}
+.tok.used{visibility:hidden}
+.tok.good{border-color:var(--ok);background:var(--okbg)}.tok.bad{border-color:var(--no);background:var(--nobg)}
+.eq{display:flex;align-items:center;justify-content:center;gap:8px;direction:ltr;font:700 26px/1 "Segoe UI",Tahoma,sans-serif;flex:none;padding:18px 0;flex-wrap:wrap}
+.slot{min-width:64px;height:54px;border-radius:12px;border:2px dashed var(--info);background:var(--infobg);display:grid;place-items:center;font:inherit;font-size:24px;cursor:pointer;padding:0 8px}
+.slot.full{border-style:solid;background:var(--panel)}
+.slot.good{border-color:var(--ok);background:var(--okbg)}.slot.bad{border-color:var(--no);background:var(--nobg)}
+.chips{display:flex;gap:8px;justify-content:center;direction:ltr;flex-wrap:wrap;flex:none}
+.chips .tok{font:700 22px "Segoe UI",Tahoma,sans-serif;min-width:64px;justify-content:center}
+
+/* cards */
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px;flex:none}
+.card h3{margin:0 0 4px;font:800 16px Cairo,sans-serif;color:var(--teal)}
+.card p,.card li{margin:0;font-size:15px}
+.card ul{margin:0;padding-inline-start:18px}
+.card.q{background:#fff8dc;border-color:#f0d77a;color:#3d3420}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card.q{background:#2f2a16;border-color:#6b5a1f;color:var(--ink)}}
+:root[data-theme=dark] .card.q{background:#2f2a16;border-color:#6b5a1f;color:var(--ink)}
+.yes{color:var(--ok);font-weight:700}.nop{color:var(--no);font-weight:700}
+
+/* footer: action button + feedback sheet */
+.foot{flex:none;padding:12px 16px max(14px,env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg);transition:background .2s}
+.foot[hidden]{display:none}
+.fb{display:none;margin-bottom:10px;animation:up .3s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.fb b{display:flex;align-items:center;gap:8px;font:800 20px Cairo,sans-serif}
+.fb b svg{width:28px;height:28px;flex:none}
+.fb p{margin:4px 0 0;font-size:15px;line-height:1.6}
+.foot.ok,.foot.no,.foot.info{position:absolute;inset-inline:0;bottom:0;z-index:5;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.18);max-height:78%;overflow-y:auto}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.ok .fb{display:block;color:var(--ok)}.foot.ok .fb p{color:var(--ink)}
+.foot.no{background:var(--nobg);border-color:transparent}.foot.no .fb{display:block;color:var(--no)}.foot.no .fb p{color:var(--ink)}
+.foot.info{background:var(--infobg);border-color:transparent}.foot.info .fb{display:block;color:var(--info)}.foot.info .fb p{color:var(--ink)}
+.go{width:100%;min-height:52px;border-radius:16px;border:0;border-bottom:4px solid var(--accd);background:var(--acc);color:#1d1a16;font:800 18px Cairo,sans-serif;cursor:pointer;transition:transform .08s}
+.go:active{transform:translateY(2px);border-bottom-width:2px}
+.go:disabled{background:var(--soft);border-color:var(--line);color:var(--mut);cursor:default;transform:none}
+.foot.ok .go{background:var(--ok);border-color:var(--okd);color:#fff}
+.foot.no .go{background:var(--no);border-color:var(--nod);color:#fff}
+.foot.info .go{background:var(--info);border-color:var(--infod);color:#fff}
+
+/* start / end */
+.hero{display:flex;flex-direction:column;gap:12px;justify-content:center;flex:1;padding:8px 0}
+.badge{align-self:flex-start;background:var(--band);color:#fff;border-radius:999px;padding:2px 14px;font:700 14px Cairo,sans-serif}
+.hero h1{margin:0;font:800 clamp(28px,8vw,36px)/1.2 Cairo,sans-serif}
+.duo{display:flex;justify-content:space-between;align-items:center}
+.duo .av{width:76px;height:76px}
+.duo span{font:700 14px Cairo,sans-serif;color:var(--mut)}
+.big{font:800 54px/1 Cairo,sans-serif;color:var(--acc)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat div{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.stat small{display:block;font:700 13px Cairo,sans-serif;color:var(--mut)}
+.stat b{font:800 28px Cairo,sans-serif}
+.mast li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+.mast li:last-child{border:0}
+.stars{color:var(--acc);letter-spacing:2px;flex:none}
+.link{background:none;border:0;color:var(--teal);font:700 15px Cairo,sans-serif;cursor:pointer;padding:8px;align-self:center}
+@media(max-height:620px){.b{font-size:14.5px;padding:5px 11px 6px}.av{width:32px;height:32px}.task{font-size:16px}.opt{min-height:48px;padding:6px 12px;font-size:15px}.go{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- game layer ---- */
+.top.home .prog,.top.home #quit,.top.home #combo{visibility:hidden}
+.mis{display:flex;align-items:flex-start;gap:8px;background:var(--band);color:#fff;border-radius:16px;padding:8px 12px;font:700 15.5px/1.5 Cairo,sans-serif;flex:none}
+.mis small{display:block;font:500 13px/1.5 "IBM Plex Sans Arabic",sans-serif;opacity:.85}
+.toast.bad{background:var(--no)}.toast.info{background:var(--info)}
+.toast.tip{top:8px;bottom:auto;background:var(--info);animation:pop .3s both}
+.map{display:flex;flex-direction:column;gap:6px;padding:4px 0 8px;flex:none}
+.lvl{display:flex;flex-direction:column;align-items:center;gap:4px;width:58%}
+.lvl:nth-child(1){align-self:flex-start}.lvl:nth-child(2){align-self:flex-end}.lvl:nth-child(3){align-self:flex-start}
+.node{width:84px;height:84px;border-radius:50%;border:0;border-bottom:7px solid var(--accd);background:var(--acc);font-size:34px;cursor:pointer;display:grid;place-items:center;transition:transform .1s;position:relative}
+.node:active{transform:translateY(3px);border-bottom-width:4px}
+.node.done{background:var(--ok);border-color:var(--okd)}
+.node.lock{background:var(--soft);border-color:var(--line);cursor:default;filter:grayscale(1);opacity:.7}
+.node.now{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.55)}50%{box-shadow:0 0 0 14px rgba(255,107,26,0)}}
+.lvl b{font:800 16px Cairo,sans-serif}.lvl small{font-size:13px;color:var(--mut);margin-top:-4px}
+.st{color:var(--acc);font-size:18px;letter-spacing:2px;line-height:1}.st i{font-style:normal;color:var(--line)}
+.bigst{display:flex;justify-content:center;gap:10px;font-size:56px;line-height:1}
+.bigst span{color:var(--line);transform:scale(.4);opacity:0;animation:star .45s forwards}
+.bigst span.on{color:#fcc419}
+@keyframes star{to{transform:scale(1);opacity:1}}
+.kd{display:flex;align-items:baseline;justify-content:center;gap:8px;direction:ltr;min-height:60px;border-bottom:3px solid var(--info);margin:0 auto;padding:0 12px;min-width:60%;flex:none}
+.kd .v{font:800 36px/1.4 Cairo,sans-serif;min-width:1ch}.kd .v:empty::before{content:"؟";color:var(--line)}
+.kd small{font:700 16px Cairo,sans-serif;color:var(--mut)}
+.kd.good{border-color:var(--ok);color:var(--ok)}.kd.bad{border-color:var(--no);color:var(--no)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;direction:ltr;flex:none}
+.keys button{min-height:50px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font:800 22px Cairo,sans-serif;cursor:pointer}
+.keys button:active{transform:translateY(2px)}
+.cmp{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px);gap:8px;justify-content:center;direction:ltr;flex:none;margin:6px 0}
+.cmp button{border-radius:18px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font-size:30px;cursor:pointer}
+.cmp button[aria-pressed=true]{border-color:var(--info);background:var(--infobg)}
+.cmp button.good{border-color:var(--ok);background:var(--okbg)}.cmp button.bad{border-color:var(--no);background:var(--nobg)}
+.cmp .c{display:grid;place-items:center;font:800 13px Cairo,sans-serif;color:var(--mut);border:2px dashed var(--line);border-radius:50%}
+.ln span[dir=ltr],.ln span{unicode-bidi:plaintext}
+.opt.wrongline{border-color:var(--no);background:var(--nobg)}
+.map{gap:10px}
+.lvl{flex-direction:row;align-items:center;gap:12px;width:auto;align-self:stretch!important}
+.lvl:nth-child(2),.lvl:nth-child(4){padding-inline-start:54px}
+.lvl>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.lvl small{margin:0}
+.node{width:68px;height:68px;font-size:28px;flex:none}
+.medal{position:absolute;top:-6px;inset-inline-end:-6px;font-size:18px}
+.go2{min-height:48px;border-radius:14px;border:0;border-bottom:4px solid var(--band);background:var(--teal);color:#fff;font:800 17px Cairo,sans-serif;cursor:pointer;flex:none}
+.go2:disabled{opacity:.45}
+.term{background:none;border:0;border-bottom:2px dotted var(--teal);color:var(--teal);font:inherit;font-weight:700;padding:0;cursor:pointer}
+.gpop{position:absolute;inset-inline:14px;top:8px;z-index:7;background:var(--panel);border:2px solid var(--teal);border-radius:14px;padding:8px 12px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:pop .25s both}
+.card.worked ol{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.card.worked li{animation:pop .3s both;font-size:15px}
+.card.worked li.last{color:var(--info)}
+.card.idea p{margin:4px 0;font-size:15.5px}
+.hint.help{background:var(--infobg);color:var(--info);border-radius:10px;padding:4px 10px;text-align:center;font-weight:700}
+.term.unit{border-bottom-style:solid;border-bottom-width:1px;color:inherit;font-weight:800}
+.task.plain{color:var(--teal)}
+.card.prob p{margin:0;font-size:16px;line-height:2}
+.tk{display:inline-block;border:2px solid var(--info);border-bottom-width:4px;background:var(--infobg);color:var(--info);border-radius:10px;padding:0 8px;font:800 15px Cairo,sans-serif;margin:0 2px}
+.tk[aria-pressed=true]{background:var(--info);color:#fff}
+.tk.used{opacity:.35;text-decoration:line-through}
+.slots{display:grid;gap:6px;flex:none}
+.slotrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:4px 6px 4px 10px}
+.slotrow span{font:700 14.5px Cairo,sans-serif}
+.slot2{min-width:96px;min-height:42px;border-radius:10px;border:2px dashed var(--info);background:var(--infobg);font:800 15px Cairo,sans-serif;cursor:pointer}
+.slot2.full{border-style:solid;background:var(--panel)}
+.slot2.good{border-color:var(--ok);background:var(--okbg)}.slot2.bad{border-color:var(--no);background:var(--nobg)}
+.tk.on{background:var(--info);color:#fff}
+.tk.ping{animation:tkping .5s ease}@keyframes tkping{40%{transform:scale(1.18)}}
+.slotrow.pick{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}
+.seg.picks{flex-wrap:wrap}.seg.picks button{min-height:42px;font:800 15px Cairo,sans-serif}
+.seg.picks button.taken{opacity:.45}
+.slotrow.pick.good{border-color:var(--ok);background:var(--okbg)}.slotrow.pick.bad{border-color:var(--no);background:var(--nobg)}
+.seg.wants,.seg.units{flex-wrap:wrap}
+.seg.wants{flex-direction:column;gap:5px}.seg.wants button{font-size:14px;min-height:38px;flex:none;width:100%}
+.seg.units button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.seg.units small{font:600 11px Cairo,sans-serif;color:var(--mut)}
+.seg button.done{border-color:var(--ok);background:var(--okbg)}
+.skst{display:flex;flex-direction:column;gap:2px;flex:none;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:6px 12px}
+.skst b{font:800 15px Cairo,sans-serif}.skst small{font-size:13px;color:var(--mut)}
+.play svg circle{pointer-events:none}
+#thm .sun{display:none}
+:root[data-theme=dark] #thm .sun{display:inline}:root[data-theme=dark] #thm .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #thm .sun{display:inline}:root:not([data-theme=light]) #thm .moon{display:none}}
+.pill.tmr{font-size:14px;color:var(--info)}.pill.tmr.late{color:var(--no)}
+.revb{min-height:46px;border-radius:14px;border:2px dashed var(--line);background:var(--panel);color:var(--mut);font:800 15px Cairo,sans-serif;flex:none}
+.revb.due{border:0;border-bottom:4px solid #5f3dc4;background:#7048e8;color:#fff;cursor:pointer;animation:pulse 1.6s infinite}
+/* =================== GAME SKIN — "Nile & Sun" ===================
+   one brand colour (Nile blue), one accent (sun orange), fixed meaning colours (green = right, red = wrong),
+   calm backgrounds, flat solid fills: the characters and motion bring the energy, not the background */
+:root{--bg:#fbfaf6;--ink:#14232e;--panel:#fff;--soft:#eef3f6;--line:#dbe4ea;--teal:#1677c4;--band:#1677c4;--acc:#ff8a00;--accd:#d46f00;--mut:#5f6f7a;
+ --ok:#22a95a;--okd:#178246;--okbg:#e5f7ec;--no:#e5484d;--nod:#b8363a;--nobg:#fdeaea;--info:#1677c4;--infod:#0f5c99;--infobg:#e6f1fb;--yb:#e8f2fa;--grid:#e6ecf0;--sand:#f4ead8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b24;--ink:#eef3f6;--panel:#172833;--soft:#1f3442;--line:#2b4555;--teal:#4fb3ff;--band:#1677c4;--mut:#9fb1bd;--ok:#3fcf7a;--okd:#22a95a;--okbg:#143524;--no:#ff6166;--nod:#c9393e;--nobg:#3a1a1d;--info:#4fb3ff;--infod:#1677c4;--infobg:#14304a;--yb:#1b3647;--grid:#1f3442;--sand:#2a2a22}}
+:root[data-theme=dark]{--bg:#0f1b24;--ink:#eef3f6;--panel:#172833;--soft:#1f3442;--line:#2b4555;--teal:#4fb3ff;--band:#1677c4;--mut:#9fb1bd;--ok:#3fcf7a;--okd:#22a95a;--okbg:#143524;--no:#ff6166;--nod:#c9393e;--nobg:#3a1a1d;--info:#4fb3ff;--infod:#1677c4;--infobg:#14304a;--yb:#1b3647;--grid:#1f3442;--sand:#2a2a22}
+body{background:var(--bg)}
+#app{background:transparent}
+h1,.task,.go,.fb b,.badge,.mis,.lvl b,.who,.node,.card h3,.kd .v,.bigst,.pill,.toast,.skst b,.revb,.go2{font-family:Lalezar,Cairo,sans-serif!important;font-weight:400!important;letter-spacing:.2px}
+.hero h1{font-size:clamp(28px,8vw,36px);line-height:1.25}
+.task{font-size:19px;line-height:1.45}
+.who{font-size:14px;color:var(--teal)}
+.badge{background:var(--band);font-size:15px;padding:3px 14px}
+/* chunky, flat buttons */
+.go{min-height:56px;border-radius:16px;font-size:22px;border-bottom:5px solid var(--accd);background:var(--acc);color:#1f1300}
+.go:disabled{background:var(--soft);border-color:var(--line);color:var(--mut)}
+.foot.ok .go{background:var(--ok);border-color:var(--okd);color:#fff}
+.foot.no .go{background:var(--no);border-color:var(--nod);color:#fff}
+.foot.info .go{background:var(--info);border-color:var(--infod);color:#fff}
+.go2{border-radius:14px;font-size:19px;border-bottom:5px solid #0f5c99;background:var(--band)}
+.opt,.tok,.keys button,.seg button,.cmp button,.slot2{border-radius:14px;border-bottom-width:4px;transition:transform .08s,background .15s,border-color .15s}
+.opt:active,.tok:active,.keys button:active,.seg button:active{transform:translateY(3px)}
+.mis{background:var(--band);font-size:17px}
+.mis small{font-family:"IBM Plex Sans Arabic",sans-serif}
+.mis.bonus{background:var(--acc);color:#1f1300}
+.mis.boss{background:var(--ink);color:var(--bg)}
+.b{border-radius:18px;font-size:16px}
+.y .b{background:var(--yb)}
+.av{width:48px;height:48px}
+.av svg{overflow:visible}
+.prog{height:16px;background:var(--soft)}
+.prog i{background:var(--ok);position:relative;overflow:hidden}
+.prog i::after{content:"";position:absolute;inset:3px 6px auto 6px;height:4px;border-radius:4px;background:rgba(255,255,255,.45)}
+.pill{font-size:19px}
+.pill.combo{color:var(--acc);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.pill.bump{animation:bump .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{40%{transform:scale(1.4)}}
+.ib{width:38px;height:38px}
+.top:not(.home) #thm{display:none}
+#mus .x{display:none}#mus[aria-pressed=false] .x{display:inline}#mus[aria-pressed=false]{opacity:.6}
+.toast{font-size:16px;border-radius:12px}
+.fb b{font-size:26px}
+/* mascot reacting in the feedback sheet */
+.fb{display:none;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.foot.ok .fb,.foot.no .fb,.foot.info .fb{display:grid}
+.fb .mas{width:76px;height:76px;grid-row:span 2;animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+.fb .mas svg{width:100%;height:100%;overflow:visible}
+.foot.no .fb .mas{animation:sway .6s ease}
+@keyframes jump{0%{transform:translateY(30px) scale(.6)}60%{transform:translateY(-8px) scale(1.08)}100%{transform:none}}
+@keyframes sway{30%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}}
+.shake{animation:shake .38s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.flyxp{position:fixed;z-index:50;pointer-events:none;font:400 24px Lalezar,Cairo,sans-serif;color:var(--acc);transition:transform .75s cubic-bezier(.5,-.3,.6,1),opacity .75s}
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none;width:100%;height:100%}
+/* the map: a path along the river */
+.map{position:relative;padding:8px 0}
+.map::before{content:"";position:absolute;top:30px;bottom:30px;inset-inline-start:33px;border-inline-start:4px dashed var(--line)}
+.lvl:nth-child(2),.lvl:nth-child(4){padding-inline-start:40px}
+.node{width:70px;height:70px;font-size:30px;background:var(--band)!important;border-bottom:6px solid #0f5c99!important}
+.node.now{background:var(--acc)!important;border-bottom-color:var(--accd)!important;animation:pulse2 1.5s infinite}
+.node.done{background:var(--ok)!important;border-bottom-color:var(--okd)!important}
+.node.lock{background:var(--soft)!important;border-bottom-color:var(--line)!important}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.55)}50%{box-shadow:0 0 0 14px rgba(255,138,0,0)}}
+.lvl b{font-size:19px}
+.st{font-size:20px;color:#ffb21f}
+.bigst span.on{color:#ffb21f}
+.bigst span{animation:slam .5s cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes slam{0%{transform:scale(3) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+.party{display:flex;justify-content:center;gap:8px}.party svg{width:96px;height:96px;animation:jump .7s cubic-bezier(.3,1.6,.5,1) both}
+.party svg+svg{animation-delay:.15s}
+.revb.due{background:var(--band);border-bottom-color:#0f5c99}
+@media(prefers-reduced-motion:reduce){.fb .mas,.party svg,.bigst span{animation:none!important}.bigst span{opacity:1!important;transform:none!important}}
+
+.i{width:1.15em;height:1.15em;vertical-align:-.22em;flex:none;display:inline-block}
+.mis>span:first-child .i{width:22px;height:22px}
+.node .i{width:32px;height:32px;color:#fff;vertical-align:middle}
+.node.lock .i{color:var(--mut)}
+.medal{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffb21f;color:#fff;top:-4px}
+.medal .i{width:15px;height:15px;fill:currentColor;color:#fff}
+.st{display:inline-flex;gap:2px}.st .i{width:18px;height:18px;color:#ffb21f}.st .i.on{fill:currentColor}.st .i.off{color:var(--line)}
+.bigst .i{width:58px;height:58px;stroke-width:1.6}.bigst span{color:var(--line)}.bigst span.on{color:#ffb21f}.bigst span.on .i{fill:currentColor}
+.cmp button .i{width:30px;height:30px}.cmp .c .i{width:14px;height:14px}
+.keys .i{width:26px;height:26px}
+.party .i{width:30px}
+h1 .i{width:.9em;height:.9em;vertical-align:-.08em;color:var(--acc)}
+.pill.tmr .i{width:16px;height:16px}
+.link .i,.revb .i{margin-inline-end:4px}
+.modal{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--ink) 35%,transparent);animation:fadein .25s both}
+@keyframes fadein{from{opacity:0}}
+.mcard{width:100%;max-width:360px;background:var(--panel);border:2px solid var(--line);border-bottom-width:6px;border-radius:24px;padding:22px 20px 20px;text-align:center;animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.mface{width:96px;height:96px;margin:-62px auto 4px;animation:jump .6s cubic-bezier(.3,1.6,.5,1) .1s both}.mface svg{width:100%;height:100%;overflow:visible}
+.mcard h2{margin:0 0 6px;font:400 26px Lalezar,Cairo,sans-serif;color:var(--band)}
+.mcard p{margin:0;font-size:16px;line-height:1.7}
+.mcount{display:flex;justify-content:center;gap:6px;margin-top:12px;color:var(--acc)}.mcount .i{width:22px;height:22px}
+.il{width:1.3em;height:1.3em;vertical-align:-.3em;flex:none;display:inline-block}
+.node{background:var(--panel)!important;border:3px solid var(--band)!important;border-bottom-width:7px!important}
+.lvl .node.now{background:var(--panel)!important;border-color:var(--acc)!important}
+.lvl .node.done{background:var(--panel)!important;border-color:var(--ok)!important}
+.lvl .node:not(.lock){background:var(--panel)!important}
+.node.lock{background:var(--soft)!important;border-color:var(--line)!important}
+.node .il{width:46px;height:46px}
+h1 .il{width:1.1em;height:1.1em;vertical-align:-.2em}
+.mcount .i{color:var(--acc)}
+.il{width:1.4em;height:1.4em;object-fit:contain;vertical-align:-.35em;user-select:none}
+.node .il{width:48px;height:48px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.node.lock .il{width:36px;height:36px;filter:grayscale(1) opacity(.55)}
+h1 .il{width:1.15em;height:1.15em;vertical-align:-.22em}
+/* ---- course map (Duolingo-style path) ---- */
+.cmap{gap:0;padding-bottom:28px}
+.cmap>.revb{margin-top:6px}
+.cmap .unit{display:flex;align-items:center;gap:10px;background:var(--uc);color:#fff;border-radius:18px;border-bottom:5px solid var(--ud);padding:10px 14px;margin:14px 0 4px;flex:none;position:relative}
+.cmap .unit>div{flex:1}.cmap .unit small{display:block;font:700 12.5px/1.4 Cairo,sans-serif;opacity:.9}.cmap .unit b{display:block;font:400 20px/1.3 Lalezar,Cairo,sans-serif}
+.ubar{display:block;height:6px;border-radius:4px;background:rgba(255,255,255,.3);margin-top:6px;overflow:hidden}.ubar i{display:block;height:100%;background:#fff;border-radius:4px}
+.ucount{font:400 19px Lalezar,Cairo,sans-serif;flex:none}
+.cmap .unit.locked{background:var(--soft);color:var(--mut);border-bottom-color:var(--line)}.cmap .unit.locked .ubar{background:var(--line)}
+.jump{position:absolute;inset-inline-end:12px;bottom:-15px;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:1px 12px;font:400 15px Lalezar,Cairo,sans-serif;text-decoration:none}
+.upath{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px 0 6px;flex:none}
+.pn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pn.now{margin-top:28px}
+.pbtn{width:78px;height:78px;border-radius:50%;border:0;border-bottom:8px solid var(--ud);background:var(--uc);display:grid;place-items:center;cursor:pointer;position:relative;transition:transform .1s;padding:0}
+.pbtn:active{transform:translateY(4px);border-bottom-width:4px}
+.pbtn .il{width:48px;height:48px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.pn.lock .pbtn{background:var(--soft);border-bottom-color:var(--line);cursor:default}.pn.lock .pbtn .i{width:30px;height:30px;color:var(--mut)}
+.pn.done .pbtn{box-shadow:0 0 0 4px #ffc21a}
+.pchk{position:absolute;bottom:-6px;inset-inline-end:-4px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;border:2px solid var(--panel)}.pchk .i{width:15px;height:15px}
+.pn.now .pbtn{animation:pulse3 1.6s infinite}
+@keyframes pulse3{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--uc) 45%,transparent)}50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--uc) 0%,transparent)}}
+.bubble{position:absolute;top:-40px;background:var(--panel);color:var(--uc);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:1px 16px;font:400 18px Lalezar,Cairo,sans-serif;animation:bob 1.4s ease-in-out infinite;white-space:nowrap;z-index:2}
+.bubble::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.plab{text-align:center;max-width:150px}.plab b{display:block;font:700 13.5px/1.4 Cairo,sans-serif;color:var(--ink)}.pn.lock .plab b{color:var(--mut)}
+.plab .st .i{width:15px;height:15px}
+.pn.trophy .pbtn{background:var(--soft);border-bottom-color:var(--line);width:64px;height:64px;cursor:default}.pn.trophy.done .pbtn{background:#ffe8a8;border-bottom-color:#e0a800}
+.pn.trophy .pbtn .il{width:40px;height:40px}.pn.trophy.lock .il{filter:grayscale(1) opacity(.45)}
+.pmas{position:absolute;width:74px;height:74px;pointer-events:none;animation:bob 2s ease-in-out infinite}.pmas svg{width:100%;height:100%;overflow:visible}
+.mapfoot{display:flex;flex-direction:column;align-items:center;gap:0;padding-top:12px;flex:none}
+@media(prefers-reduced-motion:reduce){.bubble,.pmas{animation:none}}
+/* ---- Nouri the ibis: idle breathing, blinking, mood moves ---- */
+.nouri{overflow:visible}
+.nouri g{transform-box:view-box}
+.nouri .nbd{transform-origin:96px 164px;animation:nBreath 3.2s ease-in-out infinite}
+.nouri .ney{transform-origin:96px 78px;animation:nBlink 4.6s infinite}
+.nouri .nhd{transform-origin:96px 110px}
+.nouri.m-idle .nhd{animation:nTilt 6s ease-in-out infinite}
+.nouri.m-cheer .nall{animation:nHop .5s cubic-bezier(.3,1.6,.5,1) 3}
+.nouri.m-cheer .nwl{transform-origin:56px 104px;animation:nFlapL .22s ease-in-out 8 alternate}
+.nouri.m-cheer .nwr{transform-origin:136px 104px;animation:nFlapR .22s ease-in-out 8 alternate}
+.nouri.m-cheer .nsp{transform-origin:100px 60px;animation:nTw 1.2s ease-in-out infinite}
+.nouri.m-happy .nall{animation:nHop .55s cubic-bezier(.3,1.6,.5,1) 1}
+.nouri.m-sad .nhd{transform:rotate(-6deg) translateY(4px)}
+.nouri.m-sad .ntr{animation:nTear 1.8s ease-in infinite}
+.nouri.m-think .nhd{animation:nPonder 2.4s ease-in-out infinite}
+.nouri.m-think .ndots circle{animation:nDot 1.5s infinite both}
+.nouri.m-think .ndots circle:nth-child(2){animation-delay:.25s}.nouri.m-think .ndots circle:nth-child(3){animation-delay:.5s}
+.nouri.m-wow .nall{animation:nPop .4s cubic-bezier(.3,1.8,.5,1)}
+.msg.n .nouri .nbk,.nouri.talk .nbk{transform-origin:104px 94px;animation:nTalk .16s ease-in-out 8 alternate .2s}
+@keyframes nBreath{50%{transform:scale(1.025,.975)}}
+@keyframes nBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes nTilt{0%,70%,100%{transform:rotate(0)}78%,90%{transform:rotate(-7deg)}}
+@keyframes nHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
+@keyframes nFlapL{to{transform:rotate(-22deg)}}
+@keyframes nFlapR{to{transform:rotate(22deg)}}
+@keyframes nTw{50%{transform:scale(1.12);opacity:.7}}
+@keyframes nTear{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+@keyframes nPonder{50%{transform:rotate(5deg)}}
+@keyframes nDot{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes nPop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes nTalk{to{transform:rotate(-9deg)}}
+.msg.n .av{border-radius:0;overflow:visible}
+@media(prefers-reduced-motion:reduce){.nouri *{animation:none!important}}
+/* ---- 3D scene labels (HTML, always sharp) ---- */
+.t3{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font:800 12px/1.35 Cairo,sans-serif;color:#14232e;background:rgba(255,255,255,.93);border-radius:8px;padding:1px 7px;box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:2;will-change:transform}
+.t3.big{font-size:13.5px;padding:2px 9px}
+.t3.goal{background:#e5484d;color:#fff}
+.t3.vx{background:#1677c4;color:#fff;font-size:14px}.t3.vy{background:#22a95a;color:#fff;font-size:14px}.t3.v{background:#ff8a00;color:#1f1300;font-size:14px}
+.edge3{position:absolute;right:8px;top:8px;background:#e5484d;color:#fff;font:800 12.5px Cairo,sans-serif;border-radius:10px;padding:3px 9px;pointer-events:none;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.play.top3 .toast:not(.tip){top:8px;bottom:auto}.play.top3 .toast.tip{top:auto;bottom:8px}
+input[type=range][dir=ltr]{direction:ltr}
+.chap{text-align:center;padding:14px 10px 6px;flex:none}.chap small{display:block;font:700 13px Cairo,sans-serif;color:var(--brand)}.chap b{display:block;font:400 26px/1.25 Lalezar,Cairo,sans-serif;color:var(--ink)}.chap span{display:inline-block;margin-top:4px;font:700 12.5px Cairo,sans-serif;color:var(--mut);background:var(--soft);border-radius:999px;padding:1px 12px}
+.chap.locked small{color:var(--mut)}.chap.locked b{color:var(--mut)}
+.cmap .chap+.unit{margin-top:6px}
+.soonl{display:flex;flex-direction:column;gap:6px;margin:14px 0 4px;flex:none}
+.soon1{display:flex;align-items:center;gap:10px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:8px 12px;color:var(--mut);font:700 14px Cairo,sans-serif}
+.soon1 .sn{font:400 16px Lalezar,Cairo,sans-serif;min-width:34px;color:var(--mut)}.soon1 .st1{flex:1}.soon1 .i{width:16px;height:16px;opacity:.6}
+.ride3{position:absolute;left:8px;top:8px;z-index:3;display:flex;align-items:center;gap:5px;background:#e5484d;color:#fff;border:0;border-bottom:3px solid #a3262a;border-radius:12px;padding:4px 11px;font:800 13px Cairo,sans-serif;cursor:pointer}.ride3 .i{width:16px;height:16px}
+.toast .i{width:18px;height:18px;vertical-align:-4px;display:inline-block}
+.toast.flow{position:relative;inset:auto;top:auto;bottom:auto;margin:0;flex:none;animation:pop .3s both}
+.play.short .t3{font-size:10.5px;padding:0 5px;border-radius:6px}.play.short .t3.big,.play.short .t3.vx,.play.short .t3.vy,.play.short .t3.v{font-size:11.5px}
+.play.top3{min-height:220px}
+.toast.flow{font-size:14px;line-height:1.45;padding:4px 10px}
+/* ---- compact map: lessons and chapters fold; the open lesson's banner sticks while you scroll its path ---- */
+.cmap .lsn{flex:none;position:relative}
+.cmap .lsn.open>.unit{position:sticky;top:0;z-index:4;box-shadow:0 6px 14px -8px rgba(0,0,0,.35)}
+.cmap .unit{cursor:pointer;user-select:none}
+.cmap .unit:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cmap .lsn:not(.open)>.unit{margin:8px 0 2px}.cmap .lsn:not(.open)>.unit:has(.jump){margin-bottom:18px}
+.chev{flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 4px 4px;opacity:.85;transition:transform .2s}
+.open>.chev,.unit.open>.chev{transform:rotate(-135deg);margin-bottom:-2px}
+button.chap{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.chap .chev{display:block;margin:6px auto 0;color:var(--mut)}
+.chap.open .chev{transform:rotate(-135deg)}
+.soonh{display:flex;align-items:center;gap:8px;width:100%;background:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:9px 12px;color:var(--mut);font:700 14px Cairo,sans-serif;cursor:pointer}
+.soonh span{flex:1;text-align:start}.soonh .i{width:16px;height:16px;opacity:.6}
+.mapfab{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:6;background:#1677c4;color:#fff;border:0;border-bottom:4px solid #0f5c99;border-radius:999px;padding:5px 16px;font:400 16px Lalezar,Cairo,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;white-space:nowrap}
+.mapfab[hidden]{display:none}
+.mq .term{font-weight:700}
+.card.idea .ex{color:var(--mut);font-size:14.5px}
+.card.idea li{line-height:1.9}
+.mnote{font-size:15px;line-height:1.9}.mnote p{margin:0}
+/* talk + prow */
+.tshow{text-align:center;font:700 19px/2.1 "IBM Plex Sans Arabic",Cairo,sans-serif;padding:12px 10px}
+.tshow small{display:block;font:600 14px/1.8 "IBM Plex Sans Arabic",Cairo,sans-serif;color:var(--mut)}
+.ca{color:#1677c4}.cb{color:#e07400}
+:root[data-theme=dark] .ca{color:#5fb0f0}:root[data-theme=dark] .cb{color:#ffab4a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ca{color:#5fb0f0}:root:not([data-theme=light]) .cb{color:#ffab4a}}
+.task.tq{font-family:"IBM Plex Sans Arabic",Cairo,sans-serif!important;font-weight:700!important;font-size:17px;line-height:1.9}
+.opts.g3{grid-template-columns:repeat(3,1fr)}.g3 .opt{justify-content:center;text-align:center;font:700 18px/1.8 "IBM Plex Sans Arabic",Cairo,sans-serif;min-height:52px;padding:6px}
+.tch .opt{font:700 16.5px/1.8 "IBM Plex Sans Arabic",Cairo,sans-serif}
+.pc.blank{border-style:dashed;color:var(--mut);background:none}
+/* coach line + the hand that shows the move */
+.coach{display:flex;align-items:center;gap:9px;flex:none;position:sticky;top:0;z-index:6;background:var(--band);color:#fff;border-radius:14px;padding:9px 12px;font:700 15.5px/1.55 Cairo,sans-serif}
+.coach .cn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#1f1300;display:grid;place-items:center;font:800 15px/1 Cairo,sans-serif}.coach b:not(.cn){color:#ffd48a}.coach .i{width:19px;height:19px;vertical-align:-4px}
+.zap{animation:zap .5s}@keyframes zap{30%{transform:scale(1.035)}60%{transform:scale(.985)}}
+.handfx{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:0;height:0}.handfx img{position:absolute;left:-19px;top:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.handfx i{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;border:3px solid var(--acc);opacity:0}
+.handfx.tap img{animation:htap 1.3s infinite}.handfx.tap i{animation:hring 1.3s infinite}@keyframes htap{0%,100%{transform:translateY(12px)}45%,60%{transform:translateY(0) scale(.93)}}@keyframes hring{0%,40%{opacity:0;transform:scale(.4)}55%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+.handfx.drag img{animation:hdrag 2.2s ease-in-out infinite}@keyframes hdrag{0%,100%{transform:none}50%{transform:translateX(64px)}}
+@media(max-height:700px){.screen:has(.stl) .chat{display:none}}
+/* ===== Arabic grammar screens ===== */
+:root{--rf:#1467ac;--ns:#b85600;--jz:#7d35b8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--rf:#6bb8f5;--ns:#ffab4a;--jz:#cf9ff7}}
+:root[data-theme=dark]{--rf:#6bb8f5;--ns:#ffab4a;--jz:#cf9ff7}
+.vb{font-weight:600;white-space:nowrap}.vb.vr{color:var(--rf)}.vb.vn{color:var(--ns)}.vb.vj{color:var(--jz)}
+.vb.v0{border-bottom:3px dashed var(--info);padding-bottom:2px}
+.tl{background:color-mix(in srgb,var(--teal) 16%,transparent);border-radius:9px;padding:0 6px}
+.card .sent{font:600 27px/2.05 "IBM Plex Sans Arabic",Cairo,sans-serif;margin:0;text-align:center;text-wrap:balance}
+.gs{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:176px;justify-content:center;text-align:center}
+.gs .mean{margin:0;font-size:16.5px;line-height:1.75;color:var(--mut)}.gs .mean b{color:var(--ink)}
+.gs.pop .vb{display:inline-block;animation:vpop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes vpop{0%{transform:scale(.7)}60%{transform:scale(1.16)}}
+.bdg{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 14px;font:700 14.5px/1.9 Cairo,sans-serif;border:2px solid currentColor}
+.bdg.vr{color:var(--rf)}.bdg.vn{color:var(--ns)}.bdg.vj{color:var(--jz)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:9px;flex:none}
+.tools.t2{grid-template-columns:1fr 1fr}
+.tools button{position:relative;min-height:54px;padding:5px 8px;border-radius:16px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);font:700 16.5px/1.5 "IBM Plex Sans Arabic",Cairo,sans-serif;cursor:pointer}
+.tools button:active{transform:translateY(2px)}
+.tools button.seen{background:var(--soft)}.tools button.seen::after{content:"✓";color:var(--ok);position:absolute;top:0;inset-inline-end:8px;font-size:14px;font-weight:800}
+.tools button[aria-pressed=true]{border-color:var(--info);background:var(--infobg)}
+.tools button:disabled{opacity:.45;cursor:default}.tools button.good{opacity:1;border-color:var(--ok);background:var(--okbg)}
+.vkeys{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.vkeys button b{display:block;font:600 32px/1.6 "IBM Plex Sans Arabic",sans-serif}.vkeys button{font-size:14px}
+.dots{display:flex;justify-content:center;gap:7px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;background:var(--soft);border:2px solid var(--line)}.dots i.on{background:var(--ok);border-color:var(--ok)}.dots i.now{border-color:var(--info)}
+.fbk{border-radius:14px;padding:8px 13px;font-size:15px;line-height:1.75;flex:none;animation:pop .3s both}.fbk.y1{background:var(--okbg)}.fbk.n1{background:var(--nobg)}
+.gate{display:grid;gap:10px;flex:none}.gate.c2{grid-template-columns:1fr 1fr}
+.gate button{min-height:84px;border-radius:18px;border:2px solid var(--line);border-bottom-width:5px;background:var(--panel);font:700 17px/1.5 Cairo,sans-serif;cursor:pointer;padding:8px}
+.gate button small{display:block;font:500 13.5px/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--mut)}.gate button:active{transform:translateY(2px)}.gate button:disabled{cursor:default}
+.gate button.good{border-color:var(--ok);background:var(--okbg)}.gate button.bad{animation:shk .35s;border-color:var(--no)}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.gcard{min-height:112px;display:grid;place-items:center}.card.gcard .sent{font-size:24px}.gcard.fly{animation:gfly .32s forwards}@keyframes gfly{to{transform:translateY(120px) scale(.4);opacity:0}}
+.ibl{display:flex;flex-direction:column;gap:6px;flex:none}.ibl>p{margin:0;font:700 15.5px/1.6 Cairo,sans-serif}
+.irow{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:2px solid var(--ok);border-radius:14px;padding:7px 12px;font-size:15.5px;line-height:1.7;flex:none;animation:pop .3s both}.irow .i{flex:none;width:19px;height:19px;color:var(--ok);margin-top:4px}
+.full{background:var(--okbg);border-color:var(--ok)}.card.full p{font-size:17px;line-height:2}
+.ayah{font:500 23px/2.2 "Amiri Quran","Amiri","IBM Plex Sans Arabic",serif}
+.tshow{font-size:23px}.tshow small{font-size:15px;margin-bottom:6px}.tshow .ayah{font-size:24px}
+.card.idea p{font-size:16.5px;line-height:1.9;margin-bottom:6px}.card.idea h3{font-size:19px;margin-bottom:8px}
+.toast.flow{font:600 16.5px/1.75 "IBM Plex Sans Arabic",Cairo,sans-serif!important;padding:9px 14px}
+@media(max-height:700px){.gs{min-height:150px}.card .sent{font-size:24px}.gate button{min-height:70px}}
+@media(prefers-reduced-motion:reduce){.gs.pop .vb,.gcard.fly,.gate button.bad,.fbk,.irow{animation:none}}
+.toast.flow:not(.tip):not(.bad){background:var(--okbg);color:var(--ink);border:2px solid var(--ok)}
+/* reading screens */
+.beats{display:flex;flex-direction:column;gap:9px;flex:none}
+.beat{display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px 14px;animation:pop .35s both}
+.beat img{width:42px;height:42px;object-fit:contain;flex:none}.beat p{margin:0;font-size:16.5px;line-height:1.75}
+.beat.ask{background:var(--infobg);border-color:var(--info)}.beat.ask>div{flex:1;font-size:16.5px}.beat.ask .tools{margin-top:8px}.beat .i{width:19px;height:19px;vertical-align:-4px}
+.tools.one{grid-template-columns:1fr}.tools.one button{text-align:start;padding:8px 14px;font-weight:600}
+.irow .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font:800 14px/1 Cairo,sans-serif}:root[data-theme=dark] .irow .num{color:#0f1b24}
+.tools button.nah{animation:shk .35s;border-color:var(--no)}
+.prs .wd{font-weight:700;color:var(--rf);font-size:18px}.prs .mn{font-weight:500}
+.card .sent.big{font-size:36px;line-height:1.7}.gs .scene{margin:0;font-size:18.5px;line-height:1.95}.gs .scene b{color:var(--ns)}
+.tools.ltr{display:flex;justify-content:center;gap:7px}.tools.ltr button{flex:1;max-width:52px;min-height:62px;padding:0;font-size:25px}.tools.ltr button.gone{opacity:.15;transform:translateY(22px) rotate(12deg);transition:.35s}
+.heat{text-align:center}.card.heat .qr{font-size:19px;line-height:1.9;font-weight:600;min-height:3.8em;display:grid;place-items:center}.hm{height:20px;border-radius:12px;background:var(--soft);overflow:hidden;margin:6px 0}.hm i{display:block;height:100%;border-radius:12px;transition:width .5s,background .5s}
+.hm.cool i{background:#2f8fd0}.hm.mid i{background:#e89b17}.hm.hot i{background:#dd3b2a}.card.heat .hl2{font:700 15.5px/1.6 Cairo,sans-serif}
+@media(prefers-reduced-motion:reduce){.beat,.tools button.nah{animation:none}.hm i,.tools.ltr button.gone{transition:none}}
+.tools button.good,.tools button.good.nah{border-color:var(--ok);animation:none}
+/* conditional sentences and the workshop */
+.dms{display:flex;justify-content:center;gap:16px;width:100%;padding:6px 0 10px;border-bottom:4px solid var(--line)}
+.dm{flex:0 1 92px;min-height:104px;display:grid;place-items:center;border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;background:var(--soft);font:600 22px/1.8 "IBM Plex Sans Arabic",sans-serif;transform-origin:bottom left;transition:transform .28s cubic-bezier(.5,0,.8,1.3)}
+.dm.tool{color:var(--teal);font-weight:700}.dm.down{transform:rotate(-11deg);background:var(--panel)}
+.brg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font:600 22px/1.8 "IBM Plex Sans Arabic",sans-serif}
+.brg span{border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;background:var(--soft);padding:8px 12px}.brg i{font-style:normal;min-width:40px;min-height:40px;border-radius:12px;border:2px dashed var(--info);display:grid;place-items:center;color:var(--info)}
+.brg.ok{gap:0}.brg.ok i{display:none}.brg.ok span{border-color:var(--ok);background:var(--okbg)}.brg.ok b{color:var(--ns)}
+.brg.no span{border-color:var(--no)}.brg.no span:first-child{transform:rotate(3deg)}.brg.no span:last-child{transform:translateY(12px) rotate(-5deg)}.brg.no i{border-color:var(--no);color:var(--no)}.brg span{transition:transform .25s}
+.gate.c3{grid-template-columns:repeat(3,1fr)}.gate button small:empty{display:none}
+.tools.wds{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tools.wds button{font-size:21px;font-weight:600;min-height:52px;padding:4px 12px}.tools.wds button:disabled{opacity:1}.tools.wds button.brk{border:2px dashed var(--no);background:var(--nobg)}.tools[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.dm,.brg span{transition:none}}
+.tl{white-space:nowrap}.dms{gap:12px;padding-inline:14px}.dm{transform-origin:bottom center}.dm.down{transform:rotate(-8deg)}
+/* listen buttons */
+.spk{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;padding:0;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--panel);color:var(--info);cursor:pointer;-webkit-tap-highlight-color:transparent}.spk svg{width:22px;height:22px;flex:none}
+.spk.wide{width:auto;padding:0 16px;font:700 15.5px/1 Cairo,sans-serif}.spk.on{background:var(--infobg);border-color:var(--info)}.spk.on svg{animation:spk .8s ease-in-out infinite alternate}@keyframes spk{to{transform:scale(1.18)}}
+.beat .spk{margin-inline-start:auto}.beat{padding-inline-end:10px}.vrs .spk,.tshow .spk{margin:8px auto 2px;display:flex}.idea>.spk{margin-bottom:8px}.gs .spk{margin-top:4px}
+@media(prefers-reduced-motion:reduce){.spk.on svg{animation:none}}
+</style>
+<link rel="stylesheet" href="../responsive.css">
+<script src="../analytics.js"></script>
+<script src="../ads.js"></script>
+</head>
+<body>
+<div id="app">
+  <div class="top" id="top" hidden>
+    <button class="ib" id="quit" type="button" aria-label="رجوع للخريطة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <div class="prog" role="progressbar" aria-label="تقدمك في المستوى" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+    <span class="pill combo" id="combo" hidden title="إجابات صح ورا بعض"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="currentColor"/></svg><span id="cn">٠</span></span>
+    <button class="ib" id="thm" type="button" aria-label="الوضع الفاتح/الغامق"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+    <button class="ib" id="mus" type="button" aria-pressed="true" aria-label="الموسيقى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.7" fill="currentColor"/><circle cx="17.5" cy="16" r="2.7" fill="currentColor"/><path class="x" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <button class="ib snd" id="snd" type="button" aria-pressed="false" aria-label="كتم الأصوات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <span class="pill tmr" id="tmr" hidden></span>
+    <span class="pill" title="نقاط الخبرة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ff6b1a"/><path d="M13 4 7 13h4l-1.5 7L16 11h-4z" fill="#fff"/></svg><span id="xp">٠</span></span>
+  </div>
+  <main id="stage" aria-live="polite"></main>
+  <div class="foot" id="foot" hidden>
+    <div class="fb" id="fb" role="status"></div>
+    <button class="go" id="go" type="button">كمّل</button>
+  </div>
+</div>
+<script>
+{
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=icx(h);return e};
+const f=(n,d=1)=>Number(n).toLocaleString('ar-EG',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dec=n=>Number.isInteger(+(+n).toFixed(3))?0:1;
+const fn=n=>f(n,dec(n));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+/* ============ icons: one consistent SVG set (Lucide-style, 24px grid, 2px stroke, MIT) ============
+   write {i:name} in any UI text, or call ic(name) */
+const ICONS={
+ ship:'<path d="M12 10.2V14"/><path d="M12 2v3"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-8.2-3.6a2 2 0 0 0-1.6 0L3 14a11.6 11.6 0 0 0 2.8 7.8"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+ plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ 'cloud-rain':'<path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+ 'clipboard-check':'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ star:'<path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+ eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+ 'file-text':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+ feather:'<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>',
+ repeat:'<path d="M3 12a9 9 0 0 1 9-9 9.8 9.8 0 0 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.8 9.8 0 0 1-6.7-2.7L3 16"/><path d="M8 16H3v5"/>',
+ 'message-circle':'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+ 'book-open':'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ 'graduation-cap':'<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+ dumbbell:'<path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>',
+ timer:'<path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/>',
+ pencil:'<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/>',
+ 'rotate-ccw':'<path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0Z"/>',
+ sparkles:'<path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ delete:'<path d="M10 5a2 2 0 0 0-1.3.5l-6.4 5.8a1 1 0 0 0 0 1.4l6.4 5.8A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>',
+ 'arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+ sailboat:'<path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/>',
+ pointer:'<path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.3l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>'
+};
+function ic(n,cls=''){return `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`}
+/* real 3D icons for objects (Microsoft Fluent 3D, MIT licence) stored in assets/3d; UI actions stay as line icons.
+   write {il:name} in UI text, or call il(name) */
+const IL3D={chart:'chart',robot:'robot',car:'car',hourglass:'hourglass',filebox:'filebox',seedling:'seedling',speech:'speech',target:'target',link:'link',wrench:'wrench',bicycle:'bicycle',scale:'scale',target:'target',mobile:'mobile',books:'books',puzzle:'puzzle',ear:'ear',book:'book',mic:'mic',magnifier:'magnifier',headphones:'headphones',phone:'phone',pencil:'pencil',speech:'speech',coin:'coin',ball:'ball',package:'package',ship:'ship',plane:'plane','cloud-rain':'cloud-rain','clipboard-check':'clipboard',sailboat:'sailboat',hand:'hand',lock:'lock',trophy:'trophy'};
+const il3=n=>'assets/3d/'+(IL3D[n]||n)+'.png';
+function il(n,cls=''){return `<img class="il ${cls}" src="${il3(n)}" alt="" draggable="false">`}
+function icx(h){return typeof h==='string'?h.replace(/\{il:([a-z-]+)\}/g,(m,n)=>il(n)).replace(/\{i:([a-z-]+)\}/g,(m,n)=>ic(n)):h}
+
+
+/* ============ game sounds: synthesized with Web Audio, no audio files. The chat itself stays silent. ============ */
+const SFX=(()=>{
+ const AC=window.AudioContext||window.webkitAudioContext;
+ let ctx=null,out=null,noise=null,muted=false,lastTick=0;const loops=new Set();
+ try{muted=localStorage.getItem('lesson-sfx-mute')==='1'}catch{}
+ const init=()=>{if(!AC)return;
+  if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=muted?0:.8;const c=ctx.createDynamicsCompressor();out.connect(c);c.connect(ctx.destination);
+   const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;noise=b}
+  if(ctx.state!=='running')ctx.resume()};
+ /* phones only allow sound after a tap */
+ ['pointerdown','keydown'].forEach(t=>addEventListener(t,init,{capture:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend():ctx.resume()});
+ const live=()=>!!ctx&&ctx.state==='running'&&!muted;
+ const env=(g,t,v,a,d)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
+ function tone(fr,dt,dur,{type='sine',vol=.2,f2=0,att=.005}={}){if(!live())return;const t=ctx.currentTime+dt,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);env(g,t,vol,att,dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05)}
+ function burst(dt,dur,{type='bandpass',fr=1000,f2=0,q=1,vol=.3,att=.003}={}){if(!live())return;const t=ctx.currentTime+dt,s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;fl.type=type;fl.frequency.setValueAtTime(fr,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;env(g,t,vol,att,dur);s.connect(fl);fl.connect(g);g.connect(out);s.start(t,Math.random()*1.5);s.stop(t+dur+.05)}
+ const st=(n,semi)=>n*Math.pow(2,semi/12);
+ /* continuous sounds for the simulations; all stop when the screen changes */
+ function loop(parts){if(!ctx||ctx.state!=='running')return null; /* built even while muted: the master volume handles mute */const g=ctx.createGain();g.gain.value=0;g.connect(out);const srcs=[],nodes={};
+  for(const [k,p] of Object.entries(parts)){let src;if(p.osc){src=ctx.createOscillator();src.type=p.osc;src.frequency.value=p.fr}else{src=ctx.createBufferSource();src.buffer=noise;src.loop=true}
+   const fl=ctx.createBiquadFilter();fl.type=p.ft||'lowpass';fl.frequency.value=p.ff||1000;fl.Q.value=p.q||.7;const pg=ctx.createGain();pg.gain.value=p.vol;src.connect(fl);fl.connect(pg);pg.connect(g);src.start();srcs.push(src);nodes[k]={src,fl,g:pg}}
+  const h={nodes,level(v,tc=.08){g.gain.setTargetAtTime(v,ctx.currentTime,tc)},stop(){g.gain.setTargetAtTime(0,ctx.currentTime,.06);loops.delete(h);setTimeout(()=>srcs.forEach(x=>{try{x.stop()}catch{}}),400)}};
+  loops.add(h);return h}
+ const buzz=p=>{try{if(!muted&&navigator.vibrate)navigator.vibrate(p)}catch{}};
+ return{
+  live,get ctx(){return ctx},get out(){return out},
+  get muted(){return muted},
+  toggle(){muted=!muted;try{localStorage.setItem('lesson-sfx-mute',muted?'1':'0')}catch{}init();if(out)out.gain.setTargetAtTime(muted?0:.8,ctx.currentTime,.03);return muted},
+  stopAll(){[...loops].forEach(l=>l.stop())},
+  tap(){burst(0,.035,{fr:2600,q:2,vol:.14});tone(420,0,.05,{vol:.06})},
+  sel(){tone(520,0,.09,{type:'triangle',vol:.14,f2:780})},
+  tok(i){tone(st(523,[0,2,4,7,9,12][i%6]),0,.12,{type:'triangle',vol:.15});burst(0,.02,{fr:3000,q:3,vol:.08})},
+  ok(combo){const k=Math.min(combo,8)-1;tone(st(784,k),0,.16,{type:'triangle',vol:.17});tone(st(1175,k),.1,.38,{type:'triangle',vol:.17});tone(st(2350,k),.1,.3,{vol:.04});buzz(18)},
+  no(){tone(220,0,.16,{type:'square',vol:.06,f2:185});tone(165,.12,.3,{type:'triangle',vol:.2,f2:120});buzz([40,60,40])},
+  info(){tone(659,0,.18,{vol:.12});tone(988,.09,.32,{vol:.11})},
+  next(){burst(0,.2,{fr:700,f2:2600,q:1.2,vol:.07,att:.04})},
+  coin(){tone(988,0,.08,{type:'square',vol:.05});tone(1319,.07,.32,{type:'square',vol:.05});burst(.07,.25,{type:'highpass',fr:6000,vol:.05});buzz(12)},
+  streak(n){[523,659,784,1047,1319].slice(0,n>=5?5:4).forEach((fr,i)=>tone(fr,i*.07,.22,{type:'triangle',vol:.13}));burst(0,.4,{fr:400,f2:3000,vol:.08,att:.1})},
+  win(){[523,659,784,1047].forEach((fr,i)=>tone(fr,i*.12,.5,{type:'triangle',vol:.15}));[523,659,784,1047].forEach(fr=>tone(fr,.55,1.3,{vol:.06}));burst(.5,1,{type:'highpass',fr:7000,vol:.05,att:.05});buzz([30,50,30,50,80])},
+  tick(){const n=performance.now();if(n-lastTick<45)return;lastTick=n;burst(0,.012,{fr:4200,q:4,vol:.12})},
+  pick(){tone(440,0,.07,{type:'triangle',vol:.13,f2:660})},
+  snap(){burst(0,.03,{fr:2200,q:3,vol:.3});tone(880,.02,.25,{type:'triangle',vol:.14});tone(1320,.06,.35,{type:'triangle',vol:.12});buzz(20)},
+  thunk(){tone(130,0,.18,{vol:.35,f2:60});burst(0,.08,{type:'lowpass',fr:500,vol:.2})},
+  motor:()=>loop({eng:{osc:'sawtooth',fr:62,ft:'lowpass',ff:380,q:3,vol:.12},water:{ft:'lowpass',ff:520,vol:.18}}),
+  scratch:()=>loop({pen:{ft:'bandpass',ff:3600,q:1.6,vol:.22}}),
+  rain:()=>loop({hiss:{ft:'highpass',ff:1500,vol:.12},patter:{ft:'bandpass',ff:5200,q:.9,vol:.1}}),
+  jet:()=>loop({roar:{ft:'lowpass',ff:700,vol:.16},whine:{ft:'bandpass',ff:2400,q:6,vol:.05}})
+ }
+})();
+{const b=document.getElementById('snd'),sync=()=>{b.setAttribute('aria-pressed',SFX.muted);b.setAttribute('aria-label',SFX.muted?'شغّل الأصوات':'كتم الأصوات')};sync();b.onclick=()=>{SFX.toggle();sync()}}
+
+
+const AV={
+ y:{n:'يوسف',svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#cfe7ea"/><path d="M12 64c2-13 10-19 20-19s18 6 20 19z" fill="#0f5e6e"/><path d="M26 45h12l-6 7z" fill="#fff"/><circle cx="32" cy="30" r="14" fill="#e6b285"/><path d="M17 29c-1-12 7-17 15-17s17 5 15 17c-2-5-6-8-10-8 1 2 0 3-2 3-3-3-9-3-12-1-3 1-5 3-6 6z" fill="#2b1d16"/><circle cx="26.5" cy="31" r="1.9" fill="#2b1d16"/><circle cx="37.5" cy="31" r="1.9" fill="#2b1d16"/><path d="M27 37.5q5 4 10 0" stroke="#2b1d16" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'},
+ n:{n:'نوري',svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe1cb"/><ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="#0f5e6e" stroke-width="2.2" transform="rotate(-28 32 32)"/><circle cx="32" cy="32" r="15" fill="#ff6b1a"/><circle cx="26.5" cy="30" r="3" fill="#fff"/><circle cx="37.5" cy="30" r="3" fill="#fff"/><circle cx="27.3" cy="30.6" r="1.5" fill="#1d1a16"/><circle cx="38.3" cy="30.6" r="1.5" fill="#1d1a16"/><path d="M27 37q5 3.5 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="27" ry="9" fill="none" stroke="#0f5e6e" stroke-width="2.2" transform="rotate(28 32 32)" stroke-dasharray="44 200"/><circle cx="55" cy="19" r="3.4" fill="#0f5e6e"/></svg>'}
+};
+
+
+/* ============ the article «إعمال العقل»، د. زكي نجيب محمود (printed pp. 4–7): retold in our own words; the learner reads the original in the book.
+   Religious figures are never drawn and never speak as characters: نوري tells the story ============ */
+const ARTICLE=[
+ {t:'حكاية المنجّم',sub:'المقال بيقول إيه؟',ico:'{il:star}',sc:[
+  {k:'story',beats:[
+    {i:'outbox',h:'النهارده يوسف هيقدّم على تدريب مستنيه من شهور.'},
+    {i:'mobile',h:'فتح الموبايل لقى: «برجك بيقول: ابعد عن أي خطوة جديدة النهارده!»'},
+    {ask:'لو مكان يوسف، تعمل إيه؟',opts:['أقدّم عادي','أأجّل','أسأل حد']}],done:'الموقف ده حصل زيه من أكتر من 1300 سنة، بس كان فيه <b>معركة</b>. تعالى أحكيلك!'},
+  {k:'story',chat:[['n','دي الحكاية اللي بيبدأ بيها درس «إعمال العقل».']],beats:[
+    {i:'shield',h:'الإمام <b>علي بن أبي طالب</b>، رابع الخلفاء الراشدين، كان ناوي يخرج للقتال.'},
+    {i:'star',h:'جاله <b>منجّم</b>: واحد بيقول إنه بيعرف الغيب من النجوم.'},
+    {i:'hourglass',h:'نصحه مايخرجش دلوقتي، ويستنى لحد ما يعدّي 3 ساعات من النهار.'},
+    {i:'loudspeaker',h:'وخوّفه: لو خرجت دلوقتي هتتأذى إنت وأصحابك. ولو سمعت كلامي هتنتصر!'},
+    {ask:'تتوقّع الإمام عمل إيه؟',opts:['سمع كلامه','خرج في ميعاده']},
+    {i:'scale',h:'لام المنجّم بشدة، وسابه، ومشي في اللي كان ناوي عليه.'},
+    {i:'trophy',h:'و<b>انتصر</b>!'}],done:'المنجّم قال هتخسر، والواقع قال حاجة تانية خالص.'},
+  {k:'seq',title:'رتّب الحكاية من أولها',items:['الإمام ناوي يخرج للقتال','المنجّم ينصحه يستنى','الإمام يلوم المنجّم ويسيبه','يخرج في ميعاده','ينتصر'],tip:'لسه بدري عليها. فيه حاجة حصلت قبلها.',done:'كده الحكاية كلها في دماغك.'},
+  {k:'talk',chat:[['n','بعد النصر، الإمام قال لأصحابه فكرة مهمة. فكّر فيها معايا:']],q:'لو كانوا خرجوا في الساعة اللي حددها المنجّم وانتصروا، الناس كانت هتقول إيه؟',opts:['المنجّم هو السبب','الجيش كان شاطر','الجو كان حلو'],a:0,tip:'الناس هتفتكر كلام مين؟',after:'بالظبط! وفكّرهم إن الرسول ﷺ ماكانش عنده منجّم، ولا هم من بعده، ومع كده فتحوا بلاد كسرى وقيصر.'},
+  {k:'gate',title:'قرار مبني على إيه؟',bins:[['واقع','حاجة نعرفها ونتأكد منها'],['وهم','كلام من غير دليل']],items:[
+    {t:'نعرف عدد الجنود',b:0,why:'العدد حاجة بنعدّها: واقع.'},{t:'نسأل النجوم',b:1,why:'النجوم مابتقولش مين هيكسب: وهم.'},{t:'ندرس الطريق',b:0,why:'الطريق قدامنا وبنشوفه: واقع.'},{t:'نستنى ساعة الحظ',b:1,why:'مفيش دليل إن فيه ساعة حظ: وهم.'},{t:'نتعلم من أخطائنا',b:0,why:'اللي حصل قبل كده حصل فعلًا: واقع.'},{t:'نقرا الفنجان',b:1,why:'رسمة البن مالهاش علاقة باللي جاي: وهم.'}],done:'الكاتب بيقول: حضارة المسلمين، زي غيرها، قامت على <b>الواقع والعلم بيه</b>.'},
+  {k:'idea',html:'<h3>مين الكاتب؟</h3><p><b>د. زكي نجيب محمود:</b> أديب ومفكر وفيلسوف مصري.</p><p>اتولد في دمياط سنة 1905، وسافر إنجلترا وخد الدكتوراه في الفلسفة من جامعة لندن، واتوفى سنة 1993.</p><p>عشان كده كلامه كله عن <b>العقل</b>.</p>'},
+  {k:'talk',q:'ليه الكاتب بدأ مقاله بحكاية المنجّم؟',opts:['عشان يبيّن إن القرار بالعقل، مش بالتنجيم','عشان يحكي تاريخ المعارك','عشان يعلّمنا نقرا النجوم'],a:0,tip:'اسم الدرس إيه؟ «إعمال العقل».',after:'هي دي! دلوقتي افتح <b>كتابك صفحة 4</b> واقرا أول فقرتين. هتلاقي نفسك عارفهم.'}
+ ]},
+ {t:'كلمات المقال',sub:'معاني الكلمات والجذر',ico:'{il:book}',sc:[
+  {k:'guess',chat:[['n','ماتحفظش الكلمة. شوفها في موقف، وخمّن معناها.']],items:[
+    {w:'هَمَّ',x:'<b>همَّ</b> أحمدُ بالخروجِ، فلبس حذاءَه وأمسك المفتاحَ.',o:['عزم','رجع','تعب'],tip:'لبس ومسك المفتاح. يعني ناوي ولا لأ؟',why:'همَّ بالشيء: عزم عليه، يعني نوى يعمله.'},
+    {w:'ظَهَرْتَ',x:'لعبتَ بجدٍّ، ف<b>ظهرتَ</b> على منافسِك وأخذتَ الكأسَ.',o:['انتصرتَ','اختفيتَ','تأخرتَ'],tip:'اللي خد الكاس حصل له إيه؟',why:'ظهر <b>على</b> منافسه: انتصر عليه.'},
+    {w:'يُذعِن',x:'رأى الدليلَ بعينِه، فبدأ <b>يذعنُ</b> ويعترفُ بخطئِه.',o:['يخضع','يعاند','ينام'],tip:'هو بيعترف بغلطه. يبقى بيعاند؟',why:'يذعن: يخضع ويستسلم للحق.'},
+    {w:'مُعَبَّأ',x:'الشارعُ <b>معبّأٌ</b> بالدخانِ، ولا أرى الطريقَ.',o:['مملوء','نظيف','واسع'],tip:'ليه مش شايف الطريق؟',why:'معبّأ: مملوء.'}],done:'دي الكلمات الأربعة اللي في «أضف لمعجمك».'},
+  {k:'pairs',title:'وصّل الكلمة بمعناها',items:[['همَّ','عزم','لبس الجزمة ومسك المفتاح…'],['ظهرتَ','انتصرتَ','ظهرت على منافسك وخدت الكاس…'],['يذعن','يخضع','شاف الدليل واعترف بغلطه…'],['معبّأ','مملوء','الشارع والدخان…']],done:'وصّلتهم كلهم!'},
+  {k:'talk',chat:[['y','بس «ظهر» يعني بان! مش انتصر.']],show:'ظهر القمرُ<small>بان</small>ظهر الفريقُ على منافسِه<small>انتصر</small>',q:'«ظهر الحقُّ على الباطلِ»: معناها إيه هنا؟',opts:['انتصر','بان وبس'],a:0,tip:'بص على الكلمة الصغيرة اللي بعدها: «على».',after:'صح. الكلمة الواحدة ليها كذا معنى، و<b>الجملة</b> هي اللي بتحدد.'},
+  {k:'guess',title:'وكمان 4 كلمات',items:[
+    {w:'يَدَّعي',x:'<b>يدّعي</b> أنه طبيبٌ، ولم يدخلْ كليةَ الطبِّ يومًا!',o:['يزعم','يتعلم','يتمنى'],tip:'هو دكتور فعلًا؟',why:'يدّعي: يزعم حاجة من غير دليل.'},
+    {w:'أَعْرَضَ عن',x:'سمع الشائعةَ، ف<b>أعرض عنها</b> وأكمل عملَه.',o:['تركها','نشرها','صدّقها'],tip:'كمّل شغله عادي. يبقى اهتم بيها؟',why:'أعرض عن الشيء: تركه وانصرف عنه.'},
+    {w:'لا جدوى',x:'<b>لا جدوى</b> من البكاءِ، فالقطارُ قد رحل.',o:['لا فائدة','لا وقت','لا خوف'],tip:'العياط هيرجّع القطر؟',why:'لا جدوى: لا فائدة.'},
+    {w:'العاتية',x:'كسرت الرياحُ <b>العاتيةُ</b> الأشجارَ.',o:['الشديدة','الهادئة','الدافئة'],tip:'ريح كسرت شجر، تبقى عاملة إزاي؟',why:'العاتية: الشديدة القوية.'}],done:'الكلمات دي هتقابلك كلها في المقال.'},
+  {k:'pairs',title:'وصّل بسرعة',items:[['يدّعي','يزعم','بيقول إنه دكتور…'],['أعرض عن','ترك','الشائعة…'],['جدوى','فائدة','القطر مشي…'],['العاتية','الشديدة','الريح والشجر…']],done:'8 كلمات بقوا بتوعك.'},
+  {k:'talk',chat:[['n','كل كلمة ليها <b>جذر</b>: الحروف الأصلية اللي اتبنت منها.']],show:'كاتب ، مكتوب ، كتابة<small>الحروف اللي موجودة في التلاتة: <b>ك ت ب</b></small>',q:'عالِم ، معلوم ، تعليم. الجذر إيه؟',opts:['ع ل م','م ع ل','ت ع ل'],a:0,tip:'دوّر على الحروف اللي موجودة في التلات كلمات بنفس الترتيب.',after:'تمام: <b>ع ل م</b>. باقي الحروف زيادة.'},
+  {k:'root',title:'شيل الحروف الزيادة',items:[
+    {w:'الحساب',x:[0,1,4],why:'الحساب من «حَسَبَ».'},{w:'المنجم',x:[0,1,2],why:'المنجّم من «نَجَمَ»، ومنها النجوم.'},{w:'التخطيط',x:[0,1,2,5],why:'التخطيط من «خَطَطَ»، زي «خطّ».'},{w:'التحليل',x:[0,1,2,5],why:'التحليل من «حَلَلَ»، زي «حلّ». وده السؤال اللي على هامش المقال.'}],done:'بتوصل للجذر من غير ما تحفظه.'}
+ ]},
+ {t:'عقل ولا هوى؟',sub:'أفكار الكاتب',ico:'{il:brain}',sc:[
+  {k:'heat',chat:[['n','خناقتين! دوس على كل محاولة صلح، وراقب <b>الحرارة</b>.']],cases:[
+    {t:'خناقة 1: الفاتورة',q:'«حسابي 60 جنيه!» «لأ، 80!»',h:70,moves:[['نجمع الأرقام تاني','«استنى… عندك حق في صنف.»',-25],['نبص في المنيو','«آه، العصير بـ20 مش 10.»',-25],['نحسبها بالآلة','«تمام، 80. أنا اللي غلطت.»',-20]]},
+    {t:'خناقة 2: أنهي نادي أحسن؟',q:'«نادينا أحسن!» «مستحيل، إحنا!»',h:40,moves:[['نعدّ البطولات','«دي كانت بالحظ!»',20],['نحسب الأهداف','«الحكم كان معاكم!»',20],['نسأل واحد محايد','«ده أكيد بيشجّعكم!»',20]]}],done:'نفس الطريقة، ونتيجتين. الأولى هديت بالدليل، والتانية <b>ولعت</b> مع كل دليل!'},
+  {k:'talk',q:'ليه خناقة الفاتورة خلصت؟',opts:['فيها حساب نقدر نراجعه','عشان هم أصحاب','عشان المبلغ صغير'],a:0,tip:'إيه اللي خلّى الغلطان يعترف؟',after:'وده كلام الكاتب: لو الخلاف في حاجة شغلتها <b>العقل</b>، بنراجع لحد ما الغلطان يقتنع. ولو شغلتها <b>العاطفة</b>، صعب حد يقنع حد.'},
+  {k:'gate',title:'لو اختلفنا، نحلّها بإيه؟',bins:[['بالعقل','نقيس أو نحسب'],['ميل وعاطفة','كل واحد وذوقه']],items:[
+    {t:'المسافة من القاهرة لأسوان',b:0,why:'بنقيسها ونخلص: عقل.'},{t:'أحلى مطرب',b:1,why:'ذوق، مفيش مسطرة تقيسه: عاطفة.'},{t:'مين أطول واحد في الفصل؟',b:0,why:'بنقيس الطول: عقل.'},{t:'أجمل لون',b:1,why:'كل واحد وذوقه: عاطفة.'},{t:'درجة حرارة المية',b:0,why:'الترمومتر يحكم: عقل.'},{t:'أحسن نادي في الدنيا',b:1,why:'شفنا الخناقة: عاطفة!'}],done:'أول سؤال في أي خلاف: ده ميدان عقل ولا عاطفة؟'},
+  {k:'idea',html:'<h3>اليقين والضباب</h3><p>الكاتب شبّه <b>العاطفة</b> بطريق مليان ضباب: ماشي فيه ومش شايف. أما <b>العقل</b> فمجاله اليقين: شايف ومتأكد.</p><p><b>والغريب</b> إن الناس بتتنازل عن رأي عقلها بسهولة، وبتتمسك أوي باللي قلبها مال له.</p>'},
+  {k:'seq',chat:[['n','طب يعني إيه «عقل»؟ الكاتب شايفه <b>تخطيط مدروس</b>. رتّب خطة يوسف عشان يشتري لابتوب.']],items:['أحدد الهدف: لابتوب للدراسة','أشوف الواقع: معايا كام وبوفّر كام؟','أعمل خطة: مبلغ ثابت كل شهر','أنفّذ لحد ما أشتريه'],tip:'فيه خطوة لازم تيجي قبلها.',done:'<b>أهداف واضحة</b>، وبعدها <b>دراسة الواقع بالأرقام</b>، وبعدها <b>خطة</b> تغيّر الواقع. هو ده العقل عند الكاتب.'},
+  {k:'pairs',title:'وصّل اللي حصل بسببه الحقيقي',items:[['الزرع دبل','محدش سقاه','الزرع محتاج إيه عشان يعيش؟'],['نجح بتفوق','ذاكر بانتظام','النجاح بييجي من إيه؟'],['العربية وقفت','البنزين خلص','العربية بتمشي بإيه؟'],['بطنه وجعته','أكل أكل بايت','البطن بتوجع من إيه؟']],done:'كل نتيجة وليها سبب حقيقي. احفظ الفكرة دي للشاشة الجاية.'},
+  {k:'talk',chat:[['y','جاري بيقول إن عربيته وقفت عشان قطة سودا عدّت قدامها!']],q:'إيه الغلط في كلام الجار؟',opts:['ربط النتيجة بسبب مش سببها','القطة كانت بيضا','العربية ماوقفتش'],a:0,tip:'القطة ليها علاقة بالبنزين أو الموتور؟',after:'هي دي <b>الخرافة</b>! الكاتب بيعرّفها بإنها «ربط المسببات بغير أسبابها». والمسببات يعني النتايج.'},
+  {k:'gate',title:'سبب صحيح ولا خرافة؟',bins:[['سبب صحيح','فيه علاقة حقيقية'],['خرافة','مفيش علاقة']],items:[
+    {t:'اتأخر عشان الطريق كان واقف',b:0,why:'الزحمة بتأخّر فعلًا.'},{t:'خسر عشان لبس رقم 13',b:1,why:'الرقم مابيلعبش ماتش!'},{t:'الأكل فسد عشان التلاجة فصلت',b:0,why:'الحر بيفسد الأكل.'},{t:'هيجيله خير عشان إيده بتاكله',b:1,why:'مفيش علاقة بين الاتنين.'},{t:'وقع عشان الأرض مبلولة',b:0,why:'الأرض المبلولة بتزحلق.'},{t:'المراية اتكسرت، يبقى فيه سنين نحس',b:1,why:'المراية مالهاش علاقة باللي جاي.'}],done:'بقيت تكشف الخرافة من علاقتها بالسبب.'},
+  {k:'idea',html:'<h3>إمتى بدأ تقدّمنا؟</h3><p>الكاتب بيقول: لما ناس دعوا إلى <b>صحوة العقل</b> في وش موجة الخرافات.</p><p>ومن أبرزهم الإمام <b>الشيخ محمد عبده</b>. اجتهد يوضّح إن مبادئ الإسلام الأساسية مستندة إلى منطق العقل، وشاف إن <b>النظر العقلي</b> هو وسيلة الإيمان الصحيح.</p>'},
+  {k:'seq',title:'ابني خريطة المقال',items:['حكاية المنجّم: الحضارة قامت على الواقع','خلاف العقل بيخلص، وخلاف العاطفة بيطوّل','العقل يعني تخطيط مدروس','الخرافة، وبداية التقدم','الشيخ محمد عبده ودعوته للعقل'],tip:'مش دي اللي عليها الدور. افتكر إحنا مشينا إزاي.',done:'دي أفكار المقال بترتيبها. افتح <b>كتابك صفحة 5</b> واقرا الباقي، هتلاقيه سهل.'}
+ ]}
+];
+/* ============ conditional sentences, the ف of the answer, and the workshop (printed pp. 8–11) ============ */
+const CONDITION=[
+ {t:'دومينو الشرط',sub:'أدوات الشرط بتجزم فعلين',ico:'{il:link}',sc:[
+  {k:'talk',chat:[['y','ماما قالت: «لو خلّصت واجبك، هتخرج».']],q:'خروج يوسف متعلّق بإيه؟',opts:['إنه يخلّص الواجب','الجو حلو ولا لأ','مش متعلّق بحاجة'],a:0,tip:'اقرا كلام ماما من عند «لو».',after:'ده اسمه <b>أسلوب شرط</b>: حاجة لازم تحصل الأول، عشان حاجة تانية تحصل بعدها.'},
+  {k:'domino',chat:[['n','في الفصحى، الأداة بتعمل زي الدومينو. اختار أداة وراقب <b>الفعلين</b>.']],items:[
+    {b:'إن',v:['تجتهد*','تنجح*'],s:'[إن] {تجتهد*|j} {تنجح*|j}',m:'لو اجتهدت، هتنجح.'},
+    {b:'مَن',v:['يزرع*','يحصد*'],s:'[مَن] {يزرع*|j} {يحصد*|j}',m:'اللي يزرع، يحصد.'},
+    {b:'أينما',v:['تذهب*','أذهب*'],s:'[أينما] {تذهب*|j} {أذهب*|j} معك',m:'مطرح ما تروح، هروح معاك.'}],done:'أداة واحدة وقّعت <b>الفعلين</b>! الاتنين بقوا مجزومين، آخرهم سكون.'},
+  {k:'talk',chat:[['n','كل قطعة ليها اسم:']],show:'[إن]<small><b>أداة الشرط</b></small>{تجتهد*|j}<small><b>فعل الشرط</b>: لازم يحصل الأول</small>{تنجح*|j}<small><b>جواب الشرط</b>: النتيجة</small>',q:'«مَن يزرعْ يحصدْ»: فين جواب الشرط؟',opts:['يحصد','يزرع','مَن'],a:0,tip:'الجواب هو النتيجة. إيه اللي بيحصل في الآخر؟',after:'تمام! الزرع هو الشرط، والحصاد هو الجواب.'},
+  {k:'domino',chat:[['n','ودي الأدوات الجديدة في درسك. ركّز على المعنى.']],items:[
+    {b:'أيّان',v:['تذاكر*','تفهم*'],s:'[أيّانَ] {تذاكر*|j} {تفهم*|j}',m:'<b>أي وقت</b> تذاكر فيه، هتفهم.'},
+    {b:'حيثما',v:['تعمل*','تنجح*'],s:'[حيثما] {تعمل*|j} بإخلاصٍ {تنجح*|j}',m:'<b>أي مكان</b> تشتغل فيه بإخلاص، هتنجح.'},
+    {b:'أنّى',v:['تسافر*','تجد*'],s:'[أنّى] {تسافر*|j} {تجد*|j} أصدقاءَ',m:'<b>أي مكان</b> تسافر له، هتلاقي أصحاب.'},
+    {b:'أيّ',v:['يُعمل*','يُحترم*'],s:'[أيُّ] إنسانٍ {يُعمل*|j} عقلَه {يُحترم*|j}',m:'<b>أي إنسان</b> يشغّل عقله، يتحترم.'}],done:'أيّان للزمان، وحيثما وأنّى للمكان. و«أيّ» حسب الكلمة اللي بعدها.'},
+  {k:'gate',title:'الأداة بتتكلم عن إيه؟',bins:[['زمان','وقت'],['مكان','مطرح']],items:[
+    {t:'أيّان',b:0,why:'أيّان: أي وقت.'},{t:'حيثما',b:1,why:'حيثما: أي مكان.'},{t:'أنّى',b:1,why:'أنّى: أي مكان.'},{t:'أيَّ يومٍ',b:0,why:'بعد «أيّ» كلمة «يوم»: زمان.'},{t:'أيَّ بلدٍ',b:1,why:'بعد «أيّ» كلمة «بلد»: مكان.'},{t:'أينما',b:1,why:'أينما: أي مكان.'}],done:'«أيّ» بتاخد معناها من جارتها.'},
+  {k:'idea',html:'<h3>أسلوب الشرط</h3><p><b>بالبلدي:</b> أداة واحدة، وبعدها فعلين آخرهم سكون.</p><p><b>وفي الكتاب:</b> أدوات الشرط التي تجزم فعلين: إن، مَن، ما، مهما، أينما، أيّان، حيثما، أنّى، أيّ.</p><p>لو بعد الفعل المجزوم «ال»، بننطق السكون <b>كسرة</b> عشان النطق يسهل، بس الفعل لسه مجزوم: «مَن يحترمِ الناسَ يحترموه».</p>'},
+  {k:'vow',keys:'rj',title:'الدومينو وصل للفعل ده؟',items:[
+    {s:'[حيثما] {تتزود*|j} من المعرفةِ تحققْ آمالَك',why:'فعل الشرط بعد «حيثما»: مجزوم.',tip:'«حيثما» من أدوات الشرط.'},
+    {s:'[أيّانَ] تذاكرْ {تفهم*|j}',why:'جواب الشرط: مجزوم زي أخوه.',tip:'الأداة بتجزم فعلين، مش واحد.'},
+    {s:'الذي يجتهدُ {ينجح*|r}',why:'«الذي» مش أداة شرط جازمة، فالفعل مرفوع.',tip:'«الذي» كانت في قائمة الأدوات؟'},
+    {s:'[أنّى] {تذهب*|j} أذهبْ معك',why:'فعل الشرط بعد «أنّى»: مجزوم.',tip:'«أنّى» يعني أي مكان، وهي أداة شرط.'}],done:'بتلاقي الأداة، وبعدها تدوّر على الفعلين.'},
+  {k:'lab',chat:[['y','«أيَّ كتابٍ تقرأْ <b>تنمُ</b> معارفُك». فين الواو بتاعة تنمو؟'],['n','سؤال حلو! راقب آخر الفعل.']],items:[
+    {b:'من غير أداة',s:'معارفُك {تنمُ~و|r}',m:'معلوماتك بتزيد.'},
+    {b:'أيّ',s:'[أيَّ] كتابٍ تقرأْ {تنمُ~و|j} معارفُك',m:'أي كتاب تقراه، معلوماتك تزيد.'},
+    {b:'لم',s:'الكسولُ [لم] {يسعَ~ى|j} إلى هدفِه',m:'ماسعاش لهدفه.'}],done:'ألف وواو وياء اسمهم <b>حروف علة</b>. لو في آخر الفعل، بيطيروا مع <b>الجزم</b>.'},
+  {k:'vow',keys:'weak',title:'حرف العلة يفضل ولا يطير؟',items:[
+    {s:'[مَن] {يسعَ~ى|j} يصلْ',why:'فعل الشرط مجزوم بحذف حرف العلة: يسعَ.',tip:'«مَن» هنا أداة شرط، وبتجزم.'},
+    {s:'أبي {يدعُ~و|r} لي كلَّ يومٍ',why:'مفيش أداة جزم، فالواو فضلت: يدعو.',tip:'فيه أداة قبله؟'},
+    {s:'[لا] {ترمِ~ي|j} الورقَ على الأرضِ',why:'«لا» ناهية: مجزوم بحذف حرف العلة: ترمِ.',tip:'بتقول له متعملش كده. تبقى «لا» إيه؟'}],done:'الحركة اللي فاضلة بتفكّرك بالحرف اللي طار.'},
+  {k:'irab',title:'احكي حكاية الفعل',items:[
+    {s:'[حيثما] {تتزود*|j} من المعرفةِ تحققْ آمالَك',tool:'حيثما',by:'بـ«حيثما» لأنه فعل الشرط',d:['لا الناهية','مفيش أداة']},
+    {s:'[أيُّ] إنسانٍ يُعملْ عقلَه {يُحترم*|j}',tool:'أيّ',by:'بـ«أيّ» لأنه جواب الشرط',d:['لم','مفيش أداة'],tip:'الفعل ده جواب. ارجع لأول الجملة تلاقي الأداة.'},
+    {s:'[أيَّ] كتابٍ تقرأْ {تنمُ~و|j} معارفُك',tool:'أيّ',by:'بـ«أيّ» لأنه جواب الشرط',d:['لن','مفيش أداة'],tip:'الفعل ده جواب. ارجع لأول الجملة تلاقي الأداة.'}],done:'فعل الشرط وجوابه بقوا سهلين عليك.'}
+ ]},
+ {t:'الفاء السنّادة',sub:'إمتى جواب الشرط ياخد فاء؟',ico:'{il:puzzle}',sc:[
+  {k:'bridge',free:1,chat:[['n','كل جملة كوبري من حتتين. جرّب توصّلهم <b>بفاء</b> و<b>من غير فاء</b>، وشوف أنهي بيثبت.']],items:[
+    {a:'مَن يجتهدْ',b:'ينجحْ',f:0,y:'الجواب مضارع مجزوم، واقف لوحده.',n:'الفاء هنا زيادة. الجواب واقف لوحده.'},
+    {a:'إذا غضبتَ',b:'اسكتْ',f:1,y:'مع الفاء ثبتت: «فاسكتْ».',n:'مش راكبة! محتاجة حاجة تسندها.'},
+    {a:'إن تسافرْ',b:'كلُّ مستقبليك يحيّونك',f:1,y:'مع الفاء ثبتت: «فكلُّ».',n:'مش راكبة! محتاجة حاجة تسندها.'}],done:'فيه جواب بيقف لوحده، وجواب محتاج <b>فاء</b> تسنده. يا ترى إمتى؟'},
+  {k:'lab',chat:[['n','أول نوع بيحتاج فاء: الجواب اللي فيه <b>طلب</b>. فاكره؟']],items:[
+    {b:'أمر',s:'إذا غضبتَ [فاسكتْ]',m:'اسكت: بتطلب منه يعمل حاجة.',g:'طلب: أمر'},
+    {b:'نهي',s:'مَن يستنصحْك [فلا تحجبْ] عنه نصحَك',m:'لا تحجب: بتطلب منه مايعملش.',g:'طلب: نهي'},
+    {b:'دعاء',s:'ربِّ إن هفوتُ [فلا تحرمْني] المغفرةَ',m:'بيطلب من ربنا، فاسمه دعاء. وهفوت يعني غلطت.',g:'طلب: دعاء'}],done:'الجواب طلب؟ يبقى لازم <b>فاء</b>.'},
+  {k:'bridge',title:'ثبّت الكوبري',items:[
+    {a:'إن نجحتَ',b:'ساعدْ غيرَك',f:1,y:'«ساعدْ» أمر، والأمر طلب: فساعدْ.',n:'«ساعدْ» بتطلب منه حاجة، والطلب محتاج فاء.'},
+    {a:'إن تزرعْ',b:'تحصدْ',f:0,y:'مضارع مجزوم، واقف لوحده.',n:'«تحصدْ» مضارع مجزوم عادي. مش محتاج سند.'},
+    {a:'إن أخطأتَ',b:'لا تكابرْ',f:1,y:'«لا تكابرْ» نهي، والنهي طلب: فلا تكابرْ.',n:'دي «لا» الناهية، والنهي طلب.'}],done:'الأمر والنهي والدعاء: كلهم طلب، وكلهم بفاء.'},
+  {k:'lab',chat:[['n','وفيه 5 أنواع كمان. بص على <b>أول كلمة</b> بعد الفاء.']],items:[
+    {b:'فعل جامد',s:'مَن يذمَّ الناسَ [فليس] له صديقٌ',m:'«ليس» [[jamid|فعل جامد]].',g:'فعل جامد'},
+    {b:'قد',s:'مَن يحكمْ أمرَه [فقد] ضمن إصابةَ الهدفِ',m:'الجواب بدأ بـ«قد».',g:'بدأ بـ«قد»'},
+    {b:'السين وسوف',s:'مَن يحسنْ [فسيُجزى] على الإحسانِ إحسانًا',m:'الجواب بدأ بالسين. و«سوف» زيها.',g:'بدأ بالسين أو سوف'},
+    {b:'ما، لن، لا',s:'مَن يجتهدْ [فلن] يندمَ على تعبِه',m:'الجواب بدأ بحرف نفي.',g:'بدأ بحرف نفي'},
+    {b:'جملة اسمية',s:'إن تسافرْ [فكلُّ] مستقبليك يحيّونك',m:'الجواب بدأ باسم، مش بفعل.',g:'جملة اسمية'}],done:'كده بقوا 6 أنواع محتاجين فاء.'},
+  {k:'talk',chat:[['n','«جامد» يعني الفعل متجمّد على شكل واحد: مالوش مضارع وأمر.']],show:'ليس ، عسى ، نِعمَ<small>جوامد: مابتتصرّفش</small>كتب ، يكتب ، اكتبْ<small>مش جامد: بيتصرّف عادي</small>',q:'أنهي فعل <b>جامد</b>؟',opts:['عسى','ذهب','فهم'],a:0,tip:'جرّب تجيب منه المضارع. ذهب: يذهب. فهم: يفهم. وعسى؟',after:'تمام! والكتاب ذاكر منهم: عسى، نعم، ليس.'},
+  {k:'gate',title:'ليه الجواب أخد فاء؟',bins:[['طلب','أمر أو نهي أو دعاء'],['فعل جامد','ليس، عسى، نعم'],['قد / السين / نفي','حرف في الأول'],['جملة اسمية','بدأ باسم']],items:[
+    {t:'إن نجحتَ فاشكرْ ربَّك',b:0,why:'«اشكر» أمر: طلب.'},{t:'مَن يكذبْ فليس له أصدقاءُ',b:1,why:'«ليس» فعل جامد.'},{t:'إن تجتهدْ فسوف تنجحُ',b:2,why:'بدأ بـ«سوف».'},{t:'مَن يصدقْ فالناسُ تحبُّه',b:3,why:'«الناس» اسم: جملة اسمية.'},{t:'مَن يتعبْ فلن يندمَ',b:2,why:'بدأ بـ«لن»، حرف نفي.'},{t:'مَن أخلص فقد فاز',b:2,why:'بدأ بـ«قد».'}],done:'أول كلمة بعد الفاء بتقول لك السبب.'},
+  {k:'idea',html:'<h3>المواضع الستة</h3><p><b>وفي الكتاب:</b> يقترن جواب الشرط بالفاء وجوبًا إذا كان:</p><p>1. جملة <b>طلبية</b><br>2. فعلها <b>جامد</b><br>3. مصدّرة بـ<b>قد</b><br>4. مصدّرة بـ<b>السين أو سوف</b><br>5. مصدّرة بـ<b>ما أو لن أو لا</b><br>6. جملة <b>اسمية</b></p><p><b>بالبلدي:</b> «مصدّرة» يعني بادئة بـ.</p>'},
+  {k:'bridge',title:'كوبري بكوبري',items:[
+    {a:'مَن يعملْ',b:'سيصلُ إلى هدفِه',f:1,y:'بدأ بالسين: فسيصلُ.',n:'الجواب بدأ بالسين.'},
+    {a:'أينما تذهبْ',b:'تجدْ خيرًا',f:0,y:'مضارع مجزوم، واقف لوحده.',n:'«تجدْ» مضارع مجزوم، مفيش قبله حاجة.'},
+    {a:'إن تصدقْ',b:'أنت محبوبٌ',f:1,y:'جملة اسمية: فأنت محبوبٌ.',n:'«أنت» ضمير، والضمير اسم.'},
+    {a:'مَن يخنْ صديقَه',b:'ما عرف الوفاءَ',f:1,y:'بدأ بـ«ما» النافية: فما عرف.',n:'الجواب بدأ بحرف نفي.'},
+    {a:'مَن يذاكرْ',b:'ينجحْ',f:0,y:'مضارع مجزوم، واقف لوحده.',n:'«ينجحْ» مضارع مجزوم عادي.'}],done:'كل الكباري ثابتة!'},
+  {k:'talk',chat:[['n','وآية من سورة آل عمران:']],show:'<span class="ayah">﴿وَمَا يَفْعَلُوا مِنْ خَيْرٍ فَلَنْ يُكْفَرُوهُ﴾</span><small>آل عمران: 115</small>',q:'ليه جواب الشرط فيه فاء؟',opts:['بدأ بـ«لن»','جملة اسمية','فيه أمر'],a:0,tip:'بص على الكلمة اللي بعد الفاء على طول.',after:'صح! و«يَفْعَلُوا» فعل الشرط: مجزوم بحذف النون، والأداة «ما».'},
+  {k:'pairs',title:'وصّل الجواب بسبب الفاء',items:[['فاسكتْ','طلب','بتطلب منه حاجة…'],['فليس له صديقٌ','فعل جامد','«ليس» مالوش مضارع…'],['فقد فاز','مصدّر بـ«قد»','بص على أول كلمة…'],['فسيفوزُ','مصدّر بالسين','بص على أول حرف بعد الفاء…'],['فهو فائزٌ','جملة اسمية','«هو» ضمير، والضمير اسم…']],done:'الفاء مابقاش ليها أسرار.'}
+ ]},
+ {t:'ورشة الأفعال',sub:'صلّح كل اللي اتعلمته',ico:'{il:wrench}',sc:[
+  {k:'story',beats:[
+    {i:'wrench',h:'أهلًا بيك في <b>ورشة نوري</b>! بنصلّح الجمل المكسورة.'},
+    {i:'outbox',h:'كل زبون بيجيب جملة فيها <b>كلمة واحدة</b> غلط.'},
+    {i:'magnifier',h:'دوس على الكلمة المكسورة، وبعدها اختار القطعة الصح.'},
+    {i:'key',h:'فيه 3 أوض. وكل مرة تيجي، هتلاقي زباين جديدة.'}],done:'يلا نفتح أول أوضة!'},
+  {k:'shop',room:'أوضة 1: الحركات والنون',take:5,items:[
+    {w:'أريدُ أن أنجحُ هذا العامَ',i:2,f:['أنجحَ','أنجحْ'],tip:'فيه أداة نصب في الجملة.',why:'بعد «أن»: منصوب بالفتحة.'},
+    {w:'لم يحضرُ خالدٌ اليومَ',i:1,f:['يحضرْ','يحضرَ'],tip:'«لم» بتعمل إيه في الفعل؟',why:'بعد «لم»: مجزوم بالسكون.'},
+    {w:'الطلابُ لن يتأخرون غدًا',i:2,f:['يتأخروا','يتأخرَ'],tip:'«لن» قبل فعل من الأفعال الخمسة.',why:'بعد «لن»: منصوب بحذف النون.'},
+    {w:'أخي يذاكرَ كلَّ يومٍ',i:1,f:['يذاكرُ','يذاكرْ'],tip:'فيه أداة قبل الفعل؟',why:'مفيش أداة: مرفوع بالضمة.'},
+    {w:'لا تلعبُ في الشارعِ يا أحمدُ',i:1,f:['تلعبْ','تلعبَ'],tip:'بيكلّم أحمد وبينهاه.',why:'بعد «لا» الناهية: مجزوم بالسكون.'},
+    {w:'أنتم لم تهملون دروسَكم',i:2,f:['تهملوا','تهملَ'],tip:'النون بتطير إمتى؟',why:'بعد «لم»: مجزوم بحذف النون.'},
+    {w:'أذاكرُ كي أتفوقْ على نفسي',i:2,f:['أتفوقَ','أتفوقُ'],tip:'«كي» من النواصب ولا الجوازم؟',why:'بعد «كي»: منصوب بالفتحة.'},
+    {w:'البنتانِ تلعبا في الحديقةِ',i:1,f:['تلعبان','تلعبُ'],tip:'النون طارت من غير سبب!',why:'مفيش أداة: مرفوع بثبوت النون.'}],done:'أول أوضة خلصت، والزباين مبسوطة!'},
+  {k:'gate',title:'رصّ الأفعال على الرفوف',bins:[['مرفوع',''],['منصوب',''],['مجزوم','']],items:[
+    {t:'هو <u>يكذب</u>',b:0,why:'مفيش أداة: مرفوع.'},{t:'لن <u>يكذب</u>',b:1,why:'بعد «لن»: منصوب.'},{t:'لم <u>يكذب</u>',b:2,why:'بعد «لم»: مجزوم.'},{t:'ما كان <u>ليكذب</u>',b:1,why:'لام الجحود: منصوب.'},{t:'مَن <u>يكذب</u> يندمْ',b:2,why:'فعل الشرط: مجزوم.'},{t:'اصدقْ <u>فتنجح</u>',b:1,why:'فاء السببية بعد أمر: منصوب.'},{t:'هو لا <u>يكذب</u>',b:0,why:'«لا» نافية: مرفوع.'}],done:'كل فعل على رفّه.'},
+  {k:'shop',room:'أوضة 2: حتى واللام والفاء',take:5,items:[
+    {w:'ما كان الإمامُ ليصدّقُ المنجّمَ',i:3,f:['ليصدّقَ','ليصدّقْ'],tip:'«ما كان» وبعدها لام. اسمها إيه؟',why:'لام الجحود: منصوب بالفتحة.'},
+    {w:'اجتهدْ فتنجحُ في حياتِك',i:1,f:['فتنجحَ','نجحتَ'],tip:'قبل الفاء أمر.',why:'فاء السببية بعد طلب: منصوب.'},
+    {w:'سأنتظرُ حتى يعودُ أبي',i:2,f:['يعودَ','يعودْ'],tip:'هو رجع خلاص ولا لسه؟',why:'«حتى» والرجوع لسه جاي: منصوب.'},
+    {w:'يشرحُ المعلمُ فيفهمَ الطلابُ',i:2,f:['فيفهمُ','فيفهمْ'],tip:'فيه طلب أو نفي قبل الفاء؟',why:'مفيش طلب ولا نفي: مرفوع.'},
+    {w:'لم يكنِ الوطنُ ليسامحْ الخائنَ',i:3,f:['ليسامحَ','ليسامحُ'],tip:'قبل اللام «لم يكن».',why:'لام الجحود: منصوب بالفتحة.'},
+    {w:'غاب صديقي حتى لا أشاهدَه الآنَ',i:4,f:['أشاهدُه','أشاهدْه'],tip:'ده حاصل دلوقتي ولا لسه؟',why:'حاصل الآن، و«حتى» ابتدائية: مرفوع.'},
+    {w:'هل تسمعُني فأحدّثُك قليلًا؟',i:2,f:['فأحدّثَك','وحدّثتُك'],tip:'قبل الفاء استفهام.',why:'فاء السببية بعد استفهام: منصوب.'}],done:'الأوضة التانية نوّرت!'},
+  {k:'irab',title:'اكتب فاتورة الفعل',items:[
+    {s:'[ما كان] الإمامُ {لِيصدّق*|n} المنجّمَ',tool:'لام الجحود',by:'بلام الجحود',d:['لام التعليل','لام الأمر']},
+    {s:'[مَن] {يسعَ~ى|j} إلى هدفِه يصلْ',tool:'مَن',by:'بـ«مَن» لأنه فعل الشرط',d:['لم','مفيش أداة']}],done:'فاتورتين مظبوطين.'},
+  {k:'shop',room:'أوضة 3: الشرط والفاء السنّادة',take:5,items:[
+    {w:'إن تجتهدُ تنجحْ',i:1,f:['تجتهدْ','تجتهدَ'],tip:'الدومينو لازم يوقّع الفعلين.',why:'فعل الشرط: مجزوم بالسكون.'},
+    {w:'حيثما تذهبْ أذهبُ معك',i:2,f:['أذهبْ','أذهبَ'],tip:'فيه فعل من الاتنين لسه واقف.',why:'جواب الشرط: مجزوم بالسكون.'},
+    {w:'إذا غضبتَ اسكتْ',i:2,f:['فاسكتْ','واسكتْ'],tip:'الجواب فيه طلب ومش مسنود.',why:'الجواب طلب: لازم فاء.'},
+    {w:'مَن يحكمْ أمرَه قد نجح',i:3,f:['فقد','وقد'],tip:'الجواب بدأ بـ«قد».',why:'الجواب مصدّر بـ«قد»: لازم فاء.'},
+    {w:'أيُّ إنسانٍ يُعملْ عقلَه يُحترمَ',i:4,f:['يُحترمْ','يُحترمُ'],tip:'بص على جواب الشرط.',why:'جواب الشرط: مجزوم بالسكون.'},
+    {w:'مَن يسعى إلى هدفِه يصلْ',i:1,f:['يسعَ','يسعي'],tip:'حرف العلة المفروض يعمل إيه مع الجزم؟',why:'فعل الشرط: مجزوم بحذف حرف العلة.'},
+    {w:'مَن يكذبْ ليس له صديقٌ',i:2,f:['فليس','وليس'],tip:'الجواب فعله جامد.',why:'الجواب فعله جامد: لازم فاء.'},
+    {w:'إن تسافرْ نحن معك',i:2,f:['فنحن','ونحن'],tip:'الجواب بدأ باسم.',why:'الجواب جملة اسمية: لازم فاء.'}],done:'الورشة كلها اتصلّحت. نوري فخور بيك!'},
+  {k:'quiz',bonus:1,title:'جولة إضافية: نفس اللي اتعلمته، بشكل ورقة الامتحان',items:[
+    {q:'علامة نصب الفعل في «لن يتأخروا»:',o:['حذف النون','الفتحة','السكون','ثبوت النون'],why:'من الأفعال الخمسة: يُنصب بحذف النون.'},
+    {q:'نوع اللام في «ما كان الكريمُ ليبخلَ»:',o:['لام الجحود','لام التعليل','لام الأمر','لام الجر'],why:'سُبقت بكون منفي «ما كان».'},
+    {q:'اقترن الجواب بالفاء في «من يحكمْ أمرَه فقد ضمن الهدفَ» لأنه:',o:['مصدّر بـ«قد»','جملة اسمية','جملة طلبية','فعله جامد'],why:'أول كلمة بعد الفاء: قد.'},
+    {q:'أداة الشرط التي تدل على الزمان:',o:['أيّان','حيثما','أنّى','أينما'],why:'والباقي كلهم للمكان.'},
+    {q:'معنى «يذعن» في المقال:',o:['يخضع','يعاند','يغضب','يتردد'],why:'يذعن المخطئ للمصيب: يخضع له.'}],done:'وكمان شكل الامتحان بقى مألوف!'}
+ ]}
+];
+/* ============ العربي 1-1 «إعمال العقل» — the article, then its grammar (هيا للإبداع، تانية ثانوي، الترم الأول: printed pp. 4–9)
+   plus what the lesson needs from «القواعد الأساسية» (المعرب من الأفعال، printed pp. 50–53) ============ */
+const D=n=>typeof n==='number'?(n<0?'−':'')+Math.abs(n).toLocaleString('ar-EG',{useGrouping:false}):String(n);
+/* sentence markup: {stem|state} = the verb, [x] = the tool before it.
+   state: r مرفوع • n منصوب • j مجزوم • 0 not decided yet. In the stem * is the place of the vowel and % the place of the ن of الأفعال الخمسة.
+   Letters after % are an attached pronoun, so no alif is written after the و: {يحبّو%ك|j} = يحبّوك.
+   The whole verb is one span, so the letters stay joined in every browser. */
+const MARK={r:'ُ',n:'َ',j:'ْ',0:''};
+/* ~ comes before a final weak letter: it stays in الرفع and drops in الجزم (تنمو ← تنمُ) */
+const vform=(st,x)=>st.includes('~')?(x==='j'?st.replace(/~.$/,''):st.replace(/.~/,'')):st.includes('%')?st.replace('%',x==='r'?'ن':/و%$/.test(st)&&x!=='0'?'ا':''):st.replace('*',MARK[x]);
+const VB=(st,x)=>`<span class="vb v${x}">${x==='0'&&st.includes('%')?st.replace('%','ن'):vform(st,x)}</span>`;
+const ARD=s=>s.replace(/<[^>]*>|[0-9]/g,m=>m.length>1?m:String.fromCharCode(0x660+ +m));
+const M=(s,force)=>s.replace(/\{([^{}|]+)\|([rnj])\}/g,(m,a,x)=>VB(a,force||x)).replace(/\[([^\[\]|]+)\]/g,(m,a)=>force==='0'?a:`<span class="tl">${a}</span>`);
+const T=s=>typeof s!=='string'?s:ARD(M(s));
+const vparse=s=>{const m=s.match(/\{([^{}|]+)\|([rnj])\}/);return{stem:m[1],st:m[2],nun:m[1].includes('%'),weak:m[1].includes('~')}};
+const STN={r:'مرفوع',n:'منصوب',j:'مجزوم'};
+const BADGE=v=>`<span class="bdg v${v.st}">${v.weak?(v.st==='j'?'حرف العلة اتحذف':'حرف العلة موجود'):v.nun?(v.st==='r'?'النون موجودة':'النون اتحذفت'):{r:'آخره ضمة',n:'آخره فتحة',j:'آخره سكون'}[v.st]}</span>`;
+
+const GLOSS={
+ murab:'<b>معرب:</b> آخره بيتغيّر حسب مكانه في الجملة.',
+ ghaya:'<b>غاية:</b> النهاية اللي بنوصل لها. «لحد ما».',
+ taleel:'<b>تعليل:</b> بيقول السبب. «عشان».',
+ juhud:'<b>جحود:</b> إنكار شديد.',
+ jamid:'<b>جامد:</b> مالوش مضارع وأمر. زي ليس، عسى، نعم.',
+ kawn:'<b>كون منفي:</b> «كان» أو «يكون» وقبلها نفي: ما كان، لم يكن.',
+ talab:'<b>طلب:</b> أي كلام بتطلب بيه حاجة أو بتتمناها: أمر، نهي، استفهام، نداء، تمنٍّ، رجاء.'
+};
+const LV=[
+ ...ARTICLE,
+ {t:'الفعل ليه حركة',sub:'المضارع: مرفوع ومنصوب ومجزوم',ico:'{il:magnet}',sc:[
+  {k:'lab',hand:1,chat:[['y','«يفهمُ» ولا «يفهمَ» ولا «يفهمْ»؟ ما كلهم واحد!'],['n','جرّب بإيدك، وركّز على <b>آخر حرف</b>.']],items:[
+    {b:'من غير أداة',s:'المواطنُ {يفهم*|r} واجبَه',m:'فاهم واجبه.'},
+    {b:'لن',s:'المواطنُ [لن] {يفهم*|n} واجبَه',m:'مش هيفهم واجبه.'},
+    {b:'لم',s:'المواطنُ [لم] {يفهم*|j} واجبَه',m:'مفهمش واجبه.'}],done:'نفس الفعل، وآخره اتغيّر 3 مرات. الكلمة اللي <b>قبله</b> هي اللي غيّرته!'},
+  {k:'talk',chat:[['n','كل شكل من التلاتة ليه اسم في الكتاب:']],show:'{يفهم*|r}<small>آخره ضمة: اسمه <b>مرفوع</b></small>[لن] {يفهم*|n}<small>آخره فتحة: اسمه <b>منصوب</b></small>[لم] {يفهم*|j}<small>آخره سكون: اسمه <b>مجزوم</b></small>',q:'«لن يلعبَ»: الفعل هنا اسمه إيه؟',opts:['منصوب','مرفوع','مجزوم'],a:0,tip:'آخره فتحة. دوّر فوق على اللي آخره فتحة.',after:'تمام! فتحة يعني <b>منصوب</b>.'},
+  {k:'idea',html:'<h3>الفعل المضارع بيتغيّر</h3><p><b>بالبلدي:</b> المضارع لوحده آخره ضمة. لو جت قبله أداة، ممكن تغيّره لفتحة أو سكون.</p><p><b>وفي الكتاب:</b> المضارع [[murab|معرب]]. و<b>يُرفع</b> إذا لم يسبقه ناصب أو جازم.</p>'},
+  {k:'lab',chat:[['n','دي 4 أدوات بيعملوا نفس الحركة. دوس على كل واحدة وشوف معناها.']],items:[
+    {b:'أن',s:'أريدُ [أن] {أنجح*|n} في الامتحانِ',m:'عايز أنجح.'},
+    {b:'لن',s:'[لن] {أتأخر*|n} عنك',m:'مش هتأخر عليك. <b>لن</b> بتنفي اللي جاي.'},
+    {b:'كي',s:'أذاكرُ [كي] {أنجح*|n} في دراستي',m:'بذاكر <b>عشان</b> أنجح.'},
+    {b:'لام التعليل',s:'يذاكرُ خالدٌ {لِينجح*|n} في الامتحانِ',m:'بيذاكر <b>عشان</b> ينجح. واللام لازقة في الفعل.'}],done:'الأربعة اسمهم <b>نواصب</b>. أي واحدة منهم قبل المضارع: آخره ياخد <b>فتحة</b>.'},
+  {k:'vow',keys:'rn',title:'حط الحركة الصح على الفعل',items:[
+    {s:'أتمنى [أن] {تنجح*|n}',why:'قبله «أن»: منصوب، وآخره فتحة.',tip:'بص على الكلمة اللي قبله: «أن» من النواصب.'},
+    {s:'أختي {ترسم*|r} كلَّ يومٍ',why:'مفيش أداة قبله: مرفوع، وآخره ضمة.',tip:'فيه أداة قبل «ترسم»؟ لو مفيش، يفضل على أصله.'},
+    {s:'[لن] {أكذب*|n} عليك',why:'قبله «لن»: منصوب، وآخره فتحة.',tip:'«لن» من النواصب الأربعة.'},
+    {s:'العاقلُ {يفكّر*|r} قبل أن يتكلمَ',why:'«أن» جاية <b>بعد</b> «يفكّر»، فمالهاش دعوة بيه. هو مرفوع.',tip:'«أن» هنا قبل «يتكلم» مش قبل «يفكّر».'}],done:'بقيت تبص على اللي <b>قبل</b> الفعل. دي أهم حركة في الدرس!'},
+  {k:'lab',chat:[['n','ودي 4 أدوات تانية. شوف هتعمل إيه في آخر الفعل.']],items:[
+    {b:'لم',s:'[لم] {يحضر*|j} خالدٌ',m:'محضرش.'},
+    {b:'لمّا',s:'[لمّا] {يحضر*|j} خالدٌ',m:'<b>لسه</b> محضرش، بس مستنيينه.'},
+    {b:'لام الأمر',s:'{لِيحضر*|j} خالدٌ',m:'<b>خلّي</b> خالد ييجي.'},
+    {b:'لا الناهية',s:'[لا] {تحضر*|j} متأخرًا',m:'<b>متجيش</b> متأخر.'}],done:'الأربعة اسمهم <b>جوازم</b>. أي واحدة منهم قبل المضارع: آخره ياخد <b>سكون</b>.'},
+  {k:'talk',chat:[['y','استنى! اللام كانت بتنصب، ودلوقتي بتجزم؟'],['n','دول لامين مختلفين. <b>المعنى</b> بيفرّقهم.']],show:'جاء خالدٌ {لِيتعلم*|n}<small><b>عشان</b> يتعلم: لام التعليل</small>{لِيتعلم*|j} كلُّ طالبٍ<small><b>خلّيه</b> يتعلم: لام الأمر</small>',q:'«لِينفقْ كلُّ غنيٍّ من مالِه» معناها إيه؟',opts:['خلّيه ينفق','عشان ينفق'],a:0,tip:'الجملة بتبدأ باللام. بتطلب منه حاجة، ولا بتقول سبب؟',after:'صح! طلب منه ينفق، يبقى <b>لام الأمر</b>، والفعل مجزوم.'},
+  {k:'gate',title:'الأداة دي بتروح فين؟',bins:[['نواصب','آخر الفعل فتحة'],['جوازم','آخر الفعل سكون']],items:[
+    {t:'لن',b:0,why:'لن أكذبَ: نصب.'},{t:'لم',b:1,why:'لم يحضرْ: جزم.'},{t:'كي',b:0,why:'أذاكرُ كي أنجحَ: نصب.'},{t:'لمّا',b:1,why:'لمّا يحضرْ: جزم.'},{t:'أن',b:0,why:'أريدُ أن أنجحَ: نصب.'},{t:'لا الناهية',b:1,why:'لا تحضرْ متأخرًا: جزم.'},{t:'لام التعليل',b:0,why:'يذاكرُ لِينجحَ (عشان): نصب.'},{t:'لام الأمر',b:1,why:'لِيحضرْ خالدٌ (خلّيه): جزم.'}],done:'فرزت الأدوات التمانية!'},
+  {k:'talk',chat:[['n','«لا» كمان ليها شخصيتين:']],show:'[لا] {تلعب*|j} هنا<small>بتقول له <b>متلعبش</b>: لا الناهية، بتجزم</small>أخي لا {يلعب*|r} هنا<small>بتحكي إنه <b>مبيلعبش</b>: لا النافية، مش بتغيّر الفعل</small>',q:'«المؤمنُ لا يكذب»: آخر الفعل إيه؟',opts:['ضمة','سكون','فتحة'],a:0,tip:'بتأمر حد، ولا بتحكي عن المؤمن؟',after:'بنحكي عنه، يبقى «لا» نافية، والفعل فضل <b>مرفوع</b>.'},
+  {k:'vow',keys:'rnj',title:'التلات حركات مع بعض',items:[
+    {s:'قطارُنا [لم] {يتأخر*|j}',why:'قبله «لم»: مجزوم بالسكون.',tip:'«لم» من الجوازم.'},
+    {s:'[لن] {أترك*|n} صديقي',why:'قبله «لن»: منصوب بالفتحة.',tip:'«لن» من النواصب.'},
+    {s:'صديقي لا {يغضب*|r} بسرعةٍ',why:'بنحكي عنه: «لا» نافية، والفعل مرفوع.',tip:'بتقول له «متغضبش»، ولا بتحكي عنه؟'},
+    {s:'[لا] {تغضب*|j} من صديقِك',why:'بنقول له متغضبش: «لا» ناهية، والفعل مجزوم.',tip:'هنا بتكلمه هو وبتنهاه.'},
+    {s:'{لِيحترم*|j} كلٌّ منا غيرَه',why:'معناها «خلّيه يحترم»: لام الأمر، والفعل مجزوم.',tip:'اللام هنا «خلّيه» ولا «عشان»؟'}],done:'كده بتقرا الجملة وتعرف الحركة من المعنى.'},
+  {k:'lab',chat:[['y','طب «يلعبون» آخرها نون! أحط الحركة فين؟'],['n','دي ليها لعبة تانية. راقب <b>النون</b>.']],items:[
+    {b:'من غير أداة',s:'الأولادُ {يلعبو%|r}',m:'بيلعبوا.'},
+    {b:'لن',s:'الأولادُ [لن] {يلعبو%|n}',m:'مش هيلعبوا.'},
+    {b:'لم',s:'الأولادُ [لم] {يلعبو%|j}',m:'ملعبوش.'}],done:'مع الأداة، النون <b>بتطير</b>! سواء الأداة بتنصب أو بتجزم.'},
+  {k:'idea',html:'<h3>الأفعال الخمسة</h3><p><b>بالبلدي:</b> أي مضارع آخره نون بعد ألف أو واو أو ياء: يلعبان، تلعبان، يلعبون، تلعبون، تلعبين.</p><p><b>وفي الكتاب:</b> كل مضارع اتصلت به ألف الاثنين أو واو الجماعة أو ياء المخاطبة. يُرفع <b>بثبوت النون</b>، ويُنصب ويُجزم <b>بحذف النون</b>.</p><p>والألف في «يلعبوا» بتتكتب بس، ومش بتتنطق.</p>'},
+  {k:'vow',keys:'nun',title:'النون تفضل ولا تطير؟',items:[
+    {s:'أنتم {تنجحو%|r} بالعملِ',why:'مفيش أداة: مرفوع بثبوت النون.',tip:'فيه أداة قبله؟'},
+    {s:'أنتما [لن] {تقصّرا%|n} في عملِكما',why:'قبله «لن»: منصوب بحذف النون.',tip:'«لن» من النواصب، والنصب بيطيّر النون.'},
+    {s:'يا هندُ، [لا] {تهملي%|j} دروسَكِ',why:'«لا» ناهية: مجزوم بحذف النون.',tip:'بتنهاها عن حاجة، يبقى «لا» ناهية وبتجزم.'}],done:'النون كمان علامة، زي الضمة والفتحة والسكون.'},
+  {k:'irab',demo:1,chat:[['n','«الإعراب» يعني تحكي حكاية الفعل في 3 أسئلة. اتفرّج عليّا الأول.']],items:[{s:'العاقلُ [لن] {يصدّق*|n} الخرافةَ',tool:'لن',by:'بـ«لن»',d:['لم','مفيش أداة']}],done:'نفس الـ3 أسئلة مع أي فعل. دورك!'},
+  {k:'irab',title:'دورك: احكي حكاية الفعل',items:[
+    {s:'المهملُ [لم] {يراجع*|j} درسَه',tool:'لم',by:'بـ«لم»',d:['لن','مفيش أداة']},
+    {s:'النجاحُ {يفرح*|r} القلبَ',tool:'مفيش أداة',by:'',d:['لم','لام الأمر']},
+    {s:'الطلابُ [لن] {يتأخرو%|n}',tool:'لن',by:'بـ«لن»',d:['لم','مفيش أداة']}],done:'أعربت 3 أفعال كاملين، بكلام الكتاب!'}
+ ]},
+ {t:'تلات أدوات جديدة',sub:'حتى ولام الجحود وفاء السببية',ico:'{il:key}',sc:[
+  {k:'talk',chat:[['y','النواصب 4: أن، لن، كي، لام التعليل. خلاص؟'],['n','فاضل 3! أول واحدة: <b>حتى</b>.']],show:'سأنتظرُك [حتى] {تحضر*|n}',q:'شيل «حتى» وحط كلمة بلدي. إيه اللي يمشي؟',opts:['لحد ما','مع إن','بدل ما'],a:0,tip:'هستناك … تيجي.',after:'هستناك <b>لحد ما</b> تيجي. وبص على الفعل: آخره فتحة.'},
+  {k:'lab',chat:[['n','«حتى» ليها معنيين. جملتين من الكتاب:']],items:[
+    {b:'القطار',s:'أسرع القطارُ [حتى] {يصل*|n} إلى المحطةِ',m:'«حتى» = <b>لحد ما</b>. الكتاب بيسميها <b>غاية</b>.'},
+    {b:'المذاكرة',s:'ذاكرتُ دروسي [حتى] {أتفوق*|n} في الامتحانِ',m:'«حتى» = <b>عشان</b>. الكتاب بيسميها <b>تعليل</b>.'}],done:'المعنى اتغيّر، بس الحركة واحدة: «حتى» بتنصب، والفعل آخره <b>فتحة</b>.'},
+  {k:'gate',title:'«حتى» هنا يعني إيه؟',bins:[['لحد ما','غاية'],['عشان','تعليل']],items:[
+    {t:'سأنتظرُ حتى يعودَ أبي',b:0,why:'هستنى لحد ما يرجع.'},{t:'ذاكرْ دروسَك بجدٍّ حتى تتفوقَ',b:1,why:'ذاكر عشان تتفوق.'},{t:'سأبقى هنا حتى يتوقفَ المطرُ',b:0,why:'هفضل هنا لحد ما المطر يقف.'},{t:'نمْ مبكرًا حتى تستيقظَ نشيطًا',b:1,why:'نام بدري عشان تصحى نشيط.'},{t:'سأمشي حتى أصلَ إلى البيتِ',b:0,why:'همشي لحد ما أوصل.'}],done:'جرّب «لحد ما» و«عشان»، واللي يمشي هو المعنى.'},
+  {k:'talk',chat:[['n','«حتى» ليها شرط: الفعل اللي بعدها يكون <b>لسه هيحصل</b>.']],show:'سأنتظرُ [حتى] {يعود*|n} أبي<small>لسه مرجعش: الفعل منصوب</small>غاب صديقي حتى لا {أشاهد*ه|r}<small>أنا أصلًا مش بشوفه دلوقتي: الفعل مرفوع</small>',q:'«مرض فلانٌ حتى لا يرجونه». النون موجودة، يبقى الفعل:',opts:['مرفوع','منصوب','مجزوم'],a:0,tip:'فاكر الأفعال الخمسة؟ النون بتطير في النصب والجزم.',after:'مرفوع: هم فقدوا الأمل فيه <b>خلاص</b>. و«حتى» هنا مش ناصبة، اسمها حرف <b>ابتداء</b>.'},
+  {k:'vow',keys:'rn',title:'لسه هيحصل ولا بيحصل خلاص؟',items:[
+    {s:'سأذاكرُ [حتى] {أفهم*|n} الدرسَ',why:'الفهم لسه جاي: منصوب بالفتحة.',tip:'هو فهم خلاص، ولا لسه؟'},
+    {s:'مرض الرجلُ حتى لا {يعرف*|r} أحدًا الآنَ',why:'هو دلوقتي مش بيعرف حد: مرفوع، و«حتى» حرف ابتداء.',tip:'كلمة «الآن» بتقول إيه؟'},
+    {s:'سنعملُ [حتى] {نحقق*|n} حلمَنا',why:'الحلم لسه جاي: منصوب بالفتحة.',tip:'الحلم اتحقق ولا لسه؟'}],done:'لسه جاي = فتحة. حاصل دلوقتي = ضمة.'},
+  {k:'lab',chat:[['n','الأداة التانية بتقول: <b>مستحيل! ده مش من طبعه.</b> قارن بين النفيين.']],items:[
+    {b:'نفي عادي',s:'العاقلُ لا {يصدّق*|r} الخرافاتِ',m:'مبيصدّقش الخرافات.'},
+    {b:'نفي قوي',s:'[ما كان] العاقلُ {لِيصدّق*|n} الخرافاتِ',m:'<b>عمره ما</b> يصدّق الخرافات!'},
+    {b:'مثال كمان',s:'[لم يكن] الوطنُ {لِيسامح*|n} المتخاذلَ عن أداءِ الواجبِ',m:'الوطن <b>عمره ما</b> يسامح اللي بيتخلّى عن واجبه.'}],done:'اللام دي اسمها <b>لام الجحود</b>. وبعدها الفعل منصوب، آخره <b>فتحة</b>.'},
+  {k:'idea',html:'<h3>لام الجحود</h3><p><b>بالبلدي:</b> لام قبلها «ما كان» أو «لم يكن»، ومعناها: مستحيل.</p><p><b>وفي الكتاب:</b> تُسبق بـ[[kawn|كون منفي]]، ماضيًا كان أو مضارعًا، وتفيد <b>تقوية النفي</b>.</p><p>و[[juhud|الجحود]] يعني الإنكار.</p>'},
+  {k:'gate',title:'اللام دي بتقول إيه؟',bins:[['عشان','لام التعليل'],['مستحيل','لام الجحود']],items:[
+    {t:'ما كان الصديقُ لِيخونَ صديقَه',b:1,why:'قبلها «ما كان»: لام الجحود.'},{t:'ذهبتُ إلى المكتبةِ لِأقرأَ',b:0,why:'رحت عشان أقرا: لام التعليل.'},{t:'كان خالدٌ يذاكرُ لِينجحَ',b:0,why:'فيه «كان»، بس <b>مفيش نفي</b>. بيذاكر عشان ينجح.'},{t:'لم يكنِ المعلمُ لِيهملَ طلابَه',b:1,why:'قبلها «لم يكن»: لام الجحود.'},{t:'يعملُ أبي لِيسعدَنا',b:0,why:'بيشتغل عشان يسعدنا: لام التعليل.'}],done:'السر في اللي قبلها: «كان» ومعاها <b>نفي</b>؟ يبقى جحود.'},
+  {k:'talk',chat:[['n','ودي في القرآن الكريم، من سورة الأنفال:']],show:'<span class="ayah">﴿وَمَا كَانَ اللَّهُ لِيُعَذِّبَهُمْ وَأَنْتَ فِيهِمْ﴾</span><small>الأنفال: 33</small>',q:'اللام في «لِيُعَذِّبَهُمْ» نوعها إيه؟',opts:['لام الجحود','لام التعليل','لام الأمر'],a:0,tip:'بص قبلها: «وَمَا كَانَ».',after:'قبلها كون منفي «مَا كَانَ»: لام الجحود، والفعل منصوب بالفتحة.'},
+  {k:'lab',chat:[['n','الأداة التالتة حرف واحد: <b>الفاء</b>. ركّز على اللي قبلها، وعلى آخر الفعل.']],items:[
+    {b:'اصمت',s:'اصمتْ {فتسلم*|n} من الخطأِ',m:'اسكت، تسلم. السكوت <b>سبب</b> السلامة.'},
+    {b:'ما أخطأت',s:'ما أخطأتُ في حقِّك {فأعتذر*|n} إليك',m:'مغلطتش، يبقى مفيش اعتذار.'},
+    {b:'يشرح',s:'يشرحُ المعلمُ {فيفهم*|r} الطلابُ',m:'بيشرح، والطلاب بيفهموا.'}],done:'مرتين فتحة، ومرة ضمة. يا ترى إيه الفرق؟'},
+  {k:'talk',show:'<u>اصمتْ</u> {فتسلم*|n}<br><u>ما أخطأتُ</u> في حقِّك {فأعتذر*|n}<br><u>يشرحُ</u> المعلمُ {فيفهم*|r} الطلابُ',q:'إيه اللي موجود قبل الفاء في أول جملتين بس؟',opts:['طلب أو نفي','اسم شخص','حرف جر'],a:0,tip:'«اصمت» بتطلب منه حاجة. و«ما أخطأت» فيها «ما».',after:'برافو! دي <b>فاء السببية</b>: اللي قبلها سبب للي بعدها، وقبلها [[talab|طلب]] أو نفي.'},
+  {k:'lab',chat:[['n','«طلب» مش أمر بس. دوس وشوف أشكاله:']],items:[
+    {b:'أمر',s:'احفظْ وصايا أبيك {فتنتفع*|n} بها',m:'بتقول له <b>اعمل</b>.'},
+    {b:'نهي',s:'لا تهملْ دروسَك {فتندم*|n} على ذلك',m:'بتقول له <b>متعملش</b>.'},
+    {b:'استفهام',s:'هل تزورُني {فأكرم*ك|n}؟',m:'<b>بتسأله</b>.'},
+    {b:'تمنٍّ',s:'ليت لي مالًا {فأساعد*|n} الفقراءَ',m:'<b>نفسك</b> في حاجة صعبة.'},
+    {b:'رجاء',s:'لعلك تجتهدُ {فتنجح*|n} في دراستِك',m:'<b>يا رب</b> يحصل، وده ممكن.'},
+    {b:'نفي',s:'لم أهملْ {فأندم*|n} على شيءٍ',m:'مش طلب، بس <b>النفي</b> بيعمل نفس الحركة.'}],done:'كلهم فتحة! والكتاب بيعدّ <b>النداء</b> كمان مع الطلب.'},
+  {k:'vow',keys:'rn',title:'بص قبل الفاء، وحط الحركة',items:[
+    {s:'لا تتسرعْ {فتندم*|n}',why:'قبلها نهي: فاء السببية، والفعل منصوب.',tip:'«لا تتسرع» طلب ولا لأ؟'},
+    {s:'يدخلُ المعلمُ {فيسكت*|r} الجميعُ',why:'مفيش طلب ولا نفي قبلها: الفعل مرفوع.',tip:'فيه أمر أو نهي أو سؤال أو نفي قبل الفاء؟'},
+    {s:'هل تسمعُني {فأحدّث*ك|n}؟',why:'قبلها استفهام: فاء السببية، والفعل منصوب.',tip:'«هل» سؤال، والسؤال من الطلب.'},
+    {s:'تمطرُ السماءُ {فيفرح*|r} الفلاحُ',why:'مجرد خبر، مفيش طلب ولا نفي: مرفوع.',tip:'ده خبر ولا طلب؟'}],done:'طلب أو نفي قبل الفاء = فتحة.'},
+  {k:'idea',html:'<h3>التلاتة في كارت</h3><p><b>حتى:</b> «لحد ما» [[ghaya|(غاية)]] أو «عشان» [[taleel|(تعليل)]]. الشرط: الفعل لسه هيحصل.</p><p><b>لام الجحود:</b> «مستحيل». الشرط: قبلها كون منفي.</p><p><b>فاء السببية:</b> اللي قبلها سبب للي بعدها. الشرط: قبلها طلب أو نفي.</p><p>الشرط موجود؟ الفعل <b>منصوب</b>.</p>'},
+  {k:'gate',title:'الفعل اللي تحته خط: منصوب ولا لأ؟',bins:[['منصوب','الشرط موجود'],['مش منصوب','الشرط ناقص']],items:[
+    {t:'ما كان الكريمُ <u>ليبخل</u>',b:0,why:'قبلها «ما كان»: لام الجحود.'},{t:'يشرحُ المعلمُ <u>فيفهم</u> الطلابُ',b:1,why:'مفيش طلب ولا نفي قبل الفاء: مرفوع.'},{t:'سأنتظرُ حتى <u>يعود</u> أبي',b:0,why:'الرجوع لسه جاي: منصوب بحتى.'},{t:'غاب صديقي حتى لا <u>أشاهده</u>',b:1,why:'ده حاصل دلوقتي: مرفوع.'},{t:'اجتهدْ <u>فتنجح</u>',b:0,why:'قبلها أمر: فاء السببية.'},{t:'<u>ليحترم</u> كلٌّ منا غيرَه',b:1,why:'«خلّيه يحترم»: لام الأمر، والفعل مجزوم.'}],done:'مش بتحفظ الأداة، بتشوف <b>شرطها</b>.'},
+  {k:'talk',chat:[['n','وآية من سورة آل عمران:']],show:'<span class="ayah">﴿لَنْ تَنَالُوا الْبِرَّ حَتَّىٰ تُنْفِقُوا مِمَّا تُحِبُّونَ﴾</span><small>آل عمران: 92</small>',q:'«تُنْفِقُوا» مفيهاش نون في الآخر. ليه؟',opts:['منصوب بعد «حتى»','مجزوم بعد «لم»','مرفوع'],a:0,tip:'إيه الأداة اللي قبل «تُنْفِقُوا» على طول؟',after:'منصوب بحتى، وعلامته حذف النون. و«تَنَالُوا» زيه: منصوب بـ«لن».'},
+  {k:'irab',title:'احكي حكاية الفعل',items:[
+    {s:'[ما كان] العاقلُ {لِيصدّق*|n} الخرافاتِ',tool:'لام الجحود',by:'بلام الجحود',d:['لام التعليل','لام الأمر']},
+    {s:'اصمتْ {فتسلم*|n}',tool:'فاء السببية',by:'بفاء السببية',d:['لام التعليل','مفيش أداة']},
+    {s:'اجتهدوا [حتى] {تتفوقو%|n}',tool:'حتى',by:'بـ«حتى»',d:['لم','مفيش أداة']}],done:'كده معاك النواصب السبعة كلها!'}
+ ]},
+ ...CONDITION
+];
+/* sentences inside «s» stay raw: the game screens need the verb undecided first */
+const deepT=(o,key)=>Array.isArray(o)?o.map(x=>deepT(x)):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,['k','s','keys','ico','id'].includes(k)?v:deepT(v)])):T(o);
+LV.splice(0,LV.length,...deepT(LV));
+for(const k in GLOSS)GLOSS[k]=T(GLOSS[k]);
+const gloss=h=>icx(h).replace(/\[\[(.+?)\|(.+?)\]\]/g,(m,k,t)=>`<button type="button" class="term" data-g="${k}">${t}</button>`);
+const examTimer=()=>{};
+
+/* ============ state ============ */
+const KEY='ar-amma-1-1-v2';
+const fresh=()=>({xp:0,combo:0,lv:{},cur:null,params:{},lite:false});
+let S=fresh();
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.lv)S=Object.assign(fresh(),j)}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const stage=$('#stage'),top=$('#top'),foot=$('#foot'),fb=$('#fb'),go=$('#go');
+/* =================== characters with moods: idle • happy • cheer • think • wow • sad =================== */
+function face(w,mood='idle'){
+ const eyes={idle:'',happy:'h',cheer:'h',think:'u',wow:'o',sad:'s'}[mood]||'';
+ const mouth=(cx,cy,c)=>({idle:`<path d="M${cx-6} ${cy}q6 5 12 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+  happy:`<path d="M${cx-8} ${cy-1}q8 9 16 0z" fill="#3b0d0d"/><path d="M${cx-5} ${cy+3}q5 3 10 0" fill="#ff7b8a"/>`,
+  cheer:`<path d="M${cx-9} ${cy-2}q9 12 18 0z" fill="#3b0d0d"/><path d="M${cx-6} ${cy+3}q6 4 12 0" fill="#ff7b8a"/>`,
+  think:`<path d="M${cx-3} ${cy+1}h7" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,
+  wow:`<ellipse cx="${cx}" cy="${cy+1}" rx="4" ry="5" fill="#3b0d0d"/>`,
+  sad:`<path d="M${cx-6} ${cy+3}q6 -5 12 0" stroke="${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`})[mood]||'';
+ const eye=(x,y,c='#1b1340')=>eyes==='h'?`<path d="M${x-4} ${y+1}q4 -5 8 0" stroke="${c}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`:
+  `<circle cx="${x}" cy="${y}" r="5.2" fill="#fff"/><circle cx="${x+(eyes==='u'?1:0)}" cy="${y+(eyes==='u'?-2:eyes==='s'?1:0)}" r="${eyes==='o'?3.2:2.6}" fill="${c}"/><circle cx="${x+1.2}" cy="${y-1.6}" r="1" fill="#fff"/>`;
+ const brows=(l,r,y)=>mood==='sad'?`<path d="M${l-5} ${y-1}l8 -3M${r+5} ${y-1}l-8 -3" stroke="#1b1340" stroke-width="2.4" stroke-linecap="round"/>`:mood==='wow'?`<path d="M${l-5} ${y-4}q5 -4 9 0M${r-4} ${y-4}q5 -4 9 0" stroke="#1b1340" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:mood==='think'?`<path d="M${l-4} ${y-3}l8 1M${r-4} ${y-4}q4 -3 8 0" stroke="#1b1340" stroke-width="2.4" fill="none" stroke-linecap="round"/>`:'';
+ const spark=mood==='cheer'?`<g fill="#ffb21f"><path d="M6 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M58 6l1.5 3.5 3.5 1.5-3.5 1.5L58 16l-1.5-3.5L53 11l3.5-1.5z"/></g>`:'';
+ if(w==='n'){ /* Nouri: a Nile ibis (bird of Thoth, god of wisdom) in the Nile & Sun palette; parts carry classes so CSS can animate them */
+  const id='nb'+(face.n=(face.n||0)+1),m=mood,up=m==='cheer',hap=m==='happy',sad=m==='sad',think=m==='think',wow=m==='wow',open=up||wow||hap;
+  const wing=side=>{const rot=up?142:sad?-14:(think&&side<0)?62:0;
+   return `<g class="nw ${side>0?'nwl':'nwr'}"><g transform="${side<0?'translate(192 0) scale(-1 1)':''}"><g transform="rotate(${side>0?rot:-rot*-1} 56 104)">
+   <path d="M58 98C32 102 22 136 38 160C50 154 64 132 64 106Z" fill="url(#${id}w)"/>
+   <path d="M38 160C31 150 29 140 31 130C40 136 48 144 50 152C46 156 42 159 38 160Z" fill="#ff8a00"/>
+   <path d="M38 160C33 153 31 146 31 140C37 145 42 150 44 156Z" fill="#d96a00"/></g></g></g>`};
+  const eye=(x,y,k)=>{
+   if(up||hap) return `<path d="M${x-10} ${y+4}Q${x} ${y-10} ${x+10} ${y+4}" stroke="#fff" stroke-width="5.5" fill="none" stroke-linecap="round"/>`;
+   const px=think?-3:3,py=think?-5:1,ry=wow?17:15,rx=wow?14:12.5;
+   let s=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><circle cx="${x+px}" cy="${y+py}" r="${wow?6:7.5}" fill="#14202b"/><circle cx="${x+px+2.6}" cy="${y+py-3}" r="2.6" fill="#fff"/>`;
+   if(sad) s+=`<path d="M${x-15} ${y-16}L${x+15} ${y-16}L${x+15} ${y+(k?-8:-2)}L${x-15} ${y+(k?-2:-8)}Z" fill="url(#${id}h)"/>`;
+   if(think&&k) s+=`<path d="M${x-15} ${y-17}H${x+15}V${y-6}Q${x} ${y-2} ${x-15} ${y-6}Z" fill="url(#${id}h)"/>`;
+   return s};
+  return `<svg class="nouri m-${m}" viewBox="0 0 200 200"><defs>
+  <radialGradient id="${id}g" cx=".4" cy=".42" r=".7"><stop offset="0" stop-color="#fffaf0"/><stop offset=".65" stop-color="#fff1d9"/><stop offset="1" stop-color="#f2d3a0"/></radialGradient>
+  <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f2d3a0"/></linearGradient>
+  <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b8fe0"/><stop offset="1" stop-color="#1462a8"/></linearGradient>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb21f"/><stop offset="1" stop-color="#e07b00"/></linearGradient>
+  <clipPath id="${id}c"><ellipse cx="96" cy="106" rx="54" ry="58"/></clipPath></defs>
+  <ellipse class="nsh" cx="98" cy="194" rx="38" ry="5" fill="#14202b" opacity=".13"/>
+  ${up?`<g class="nsp" fill="#ffb21f"><path d="M26 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M172 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M160 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>`:''}
+  ${think?`<g class="ndots" fill="#9fb1bd"><circle cx="160" cy="58" r="5"/><circle cx="172" cy="42" r="7"/><circle cx="186" cy="22" r="9"/></g>`:''}
+  <g class="nall">
+   <g stroke="#e98a00" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M84 160L82 176L86 191M108 160L110 176L106 191" stroke-width="6"/><path d="M74 194L86 191L96 195M98 195L106 191L118 194" stroke-width="5"/></g>
+   <g class="nbd">
+    ${up?'':wing(1)+wing(-1)}
+    <ellipse cx="96" cy="106" rx="54" ry="58" fill="url(#${id}g)" stroke="#e6bf86" stroke-width="2"/>
+    <g clip-path="url(#${id}c)"><path d="M28 96Q96 124 164 96V30H28Z" fill="url(#${id}h)"/><ellipse cx="74" cy="60" rx="20" ry="9" fill="#fff" opacity=".16" transform="rotate(-24 78 68)"/></g>
+    ${up?wing(1)+wing(-1):''}
+    <g class="nhd">
+     <path d="M88 50C84 34 92 24 100 28C96 34 98 42 102 48M96 49C98 38 108 34 114 40C108 42 104 46 104 52" fill="url(#${id}h)" stroke="#1462a8" stroke-width="2" stroke-linejoin="round"/>
+     <ellipse cx="64" cy="96" rx="8" ry="5" fill="#ff7a93" opacity=".55"/><ellipse cx="124" cy="96" rx="7" ry="5" fill="#ff7a93" opacity=".55"/>
+     <g class="ney">${eye(76,78,0)}${eye(114,78,1)}</g>
+     ${sad?`<path class="ntr" d="M68 96q-4 8 0 12q4-4 0-12z" fill="#5fb4ff"/>`:''}
+     ${open?`<path d="M100 100L130 106L108 117Z" fill="#e5484d"/><path d="M102 106C120 110 132 118 138 130" stroke="#b85a00" stroke-width="7" fill="none" stroke-linecap="round"/>`:''}
+     <g class="nbk"><g transform="rotate(${open?-10:sad?8:0} 104 94)"><path d="M98 86C128 79 156 92 168 122C170 129 162 132 159 125C148 104 128 100 102 106Z" fill="url(#${id}b)"/><path d="M106 88C132 85 152 96 162 116" stroke="#ffe08a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></g></g>
+    </g>
+   </g>
+  </g></svg>`}
+ /* Youssef: an Egyptian teen in a lime hoodie with a messy fringe */
+ const arms=mood==='cheer'?`<path d="M14 58l-6-16M50 58l6-16" stroke="#1677c4" stroke-width="7" stroke-linecap="round"/>`:'';
+ return `<svg viewBox="0 0 64 64">${spark}${arms}<path d="M10 66c2-14 10-20 22-20s20 6 22 20z" fill="#1677c4"/><path d="M24 47q8 8 16 0" fill="none" stroke="#0f5c99" stroke-width="3"/><circle cx="32" cy="30" r="15" fill="#e6b285"/><path d="M16 28c-1-12 7-17 16-17s18 5 16 16c-2-4-5-7-9-7l-2 4-3-4-4 4-2-4c-5 1-9 4-12 8z" fill="#2b1d16"/>${brows(26,38,27)}${eye(26.5,31,'#2b1d16')}${eye(37.5,31,'#2b1d16')}${mouth(32,38,'#2b1d16')}</svg>`}
+AV.n.svg=face('n');AV.y.svg=face('y');
+
+/* =================== game feel: confetti • flying XP • shake • flame =================== */
+const FX=(()=>{
+ let cv=null,ctx=null,parts=[],raf=0;const COL=['#ff8a00','#1677c4','#22a95a','#ffb21f','#4fb3ff'];
+ const ensure=()=>{if(cv)return;cv=document.createElement('canvas');cv.id='fx';document.body.append(cv);ctx=cv.getContext('2d');const fit=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};fit();addEventListener('resize',fit)};
+ const loop=()=>{ctx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;parts=parts.filter(p=>p.l>0);
+  for(const p of parts){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;ctx.save();ctx.globalAlpha=Math.min(1,p.l/30);ctx.translate(p.x*d,p.y*d);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s*d/2,-p.s*d/4,p.s*d,p.s*d/2);ctx.restore()}
+  raf=parts.length?requestAnimationFrame(loop):0};
+ return{
+  confetti(x,y,n=40,spread=1){if(RM)return;ensure();for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2*spread,v=6+Math.random()*7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6,vr:(Math.random()-.5)*.4,s:6+Math.random()*6,c:COL[i%COL.length],l:70+Math.random()*40})}if(!raf)raf=requestAnimationFrame(loop)},
+  burstFrom(el,n){const r=(el||document.body).getBoundingClientRect();this.confetti(r.left+r.width/2,r.top+r.height/2,n)},
+  fly(n){const from=go.getBoundingClientRect(),to=$('#xp').getBoundingClientRect(),t=el('div','flyxp','+'+f(n,0));t.style.left=(from.left+from.width/2-20)+'px';t.style.top=(from.top-10)+'px';document.body.append(t);
+   requestAnimationFrame(()=>{t.style.transform=`translate(${to.left-from.left-from.width/2+20}px,${to.top-from.top+10}px) scale(.6)`;t.style.opacity='.2'});
+   setTimeout(()=>{t.remove();const p=$('#xp').parentElement;p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')},760)},
+  shake(){const s=$('#stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');try{navigator.vibrate&&!SFX.muted&&navigator.vibrate([30,40,30])}catch{}}
+ }})();
+const flame=()=>{const c=$('#combo');c.style.transform=`scale(${1+Math.min(S.combo,10)*.06})`;c.classList.toggle('hot',S.combo>=3);c.classList.remove('bump');void c.offsetWidth;if(S.combo>=2)c.classList.add('bump')};
+
+/* =================== richer sound: layered plucks + room reverb, character voices, music =================== */
+const SND=(()=>{
+ let rev=null,mus=null,musOn=true,musTimer=null,step=0,nextT=0,duck=1;
+ try{musOn=localStorage.getItem('lesson-music')!=='0'}catch{}
+ const C=()=>SFX.ctx,O=()=>SFX.out,live=()=>SFX.live();
+ const reverb=()=>{if(rev||!C())return rev;const c=C(),len=c.sampleRate*1.4,b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  const cv=c.createConvolver();cv.buffer=b;const g=c.createGain();g.gain.value=.22;cv.connect(g);g.connect(O());rev=cv;return rev};
+ /* a bright "pluck": two detuned oscillators through a closing low-pass, with reverb send */
+ function pluck(fr,dt,dur=.35,vol=.16,type='triangle'){if(!live())return;const c=C(),t=c.currentTime+dt,g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(fr*8,t);lp.frequency.exponentialRampToValueAtTime(fr*1.5,t+dur);
+  [0,7].forEach(det=>{const o=c.createOscillator();o.type=type;o.frequency.value=fr;o.detune.value=det;o.connect(lp);o.start(t);o.stop(t+dur+.1)});
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);lp.connect(g);g.connect(O());const r=reverb();if(r)g.connect(r)}
+ function sparkle(dt,vol=.06){if(!live())return;for(let i=0;i<5;i++)pluck(2093*Math.pow(2,(Math.random()*12|0)/12),dt+i*.035,.18,vol,'sine')}
+ function swoosh(dt,up=true,vol=.08){if(!live())return;const c=C(),t=c.currentTime+dt,s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();const n=c.sampleRate*.5,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;s.buffer=b;
+  bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(up?400:2400,t);bp.frequency.exponentialRampToValueAtTime(up?3200:500,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+.38);s.connect(bp);bp.connect(g);g.connect(O());s.start(t);s.stop(t+.4)}
+ /* short wordless character voices (vowel formants on a gliding pitch) */
+ function voice(kind,who='n'){if(!live())return;const c=C(),t=c.currentTime+.05,base=who==='n'?330:250;
+  const seq={yay:[[1,.0,.12,'a'],[1.5,.11,.22,'a']],woo:[[1.2,0,.35,'u']],oh:[[1.25,0,.16,'o'],[.94,.17,.26,'o']],hmm:[[1,0,.3,'m']]}[kind]||[];
+  const F={a:[800,1200],o:[500,900],u:[350,800],m:[260,900]};
+  seq.forEach(([mul,d0,dur,v])=>{const o=c.createOscillator(),g=c.createGain(),vib=c.createOscillator(),vg=c.createGain();o.type='sawtooth';const f0=base*mul;o.frequency.setValueAtTime(f0*.92,t+d0);o.frequency.exponentialRampToValueAtTime(f0*(kind==='oh'?.9:1.12),t+d0+dur);
+   vib.frequency.value=6;vg.gain.value=f0*.02;vib.connect(vg);vg.connect(o.frequency);g.gain.setValueAtTime(0,t+d0);g.gain.linearRampToValueAtTime(.09,t+d0+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d0+dur);
+   F[v].forEach(fq=>{const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=fq;bp.Q.value=6;o.connect(bp);bp.connect(g)});g.connect(O());o.start(t+d0);vib.start(t+d0);o.stop(t+d0+dur+.05);vib.stop(t+d0+dur+.05)})}
+ /* background music: a light, upbeat 4-chord loop (pad + bass + arpeggio + hats). It ducks while the learner is thinking. */
+ const CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],mf=m=>440*Math.pow(2,(m-69)/12),BPM=104,SIX=60/BPM/4;
+ function musicTick(){const c=C();if(!c||!mus)return;while(nextT<c.currentTime+.15){const bar=Math.floor(step/16)%4,s16=step%16,ch=CH[bar],t=nextT;
+   if(s16===0)ch.forEach(m=>{const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(m);lp.type='lowpass';lp.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.3);g.gain.linearRampToValueAtTime(0,t+SIX*16);o.connect(lp);lp.connect(g);g.connect(mus);o.start(t);o.stop(t+SIX*16+.05)});
+   if(s16%4===0){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=mf(ch[0]-12);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+SIX*3.5);o.connect(g);g.connect(mus);o.start(t);o.stop(t+SIX*4)}
+   if(s16%2===0){const m=ch[(s16/2)%3]+12+(s16>=8?12:0),o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=mf(m);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+SIX*1.6);o.connect(g);g.connect(mus);o.start(t);o.stop(t+SIX*2)}
+   if(s16%4===2){const s=c.createBufferSource(),n=c.sampleRate*.05,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);s.buffer=b;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;const g=c.createGain();g.gain.value=.05;s.connect(hp);hp.connect(g);g.connect(mus);s.start(t)}
+   step++;nextT+=SIX}}
+ function startMusic(){const c=C();if(!c||mus||!musOn)return;mus=c.createGain();mus.gain.value=0;mus.connect(O());mus.gain.setTargetAtTime(.5*duck,c.currentTime,.8);nextT=c.currentTime+.1;step=0;musTimer=setInterval(musicTick,40)}
+ function stopMusic(){if(!mus)return;const m=mus;m.gain.setTargetAtTime(0,C().currentTime,.25);clearInterval(musTimer);mus=null;setTimeout(()=>m.disconnect(),1200)}
+ addEventListener('pointerdown',()=>setTimeout(startMusic,60),{capture:true,passive:true});
+ return{pluck,sparkle,swoosh,voice,
+  get musicOn(){return musOn},
+  toggleMusic(){musOn=!musOn;try{localStorage.setItem('lesson-music',musOn?'1':'0')}catch{}musOn?startMusic():stopMusic();return musOn},
+  /* energy curve: calm while thinking, full on the map and in celebrations */
+  energy(level){duck=level;if(mus&&C())mus.gain.setTargetAtTime(.5*level,C().currentTime,.5)}};
+})();
+/* replace the thin beeps with produced-sounding versions */
+Object.assign(SFX,{
+ sel(){SND.pluck(660,0,.12,.1)},
+ tap(){SND.pluck(520,0,.08,.08,'sine')},
+ tok(i){SND.pluck([523,587,659,784,880,1047][i%6],0,.18,.12)},
+ ok(combo){const k=Math.min(Math.max(combo,1),8)-1,b=523*Math.pow(2,k/12);[1,1.26,1.5,2].forEach((m,j)=>SND.pluck(b*m,j*.06,.4,.14));SND.sparkle(.22);try{navigator.vibrate&&!SFX.muted&&navigator.vibrate(18)}catch{}},
+ no(){SND.pluck(220,0,.3,.16,'sine');SND.pluck(185,.12,.4,.14,'sine')},
+ coin(){SND.pluck(1319,0,.12,.1,'square');SND.pluck(1760,.07,.3,.09,'square');SND.sparkle(.08,.04)},
+ next(){SND.swoosh(0,true,.06)},
+ info(){SND.pluck(784,0,.25,.1);SND.pluck(1047,.08,.35,.1)},
+ streak(n){[523,659,784,1047,1319].slice(0,n>=5?5:4).forEach((fr,i)=>SND.pluck(fr,i*.07,.35,.13));SND.swoosh(0,true,.09);SND.sparkle(.3)},
+ win(){[[523,659,784],[587,740,880],[659,831,988],[784,988,1175]].forEach((ch,i)=>ch.forEach(fr=>SND.pluck(fr,i*.16,.6,.1)));SND.sparkle(.6,.07);SND.swoosh(.55,true,.1)},
+ snap(){SND.pluck(988,0,.15,.13);SND.pluck(1319,.05,.3,.12);try{navigator.vibrate&&!SFX.muted&&navigator.vibrate(20)}catch{}}
+});
+
+{const b=$('#mus'),sync=()=>{b.setAttribute('aria-pressed',SND.musicOn);b.setAttribute('aria-label',SND.musicOn?'وقّف الموسيقى':'شغّل الموسيقى')};sync();b.onclick=()=>{SND.toggleMusic();sync()}}
+function hud(){const c=S.cur,p=c?c.pos/c.order.length:0;$('#bar').style.width=(p*100)+'%';$('.prog').setAttribute('aria-valuenow',Math.round(p*100));
+ $('#xp').textContent=f(S.xp,0);$('#cn').textContent=f(S.combo,0);$('#combo').hidden=S.combo<2}
+function button(label,fn,on=true){foot.className='foot';fb.innerHTML='';go.innerHTML=icx(label);go.disabled=!on;go.onclick=fn}
+const isRetry=()=>!!(S.cur&&S.cur.again&&S.cur.order&&S.cur.again[S.cur.order[S.cur.pos]]);
+/* on a retry keep the right option and one wrong one, and say so */
+const easier=(box,a,ui)=>{if(!isRetry())return;const bs=[...box.querySelectorAll('.opt')];if(bs.length<3)return;const wrong=shuffle(bs.filter(b=>+b.dataset.i!==a));wrong.slice(1).forEach(b=>b.hidden=true);box.classList.remove('g2');ui.add(el('p','hint','جرّب تاني: شيلنا الاختيارات الغلط، فاضل اتنين بس.'))};
+const ICON={ok:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m6.5 12.5 3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ no:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="m8 8 8 8M16 8l-8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>',
+ info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 7v1M12 11v6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>'};
+let who=0;function sheet(m,title,text){foot.className='foot '+m;const w=m==='no'?'n':(who++%2?'y':'n');fb.innerHTML=`<div class="mas">${face(w,m==='ok'?'cheer':m==='no'?'sad':'wow')}</div><b>${title}</b>${text?`<p>${text}</p>`:''}`;go.textContent='كمّل';go.disabled=false;go.onclick=next;go.focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.key==='Enter'&&!foot.hidden&&!go.disabled&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();go.click()}});
+
+const PRAISE=['عاش يا وحش!','إيه الحلاوة دي!','جامد جدًا!','مفيش زيك!','بالظبط كده!','أسطورة!'],OOPS=['قربت!','ولا يهمك!','مش مشكلة، جرّب تاني','لسه شوية!'];
+function grade(s,ok,why,right){
+ const c=S.cur,idx=c.order[c.pos];
+ if(ok){S.combo++;const g=10+(S.combo>=3?2:0);S.xp+=g;SFX.ok(S.combo);FX.burstFrom(go,26);FX.fly(g);if([3,5,8].includes(S.combo))setTimeout(()=>SFX.streak(S.combo),380)}
+ else{S.combo=0;c.mist++;SFX.no();FX.shake();if(!c.again[idx]){c.again[idx]=1;c.order.push(idx);const k=s.pk||s.gen;if(k)delete S.params[k]}}
+ hud();flame();save();
+ if(ok){sheet('ok',pick(PRAISE),why);SND.voice('yay',who%2?'n':'y')}
+ else{SND.voice('oh','n');sheet('no',pick(OOPS),(right?`الإجابة الصح: <b>${right}</b><br>`:'')+why+(c.again[idx]===1&&c.order.lastIndexOf(idx)>c.pos?'<br><small>هيرجعلك تاني في آخر المستوى، بشكل أسهل.</small>':''));}
+}
+function next(){AUD.stop();SFX.next();const c=S.cur;c.pos++;save();
+ if(c.pos>=c.order.length)return c.l==='R'?reviewEnd():levelEnd();
+ /* the missed questions start now: tell the learner before they come back */
+ const base=lvOf(c).sc.length;if(c.pos===base&&!c.rintro){c.rintro=1;save();return mistakesIntro(c.order.length-base)}
+ show()}
+function mistakesIntro(n){
+ SFX.stopAll();hud();
+ const sc=el('section','screen',`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mcard"><div class="mface">${face('n','happy')}</div><h2 id="mtitle">يلا نصلّح الأخطاء!</h2>
+  <p>عندك ${n===2?'':`<b>${f(n,0)}</b> `}${n===1?'سؤال غلطت فيه':n===2?'سؤالين غلطت فيهم':n<=10?'أسئلة غلطت فيهم':'سؤال غلطت فيهم'}. هنحلّهم تاني، والمرة دي هتجيبهم.</p>
+  <div class="mcount">${Array.from({length:Math.min(n,8)},()=>ic('repeat')).join('')}</div></div></div>`);
+ stage.replaceChildren(sc);SFX.info();SND.voice('woo','n');SND.energy(.6);
+ button('يلا بينا',()=>{SFX.tap();show()});go.focus({preventScroll:true})}
+
+/* ============ screen builder ============ */
+/* tell the subjects home page: last lesson opened + days with activity (for the streak) */
+function trackVisit(){try{const d=new Date().toISOString().slice(0,10);localStorage.setItem('last-lesson',JSON.stringify({href:location.pathname.replace(/[^/]*$/,''),t:document.title,at:Date.now()}));const A=JSON.parse(localStorage.getItem('activity-days')||'[]');if(A[A.length-1]!==d){A.push(d);localStorage.setItem('activity-days',JSON.stringify(A.slice(-90)))}}catch{}}
+function show(){
+ trackVisit();
+ SFX.stopAll();try{AUD.stop()}catch{}const c=S.cur,s=lvOf(c).sc[c.order[c.pos]];examTimer();SND.energy(['vow','gate','irab','guess','pairs','seq','root'].includes(s.k)?.3:.7);top.hidden=false;top.classList.remove('home');foot.hidden=false;hud();
+ const sc=el('section','screen');
+ if(s.chat){const ch=el('div','chat');s.chat.forEach(([w,x],i)=>{const m=el('div','msg '+w,`<div class="av">${face(w,/؟/.test(x)?'think':/!/.test(x)?'happy':'idle')}</div><div class="b"><span class="who">${AV[w].n}</span>${gloss(x)}</div>`);m.style.animationDelay=(RM?0:i*.25)+'s';ch.append(m)});sc.append(ch)}
+ let fails=0;
+ /* messages sit under the scene, never on top of it */
+ const toast=(msg,cls='')=>{const pl=sc.querySelector('.play'),tip=/\btip\b/.test(cls);sc.querySelectorAll(tip?'.toast.tip':'.toast').forEach(t=>t.remove());const t=el('div','toast flow '+cls,msg),last=[...sc.querySelectorAll('.toast')].pop();if(last)last.after(t);else if(pl)pl.after(t);else sc.append(t);return t};
+ const ui={sc,
+  task:(t,h)=>{sc.append(el('p','task',t));if(h)sc.append(el('p','hint',h))},
+  mission:(t,h,boss)=>sc.append(el('div','mis'+(boss?' boss':'')+(s.bonus?' bonus':''),`<span>${s.bonus?'{i:star}':'{i:target}'}</span><span>${t}${h?`<small>${h}</small>`:''}</span>`)),
+  play:(svg,cls='')=>{const p=el('div','play '+cls,svg);sc.append(p);return p},
+  add:n=>(sc.append(n),n),
+  done:(msg,cls)=>{if(ui._d)return;ui._d=1;SFX.coin();const g=s.bonus?20:5;S.xp+=g;FX.burstFrom(sc.querySelector('.play')||go,s.bonus?50:22);setTimeout(()=>FX.fly(g),150);SND.voice(s.bonus?'woo':'yay','n');if(s.bonus)c.bonus=true;hud();if(msg){const tt=toast(msg,cls||'');requestAnimationFrame(()=>tt.scrollIntoView({block:'nearest'}))}button('كمّل',next,true)},
+  /* exploration and {i:star} challenges never cost stars: failing there is part of learning */
+  fail:(msg,hint)=>{fails++;SFX.no();toast(msg,'bad');if(hint&&fails>=1&&!sc.querySelector('.tip'))toast('{i:lightbulb} '+hint,'tip');ui.onfail&&ui.onfail(fails)},
+  gloss};
+ stage.replaceChildren(sc);handOff();clearTimeout(idleI);COACH=null;
+ K[s.k](s,ui);
+ if(s.bonus){const sk=el('button','link','تخطّى التحدي');sk.type='button';sk.onclick=()=>{SFX.tap();next()};sc.append(sk);if(go.disabled)go.textContent='كمّل (بعد التحدي أو تخطّاه)'}
+}
+/* glossary: tap a dotted word to see what it means */
+stage.addEventListener('click',e=>{const t=e.target.closest('.term');stage.querySelectorAll('.gpop').forEach(p=>p.remove());if(!t)return;SFX.tap();const p=el('div','gpop',GLOSS[t.dataset.g]||'');stage.append(p);setTimeout(()=>p.remove(),5000)});
+
+/* ============ listening: recordings made by tools/gen-arabic-audio.mjs. A button shows only when its file exists ============ */
+const AUDK=new Set(['03a3f14b','06deab31','0fc9879a','16d29ba4','1b52c186','2d5053a9','3562e2f2','35cdfd19','3643567e','37692fc9','4d18b43a','4e28ace1','4efa096a','57ed337e','5a56a243','5ddd06bb','61e68bea','622cdc74','683b87de','6fec91d3','704d76c3','793920d3','795b72e4','79dd265c','7bfa27f0','7d550be5','7e73c9da','87d61b4d','8a2f3278','8bbbac8d','97763cdc','9fd65337','a43f9b49','a995d7ae','aa50d236','b437df3d','b73b2d09','c466f727','cafd5b8d','cb623ef3','d5c82c1d','e81c3ba2','eaeb6ce9','eb0f32b2','ed0d8be3','f4a5bd93']),AUDV='1798580003';/* AUDV changes with the files, so a phone never keeps an old recording */
+const AUD=(()=>{let a=null,btn=null,lvl=1;const E=SND.energy;
+ SND.energy=v=>{lvl=v;E.call(SND,a?.06:v)};
+ /* keep in sync with tools/gen-arabic-audio.mjs: the letters only, no marks, digits or tags */
+ const key=x=>{const s=x.replace(/\[\[.+?\|(.+?)\]\]/g,'$1').replace(/\{i:[^}]*\}/g,'').replace(/<small>.*?<\/small>/g,'').replace(/<[^>]+>/g,'').replace(/[^\u0621-\u064a]/g,'');let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+ const stop=()=>{if(!a)return;const x=a;a=null;x.onended=x.onerror=null;x.pause();btn&&btn.classList.remove('on');btn=null;E.call(SND,lvl)};
+ const play=(k,b)=>{const same=b&&b===btn;stop();if(same||!AUDK.has(k))return;const x=new Audio(`audio/${k}.mp3?v=${AUDV}`);a=x;btn=b||null;btn&&btn.classList.add('on');E.call(SND,.06);const end=()=>{if(a===x)stop()};x.onended=end;x.onerror=end;const p=x.play();p&&p.catch(end)};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.spk');if(b)play(b.dataset.v,b)});
+ addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ /* btn(text,label): the listen button. word(text): said when a word is tapped, unless the sounds are muted */
+ return{stop,key,btn:(x,label)=>{const k=key(x);return AUDK.has(k)?`<button type="button" class="spk${label?' wide':''}" data-v="${k}" aria-label="${label||'اسمع'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>${label?`<span>${label}</span>`:''}</button>`:''},word:x=>{if(!SFX.muted)play(key(x))}}})();
+
+const K={};
+/* the idea in one card, right after trying it */
+K.idea=(s,ui)=>{const c=ui.add(el('div','card idea',gloss(s.html)));if(s.art&&ART[s.art])c.prepend(el('div','art',ART[s.art]));button('فهمت',()=>{SFX.tap();next()})};
+const sheetTip=(ui,msg)=>{ui.sc.querySelectorAll('.toast.tip').forEach(t=>t.remove());const t=el('div','toast flow tip','{i:lightbulb} '+msg);ui.sc.append(t)};
+const fa=n=>Number(n).toLocaleString('ar-EG');
+/* talk: نوري يشرح حاجة صغيرة (سطر أو اتنين + المعادلة كبيرة وملوّنة)، والطالب يدوس دوسة واحدة سهلة.
+   الغلط هنا مش بيوقّع نجوم: بيطلع تلميح ويجرّب تاني. بعد الصح نوري يقول الجملة اللي تثبّت الفكرة. */
+const bub=(w,x)=>el('div','msg '+w,`<div class="av">${face(w,/؟/.test(x)?'think':/!/.test(x)?'happy':'idle')}</div><div class="b"><span class="who">${AV[w].n}</span>${gloss(x)}</div>`);
+K.talk=(s,ui)=>{
+ if(s.show)ui.add(el('div','card tshow',s.show+AUD.btn(s.show,'اسمع')));
+ const end=()=>{if(s.after){const m=ui.add(el('div','chat',''));m.append(bub('n',s.after));requestAnimationFrame(()=>m.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}))}button(s.btn||'كمّل',()=>{SFX.tap();next()})};
+ if(!s.opts){end();return}
+ ui.add(el('p','task tq',s.q));const box=ui.add(el('div','opts tch'+(s.opts.every(o=>o.replace(/<[^>]*>/g,'').length<12)?' g3':'')));
+ shuffle(s.opts.map((o,i)=>[o,i])).forEach(([o,i])=>{const b=el('button','opt',`<span>${o}</span>`);b.type='button';b.onclick=()=>{if(box.dataset.ok)return;
+  if(i===s.a){box.dataset.ok=1;b.classList.add('good');box.querySelectorAll('.opt').forEach(x=>x.disabled=true);SFX.snap();FX.burstFrom(b,16);S.xp+=2;hud();ui.sc.querySelectorAll('.toast.tip').forEach(t=>t.remove());end()}
+  else{b.classList.add('bad');b.disabled=true;SFX.no();FX.shake();sheetTip(ui,s.tip||'جرّب تاني.')}};box.append(b)});
+ button('اختار إجابة',null,false);
+};
+/* ---- coach: one short instruction at a time, next to the control, and a hand that shows where the finger goes ----
+   the hand lives in its own layer above the page (it never blocks a touch) and follows its target. It leaves on touch and comes back after 6 idle seconds,
+   or when the learner taps the grey button at the bottom */
+let handOff=()=>{},COACH=null,idleI=0;
+function hand(get,mode='tap'){handOff();const h=el('div','handfx '+mode,`<i></i><img src="${il3('hand')}" alt="" width="48" height="48">`);h.setAttribute('aria-hidden','true');document.body.append(h);let on=true;
+ const place=()=>{const q=get&&get();if(!q){handOff();return}const r=stage.getBoundingClientRect(),ft=foot.getBoundingClientRect().top;h.style.transform=`translate(${q.x}px,${q.y}px)`;h.style.visibility=q.y<r.top+20||q.y>ft-6?'hidden':'visible'};
+ handOff=()=>{on=false;h.remove();handOff=()=>{}};(function f1(){if(!on)return;place();if(on)requestAnimationFrame(f1)})()}
+const atEl=e=>()=>{const x=typeof e==='function'?e():e;if(!x||!document.body.contains(x))return null;const r=x.getBoundingClientRect();return r.width?{x:r.left+r.width/2,y:r.top+r.height*.6}:null};
+function coach(ui){handOff();const b=ui.add(el('div','coach'));b.setAttribute('aria-live','polite');let tg=null,md='tap',last='';
+ const c=COACH={b,say(n,h,get=null,mode='tap'){tg=get;md=mode;const x=(n?`<b class="cn">${D(n)}</b>`:'')+`<span>${T(h)}</span>`;if(x!==last){last=x;b.innerHTML=icx(x);b.classList.remove('zap');void b.offsetWidth;b.classList.add('zap')}if(get)hand(get,mode);else handOff();c.wait()},
+  show(){if(tg&&go.disabled&&document.body.contains(b))hand(tg,md)},
+  wait(){clearTimeout(idleI);idleI=setTimeout(()=>{if(COACH===c)c.show()},6000)},
+  nudge(){b.classList.remove('zap');void b.offsetWidth;b.classList.add('zap');b.scrollIntoView({block:'nearest'});c.show()},
+  end(){clearTimeout(idleI);handOff();tg=null;b.remove();if(COACH===c)COACH=null}};
+ const d=ui.done;ui.done=(...a)=>{c.end();d(...a)};return c}
+stage.addEventListener('pointerdown',()=>{handOff();if(COACH)COACH.wait()},true);
+/* a tap on the grey button is a question: "what do I do?" → show it */
+foot.addEventListener('pointerdown',()=>{if(!go.disabled)return;if(COACH&&document.body.contains(COACH.b)){COACH.nudge();return}
+ const t=[...stage.querySelectorAll('.opts:not([hidden]),.keys:not([hidden]),.seg')].filter(x=>x.offsetParent&&x.querySelector('button:not(:disabled)')).pop();if(t){t.scrollIntoView({block:'nearest'});t.classList.remove('zap');void t.offsetWidth;t.classList.add('zap')}});
+/* ============ Arabic grammar screens ============
+   a wrong tap never ends the round: it says why, and the learner tries again on the spot. A screen with any wrong tap counts one mistake for the stars */
+const missed=ui=>{SFX.no();FX.shake();S.combo=0;if(!ui._m){ui._m=1;S.cur.mist++}hud();flame();save()};
+const scored=b=>{S.combo++;S.xp+=2;SFX.snap();FX.burstFrom(b,14);hud();flame();save()};
+const dots=(ui,n)=>{const d=ui.add(el('div','dots','<i></i>'.repeat(n)));return k=>[...d.children].forEach((x,i)=>{x.className=i<k?'on':i===k?'now':''})};
+const say=(ui,ok,h)=>{ui.sc.querySelectorAll('.fbk').forEach(x=>x.remove());if(!h)return;const b=ui.add(el('div','fbk '+(ok?'y1':'n1'),(ok?'':'{i:lightbulb} ')+T(h)));b.setAttribute('role','status');requestAnimationFrame(()=>b.scrollIntoView({block:'nearest'}))};
+const popIn=c=>{c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
+
+/* lab: put each tool before the verb and watch its ending. No right or wrong */
+K.lab=(s,ui)=>{
+ const co=s.hand?coach(ui):null,c=ui.add(el('div','card gs',`<p class="mean">${s.items[0].g?'دوس على الأزرار اللي تحت، واعرف الحكاية.':'دوس على الأزرار اللي تحت، وشوف الفعل بيتغيّر إزاي.'}</p>`));c.setAttribute('aria-live','polite');
+ const box=ui.add(el('div','tools'+(s.items.length===4?' t2':''))),seen=new Set();
+ s.items.forEach((it,i)=>{const b=el('button','',it.b);b.type='button';b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{SFX.tok(i);c.innerHTML=`<p class="sent">${T(it.s)}</p>${it.g?`<span class="bdg vn">${it.g}</span>`:BADGE(vparse(it.s))}<p class="mean">${gloss(it.m)}</p>${AUD.btn(it.s)}`;AUD.stop();popIn(c);
+   box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.classList.add('seen');seen.add(i);
+   if(seen.size===s.items.length){co&&co.end();ui.done(s.done)}else{if(co){const n=[...box.children].find((x,j)=>!seen.has(j));co.say(seen.size+1,'حلو! دلوقتي دوس على «'+n.textContent+'».',atEl(n))}else button(`فاضل ${fa(s.items.length-seen.size)}`,null,false)}};box.append(b)});
+ button('جرّب كل الأزرار',null,false);if(co)co.say(1,'دوس على «'+s.items[0].b+'».',atEl(box.firstChild));
+};
+
+/* vow: the verb has no ending yet; the learner gives it one */
+/* each key shows the verb's own last letter with that vowel on it */
+const VKEY={r:'ضمة',n:'فتحة',j:'سكون'};
+K.vow=(s,ui)=>{let i=0;
+ ui.task(s.title);const dt=dots(ui,s.items.length),c=ui.add(el('div','card gs')),box=ui.add(el('div','tools vkeys'));
+ const draw=()=>{const it=s.items[i],v=vparse(it.s),nun=v.nun||v.weak,L=v.weak?v.stem.slice(-1):'ن';dt(i);say(ui);c.innerHTML=`<p class="sent">${ARD(M(it.s,'0'))}</p>`;box.innerHTML='';button(nun?'يفضل ولا يطير؟':'اختار الحركة',null,false);
+  (nun?[['r',L,v.weak?'يفضل':'تفضل'],['x',`<s>${L}</s>`,v.weak?'يطير':'تطير']]:[...s.keys].map(k=>[k,v.stem.match(/[^ً-ْ]\*|[^ً-ْ][ً-ْ]+\*/)[0][0]+MARK[k],VKEY[k]])).forEach(([k,g,n])=>{const b=el('button','',`<b>${g}</b>${n}`);b.type='button';
+   b.onclick=()=>{const ok=nun?(k==='r')===(v.st==='r'):k===v.st;
+    if(!ok){b.disabled=true;c.innerHTML=`<p class="sent">${ARD(M(it.s,'0'))}</p>`;missed(ui);say(ui,0,it.tip);return}
+    c.innerHTML=`<p class="sent">${T(it.s)}</p>${BADGE(v)}`;popIn(c);box.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('good');scored(b);say(ui,1,it.why);i++;dt(i);
+    if(i<s.items.length)button('اللي بعدها',()=>{SFX.tap();draw()});else ui.done(s.done)};box.append(b)})};
+ draw()};
+
+/* gate: one card at a time goes through the right gate; a missed card comes back at the end */
+K.gate=(s,ui)=>{const q=shuffle(s.items).map(x=>({...x})),n=q.length;let ok=0,lock=false;
+ ui.task(s.title);const dt=dots(ui,n),c=ui.add(el('div','card gcard')),g=el('div','gate '+(s.bins.length===3?'c3':'c2'));
+ const draw=()=>{c.classList.remove('fly');c.innerHTML=`<p class="sent">${q[0].t}</p>`;dt(ok);lock=false};
+ s.bins.forEach(([t,h],i)=>{const b=el('button','',`${t}<small>${h}</small>`);b.type='button';
+  b.onclick=()=>{if(lock)return;const it=q[0];
+   if(it.b!==i){b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700);missed(ui);say(ui,0,it.why);it.r=1;return}
+   lock=true;b.classList.remove('bad');b.classList.add('good');scored(b);q.shift();if(it.r&&!it.z)q.push({...it,r:0,z:1});else ok++;say(ui,1,it.why);c.classList.add('fly');
+   setTimeout(()=>{if(!document.body.contains(c))return;b.classList.remove('good');if(q.length)draw();else{dt(n);c.remove();g.querySelectorAll('button').forEach(x=>x.disabled=true);ui.done(s.done)}},RM?250:420)};g.append(b)});
+ ui.add(g);button('دوس على البوابة الصح',null,false);draw()};
+
+/* jt marks a verb changed by a request before it (جواب الطلب، فاء السببية): it has a cause, not a tool.
+   irab: three questions tell the verb's story; the answers join into the book's sentence. demo: نوري answers */
+const SIGN={r:['الضمة','رفعه'],n:['الفتحة','نصبه'],j:['السكون','جزمه']};
+const irabRows=it=>{const v=vparse(it.s),none=it.tool==='مفيش أداة';return[
+ {q:it.jt?'1. إيه السبب اللي غيّره؟':'1. إيه الأداة اللي قبله؟',o:[it.tool,...it.d],tip:it.tip||it.jt&&'بص في أول الجملة: فيه أمر أو نهي؟ وبعدها: فيه فاء لازقة في الفعل؟'||none&&'اقرا الجملة: فيه أداة نصب أو جزم قبل الفعل؟'||'بص على اللي قبل الفعل على طول، أو لازق فيه، وعلى معناه.',say:none?'مفيش أداة قبله':`${it.jt?'السبب':'الأداة'}: ${it.tool}`},
+ {q:'2. يبقى حالته إيه؟',o:[STN[v.st],...Object.values(STN).filter(x=>x!==STN[v.st])],tip:none?'من غير أداة، المضارع بيفضل على أصله.':it.jt?`بعد ${it.tool==='فاء السببية'?'فاء السببية المضارع بيتنصب':'الطلب ومن غير فاء، المضارع بيتجزم'}.`:`«${it.tool}» من ${v.st==='n'?'النواصب':'الجوازم'}.`,say:`فعل مضارع <b>${STN[v.st]}</b>`},
+ {q:'3. وإيه علامته؟',o:v.weak?['حذف حرف العلة','السكون','حذف النون']:v.nun?[v.st==='r'?'ثبوت النون':'حذف النون',v.st==='r'?'حذف النون':'ثبوت النون',SIGN[v.st][0]]:[SIGN[v.st][0],...Object.values(SIGN).map(x=>x[0]).filter(x=>x!==SIGN[v.st][0])],tip:v.weak?'آخر الفعل حرف علة. بيحصل له إيه مع الجزم؟':v.nun?'ده من الأفعال الخمسة. علامته في النون.':'مرفوع = ضمة، منصوب = فتحة، مجزوم = سكون.',say:`العلامة: ${v.weak?'حذف حرف العلة':v.nun?(v.st==='r'?'ثبوت النون':'حذف النون'):SIGN[v.st][0]}`}]};
+const irabText=it=>{const v=vparse(it.s);return`<b>${vform(v.stem,v.st)}:</b> فعل مضارع ${STN[v.st]} ${v.st==='r'?'لأنه لم يُسبق بناصب أو جازم':it.by}، وعلامة ${SIGN[v.st][1]} ${v.weak?'حذف حرف العلة':v.nun?(v.st==='r'?'ثبوت النون':'حذف النون')+' لأنه من الأفعال الخمسة':v.st==='j'?'السكون':SIGN[v.st][0]+' الظاهرة'}.`};
+K.irab=(s,ui)=>{let i=0;if(s.title)ui.task(s.title);const dt=s.items.length>1?dots(ui,s.items.length):()=>{},wrap=ui.add(el('div','ibl'));
+ const draw=()=>{const it=s.items[i],R=irabRows(it),v=vparse(it.s);let k=0;dt(i);say(ui);wrap.innerHTML='';
+  const c=el('div','card gs',`<p class="sent">${ARD(M(it.s,'0'))}</p>`);c.style.minHeight='0';wrap.append(c);const q=el('div','ibl');wrap.append(q);
+  const row=()=>{q.before(el('div','irow',`{i:check}<span>${ARD(R[k].say)}</span>`));k++;if(k===3){c.innerHTML=`<p class="sent">${T(it.s)}</p>${BADGE(v)}`;popIn(c)}};
+  const end=()=>{q.remove();wrap.querySelectorAll('.irow').forEach(x=>x.remove());const f=el('div','card full',`<h3>الإعراب</h3><p>${irabText(it)}</p>`);wrap.append(f);i++;dt(i);
+   if(i<s.items.length)button('الفعل اللي بعده',()=>{SFX.tap();draw()});else ui.done(s.done)};
+  const ask=()=>{q.innerHTML='';if(k===3){end();return}
+   q.append(el('p','',ARD(R[k].q)));
+   if(s.demo){button(['وريني','وبعدين؟','وآخر سؤال؟'][k],()=>{SFX.tok(k);row();if(k<3)ask();else{q.innerHTML='';button('اجمعهم في جملة',()=>{SFX.tap();end()})}});return}
+   const box=el('div','tools');shuffle(R[k].o.map((o,j)=>[o,j])).forEach(([o,j])=>{const b=el('button','',o);b.type='button';b.onclick=()=>{if(j){b.disabled=true;missed(ui);say(ui,0,R[k].tip);return}scored(b);say(ui);row();ask()};box.append(b)});q.append(box);button('جاوب على السؤال',null,false)};
+  ask()};
+ draw()};
+
+/* ============ reading screens ============ */
+/* story: one beat per tap; an «ask» beat takes a guess that is never marked */
+K.story=(s,ui)=>{let i=0;const box=ui.add(el('div','beats'));
+ const step=()=>{const b=s.beats[i++];
+  if(b.ask){const c=el('div','beat ask',`<div><b>${b.ask}</b><div class="tools"></div></div>`),t=c.querySelector('.tools');b.opts.forEach(o=>{const x=el('button','',o);x.type='button';x.onclick=()=>{SFX.sel();c.innerHTML=icx(`<div>{i:lightbulb} توقّعك: <b>${o}</b></div>`);after()};t.append(x)});box.append(c);button('اختار توقّعك',null,false)}
+  else{box.append(el('div','beat',`<img src="${il3(b.i)}" alt=""><p>${gloss(b.h)}</p>`));SFX.tok(i);after()}
+  requestAnimationFrame(()=>box.lastChild.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}))};
+ const after=()=>{if(i<s.beats.length)button(s.beats[i].ask?'كمّل الحكاية':'وبعدين؟',()=>{SFX.tap();step()});else ui.done(s.done)};
+ step()};
+
+/* seq: tap the events in their order; a wrong tap stays in the bank */
+K.seq=(s,ui)=>{if(s.title)ui.task(s.title,'دوس على اللي ييجي الأول، وبعدين اللي بعده.');let n=0;const top1=ui.add(el('div','ibl')),bank=ui.add(el('div','tools one'));
+ let mix=shuffle(s.items.map((_,i)=>i));if(mix.every((v,i)=>v===i))mix.reverse();
+ mix.forEach(i=>{const b=el('button','',s.items[i]);b.type='button';b.onclick=()=>{if(i!==n){b.classList.remove('nah');void b.offsetWidth;b.classList.add('nah');missed(ui);say(ui,0,s.tip);return}
+   n++;scored(b);say(ui);b.remove();top1.append(el('div','irow',`<b class="num">${D(n)}</b><span>${s.items[i]}</span>`));if(n===s.items.length){bank.remove();ui.done(s.done)}};bank.append(b)});
+ button('رتّبهم',null,false)};
+
+/* pairs: tap a card, then its partner */
+K.pairs=(s,ui)=>{ui.task(s.title,'دوس على كارت، وبعدين على اللي يناسبه.');const g=ui.add(el('div','tools t2 prs')),A=shuffle(s.items.map((_,i)=>i));let Z=shuffle(A);if(Z.every((v,i)=>v===A[i]))Z.push(Z.shift());let on=null,left=s.items.length;
+ const card=(i,side)=>{const b=el('button',side?'mn':'wd',s.items[i][side]);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{
+   if(on&&on.side===side||!on){SFX.sel();g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));on={i,side,b};return}
+   const o=on;on=null;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));
+   if(o.i===i){[o.b,b].forEach(x=>{x.disabled=true;x.classList.add('good')});scored(b);say(ui);if(!--left)ui.done(s.done)}
+   else{[o.b,b].forEach(x=>{x.classList.remove('nah');void x.offsetWidth;x.classList.add('nah')});missed(ui);say(ui,0,`«${s.items[side?o.i:i][0]}»: ${s.items[side?o.i:i][2]}`)}};return b};
+ A.forEach((a,r)=>g.append(card(a,0),card(Z[r],1)));button('وصّل الكروت',null,false)};
+
+/* guess: a word lives in a small scene; its meaning is worked out from the scene */
+K.guess=(s,ui)=>{let i=0;if(s.title)ui.task(s.title);const dt=dots(ui,s.items.length),c=ui.add(el('div','card gs')),box=ui.add(el('div','tools'));
+ const draw=()=>{const it=s.items[i];dt(i);say(ui);c.innerHTML=`<p class="sent big">${it.w}</p><p class="scene">${it.x}</p>${AUD.btn(it.w+it.x)}`;popIn(c);AUD.stop();box.innerHTML='';button('يعني إيه؟',null,false);
+  shuffle(it.o.map((o,j)=>[o,j])).forEach(([o,j])=>{const b=el('button','',o);b.type='button';b.onclick=()=>{if(j){b.disabled=true;missed(ui);say(ui,0,it.tip);return}
+   box.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('good');scored(b);say(ui,1,it.why);i++;dt(i);if(i<s.items.length)button('الكلمة اللي بعدها',()=>{SFX.tap();draw()});else ui.done(s.done)};box.append(b)})};
+ draw()};
+
+/* root: knock the extra letters off the word until its root is left */
+K.root=(s,ui)=>{let i=0;ui.task(s.title,'سيب حروف الجذر التلاتة بس.');const dt=dots(ui,s.items.length),c=ui.add(el('div','card gs')),box=ui.add(el('div','tools ltr'));
+ const draw=()=>{const it=s.items[i],L=[...it.w];let left=it.x.length;dt(i);say(ui);c.innerHTML=`<p class="sent big">${it.w}</p><p class="mean">فاضل ${fa(left)} حروف زيادة</p>`;box.innerHTML='';button('دوس على الحرف الزيادة',null,false);
+  L.forEach((ch,j)=>{const b=el('button','',ch);b.type='button';b.onclick=()=>{
+    if(!it.x.includes(j)){b.classList.remove('nah');void b.offsetWidth;b.classList.add('nah');missed(ui);say(ui,0,`«${ch}» حرف أصلي. ${it.x.length===4?'الزيادة: «ال»، والتاء اللي في الأول، والياء.':'ابدأ بـ«ال»، وبعدها دوّر على حرف اتزاد عليها.'}`);return}
+    SFX.pick();b.disabled=true;b.classList.add('gone');left--;c.querySelector('.mean').textContent=left?`فاضل ${left===1?'حرف واحد زيادة':left===2?'حرفين زيادة':fa(left)+' حروف زيادة'}`:'';
+    if(!left){const r=L.filter((_,x)=>!it.x.includes(x));c.innerHTML=`<p class="sent big">${r.join(' ')}</p><p class="mean">جذر «${it.w}»</p>`;popIn(c);box.querySelectorAll('button:not(.gone)').forEach(x=>{x.disabled=true;x.classList.add('good')});scored(c);say(ui,1,it.why);i++;dt(i);
+     if(i<s.items.length)button('الكلمة اللي بعدها',()=>{SFX.tap();draw()});else ui.done(s.done)}};box.append(b)})};
+ draw()};
+
+/* heat: try to settle a quarrel; the meter shows whether evidence cools it or feeds it. No right or wrong */
+K.heat=(s,ui)=>{let i=0;const c=ui.add(el('div','card heat')),box=ui.add(el('div','tools one'));
+ const draw=()=>{const q=s.cases[i];let h=q.h,n=0;c.innerHTML=`<h3>${q.t}</h3><p class="qr">${q.q}</p><div class="hm" role="meter" aria-label="حرارة الخناقة" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="hl2"></p>`;const bar=c.querySelector('.hm'),lab=c.querySelector('.hl2');
+  const set=()=>{bar.firstChild.style.width=h+'%';bar.setAttribute('aria-valuenow',h);bar.className='hm '+(h<30?'cool':h<75?'mid':'hot');lab.textContent=h<=5?'الخناقة خلصت':h<30?'بتهدى':h<75?'سخنة':'ولعت!'};set();
+  box.innerHTML='';button('جرّب كل المحاولات',null,false);
+  q.moves.forEach(([t,r,d])=>{const b=el('button','',t);b.type='button';b.onclick=()=>{b.disabled=true;b.classList.add('seen');h=Math.max(0,Math.min(100,h+d));set();c.querySelector('.qr').innerHTML=r;d<0?SFX.snap():(SFX.no(),FX.shake());n++;
+    if(n===q.moves.length){i++;if(i<s.cases.length)button('الخناقة التانية',()=>{SFX.tap();draw()});else ui.done(s.done)}};box.append(b)})};
+ draw()};
+
+/* domino: the tool knocks the first verb, which knocks the second: both lose their vowel */
+K.domino=(s,ui)=>{const c=ui.add(el('div','card gs dom'));c.setAttribute('aria-live','polite');const box=ui.add(el('div','tools'+(s.items.length===4?' t2':''))),seen=new Set();let run=0;
+ const set=(it,k)=>{c.innerHTML=`<div class="dms"><span class="dm tool${k>0?' down':''}">${it?it.b:'؟'}</span>${(it?it.v:['','']).map((v,j)=>`<span class="dm${k>j+1?' down':''}">${v?VB(v,k>j+1?'j':'r'):''}</span>`).join('')}</div>`+(k===3?`<p class="sent">${T(it.s)}</p><p class="mean">${it.m}</p>`:'')};
+ set(null,0);c.insertAdjacentHTML('beforeend','<p class="mean">اختار أداة تزقّ الدومينو.</p>');
+ s.items.forEach((it,i)=>{const b=el('button','',it.b);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{const me=++run;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(it,0);
+   [1,2,3].forEach(k=>setTimeout(()=>{if(me!==run||!document.body.contains(c))return;set(it,k);SFX.tok(k);if(k<3)return;SFX.thunk();b.classList.add('seen');seen.add(i);if(seen.size===s.items.length)ui.done(s.done);else button(`فاضل ${fa(s.items.length-seen.size)}`,null,false)},RM?k*10:k*330))};box.append(b)});
+ button('جرّب كل الأدوات',null,false)};
+
+/* bridge: does the answer stand alone, or does it need a ف? free = just trying, nothing counted */
+K.bridge=(s,ui)=>{let i=0;if(s.title)ui.task(s.title,'الجواب محتاج فاء ولا واقف لوحده؟');const dt=dots(ui,s.items.length),c=ui.add(el('div','card gs')),box=ui.add(el('div','tools t2'));
+ const draw=()=>{const it=s.items[i];dt(i);say(ui);const put=(m,j)=>{c.innerHTML=`<div class="brg ${m}"><span>${it.a}</span><i>${j}</i><span>${m==='ok'&&it.f?'<b>ف</b>'+it.b:it.b}</span></div>`};put('','؟');box.innerHTML='';button('جرّب توصّل',null,false);
+  [['بالفاء',1],['من غير فاء',0]].forEach(([t,v])=>{const b=el('button','',t);b.type='button';b.onclick=()=>{
+    if(v!==it.f){put('no',v?'فـ':'');b.disabled=true;if(s.free){SFX.thunk();say(ui,0,it.n)}else{missed(ui);say(ui,0,it.n)}return}
+    put('ok','');box.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('good');if(s.free)SFX.snap();else scored(b);say(ui,1,it.y);i++;dt(i);if(i<s.items.length)button('الكوبري اللي بعده',()=>{SFX.tap();draw()});else ui.done(s.done)};box.append(b)})};
+ draw()};
+
+/* shop («ورشة الأفعال»): find the broken word, then fit the right part. Each visit draws other customers from the pool */
+K.shop=(s,ui)=>{const Q=shuffle(s.items).slice(0,s.take||5);let i=0;ui.task(s.room);const dt=dots(ui,Q.length),c=ui.add(el('div','card gs shop')),box=ui.add(el('div','tools'));
+ const draw=()=>{const it=Q[i],W=it.w.split(' ');dt(i);say(ui);box.innerHTML='';box.hidden=true;c.innerHTML='<p class="mean">فين الكلمة المكسورة؟</p><div class="tools wds"></div>';popIn(c);button('دوس على الكلمة المكسورة',null,false);const g=c.querySelector('.wds');
+  W.forEach((w,j)=>{const b=el('button','',w);b.type='button';b.onclick=()=>{
+    if(j!==it.i){b.classList.remove('nah');void b.offsetWidth;b.classList.add('nah');missed(ui);say(ui,0,it.tip);return}
+    SFX.snap();say(ui);g.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('brk');c.querySelector('.mean').textContent='لقيتها! ركّب القطعة الصح.';button('اختار القطعة',null,false);box.hidden=false;
+    shuffle(it.f.map((x,n)=>[x,n])).forEach(([x,n])=>{const o=el('button','',x);o.type='button';o.onclick=()=>{if(n){o.disabled=true;missed(ui);say(ui,0,it.tip);return}
+      b.textContent=x;b.classList.remove('brk');b.classList.add('good');c.querySelector('.mean').textContent='اتصلّحت!';box.innerHTML='';box.hidden=true;scored(b);say(ui,1,it.why);i++;dt(i);if(i<Q.length)button('الزبون اللي بعده',()=>{SFX.tap();draw()});else ui.done(s.done)};box.append(o)})};g.append(b)})};
+ draw()};
+
+/* quiz: an optional last round that looks like the exam paper; it never costs stars */
+K.quiz=(s,ui)=>{let i=0;ui.task(s.title);const dt=dots(ui,s.items.length),c=ui.add(el('div','card q mq')),box=ui.add(el('div','tools t2'));
+ const draw=()=>{const it=s.items[i];dt(i);say(ui);c.innerHTML=it.q;box.innerHTML='';button('كمّل (بعد التحدي أو تخطّاه)',null,false);
+  shuffle(it.o.map((o,j)=>[o,j])).forEach(([o,j])=>{const b=el('button','',o);b.type='button';b.onclick=()=>{if(j){b.disabled=true;SFX.no();say(ui,0,'مش دي. جرّب تاني.');return}
+   box.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add('good');SFX.snap();say(ui,1,it.why);i++;dt(i);if(i<s.items.length)button('السؤال اللي بعده',()=>{SFX.tap();draw()});else ui.done(s.done)};box.append(b)})};
+ draw()};
+/* the red edge of a wrong tap is a flash, not a mark that stays */
+stage.addEventListener('animationend',e=>e.target.classList.remove('nah'));
+
+/* ============ spaced review: a short mix of the games from the finished levels ============ */
+const DAY=864e5,GAPS=[1,3,7,14],REVGEN={0:1};
+const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'خلطة من اللي لعبته',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
+function startReview(){(window.track||function(){})('review_start');
+ const pool=LV.filter((_,l)=>S.lv[l]?.done).flatMap(L=>L.sc),of=k=>pool.filter(x=>x.k===k&&!x.demo);if(!pool.length){home();return}
+ const g=pick(of('gate')),vows=shuffle(of('vow').filter(x=>!['nun','weak'].includes(x.keys)).flatMap(x=>x.items)).slice(0,4),nuns=shuffle(of('vow').filter(x=>['nun','weak'].includes(x.keys)).flatMap(x=>x.items)).slice(0,1),ir=shuffle(of('irab').flatMap(x=>x.items)).slice(0,1);
+ const pr=pick([...of('pairs'),...of('seq'),...of('gate')].filter(x=>x!==g));
+ const rsc=[{k:'vow',keys:'rnj',title:'حط الحركة الصح',items:[...vows,...nuns],done:'لسه فاكر!'},{...g,items:shuffle(g.items).slice(0,5)},...(ir.length||!pr?[]:[pr]),{k:'irab',title:'احكي حكاية الفعل',items:ir,done:'تمام!'}].filter(x=>x.items&&x.items.length);
+ rsc[0]={...rsc[0],chat:[['n','مراجعة سريعة! كام لعبة عشان اللي اتعلمته يثبت.']]};
+ S.cur={l:'R',pos:0,order:rsc.map((_,i)=>i),mist:0,again:{},rsc};S.params={};save();show()}
+function reviewEnd(){
+ SFX.stopAll();const c=S.cur,ok=c.order.length-c.mist;S.rev.step=Math.min(S.rev.step+1,GAPS.length-1);S.rev.due=Date.now()+GAPS[S.rev.step]*DAY;S.xp+=15;S.cur=null;save();
+ top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
+ stage.replaceChildren(el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div style="font-size:60px">{i:repeat}</div><h1>المراجعة خلصت!</h1><p style="margin:0;color:var(--mut)">${c.mist===0?'كله صح من أول مرة!':'غلطت وصلّحت، وده المهم.'} المراجعة الجاية بعد ${f(GAPS[S.rev.step],0)} ${GAPS[S.rev.step]===1?'يوم':'أيام'}.</p></div>`));
+ SFX.win();button('رجوع للخريطة',()=>{SFX.tap();home()})}
+
+/* ============ map / level end / finale ============ */
+const starTxt=n=>[0,1,2].map(k=>ic('star',k<n?'on':'off')).join('');
+const LESSON_ID='1-1';/* folder ar-amma-1-1 */
+/* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
+   progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
+const COURSE=[
+ {id:'1-1',n:1,ch:1,t:'إعمال العقل',href:'../ar-amma-1-1/',key:'ar-amma-1-1-v2',col:'#a8324e',dark:'#7c2239',levels:[{t:'حكاية المنجّم',ico:'star'},{t:'كلمات المقال',ico:'book'},{t:'عقل ولا هوى؟',ico:'brain'},{t:'الفعل ليه حركة',ico:'magnet'},{t:'تلات أدوات جديدة',ico:'key'},{t:'دومينو الشرط',ico:'link'},{t:'الفاء السنّادة',ico:'puzzle'},{t:'ورشة الأفعال',ico:'wrench'}]},
+ {id:'1-2',n:2,ch:1,t:'من تجارب الحياة',href:'../ar-amma-1-2/',key:'ar-amma-1-2-v1',col:'#b0561c',dark:'#823d10',levels:[{t:'شاعر وصلح',ico:'dove'},{t:'راجل عنده ٨٠ سنة',ico:'scroll'},{t:'نصايح زهير',ico:'speech'},{t:'اصطياد الأضداد',ico:'magnet'},{t:'المراية',ico:'mirror'},{t:'سر جمال القصيدة',ico:'palette'},{t:'أصحاب المعلقات',ico:'star'},{t:'فرسان القوافي',ico:'shield'},{t:'رحلة لسوق عكاظ',ico:'compass'}]},
+ {id:'1-3',n:3,ch:1,t:'من وصايا الحكماء',href:'../ar-amma-1-3/',key:'ar-amma-1-3-v1',col:'#5a4fa3',dark:'#403878',levels:[{t:'أب وابنه',ico:'hourglass'},{t:'كسب القلوب',ico:'heart'},{t:'سيد القوم',ico:'shield'},{t:'موسيقى الكلام',ico:'mic'},{t:'ألوان الوصية',ico:'palette'},{t:'لفظ قليل ومعنى كبير',ico:'sparkles'},{t:'ورا كل مثل حكاية',ico:'masks'},{t:'اطلب وخُد',ico:'hand'},{t:'سكون ولا نون؟',ico:'scale'},{t:'ورشة الأفعال',ico:'wrench'}]},
+ {id:'story-1',n:4,ch:2,lbl:'القصة',free:1,t:'وا إسلاماه: الجزء ١',href:'../ar-amma-story-1/',key:'ar-amma-story-1-v1',col:'#1f7358',dark:'#15533f',levels:[{t:'ليلة الشطرنج',ico:'brain'},{t:'جيش الانتقام',ico:'collision'},{t:'ليلة النهر',ico:'hourglass'},{t:'الهروب الكبير',ico:'sailboat'},{t:'القرار الصعب',ico:'scale'},{t:'الاختفاء',ico:'magnifier'},{t:'رحلة الأميرين',ico:'globe'}]}
+];
+/* the book's units (هيا للإبداع، الصف الثاني الثانوي، الفصل الدراسي الأول) */
+const CHAPTERS=[
+ {n:1,ord:'الوحدة ١',t:'من مهارات الحياة',total:3,rest:[]},
+ {n:2,ord:'القصة',t:'وا إسلاماه',w:'أجزاء',total:4,rest:[['٢','الفصول ٥–٨'],['٣','الفصول ٩–١٢'],['٤','الفصول ١٣–١٦']]}];
+const FORMULAS=T(`<p class="frm">فكرة المقال: القرار بالعقل والواقع، مش بالخرافة</p><p class="frm">همّ = عزم ، ظهر على = انتصر ، يذعن = يخضع ، معبّأ = مملوء</p><p class="frm">العقل = تخطيط مدروس ، والخرافة = نتيجة مربوطة بسبب غلط</p><p class="frm">من غير أداة ⇐ مرفوع: ضمة أو ثبوت النون</p><p class="frm">أن، لن، كي، لام التعليل ⇐ منصوب: فتحة أو حذف النون</p><p class="frm">لم، لمّا، لام الأمر، لا الناهية ⇐ مجزوم: سكون أو حذف النون</p><p class="frm">حتى ⇐ منصوب، لو الفعل لسه هيحصل</p><p class="frm">لام الجحود ⇐ منصوب، وقبلها كون منفي</p><p class="frm">فاء السببية ⇐ منصوب، وقبلها طلب أو نفي</p><p class="frm">أدوات الشرط ⇐ بتجزم فعلين</p><p class="frm">الجواب طلبي، جامد، قد، السين وسوف، ما ولن ولا، اسمية ⇐ لازم فاء</p>`);
+const lnum=id=>'<bdi dir="ltr">'+id+'</bdi>';
+/* chevron (▾/▴) drawn in CSS; chapters, lessons and the coming-soon list open and close */
+const chapHead=(c,done,open,onT)=>{const live=COURSE.some(x=>(x.ch||1)===c.n);const h=el('button','chap'+(live?'':' locked')+(open?' open':''),`<small>${c.ord}</small><b>${c.t}</b><span>${live?`${f(done,0)} من ${f(c.total,0)} ${c.w||'دروس'} خلصت`:`${f(c.total,0)} درس • قريباً`}</span><i class="chev"></i>`);h.type='button';h.setAttribute('aria-expanded',String(!!open));if(onT)h.onclick=()=>{SFX.tap();onT()};return h};
+const soonList=(c,open,onT)=>{const box=el('div','soonl'+(open?' open':''));if(!c.rest.length)return box;
+ const hd=el('button','soonh',`{i:lock}<span>${f(c.rest.length,0)} ${c.w||(c.rest.length>10?'درس':'دروس')} قريباً</span><i class="chev"></i>`);hd.type='button';hd.setAttribute('aria-expanded',String(!!open));hd.onclick=()=>{SFX.tap();onT()};box.append(hd);
+ if(open)c.rest.forEach(([id,t])=>box.append(el('div','soon1',`<span class="sn">${lnum(id)}</span><span class="st1">${t}</span>{i:lock}`)));return box};
+const THIS=COURSE.find(u=>u.id===LESSON_ID);
+const unitState=u=>{if(u===THIS)return S;try{return JSON.parse(localStorage.getItem(u.key)||'null')}catch{return null}};
+const unitDone=u=>{const st=unitState(u);return!!st&&u.levels.every((_,l)=>st.lv?.[l]?.done)};
+const ZIG=[0,56,84,56,0,-56,-84,-56];
+/* what is open on the map (kept while the page is open) */
+const MAPOPEN={l:new Set(),c:new Set(),soon:new Set(),init:false};let MAPKEEP=null;
+function home(){
+ trackVisit();
+ SFX.stopAll();try{AUD.stop()}catch{}examTimer();SND.energy(1);top.hidden=false;top.classList.add('home');foot.hidden=false;hud();
+ const chOf=u=>u.ch||1,at=COURSE.indexOf(THIS);
+ /* the lesson to point at: THIS page's lesson first (that is why the student opened it); when it is finished, the next unfinished one */
+ const F=unitDone(THIS)?(COURSE.slice(at+1).find(u=>!u.soon&&!unitDone(u))||THIS):THIS;
+ if(!MAPOPEN.init){MAPOPEN.init=true;[THIS,F].forEach(u=>{MAPOPEN.l.add(u.id);MAPOPEN.c.add(chOf(u))})}
+ const toggle=(set,k)=>{set.has(k)?set.delete(k):set.add(k);MAPKEEP=sc.scrollTop;home()};
+ const sc=el('section','screen cmap');let curNode=null,nextAction=null,nextLabel='';
+ {const hb=el('a','hubl','كل المواد');hb.href='../';sc.append(hb)}
+ if(S.rev&&!S.cur&&Object.keys(REVGEN).length){const due=S.rev.due<=Date.now();const rb=el('button',due?'revb due':'revb',due?'{i:repeat} مراجعة سريعة جاهزة':`{i:repeat} المراجعة الجاية بعد ${f(Math.max(1,Math.ceil((S.rev.due-Date.now())/DAY)),0)} يوم`);rb.type='button';if(due)rb.onclick=()=>{SFX.tap();startReview()};else rb.disabled=true;sc.append(rb)}
+ CHAPTERS.forEach(c=>{
+  const lessons=COURSE.filter(u=>chOf(u)===c.n),cOpen=MAPOPEN.c.has(c.n)&&lessons.length>0;
+  sc.append(chapHead(c,lessons.filter(unitDone).length,cOpen,lessons.length?()=>toggle(MAPOPEN.c,c.n):null));
+  if(!cOpen&&lessons.length)return;
+  lessons.forEach(u=>{
+   const ui2=COURSE.indexOf(u),st=unitState(u),prevDone=ui2===0||u.free||unitDone(COURSE[ui2-1]),isThis=u===THIS,isF=u===F,lv=st?.lv||{},doneN=u.levels.filter((_,l)=>lv[l]?.done).length,locked=u.soon||(!prevDone&&!isThis&&!doneN),lOpen=MAPOPEN.l.has(u.id);
+   const sec=el('section','lsn'+(lOpen?' open':''));sec.style.setProperty('--uc',u.col);sec.style.setProperty('--ud',u.dark);
+   const ban=el('div','unit'+(locked?' locked':'')+(lOpen?' open':''),`<div><small>${u.lbl||`الدرس ${lnum(u.id)}`}${isThis?' • إنت هنا':''}</small><b>${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span><i class="chev"></i>`);
+   ban.setAttribute('role','button');ban.tabIndex=0;ban.setAttribute('aria-expanded',String(lOpen));
+   ban.onclick=e=>{if(e.target.closest('.jump'))return;SFX.tap();toggle(MAPOPEN.l,u.id)};ban.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ban.click()}};
+   if(!u.soon&&!isThis&&!prevDone&&!doneN){const j=el('a','jump','اقفز هنا');j.href=u.href;ban.append(j)}
+   sec.append(ban);
+   if(lOpen){
+    const path=el('div','upath');
+    u.levels.forEach((L,l)=>{
+     const d=lv[l],open=!locked&&(l===0||!!lv[l-1]?.done),isCur=isThis&&S.cur&&S.cur.l===l,now=isF&&!u.soon&&open&&!d?.done&&!curNode&&!(isThis&&S.cur);
+     const nd=el('div','pn'+(d?.done?' done':'')+(open?'':' lock')+(now||isCur?' now':''));nd.style.transform=`translateX(${ZIG[l%8]}px)`;
+     const b=el('button','pbtn',open?`<img class="il" src="assets/3d/${L.ico}.png" alt="">`+(d?.done?'<span class="pchk">{i:check}</span>':''):'{i:lock}');b.type='button';b.setAttribute('aria-label',`${u.t}: ${L.t}${open?'':' (مقفول)'}`);
+     nd.append(b);nd.append(el('div','plab',`<b>${L.t}</b>${d?.done?`<span class="st">${starTxt(d.stars||0)}</span>`:''}`));
+     if(now||isCur){nd.prepend(el('div','bubble',isCur?'كمّل':'ابدأ'));curNode=nd;
+      nextLabel=`${isCur?'كمّل':'ابدأ'}: ${L.t}`;nextAction=()=>isThis?(isCur?show():startLevel(l)):(location.href=`${u.href}?level=${l}`)}
+     if(open)b.onclick=()=>{SFX.tap();if(isThis)startLevel(l);else location.href=`${u.href}?level=${l}`};else b.disabled=true;
+     path.append(nd)});
+    const done=u.levels.every((_,l)=>lv[l]?.done);
+    const tr=el('div','pn trophy'+(done?' done':' lock'),`<div class="pbtn"><img class="il" src="assets/3d/trophy.png" alt=""></div><div class="plab"><b>${done?'خلّصت الدرس!':'آخر الدرس'}</b></div>`);tr.style.transform=`translateX(${ZIG[u.levels.length%8]}px)`;
+    if(done&&isThis){tr.querySelector('.pbtn').onclick=()=>{SFX.tap();finale()};tr.querySelector('.pbtn').style.cursor='pointer'}
+    path.append(tr);
+    if(curNode&&path.contains(curNode))path.append(el('div','pmas',face('n','happy')));
+    sec.append(path)}
+   sc.append(sec)});
+  if(c.rest.length)sc.append(soonList(c,MAPOPEN.soon.has(c.n),()=>toggle(MAPOPEN.soon,c.n)));
+ });
+ const ft=el('div','mapfoot');
+ 
+ if(unitDone(THIS)){const rs=el('button','link','ابدأ الدرس ده من الأول');rs.type='button';rs.onclick=()=>{S=fresh();save();home()};ft.append(rs)}
+ sc.append(ft);
+ stage.replaceChildren(sc);
+ /* keep the mascot next to the current node */
+ const pm=sc.querySelector('.pmas');if(pm&&curNode){pm.style.top=(curNode.offsetTop+10)+'px';const off=parseFloat(curNode.style.transform.replace(/[^-\d.]/g,''))||0;if(off>0){pm.style.left='4px';pm.style.right='auto'}else{pm.style.right='4px';pm.style.left='auto'}}
+ /* scroll: keep the place after opening/closing something; otherwise centre the current level */
+ stage.scrollTop=0;const toCur=(smooth)=>{if(!curNode)return;const r=curNode.getBoundingClientRect(),q=sc.getBoundingClientRect();sc.scrollTo({top:sc.scrollTop+r.top-q.top-sc.clientHeight/2+r.height/2,behavior:smooth?'smooth':'auto'})};
+ if(MAPKEEP!=null){const y=MAPKEEP;MAPKEEP=null;sc.scrollTop=y}else requestAnimationFrame(()=>toCur(false));
+ /* "back to your lesson" when the current level is out of view */
+ if(curNode){const fab=el('button','mapfab','');fab.type='button';fab.hidden=true;fab.onclick=()=>{SFX.tap();toCur(true)};stage.append(fab);
+  const chk=()=>{const r=curNode.getBoundingClientRect(),q=sc.getBoundingClientRect(),out=r.bottom<q.top+40?'up':r.top>q.bottom-40?'down':'';fab.hidden=!out;if(out)fab.innerHTML=(out==='up'?'↑':'↓')+' مستواك الحالي'};
+  sc.addEventListener('scroll',chk,{passive:true});requestAnimationFrame(chk)}
+ if(S.cur)button(`كمّل «${lvOf(S.cur).t}»`,()=>{SFX.tap();show()});
+ else if(nextAction)button(nextLabel,()=>{SFX.tap();nextAction()});
+ else button('النتيجة',()=>{SFX.tap();finale()});
+}
+/* opened from another lesson's map with ?level=n */
+function openFromLink(){const q=new URLSearchParams(location.search),l=+q.get('level');if(!q.has('level'))return false;history.replaceState(null,'',location.pathname);
+ if(Number.isInteger(l)&&LV[l]&&(l===0||S.lv[l-1]?.done||S.cur?.l===l)){startLevel(l);return true}return false}
+
+function startLevel(l){(window.track||function(){})('level_start',{level:l+1});if(!S.cur||S.cur.l!==l){S.cur={l,pos:0,order:LV[l].sc.map((_,i)=>i),mist:0,again:{}};S.params={}}save();show()}
+function levelEnd(){
+ (window.track||function(){})('level_complete',{level:S.cur.l+1,mistakes:S.cur.mist,stars:S.cur.mist<=1?3:S.cur.mist<=3?2:1});
+ SFX.stopAll();const c=S.cur,L=LV[c.l],st=c.mist<=1?3:c.mist<=3?2:1,prev=S.lv[c.l]||{};if(!S.rev)S.rev={step:0,due:Date.now()+DAY};const used=c.real&&c.t0?Math.round((Date.now()-c.t0)/1000):null;S.lv[c.l]={stars:Math.max(prev.stars||0,st),done:true,bonus:!!(prev.bonus||c.bonus)};S.xp+=st*5;S.cur=null;save();
+ top.hidden=false;top.classList.add('home');hud();$('#bar').style.width='100%';
+ const sc=el('section','screen',`<div class="hero" style="align-items:center;text-align:center"><div class="party">${face('n','cheer')}${face('y','cheer')}</div><h1>خلّصت «${L.t}»! ${L.ico}</h1><div class="bigst">${[0,1,2].map(i=>`<span class="${i<st?'on':''}" style="animation-delay:${.2+i*.35}s">${ic('star')}</span>`).join('')}</div>
+  <p style="margin:0;color:var(--mut)">${c.mist===0?'من غير ولا غلطة!':c.mist===1?'لعبة واحدة بس غلطت فيها وصلّحتها.':c.mist===2?'لعبتين غلطت فيهم وصلّحتهم.':`${f(c.mist,0)} لعب غلطت فيهم وصلّحتهم.`} ${st<3?'تقدر تعيد المستوى عشان تاخد ٣ نجوم.':''}</p>${c.bonus?'<p style="margin:0;font-weight:700;color:var(--acc)">{i:star} وخلّصت التحدي الإضافي كمان!</p>':''}${used!=null?`<p style="margin:0;font-weight:700">{i:timer} خلّصت في ${f(Math.floor(used/60),0)} دقيقة و${f(used%60,0)} ثانية ${used<=EXAM_MIN*60?'— في الوقت!':`— الوقت كان ${f(EXAM_MIN,0)} دقيقة`}</p>`:''}</div>`);
+ stage.replaceChildren(sc);(window.adSlot||function(){})(sc);SND.energy(1);SFX.win();SND.voice('woo','n');[0,1,2].forEach(i=>{if(i<st)setTimeout(()=>{SFX.tok(i*2);FX.confetti(innerWidth/2,innerHeight*.42,30)},250+i*350)});setTimeout(()=>FX.confetti(innerWidth/2,innerHeight*.3,70,1.4),1300);
+ const all=LV.every((_,l)=>S.lv[l]?.done);
+ button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
+}
+function finale(){(window.track||function(){})('lesson_complete');
+ top.hidden=false;top.classList.add('home');hud();const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
+ const sc=el('section','screen',`<div class="hero" style="gap:10px"><h1>خلّصت الدرس! {il:trophy}</h1>
+  <div class="stat"><div><small>النجوم</small><b style="color:#fcc419">${f(total,0)}/${f(LV.length*3,0)}</b></div><div><small>نقاط الخبرة</small><b style="color:var(--acc)">${f(S.xp,0)}</b></div></div>
+  <div class="card"><h3>مستواك</h3><ul class="mast" style="list-style:none;padding:0">${LV.map((L,l)=>`<li><span>${L.sub}</span><span class="st">${starTxt(S.lv[l]?.stars||0)}</span></li>`).join('')}</ul></div>
+  <div class="card"><h3>صندوق القواعد</h3>${FORMULAS}</div></div></div>`);
+ stage.replaceChildren(sc);button('رجوع للخريطة',()=>{SFX.tap();home()});
+}
+$('#quit').onclick=()=>{save();home()};
+/* light/dark: starts from the device setting, the learner's choice is remembered */
+{const b=$('#thm'),root=document.documentElement,isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ const sync=()=>{const d=isDark();b.setAttribute('aria-label',d?'خلّيه فاتح':'خلّيه غامق');b.title=b.getAttribute('aria-label');document.querySelector('meta[name=theme-color]').content=d?'#0f1b24':'#1677c4'};
+ b.onclick=()=>{SFX.tap();root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('lesson-theme',root.dataset.theme)}catch{}sync()};sync()}
+/* test switch: ?at=L.P opens level L at screen P (used for headless screenshots); ?theme=dark|light */
+function atHook(){const q=new URLSearchParams(location.search),a=q.get('at');if(q.get('theme'))document.documentElement.dataset.theme=q.get('theme');if(!a)return false;const[l,pp]=a.split('.').map(Number);if(!LV[l])return false;S.cur={l,pos:pp||0,order:LV[l].sc.map((_,i)=>i),mist:0,again:{}};S.params={};show();return true}
+if(!atHook()&&!openFromLink())home();
+}
+</script>
+</body>
+</html>
