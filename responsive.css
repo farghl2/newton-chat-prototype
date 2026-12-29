@@ -46,11 +46,11 @@
 @media(hover:hover){#stage .opt:not(:disabled):not(.good):not(.bad):hover{border-color:var(--info)}}
 
 /* ============ home page ============ */
-.app .ob{box-shadow:0 0 0 100vmax var(--bg)}
+.app .ob,.tour{box-shadow:0 0 0 100vmax var(--bg)}
 @media(min-width:760px){
  .app{max-width:1120px}
  .app .bar{padding-inline:24px}
- .app .wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 24px}
+ .app .wrap{display:grid;grid-auto-flow:row dense;grid-template-columns:1fr 1fr;gap:18px;padding:0 24px}
  .app .wrap>*{grid-column:1/-1}
  .app .hero{grid-column:1;margin-top:0}.app .today{grid-column:2}
  .app .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}

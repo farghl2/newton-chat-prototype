@@ -44,6 +44,7 @@ body{background:var(--bg);color:var(--ink);font:600 15px/1.6 Cairo,system-ui,san
 .day i{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
 .day.on i{background:var(--sun)}.day.on i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
 .day.now i{box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 35%,transparent)}
+@media(max-width:350px){.week{gap:3px}.day i{width:17px;height:17px}.day.on i::after{width:7px;height:4px}.bar{gap:5px;padding-inline:10px}.brand{font-size:15px}}
 /* today's mission */
 .mis{position:relative;display:flex;align-items:center;gap:12px;background:var(--sun);color:#fff;border-radius:24px;border-bottom:6px solid var(--sund);padding:16px 14px;text-decoration:none;overflow:hidden;transition:transform .1s}
 .mis:active{transform:translateY(3px);border-bottom-width:3px}
@@ -138,6 +139,28 @@ body.obon{overflow:hidden}
 .obin{width:100%;box-sizing:border-box;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px 16px;font:700 20px Cairo,sans-serif;color:var(--ink);text-align:right;outline:none}
 .obin:focus{border-color:var(--nile)}
 .obni{display:block;width:72px;height:72px;margin:6px auto 12px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.15))}
+/* ---- «نوري ده إيه؟»: a big button until it is opened or the first points are earned, then a small link at the bottom ---- */
+.meet{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--band);color:var(--ink);border:2px solid var(--nile);border-bottom-width:5px;border-radius:20px;padding:10px 14px;cursor:pointer;font:600 13px/1.5 Cairo,sans-serif;transition:transform .08s}
+.meet[hidden]{display:none}.meet:active{transform:translateY(2px)}
+.meet .nf{flex:none;width:58px;height:58px}.meet .nf svg{width:100%;height:100%}
+.meet b{display:block;font:400 21px/1.3 Lalezar,Cairo,sans-serif;color:var(--nile)}.meet .tx{flex:1;min-width:0}
+.meet .ar{flex:none;color:var(--nile);font:800 22px/1 Cairo,sans-serif}
+:root[data-theme=dark] .meet b,:root[data-theme=dark] .meet .ar{color:#6db7f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .meet b,:root:not([data-theme=light]) .meet .ar{color:#6db7f2}}
+.ob .meet{margin-top:18px}
+.foots{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px}button.foot{background:none;border:0;cursor:pointer;padding:0}
+.tour{z-index:30;text-align:center}.tour .obq{outline:none}.tour .nf{width:132px;height:132px;margin:4px auto 0;flex:none}.tour .nf svg{width:100%;height:100%}
+.tour .obh{font-size:15.5px;margin-bottom:14px}.tour .obgo{margin-top:auto;flex:none}
+.tq{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px;font:800 17px/1.6 Cairo,sans-serif;margin-bottom:10px}
+.to{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.to button{background:var(--panel);color:var(--ink);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:12px 6px;font:800 15.5px Cairo,sans-serif;cursor:pointer}
+.to .good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}.to .bad{border-color:#e5484d;background:color-mix(in srgb,#e5484d 12%,var(--panel))}
+.tf{min-height:76px;margin:12px 0;font:700 14.5px/1.7 Cairo,sans-serif}.tf b{display:block;font:400 20px/1.4 Lalezar,Cairo,sans-serif}
+.tl{display:flex;flex-direction:column;gap:10px;text-align:right;margin-bottom:16px}
+.tl>div{display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font:600 13.5px/1.6 Cairo,sans-serif;color:var(--mut)}
+.tl img{width:42px;height:42px;flex:none;object-fit:contain}.tl b{display:block;color:var(--ink);font:800 15.5px/1.5 Cairo,sans-serif}
+.tl .yl{flex:none;width:42px;text-align:center;background:var(--sun);color:#fff;border-radius:12px;border-bottom:4px solid var(--sund);font:400 17px/1.9 Lalezar,Cairo,sans-serif}
+@media(max-height:620px){.tour .nf{width:92px;height:92px}.tl>div{padding:7px 12px}.tf{margin:8px 0}}
 </style>
 <link rel="stylesheet" href="responsive.css">
 <script src="analytics.js"></script>
@@ -154,6 +177,7 @@ body.obon{overflow:hidden}
  </header>
  <main class="wrap">
   <section class="hero"><div class="who" id="nouri"></div><div class="say" id="say"></div></section>
+  <button class="meet" id="meet" type="button" hidden></button>
   <section class="today"><div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/></svg><div class="c"><b id="tdx">0</b><small id="tdg">من ٣٠</small></div></div>
    <div class="tdx"><h3 id="tdh">هدف النهارده</h3><p id="tdp"></p><div class="week" id="week"></div></div></section>
   <a class="mis" id="mis"></a>
@@ -161,10 +185,11 @@ body.obon{overflow:hidden}
   <button class="plan" id="plan" type="button"></button>
   <div class="tiles" id="tiles"></div>
   <div class="soonrow" id="soon"></div>
-  <a class="foot" href="privacy/">سياسة الخصوصية</a>
+  <div class="foots"><button class="foot" id="meet2" type="button" hidden>نوري ده إيه؟</button><a class="foot" href="privacy/">سياسة الخصوصية</a></div>
  </main>
  <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obq"></div>
 </div>
+<div class="ob tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourq"></div>
 <script>
 /* =================== characters with moods: idle • happy • cheer • think • wow • sad =================== */
 function face(w,mood='idle'){
@@ -340,6 +365,33 @@ let ac=null;const tap=()=>{try{ac=ac||new (window.AudioContext||window.webkitAud
 document.querySelectorAll('a.mis,a.tile').forEach(a=>a.addEventListener('click',e=>{tap();if(!RM){e.preventDefault();setTimeout(()=>location.href=a.href,140)}}));
 document.getElementById('theme').onclick=()=>{tap();const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('lesson-theme',r.dataset.theme)}catch{}};
 
+/* ============ «نوري ده إيه؟»: four short cards, one of them is a question to play ============ */
+const INTRO=(()=>{const T=document.getElementById('tour'),app=document.querySelector('.app'),big=document.getElementById('meet'),small=document.getElementById('meet2'),KEY='intro-seen';
+ /* new = never opened and no points yet */
+ const fresh=()=>!get(KEY)&&!xp,card=()=>`<span class="nf">${face('n','happy')}</span><span class="tx"><b>نوري ده إيه؟</b>أول مرة هنا؟ اعرفني في نص دقيقة.</span><span class="ar" aria-hidden="true">‹</span>`;
+ const place=()=>{const n=fresh();big.hidden=!n;small.hidden=n;if(n)big.innerHTML=card()};
+ const C=[
+  {m:'cheer',t:'أهلاً، أنا نوري!',p:'طائر أبو منجل من النيل، وصاحبك في المذاكرة. بنذاكر منهج ثانوي <b>بالبلدي وباللعب</b>، مش بمحاضرات طويلة.'},
+  {m:'think',t:'هنا بتجرّب الأول',p:'الدرس مستويات صغيرة، والمستوى حوالي ٥ دقايق. جرّب سؤال:',h:'<p class="tq">كيلو حديد ولا كيلو قطن: مين أتقل؟</p><div class="to"><button type="button" data-a="0">الحديد</button><button type="button" data-a="0">القطن</button><button type="button" data-a="1">زي بعض</button></div><p class="tf" aria-live="polite"></p>'},
+  {m:'happy',t:'كل يوم شوية',p:'مستوى أو اتنين في اليوم كفاية.',h:'<div class="tl"><div><img src="assets/hub/star.png" alt=""><span><b>النقط</b>بتزيد مع كل إجابة صح. هدف اليوم ٣٠ نقطة.</span></div><div><img src="assets/hub/fire.png" alt=""><span><b>الشعلة</b>بتعدّ الأيام اللي ذاكرتها ورا بعض.</span></div></div>'},
+  {m:'happy',t:'تبدأ منين؟',p:'',h:'<div class="tl"><div><span class="yl">يلا</span><span><b>المهمة البرتقاني</b>فيها الخطوة الجاية ليك. دوس وابدأ.</span></div><div><img src="assets/hub/books.png" alt=""><span><b>المواد تحتها</b>لو عايز تختار درس بنفسك.</span></div><div><img src="assets/hub/gradcap.png" alt=""><span><b>سنتك ومسارك</b>تقدر تغيّرهم من القبعة اللي فوق. تقدّمك محفوظ على الجهاز ده بس.</span></div></div>'}];
+ let i=0,back=null,after=null;
+ function draw(){const c=C[i],end=i===C.length-1;
+  T.innerHTML=`<div class="obp">${C.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div class="obt">${i?'<button type="button" class="obl" data-back="1">→ رجوع</button>':'<span></span>'}<button type="button" class="obl" data-x="1">${end?'إغلاق':'تخطّي'}</button></div><div class="nf">${face('n',c.m)}</div><p class="obq" id="tourq" tabindex="-1">${c.t}</p>${c.p?`<p class="obh">${c.p}</p>`:'<p class="obh"></p>'}${c.h||''}<button type="button" class="obgo" data-n="1">${end?(PROF?(SUBJ.length?'يلا أول مهمة':'تمام'):'يلا، اختار سنتك'):'كمّل'}</button>`;
+  T.scrollTop=0;T.querySelector('#tourq').focus({preventScroll:true})}
+ function close(done){T.hidden=true;app.inert=false;document.body.classList.toggle('obon',!document.getElementById('ob').hidden);place();if(after)after();
+  if(done&&PROF&&SUBJ.length){(window.track||function(){})('intro_done');location.href=document.getElementById('mis').href;return}
+  if(done)(window.track||function(){})('intro_done');const b=back&&back.isConnected&&back.offsetParent?back:PROF?small:document.querySelector('#ob .obk');b&&b.focus({preventScroll:true})}
+ function open(cb){back=document.activeElement;after=cb||null;i=0;try{localStorage.setItem(KEY,'1')}catch{}(window.track||function(){})('intro_open');T.hidden=false;app.inert=true;document.body.classList.add('obon');draw()}
+ T.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tap();
+  if(b.dataset.a){const ok=b.dataset.a==='1',q=T.querySelectorAll('.to button');q.forEach(x=>{x.disabled=true;if(x.dataset.a==='1')x.classList.add('good')});if(!ok)b.classList.add('bad');
+   T.querySelector('.nf').innerHTML=face('n',ok?'cheer':'happy');T.querySelector('.tf').innerHTML=(ok?'<b>الله عليك!</b>':'<b>ولا يهمك!</b>')+'الاتنين كيلو. القطن بس بياخد مكان أكبر.'+(ok?'':' وفي الدروس، السؤال اللي تغلط فيه بيرجعلك تاني.');return}
+  if(b.dataset.x)return close(false);if(b.dataset.back){i--;return draw()}
+  if(b.dataset.n){if(i<C.length-1){i++;draw()}else close(true)}});
+ T.addEventListener('keydown',e=>{if(e.key==='Escape')close(false)});
+ big.onclick=()=>{tap();open()};small.onclick=()=>{tap();open()};place();
+ return{open,fresh,card}})();
+
 /* ============ setup screen: first visit, or from the profile button ============ */
 (function(){const ob=document.getElementById('ob'),pb=document.getElementById('prof'),plan=document.getElementById('plan');
  plan.innerHTML=PROF?`<img src="assets/hub/${PROF.sys==='bac'?'gradcap':'school'}.png" alt=""><span>منهجك: ${profLabel(PROF)}</span><u>غيّر</u>`:'<img src="assets/hub/gradcap.png" alt=""><span>اختار سنتك ومسارك</span><u>اختار</u>';
@@ -348,7 +400,7 @@ document.getElementById('theme').onclick=()=>{tap();const r=document.documentEle
  const op=(k,v,title,sub,icon,num)=>`<button type="button" class="obk${P[k]===v?' sel':''}" data-k="${k}" data-v="${v}" aria-pressed="${P[k]===v}">${num?`<span class="obn">${num}</span>`:`<img src="assets/hub/${icon}.png" alt="">`}<b>${title}</b>${sub?`<small>${sub}</small>`:''}<i class="obck" aria-hidden="true"></i></button>`;
  function draw(){const S=steps(),cur=S[step];let h=`<div class="obp">${S.slice(0,-1).map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
   h+=`<div class="obt">${step>0&&cur!=='done'?'<button type="button" class="obl" data-back="1">→ رجوع</button>':'<span></span>'}${PROF?'<button type="button" class="obl" data-close="1">إلغاء</button>':''}</div>`;
-  if(cur==='sys')h+=`<p class="obq" id="obq">إنت في أنهي نظام؟</p><p class="obh">عشان نوريك الدروس اللي في منهجك الأول.</p>`+`<div class="obg">${OPT.sys.map(o=>op('sys',o[0],o[1],o[2],o[3])).join('')}</div>`;
+  if(cur==='sys')h+=`<p class="obq" id="obq">إنت في أنهي نظام؟</p><p class="obh">عشان نوريك الدروس اللي في منهجك الأول.</p>`+`<div class="obg">${OPT.sys.map(o=>op('sys',o[0],o[1],o[2],o[3])).join('')}</div>`+(PROF?'':INTRO.fresh()?`<button type="button" class="meet" data-intro="1">${INTRO.card()}</button>`:'<button type="button" class="obl obe" data-intro="1">نوري ده إيه؟</button>');
   if(cur==='year')h+=`<p class="obq" id="obq">إنت في سنة كام؟</p><p class="obh">${P.sys==='bac'?'البكالوريا المصرية':'الثانوية العامة'}</p>`+`<div class="obg g3">${OPT.year.map(o=>op('year',o[0],o[1].replace(' ثانوي',''),o[0]==='1'&&P.sys==='bac'?'تمهيدية':'ثانوي','',f(+o[0]))).join('')}</div>`;
   if(cur==='track')h+=`<p class="obq" id="obq">${P.sys==='bac'?'اختار مسارك':'اختار شعبتك'}</p><p class="obh">تقدر تغيّره بعدين من فوق.</p>`+`<div class="obg${trackList(P).length===3?' g3':''}">${trackList(P).map(o=>op('track',o[0],o[1],o[2]?o[2].join(' أو '):'',o[3])).join('')}</div>`;
   if(cur==='elective'){const t=trackList(P).find(x=>x[0]===P.track);h+=`<p class="obq" id="obq">مادة التخصص بتاعتك؟</p><p class="obh">${t[1]}: بتختار مادة واحدة في تانية.</p>`+`<div class="obg">${t[2].map(n=>op('elective',n,n,'',OPT.SUBICON[n])).join('')}</div>`}
@@ -362,6 +414,7 @@ document.getElementById('theme').onclick=()=>{tap();const r=document.documentEle
  const close=()=>{ob.hidden=true;document.body.classList.remove('obon');pb.focus()};
  ob.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tap();const S=steps();
   if(b.dataset.k){P[b.dataset.k]=b.dataset.v;if(b.dataset.k==='sys'||b.dataset.k==='year'){P.track=null;P.elective=null}if(b.dataset.k==='track')P.elective=null;draw();return}
+  if(b.dataset.intro){INTRO.open(draw);return}
   if(b.dataset.back){step=Math.max(0,step-1);draw();return}
   if(b.dataset.close){close();return}
   if(b.dataset.edit){step=0;draw();return}
