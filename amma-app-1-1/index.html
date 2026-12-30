@@ -1605,9 +1605,9 @@ K.mkey=(s,ui)=>{
 K.chal=(s,ui)=>{
  ui.mission('التحدّي','اختياري: مبيوقّعش نجوم.');ui.add(el('div','card mq',s.q));
  const h=el('button','link','{i:lightbulb} تلميح');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();h.replaceWith(el('p','hint help',s.hint))};ui.add(h);
- const pad=mpad(ui,r=>{go.disabled=!r;if(r&&!ui._d)go.textContent='تحقّق'});let shown=false;
- ui.onfail=()=>{if(shown)return;shown=true;const w=el('button','link','{i:eye} وريني الحل');w.type='button';w.onclick=()=>{SFX.tap();w.replaceWith(el('div','card mnote',s.sol));button('كمّل',next)};ui.add(w)};
- const check=()=>{const ok=pad.val()===s.ans;if(ok){pad.lock(true);ui.done(s.sol)}else{pad.lock(false);ui.fail('مش كده.',null);setTimeout(()=>{pad.reset();if(!ui._d)button('تحقّق',check,false)},900)}};
+ const pad=mpad(ui,r=>{go.disabled=!r;if(r&&!ui._d)go.textContent='تحقّق'});let shown=false,gave=false;
+ ui.onfail=()=>{if(shown)return;shown=true;const w=el('button','link','{i:eye} وريني الحل');w.type='button';w.onclick=()=>{SFX.tap();gave=true;w.replaceWith(el('div','card mnote',s.sol));button('كمّل',next)};ui.add(w)};
+ const check=()=>{const ok=pad.val()===s.ans;if(ok){pad.lock(true);ui.done(s.sol)}else{pad.lock(false);ui.fail('مش كده.',null);setTimeout(()=>{if(gave)return;pad.reset();if(!ui._d)button('تحقّق',check,false)},900)}};
  button('تحقّق',check,false);
 };
 
