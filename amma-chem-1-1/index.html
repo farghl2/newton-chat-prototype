@@ -833,6 +833,7 @@ sup .qp{font-size:1.3em;padding:0 5px;vertical-align:.15em}
 
 .pbr bdi bdi{padding:0;background:none}
 .nw{white-space:nowrap}.fb p b{display:inline;font:inherit;font-weight:700}.t6 .ab small{font-size:10px;letter-spacing:-.2px}
+
 </style>
 <link rel="stylesheet" href="../responsive.css">
 <script src="../analytics.js"></script><script src="../remind.js" defer></script><script src="../app.js" defer></script>
@@ -967,10 +968,15 @@ const AV={
    T() turns a light markup into HTML:  {{H2O}} {{2CO2}} {{CO3^2-}} {{CuSO4.5H2O}} = a formula • ⟨…⟩ = a calculation written left to right • 6.02e23 = ×10²³ */
 const D=n=>typeof n==='number'?String(+n.toFixed(4)).replace('-','−'):String(n);
 const CH=x=>`<bdi class="chm" dir="ltr">${x.replace(/([A-Za-z])\+$/,'$1^+').replace(/\^(\d*[+-])/g,(m,c)=>`<sup>${c.replace('-','−')}</sup>`).replace('.',' • ').replace(/([A-Za-z)])(\d+)/g,'$1<sub>$2</sub>')}</bdi>`;
+/* {{e:[Ar] 4s2 3d5}} = an electron configuration, the small numbers go up */
+const EC=x=>`<bdi class="chm" dir="ltr">${x.replace(/(\d[spdf])(\d+)/g,'$1<sup>$2</sup>')}</bdi>`;
 const E23=' × 10<sup>23</sup>';
 /* outside ⟨…⟩ a number with its unit or its ×10²³ also stays left to right: «36 g», «6.02 × 10²³» */
-const NUM=x=>x.replace(/\d[\d.]*(?:e23(?: (?:g\/mol|mol|g)\b)?| (?:g\/mol|mol|g)\b)/g,m=>`<bdi class="mx nw" dir="ltr">${m}</bdi>`);
-const T=s=>typeof s!=='string'?s:s.replace(/\{\{(.+?)\}\}/g,(m,x)=>CH(x)).split(/(⟨.+?⟩)/).map(x=>x[0]==='⟨'?`<bdi class="mx" dir="ltr">${x.slice(1,-1)}</bdi>`:NUM(x)).join('').replace(/(\d)e23/g,'$1'+E23);
+const CU='(?:g/mol|L/mol|kJ/mol|mol/L|g/L|mol|mL|cm\\^3|kJ|nm|pm|kg|mg|g|L|M|K|°C|atm)(?![A-Za-z/^])';
+const NUM=x=>x.replace(new RegExp(`(?<![#\\w.])\\d[\\d.]*(?:e-?\\d+\\b(?: ${CU})?| ${CU})`,'g'),m=>`<bdi class="mx nw" dir="ltr">${m}</bdi>`);
+/* a drawing passes through untouched: HTML tags inside an <svg> close it early */
+const T=s=>typeof s!=='string'?s:s.split(/(<svg[\s\S]*?<\/svg>)/).map(p=>p.startsWith('<svg')?p:TPart(p)).join('');
+const TPart=s=>s.replace(/\{\{e:(.+?)\}\}/g,(m,x)=>EC(x)).replace(/\{\{(.+?)\}\}/g,(m,x)=>CH(x)).split(/(⟨.+?⟩)/).map(x=>x[0]==='⟨'?`<bdi class="mx" dir="ltr">${x.slice(1,-1)}</bdi>`:NUM(x)).join('').replace(/(?<![#\w.])(\d[\d.]*)e(-?\d+)\b/g,(m,a,b)=>`${a} × 10<sup>${b.replace('-','−')}</sup>`).replace(/(\w|\))\^(-?\d+)(?![^<>]*>)/g,(m,a,b)=>`${a}<sup>${b.replace('-','−')}</sup>`);
 const FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const MS=x=>`<small class="ms">⟨(${x})⟩</small>`;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -1072,10 +1078,6 @@ const LV=[
   {k:'chal',q:'عينة من غاز الأكسجين كتلتها 8 g فيها نفس عدد الذرات اللي في 16 g من العنصر X. ما الكتلة الذرية الجرامية للعنصر X؟ '+MS('O = 16'),ans:32,hint:'نفس عدد الذرات = نفس عدد <b>مولات الذرات</b>. 8 جرام أكسجين فيها كام مول ذرات O؟',sol:'ذرات O: ⟨8 ÷ 16 = 0.5 mol⟩. يبقى X برضه ⟨0.5 mol⟩، وكتلته الذرية ⟨16 ÷ 0.5 = 32⟩.',bonus:1}
  ]}
 ];
-const deepT=o=>Array.isArray(o)?o.map(deepT):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,deepT(v)])):T(o);
-LV.splice(0,LV.length,...deepT(LV));
-for(const k in GLOSS)GLOSS[k]=`<b>${GLOSS[k][0]}</b>: ${T(GLOSS[k][1])}`;
-
 /* ---- new numbers every time (saved as plain data) ---- */
 const SUBS=[['CO2',44,'C = 12 , O = 16','⟨12 + (2 × 16) = 44⟩'],['H2O',18,'H = 1 , O = 16','⟨(2 × 1) + 16 = 18⟩'],['NaOH',40,'Na = 23 , O = 16 , H = 1','⟨23 + 16 + 1 = 40⟩'],['CaCO3',100,'Ca = 40 , C = 12 , O = 16','⟨40 + 12 + (3 × 16) = 100⟩'],['H2SO4',98,'H = 1 , S = 32 , O = 16','⟨(2 × 1) + 32 + (4 × 16) = 98⟩'],['NH3',17,'N = 14 , H = 1','⟨14 + (3 × 1) = 17⟩'],['CH4',16,'C = 12 , H = 1','⟨12 + (4 × 1) = 16⟩'],['SO2',64,'S = 32 , O = 16','⟨32 + (2 × 16) = 64⟩']];
 const r4=x=>+x.toFixed(4);
@@ -1088,6 +1090,10 @@ const GEN={
  ions(){const[m,M,i,k]=pick([['NaCl',58.5,'Cl^-',1],['CaCl2',111,'Cl^-',2],['Na2CO3',106,'Na+',2],['Na2SO4',142,'Na+',2],['MgCl2',95,'Cl^-',2]]),n=pick([.5,2,3]),a=r4(M*n),N=r4(n*k*NAv);
   return{q:T(`${a} g من {{${m}}} دابوا في المية. كام أيون {{${i}}} ؟ ${MS('{{'+m+'}} = '+M+' g/mol')}`),suf:E23,ans:N,help:T(`كل مول من {{${m}}} بيدّي ${k} مول من {{${i}}}.`),sol:T(`⟨${a} ÷ ${M} = ${n} mol⟩ ملح ⇐ ⟨${n} × ${k} = ${n*k} mol⟩ أيونات ⇐ ⟨${n*k} × 6.02e23 = ${N}e23⟩`)}}
 };
+/* ---- shared after every lesson's content: run T() over it, and saved numbers for the generators ---- */
+const deepT=o=>Array.isArray(o)?o.map(deepT):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,deepT(v)])):T(o);
+LV.splice(0,LV.length,...deepT(LV));
+for(const k in GLOSS)GLOSS[k]=`<b>${GLOSS[k][0]}</b>: ${T(GLOSS[k][1])}`;
 const param=(k,g=k)=>{if(!S.params[k]){S.params[k]=GEN[g]?GEN[g]():{};save()}return S.params[k]};
 const prob=s=>s.gen||s.pk?param(s.pk||s.gen,s.gen):s;
 const ART={},deco=h=>h;
@@ -1396,9 +1402,9 @@ K.claim=(s,ui)=>{
 K.chal=(s,ui)=>{
  ui.mission('التحدّي','اختياري: مبيوقّعش نجوم.');ui.add(el('div','card mq',s.q));
  const h=el('button','link','{i:lightbulb} تلميح');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();h.replaceWith(el('p','hint help',s.hint))};ui.add(h);
- const pad=mpad(ui,r=>{go.disabled=!r;if(r&&!ui._d)go.textContent='تحقّق'});let shown=false;ui.sc.querySelectorAll('.keys button')[9].style.visibility='hidden';
- ui.onfail=()=>{if(shown)return;shown=true;const w=el('button','link','{i:eye} وريني الحل');w.type='button';w.onclick=()=>{SFX.tap();w.replaceWith(el('div','card mnote',s.sol));button('كمّل',next)};ui.add(w)};
- const check=()=>{const ok=pad.val()===s.ans;if(ok){pad.lock(true);ui.done(s.sol)}else{pad.lock(false);ui.fail('مش كده.',null);setTimeout(()=>{pad.reset();if(!ui._d)button('تحقّق',check,false)},900)}};
+ const pad=mpad(ui,r=>{go.disabled=!r;if(r&&!ui._d)go.textContent='تحقّق'});let shown=false,gave=false;ui.sc.querySelectorAll('.keys button')[9].style.visibility='hidden';
+ ui.onfail=()=>{if(shown)return;shown=true;const w=el('button','link','{i:eye} وريني الحل');w.type='button';w.onclick=()=>{SFX.tap();gave=true;w.replaceWith(el('div','card mnote',s.sol));button('كمّل',next)};ui.add(w)};
+ const check=()=>{const ok=pad.val()===s.ans;if(ok){pad.lock(true);ui.done(s.sol)}else{pad.lock(false);ui.fail('مش كده.',null);setTimeout(()=>{if(gave)return;pad.reset();if(!ui._d)button('تحقّق',check,false)},900)}};
  button('تحقّق',check,false);
 };
 const bub=(w,x)=>el('div','msg '+w,`<div class="av">${face(w,/؟/.test(x)?'think':/!/.test(x)?'happy':'idle')}</div><div class="b"><span class="who">${AV[w].n}</span>${gloss(x)}</div>`);
@@ -1524,6 +1530,7 @@ K.solve=(s,ui)=>{
   if(i<s.list.length-1){co.say(i+1,'قارن العدد بالأرقام الصغيرة في الصيغة.');act.dataset.nx=1;act.disabled=false;act.textContent='الملح اللي بعده'}else{act.remove();ui.done(s.done)}};
  button('كمّل',null,false);start();
 };
+
 /* ============ spaced review ============ */
 const DAY=864e5,GAPS=[1,3,7,14],REVGEN={1:['atoms'],2:['mass'],3:['gmol','molg'],4:['ions']};
 const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'٣ مسائل بأرقام جديدة',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
@@ -1544,13 +1551,28 @@ const LESSON_ID='1-1';/* folder amma-chem-1-1 */
 /* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
    progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
 const COURSE=[
- {id:'1-1',n:1,ch:1,t:'المول',href:'../amma-chem-1-1/',key:'amma-chem-1-1-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'اقرا الصيغة',ico:'magnifier'},{t:'دستة الذرات',ico:'package'},{t:'مول بكام جرام؟',ico:'scale'},{t:'خريطة المول',ico:'compass'},{t:'كام أيون؟',ico:'testtube'},{t:'بشكل الامتحان',ico:'clipboard'}]}
+ {id:'1-1',n:1,ch:1,t:'المول',href:'../amma-chem-1-1/',key:'amma-chem-1-1-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'اقرا الصيغة',ico:'magnifier'},{t:'دستة الذرات',ico:'package'},{t:'مول بكام جرام؟',ico:'scale'},{t:'خريطة المول',ico:'compass'},{t:'كام أيون؟',ico:'testtube'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-2',n:2,ch:1,t:'بالونات أفوجادرو',href:'../amma-chem-1-2/',key:'amma-chem-1-2-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'نفس الحجم نفس العدد',ico:'cloud'},{t:'22.4 لتر',ico:'ball'},{t:'ولا 24؟',ico:'thermometer'},{t:'محطة الحجم',ico:'compass'},{t:'نفس الكمية بكذا شكل',ico:'masks'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-3',n:3,ch:1,t:'الحساب من المعادلة',href:'../amma-chem-1-3/',key:'amma-chem-1-3-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'ميزان المعادلة',ico:'scale'},{t:'المعادلة وصفة',ico:'receipt'},{t:'من مول لمول',ico:'link'},{t:'من جرام لجرام',ico:'compass'},{t:'لتر وعدد',ico:'cloud'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-4',n:4,ch:1,t:'العامل المحدد',href:'../amma-chem-1-4/',key:'amma-chem-1-4-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'السندوتشات',ico:'fries'},{t:'هيدروجين وفلور',ico:'testtube'},{t:'الأكتر هو اللي خلص!',ico:'collision'},{t:'اقسم على المعامل',ico:'ruler'},{t:'الناتج والباقي',ico:'package'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-5',n:5,ch:1,t:'الصيغة المجهولة',href:'../amma-chem-1-5/',key:'amma-chem-1-5-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'تلات صيغ',ico:'puzzle'},{t:'النسبة المئوية',ico:'magnifier'},{t:'من الأولية للجزيئية',ico:'link'},{t:'رقم مش صحيح!',ico:'gear'},{t:'من الاحتراق',ico:'collision'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-6',n:6,ch:1,t:'تركيز وتخفيف',href:'../amma-chem-1-6/',key:'amma-chem-1-6-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'كوباية العصير',ico:'palette'},{t:'المولارية',ico:'testtube'},{t:'كام مول جوه؟',ico:'scale'},{t:'نزوّد مية',ico:'cloud'},{t:'المية المضافة كام؟',ico:'ruler'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'2-1',n:1,ch:2,t:'قلب الذرة',href:'../amma-chem-2-1/',key:'amma-chem-2-1-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'كرة طومسون',ico:'ball'},{t:'جهاز رذرفورد',ico:'gear'},{t:'اضرب الدهب',ico:'target'},{t:'شفنا إيه؟ يبقى إيه؟',ico:'magnifier'},{t:'ذرة رذرفورد',ico:'atom'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'2-2',n:2,ch:2,t:'الطيف وبور',href:'../amma-chem-2-2/',key:'amma-chem-2-2-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'بصمة العنصر',ico:'palette'},{t:'سلّم الطاقة',ico:'building'},{t:'القفزة والضوء',ico:'coin'},{t:'ألوان الهيدروجين',ico:'sparkles'},{t:'بور بيغلط فين؟',ico:'magnifier'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'2-3',n:3,ch:2,t:'السحابة وأعداد الكم',href:'../amma-chem-2-3/',key:'amma-chem-2-3-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'جسيم وموجة',ico:'brain'},{t:'السحابة',ico:'cloud'},{t:'n: الدور',ico:'house'},{t:'ℓ: الشقة',ico:'key'},{t:'mℓ: الأوضة',ico:'compass'},{t:'ms: السرير',ico:'magnet'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'2-4',n:4,ch:2,t:'توزيع الإلكترونات',href:'../amma-chem-2-4/',key:'amma-chem-2-4-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'سرير لاتنين',ico:'couch'},{t:'مين الأول؟',ico:'construction'},{t:'اكتب التوزيع',ico:'pencil'},{t:'مقاعد الأتوبيس',ico:'car'},{t:'عنوان آخر إلكترون',ico:'house'},{t:'المتمردين',ico:'masks'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-1',n:1,ch:3,t:'خريطة الجدول',href:'../amma-chem-3-1/',key:'amma-chem-3-1-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'خريطة العناصر',ico:'compass'},{t:'الفئات الأربعة',ico:'palette'},{t:'العنصر الضايع',ico:'magnifier'},{t:'الوسط وتحت',ico:'building'},{t:'أنواع العناصر',ico:'books'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-2',n:2,ch:3,t:'نصف القطر وجهد التأين',href:'../amma-chem-3-2/',key:'amma-chem-3-2-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'الذرة قد إيه؟',ico:'ruler'},{t:'إلكترون واحد',ico:'magnet'},{t:'مين أكبر؟',ico:'scale'},{t:'الذرة لما تبقى أيون',ico:'battery'},{t:'نشيل إلكترون',ico:'hand'},{t:'التاني والتالت',ico:'barchart'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-3',n:3,ch:3,t:'الميل والسالبية',href:'../amma-chem-3-3/',key:'amma-chem-3-3-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'ناخد إلكترون',ico:'hand'},{t:'خريطة الميل',ico:'compass'},{t:'اللي مش عايزين',ico:'shield'},{t:'مين بيشد أكتر؟',ico:'magnet'},{t:'ميل ولا سالبية؟',ico:'mirror'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-4',n:4,ch:3,t:'فلزات وأكاسيد',href:'../amma-chem-3-4/',key:'amma-chem-3-4-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'فلز ولا لافلز؟',ico:'shield'},{t:'اللي في النص',ico:'mobile'},{t:'أكسيد في المية',ico:'testtube'},{t:'أكاسيد متمردة',ico:'masks'},{t:'التدرج',ico:'chart'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-5',n:5,ch:3,t:'أعداد التأكسد',href:'../amma-chem-3-5/',key:'amma-chem-3-5-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'شحنة لكل ذرة',ico:'coin'},{t:'مين ياخد الزوج؟',ico:'magnet'},{t:'الأرقام الثابتة',ico:'key'},{t:'ميزان الشحنات',ico:'scale'},{t:'الأيونات',ico:'battery'},{t:'سلم العنصر',ico:'barchart'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-6',n:6,ch:3,t:'الأكسدة والاختزال',href:'../amma-chem-3-6/',key:'amma-chem-3-6-v1',col:'#4a7a12',dark:'#36590c',levels:[{t:'إلكترون بيتنقل',ico:'hand'},{t:'الأرقام بتكشف',ico:'magnifier'},{t:'مين السبب؟',ico:'masks'},{t:'مين يقدر على إيه؟',ico:'barchart'},{t:'نص المعادلة',ico:'scroll'},{t:'وازن الإلكترونات',ico:'scale'},{t:'بشكل الامتحان',ico:'clipboard'}]}
 ];
 /* the book has 3 chapters without lessons inside; the split into 16 lessons is ours */
 const CHAPTERS=[
- {n:1,ord:'الباب ١',t:'الحساب الكيميائي',total:6,rest:[['1-2','بالونات أفوجادرو'],['1-3','الحساب من المعادلة'],['1-4','العامل المحدد'],['1-5','الصيغة المجهولة'],['1-6','تركيز وتخفيف']]},
- {n:2,ord:'الباب ٢',t:'بنية الذرة',total:4,rest:[['2-1','قلب الذرة'],['2-2','الطيف وبور'],['2-3','السحابة وأعداد الكم'],['2-4','توزيع الإلكترونات']]},
- {n:3,ord:'الباب ٣',t:'الجدول الدوري وتصنيف العناصر',total:6,rest:[['3-1','خريطة الجدول'],['3-2','نصف القطر وجهد التأين'],['3-3','الميل والسالبية'],['3-4','فلزات وأكاسيد'],['3-5','أعداد التأكسد'],['3-6','الأكسدة والاختزال']]}];
+ {n:1,ord:'الباب ١',t:'الحساب الكيميائي',total:6,rest:[]},
+ {n:2,ord:'الباب ٢',t:'بنية الذرة',total:4,rest:[]},
+ {n:3,ord:'الباب ٣',t:'الجدول الدوري وتصنيف العناصر',total:6,rest:[]}];
 const FORMULAS=T(`<p class="frm">1 mol = 6.02e23 جسيم</p><p class="frm">عدد الجسيمات = عدد المولات × 6.02e23</p><p class="frm">مولات الذرات = مولات الجزيئات × الرقم الصغير</p><p class="frm">الكتلة المولية = مجموع كتل الذرات في الصيغة ⟨(g/mol)⟩</p><p class="frm">عدد المولات = ${FR('كتلة المادة','الكتلة المولية')}</p><p class="frm">مولات الأيون = مولات الملح × عدده في الصيغة</p>`);
 const lnum=id=>'<bdi dir="ltr">'+id+'</bdi>';
 /* chevron (▾/▴) drawn in CSS; chapters, lessons and the coming-soon list open and close */
