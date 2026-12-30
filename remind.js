@@ -124,7 +124,7 @@
   R.start = function () {
     return Notification.requestPermission().then(function (a) {
       if (a !== 'granted') return a;
-      set(LS, { on: true }); return ping(true).then(function () { return a; }, function (e) { set(LS, {}); throw e; });
+      set(LS, { on: true }); return ping(true).then(function () { return a; });   /* if it fails, the yes is kept: ping() tries again on every page until the server has it */
     });
   };
   R.stop = function () {
@@ -147,12 +147,15 @@
         if (a === 'granted') { T('remind_on'); card('cheer', 'اتفقنا!', 'هفكّرك بكرة في نفس الوقت. تقدر توقّف التذكير من آخر الصفحة.'); }
         else { set(LS, { later: Date.now(), n: 9 }); card('happy', 'ولا يهمك', 'من غير تذكير. ' + (a === 'denied' ? 'لو غيّرت رأيك، اسمح بالإشعارات من إعدادات المتصفح.' : '')); }
         refresh();
-      }, function () { card('think', 'ماقدرتش أظبط التذكير', 'اتأكد من النت، وجرّب تاني من آخر الصفحة.'); refresh(); });
+      }, function () {
+        var again = function (n) { setTimeout(function () { if (!active()) return; ping().then(function () { T('remind_on'); card('cheer', 'اتفقنا!', 'هفكّرك بكرة في نفس الوقت. تقدر توقّف التذكير من آخر الصفحة.'); }, function () { if (n) again(n - 1); }); }, 20000); };
+        card('think', 'السيرفر مش بيرد دلوقتي', 'موافقتك محفوظة، وهجرّب تاني لوحدي كل ما تفتح الموقع.'); refresh(); again(3);
+      });
     };
     link.onclick = function () { if (active()) { R.stop(); T('remind_off'); card('happy', 'وقّفت التذكير', 'لما تحبه يرجع، هتلاقيه في آخر الصفحة.'); refresh(); } else go(); box.scrollIntoView({ block: 'center' }); };
     refresh();
-    /* asked at most three times, a week apart; a refusal in the browser is final */
-    if (o.levels > 0 && !me.on && !me.off && Notification.permission === 'default' && (me.n || 0) < 3 && Date.now() - (me.later || 0) > 7 * DAY) {
+    /* asked at most three times, a week apart; a refusal in the browser is final. Allowing notifications in the browser's settings is not yet a yes to a daily one */
+    if (o.levels > 0 && !me.on && !me.off && Notification.permission !== 'denied' && (me.n || 0) < 3 && Date.now() - (me.later || 0) > 7 * DAY) {
       card('happy', 'أفكّرك بكرة في نفس الوقت؟', 'تذكير واحد في اليوم، وتقدر توقّفه في أي وقت.', '<div class="rb"><button type="button" class="yes">فكّرني</button><button type="button" class="no">مش دلوقتي</button></div>');
       box.querySelector('.yes').onclick = go;
       box.querySelector('.no').onclick = function () { set(LS, { later: Date.now(), n: (me.n || 0) + 1 }); draw(''); };
