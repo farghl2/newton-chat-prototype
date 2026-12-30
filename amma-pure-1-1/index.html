@@ -772,7 +772,7 @@ sup .qp{font-size:1.3em;padding:0 5px;vertical-align:.15em}
 @media(max-height:700px){.play.gp svg{max-height:31vh}.keys.k5 button{min-height:38px;font-size:18px}.ivp{min-height:54px;padding:3px}.ivs,.ivb{height:42px}.ivf button{min-height:38px}.vj .opt{min-height:44px}.dmk{min-height:42px}}
 @media(max-height:700px){.keys button{min-height:41px}.screen:has(.mq .pwf) .chat,.screen:has(.ivf):has(.gp) .chat{display:none}.screen:has(.fade) .play.gp svg{max-height:25vh}}
 @media(max-width:374px){.pwf{font-size:.84em;gap:3px}.pwr{column-gap:5px}}
-.fb p b{font:inherit!important;font-weight:700!important}.toast .term{color:inherit;border-color:currentColor}.gl.e{paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ln span:not([dir=ltr]){unicode-bidi:isolate;direction:rtl}.fb p b{display:inline;font:inherit!important;font-weight:700!important}.toast .term{color:inherit;border-color:currentColor}.gl.e{paint-order:stroke;stroke:var(--panel);stroke-width:4px}
 
 /* coach line + the hand that shows the move */
 .coach{display:flex;align-items:center;gap:9px;flex:none;position:sticky;top:0;z-index:6;background:var(--band);color:#fff;border-radius:14px;padding:9px 12px;font:700 15.5px/1.55 Cairo,sans-serif}
@@ -1914,14 +1914,26 @@ const LESSON_ID='1-1';/* folder amma-pure-1-1 */
 /* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
    progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
 const COURSE=[
- {id:'1-1',n:1,ch:1,t:'الدوال الحقيقية',href:'../amma-pure-1-1/',key:'amma-pure-1-1-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'دالة ولا لأ؟',ico:'puzzle'},{t:'المجال والمدى من الرسم',ico:'chart'},{t:'المجال من القاعدة',ico:'magnifier'},{t:'العمليات على الدوال',ico:'scale'},{t:'تركيب الدوال',ico:'gear'},{t:'تدريب الامتحان',ico:'clipboard'}]}
+ {id:'1-1',n:1,ch:1,t:'الدوال الحقيقية',href:'../amma-pure-1-1/',key:'amma-pure-1-1-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'دالة ولا لأ؟',ico:'puzzle'},{t:'المجال والمدى من الرسم',ico:'chart'},{t:'المجال من القاعدة',ico:'magnifier'},{t:'العمليات على الدوال',ico:'scale'},{t:'تركيب الدوال',ico:'gear'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'1-2',n:2,ch:1,t:'بعض خواص الدوال',href:'../amma-pure-1-2/',key:'amma-pure-1-2-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'التماثل',ico:'puzzle'},{t:'زوجية ولا فردية؟',ico:'magnifier'},{t:'النوع من الرسم',ico:'chart'},{t:'خلطة الزوجي والفردي',ico:'scale'},{t:'الدالة الأحادية',ico:'link'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'1-3',n:3,ch:1,t:'اطراد الدوال',href:'../amma-pure-1-3/',key:'amma-pure-1-3-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'طالع ولا نازل؟',ico:'ball'},{t:'العلامة بين رقمين',ico:'scale'},{t:'المجال والمدى والاطراد',ico:'chart'},{t:'أشكال الكتاب',ico:'magnifier'},{t:'ارسم واحكم',ico:'pencil'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'1-4',n:4,ch:1,t:'التمثيل البياني والتحويلات الهندسية',href:'../amma-pure-1-4/',key:'amma-pure-1-4-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'الرسومات الأساسية',ico:'book'},{t:'دالة بقاعدتين',ico:'puzzle'},{t:'فوق وتحت',ico:'chart'},{t:'يمين وشمال',ico:'magnifier'},{t:'الحركتين سوا',ico:'gear'},{t:'المراية',ico:'scale'},{t:'الشد والانكماش',ico:'wrench'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'1-5',n:5,ch:1,t:'معادلات ومتباينات القيمة المطلقة',href:'../amma-pure-1-5/',key:'amma-pure-1-5-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'المعادلات بالرسم',ico:'chart'},{t:'المعادلات بالجبر',ico:'pencil'},{t:'مقياس قصاد مقياس',ico:'scale'},{t:'المتباينات بالرسم',ico:'magnifier'},{t:'المتباينات بالجبر',ico:'puzzle'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'3-1',n:1,ch:3,t:'مقدمة في النهايات',href:'../amma-pure-3-1/',key:'amma-pure-3-1-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'عمليات مالهاش ناتج',ico:'puzzle'},{t:'نقرّب من الرقم',ico:'magnifier'},{t:'فجوة في المنحنى',ico:'target'},{t:'النهاية ولا القيمة؟',ico:'scale'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'3-2',n:2,ch:3,t:'إيجاد نهاية الدالة جبريًّا',href:'../amma-pure-3-2/',key:'amma-pure-3-2-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'عوّض الأول',ico:'target'},{t:'حلّل واختصر',ico:'puzzle'},{t:'القسمة التركيبية',ico:'gear'},{t:'المرافق',ico:'key'},{t:'قانون الأسس',ico:'magnifier'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'3-3',n:3,ch:3,t:'نهاية الدالة عند اللانهاية',href:'../amma-pure-3-3/',key:'amma-pure-3-3-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'نبعد لحد ∞',ico:'magnifier'},{t:'مين اللي بيحكم؟',ico:'trophy'},{t:'كسر: مين أسرع؟',ico:'scale'},{t:'جذور عند ∞',ico:'key'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'3-4',n:4,ch:3,t:'نهايات الدوال المثلثية',href:'../amma-pure-3-4/',key:'amma-pure-3-4-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'القوس وجا س',ico:'magnifier'},{t:'نركّب النهايات',ico:'puzzle'},{t:'1 − جتا س',ico:'key'},{t:'أنهي حركة؟',ico:'target'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'3-5',n:5,ch:3,t:'بحث وجود نهاية للدالة عند نقطة',href:'../amma-pure-3-5/',key:'amma-pure-3-5-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'من اليمين ومن الشمال',ico:'scale'},{t:'دالة بقاعدتين',ico:'puzzle'},{t:'مقياس وجذر ومثلثات',ico:'magnifier'},{t:'اقفل الكوبري',ico:'key'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'3-6',n:6,ch:3,t:'الاتصال',href:'../amma-pure-3-6/',key:'amma-pure-3-6-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'متصلة ولا مقطوعة؟',ico:'magnifier'},{t:'ابحث الاتصال عند نقطة',ico:'scale'},{t:'سد الفجوة',ico:'puzzle'},{t:'متصلة فين؟',ico:'target'},{t:'أوجد الثابت',ico:'key'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'4-1',n:1,ch:4,t:'قانون الجيب',href:'../amma-pure-4-1/',key:'amma-pure-4-1-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'قانون الجيب',ico:'ruler'},{t:'حل المثلث',ico:'key'},{t:'زاوية من ضلعين',ico:'magnifier'},{t:'الدائرة الخارجة والمساحة',ico:'target'},{t:'نسب وأشكال رباعية',ico:'puzzle'},{t:'تدريب الامتحان',ico:'clipboard'}]},
+ {id:'4-2',n:2,ch:4,t:'قانون جيب التمام',href:'../amma-pure-4-2/',key:'amma-pure-4-2-v1',col:'#0b7a75',dark:'#085a56',levels:[{t:'ضلع من ضلعين وزاوية',ico:'ruler'},{t:'زاوية من 3 أضلاع',ico:'magnifier'},{t:'حل المثلث',ico:'key'},{t:'أنهي قانون؟',ico:'scale'},{t:'تطبيقات هندسية',ico:'puzzle'},{t:'تدريب الامتحان',ico:'clipboard'}]}
 ];
-/* the book's four units (كتاب الرياضيات البحتة، علمي، الفصل الدراسي الأول) */
+/* the book's units */
 const CHAPTERS=[
- {n:1,ord:'الوحدة ١',t:'الدوال الحقيقية ورسم المنحنيات',total:5,rest:[['1-2','بعض خواص الدوال'],['1-3','اطراد الدوال'],['1-4','التمثيل البياني والتحويلات الهندسية'],['1-5','معادلات ومتباينات القيمة المطلقة']]},
+ {n:1,ord:'الوحدة ١',t:'الدوال الحقيقية ورسم المنحنيات',total:5,rest:[]},
  {n:2,ord:'الوحدة ٢',t:'الأسس واللوغاريتمات وتطبيقات عليها',total:6,rest:[['2-1','الأسس الكسرية'],['2-2','الدالة الأسية وتطبيقاتها'],['2-3','المعادلات الأسية'],['2-4','الدالة العكسية'],['2-5','الدالة اللوغاريتمية'],['2-6','خواص اللوغاريتمات']]},
- {n:3,ord:'الوحدة ٣',t:'النهايات والاتصال',total:6,rest:[['3-1','مقدمة في النهايات'],['3-2','إيجاد نهاية الدالة جبريًّا'],['3-3','نهاية الدالة عند اللانهاية'],['3-4','نهايات الدوال المثلثية'],['3-5','بحث وجود نهاية للدالة عند نقطة'],['3-6','الاتصال']]},
- {n:4,ord:'الوحدة ٤',t:'حساب المثلثات',total:2,rest:[['4-1','قانون الجيب'],['4-2','قانون جيب التمام']]}];
+ {n:3,ord:'الوحدة ٣',t:'النهايات والاتصال',total:6,rest:[]},
+ {n:4,ord:'الوحدة ٤',t:'حساب المثلثات',total:2,rest:[]}];
 const FORMULAS=T(`<p class="frm">خط رأسي بيقطع في أكتر من نقطة ⇐ ليست دالة</p><p class="frm">كسر: المجال = ح − {أصفار المقام}</p><p class="frm">جذر زوجي √{ر(س)}: ر(س) ≥ 0 ، وجذر فردي √3{ر(س)}: ح</p><p class="frm">مجال (د<sub>1</sub> ± د<sub>2</sub>) و(د<sub>1</sub> · د<sub>2</sub>) = م<sub>1</sub> ∩ م<sub>2</sub></p><p class="frm">مجال (${FR('د<sub>1</sub>','د<sub>2</sub>')}) = (م<sub>1</sub> ∩ م<sub>2</sub>) − ف(د<sub>2</sub>)</p><p class="frm">(ر ∘ د)(س) = ر(د(س))</p>`);
 const lnum=id=>'<bdi dir="ltr">'+id+'</bdi>';
 /* chevron (▾/▴) drawn in CSS; chapters, lessons and the coming-soon list open and close */
