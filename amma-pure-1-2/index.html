@@ -965,7 +965,7 @@ const Q=(n,r)=>`<span class="ncr"><sub>${D(n)}</sub>ق<sub>${D(r)}</sub></span>`
 const FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const MX=h=>`<span class="mx">${h}</span>`;
 const ARD=s=>s.replace(/<[^>]*>|[0-9]/g,m=>m.length>1?m:String.fromCharCode(0x660+ +m));
-const T0=s=>typeof s!=='string'?s:ARD(s.replace(/√([0-9]?)\{([^{}]*)\}/g,(m,n,x)=>RT(x,n)).replace(/\((?:د|ر|ع|ق) [∘+−·] (?:د|ر|ع|ق)\)(?:\([^()<>]{1,6}\))?/g,'<span class="nb">$&</span>').replace(/ق\{([^,}]+),([^}]+)\}/g,(m,a,b)=>Q(a.trim(),b.trim())).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^([0-9٠-٩]+|[\u0621-\u064A])/g,'<sup>$1</sup>'));
+const T0=s=>typeof s!=='string'?s:ARD(s.replace(/((?:[0-9]+(?:[.٫][0-9]+)?|(?<![\u0621-\u064A])[\u0621-\u064A])?)√([0-9]?)\{([^{}]*)\}/g,(m,c,n,x)=>c?`<span class="nb">${c}${RT(x,n)}</span>`:RT(x,n)).replace(/\((?:د|ر|ع|ق) [∘+−·] (?:د|ر|ع|ق)\)(?:\([^()<>]{1,6}\))?/g,'<span class="nb">$&</span>').replace(/ق\{([^,}]+),([^}]+)\}/g,(m,a,b)=>Q(a.trim(),b.trim())).replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/\^([0-9٠-٩]+|[\u0621-\u064A])/g,'<sup>$1</sup>'));
 const fact=n=>n<=1?1:n*fact(n-1);
 const C=(n,r)=>r<0||r>n?0:Math.round(fact(n)/(fact(r)*fact(n-r)));
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
