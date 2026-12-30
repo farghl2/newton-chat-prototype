@@ -828,6 +828,7 @@ sup .qp{font-size:1.3em;padding:0 5px;vertical-align:.15em}
 @media(max-height:700px){.bin{min-height:150px}.pr{min-height:43px}.keys button{min-height:44px}.play.top3{min-height:190px}.tb{font-size:13.5px}.t7 td{padding:2px 6px}.scard{padding:8px}}
 
 .dims[hidden]{display:none}.ctl.zm{direction:ltr}.ctl[hidden],.rail[hidden]{display:none}.zm .go2{direction:rtl}.prd .lbl{flex:1 1 auto}.prd{flex-wrap:wrap}.prd .seg{flex:1 1 210px}
+
 </style>
 <link rel="stylesheet" href="../responsive.css">
 <script src="../analytics.js"></script><script src="../remind.js" defer></script><script src="../app.js" defer></script>
@@ -963,10 +964,12 @@ const AV={
    T() turns a light markup into HTML:  ⟨…⟩ = a calculation written left to right • 10^-9, m^3 = powers • «36 mm», «5 × 10^3 kg», «10^-6» stay left to right on their own.
    «=» or «×» after an Arabic word is written outside ⟨⟩ */
 const D=n=>typeof n==='number'?String(+n.toPrecision(10)).replace('-','−'):String(n);
-const UNIT='(?:kg/m\\^3|g/cm\\^3|m/s\\^2|m/s|cm\\^3|cm\\^2|m\\^3|m\\^2|[nµmckMG]?[mgsA]|[nµmkMG]?J|K|cd|mol|rad|sr|°C)(?![A-Za-z/^])';
+const UNIT='(?:kg\\.m/s\\^2|kg\\.m/s|kg/m\\.s|N\\.s/m\\^2|N\\.s|N/m\\^2|N/kg|J/kg|kg/s|m\\^3/s|cm\\^3/s|L/min|L/s|km/h|km/s|cm/s|kg/L|g/L|cm Hg|mm Hg|cmHg|mmHg|atm|bar|torr|[kM]?Pa|[mkM]?N|[mk]?W|Hz|mL|L|ms|min|h|m/s\\^3|kg/m\\^3|g/cm\\^3|m/s\\^2|m/s|cm\\^3|cm\\^2|m\\^3|m\\^2|[nµmckMG]?[mgsA]|[nµmkMG]?J|K|cd|mol|rad|sr|°C)(?![A-Za-z/^])';
 const NUM=x=>x.replace(new RegExp(`\\d[\\d.]*(?: × 10\\^-?\\d+| × 10\\^)? ${UNIT}|\\d[\\d.]* × 10\\^-?\\d+|10\\^-?\\d+(?: ${UNIT})?`,'g'),m=>`<bdi class="mx nw" dir="ltr">${m}</bdi>`);
 const SUP=x=>x.replace(/\^(-?\d+)/g,(m,n)=>`<sup>${n.replace('-','−')}</sup>`);
-const T=s=>typeof s!=='string'?s:SUP(s.split(/(⟨.+?⟩)/).map(x=>x[0]==='⟨'?`<bdi class="mx" dir="ltr">${x.slice(1,-1)}</bdi>`:x.split(/(<[^>]*>)/).map(y=>y[0]==='<'?y:NUM(y)).join('')).join(''));
+/* a drawing passes through untouched: HTML tags inside an <svg> close it early */
+const T=s=>typeof s!=='string'?s:s.split(/(<svg[\s\S]*?<\/svg>)/).map(p=>p.startsWith('<svg')?p:TPart(p)).join('');
+const TPart=s=>SUP(s.split(/(⟨.+?⟩)/).map(x=>x[0]==='⟨'?`<bdi class="mx" dir="ltr">${x.slice(1,-1)}</bdi>`:x.split(/(<[^>]*>)/).map(y=>y[0]==='<'?y:NUM(y)).join('')).join(''));
 const FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 /* the ladder of prefixes; centi sits between two steps */
@@ -1384,9 +1387,9 @@ K.claim=(s,ui)=>{
 K.chal=(s,ui)=>{
  ui.mission('التحدّي','اختياري: مبيوقّعش نجوم.');ui.add(el('div','card mq',s.q));
  const h=el('button','link','{i:lightbulb} تلميح');h.type='button';h.style.padding='2px';h.onclick=()=>{SFX.tap();h.replaceWith(el('p','hint help',s.hint))};ui.add(h);
- const pad=mpad(ui,r=>{go.disabled=!r;if(r&&!ui._d)go.textContent='تحقّق'});let shown=false;ui.sc.querySelectorAll('.keys button')[9].style.visibility='hidden';
- ui.onfail=()=>{if(shown)return;shown=true;const w=el('button','link','{i:eye} وريني الحل');w.type='button';w.onclick=()=>{SFX.tap();w.replaceWith(el('div','card mnote',s.sol));button('كمّل',next)};ui.add(w)};
- const check=()=>{const ok=pad.val()===s.ans;if(ok){pad.lock(true);ui.done(s.sol)}else{pad.lock(false);ui.fail('مش كده.',null);setTimeout(()=>{pad.reset();if(!ui._d)button('تحقّق',check,false)},900)}};
+ const pad=mpad(ui,r=>{go.disabled=!r;if(r&&!ui._d)go.textContent='تحقّق'});let shown=false,gave=false;ui.sc.querySelectorAll('.keys button')[9].style.visibility='hidden';
+ ui.onfail=()=>{if(shown)return;shown=true;const w=el('button','link','{i:eye} وريني الحل');w.type='button';w.onclick=()=>{SFX.tap();gave=true;w.replaceWith(el('div','card mnote',s.sol));button('كمّل',next)};ui.add(w)};
+ const check=()=>{const ok=pad.val()===s.ans;if(ok){pad.lock(true);ui.done(s.sol)}else{pad.lock(false);ui.fail('مش كده.',null);setTimeout(()=>{if(gave)return;pad.reset();if(!ui._d)button('تحقّق',check,false)},900)}};
  button('تحقّق',check,false);
 };
 const bub=(w,x)=>el('div','msg '+w,`<div class="av">${face(w,/؟/.test(x)?'think':/!/.test(x)?'happy':'idle')}</div><div class="b"><span class="who">${AV[w].n}</span>${gloss(x)}</div>`);
@@ -1659,6 +1662,7 @@ K.ladder=lab((s,ui,stage3)=>{
  const pr=predict(ui,'النملة قد البكتيريا كام مرة؟',['10','1000','مليون'],()=>{free=true;pr.r.remove();[out,rail,ctl].forEach(x=>x.hidden=false);draw();guide()});[out,rail,ctl].forEach(x=>x.hidden=true);
  button('كمّل',null,false);draw();co.say(1,'توقّع الأول، وبعدين انزل وشوف.');
 },ladder3,ladder2);
+
 /* ============ spaced review ============ */
 const DAY=864e5,GAPS=[1,3,7,14],REVGEN={0:['units'],1:['box'],2:['secs'],3:['pow'],4:['conv','convp']};
 const lvOf=c=>c.l==='R'?{t:'مراجعة سريعة',sub:'٣ مسائل بأرقام جديدة',ico:'{i:repeat}',sc:c.rsc}:LV[c.l];
@@ -1679,16 +1683,37 @@ const LESSON_ID='1-1';/* folder amma-phys-1-1 */
 /* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
    progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
 const COURSE=[
- {id:'1-1',n:1,ch:1,t:'يعني إيه نقيس؟',href:'../amma-phys-1-1/',key:'amma-phys-1-1-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'كام مرة؟',ico:'ruler'},{t:'أساسية ومشتقة',ico:'construction'},{t:'لغة واحدة للعالم',ico:'globe'},{t:'سلّم الألف',ico:'magnifier'},{t:'حوّل من غير لخبطة',ico:'gear'},{t:'بشكل الامتحان',ico:'clipboard'}]}
+ {id:'1-1',n:1,ch:1,t:'يعني إيه نقيس؟',href:'../amma-phys-1-1/',key:'amma-phys-1-1-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'كام مرة؟',ico:'ruler'},{t:'أساسية ومشتقة',ico:'construction'},{t:'لغة واحدة للعالم',ico:'globe'},{t:'سلّم الألف',ico:'magnifier'},{t:'حوّل من غير لخبطة',ico:'gear'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-2',n:2,ch:1,t:'القدمة والخطأ',href:'../amma-phys-1-2/',key:'amma-phys-1-2-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'أنهي أداة؟',ico:'wrench'},{t:'سر الورنية',ico:'ruler'},{t:'اقراها',ico:'magnifier'},{t:'الغلط بييجي منين؟',ico:'target'},{t:'مباشر ولا بالقانون؟',ico:'testtube'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'1-3',n:3,ch:1,t:'الأبعاد',href:'../amma-phys-1-3/',key:'amma-phys-1-3-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'٣ حروف بس',ico:'puzzle'},{t:'ركّب الأبعاد',ico:'construction'},{t:'اللي شبه بعض بس',ico:'apple'},{t:'ميزان القوانين',ico:'scale'},{t:'متزن… بس صح؟',ico:'target'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'2-1',n:1,ch:2,t:'ارسم الرحلة',href:'../amma-phys-2-1/',key:'amma-phys-2-1-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'اتحرّك ولا لأ؟',ico:'bicycle'},{t:'مسافة ولا إزاحة؟',ico:'compass'},{t:'العربية بترسم',ico:'pencil'},{t:'الميل هو السرعة',ico:'chart'},{t:'الرسمة مش الطريق',ico:'mirror'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'2-2',n:2,ch:2,t:'متوسطة ولحظية',href:'../amma-phys-2-2/',key:'amma-phys-2-2-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'منتظمة ولا متغيرة؟',ico:'bicycle'},{t:'السرعة المتوسطة',ico:'car'},{t:'السرعة اللحظية',ico:'stopwatch'},{t:'km/h ولا m/s؟',ico:'mirror'},{t:'اقرا الرحلة',ico:'hourglass'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'2-3',n:3,ch:2,t:'العجلة',href:'../amma-phys-2-3/',key:'amma-phys-2-3-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'السرعة بتتغيّر',ico:'car'},{t:'موجبة وصفر وسالبة',ico:'ball'},{t:'رسمة السرعة',ico:'chart'},{t:'من رسمة لرسمة',ico:'mirror'},{t:'المساحة تحت الخط',ico:'magnifier'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-1',n:1,ch:3,t:'من غير قوة',href:'../amma-phys-3-1/',key:'amma-phys-3-1-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'يعني إيه قوة؟',ico:'hand'},{t:'ليه الحاجات بتقف؟',ico:'magnifier'},{t:'المحصلة صفر',ico:'scale'},{t:'كسل الأجسام',ico:'couch'},{t:'كمية التحرك',ico:'cart'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-2',n:2,ch:3,t:'القوة بتعمل عجلة',href:'../amma-phys-3-2/',key:'amma-phys-3-2-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'زقّة ثابتة',ico:'cart'},{t:'القوة والكتلة',ico:'biceps'},{t:'المحصلة الأول',ico:'chart'},{t:'بلغة كمية التحرك',ico:'stopwatch'},{t:'وقت أطول، قوة أقل',ico:'collision'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'3-3',n:3,ch:3,t:'فعل ورد فعل',href:'../amma-phys-3-3/',key:'amma-phys-3-3-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'مين بيضرب أقوى؟',ico:'collision'},{t:'كل قوة ليها توأم',ico:'link'},{t:'على جسمين مختلفين',ico:'scale'},{t:'من البالونة للصاروخ',ico:'sparkles'},{t:'القوانين التلاتة',ico:'puzzle'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'4-1',n:1,ch:4,t:'الكثافة',href:'../amma-phys-4-1/',key:'amma-phys-4-1-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'يعني إيه مائع؟',ico:'cloud'},{t:'نفس الحجم',ico:'scale'},{t:'احسب الكثافة',ico:'puzzle'},{t:'يطفو ولا يغرق؟',ico:'ship'},{t:'الكثافة بتكشف',ico:'battery'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'4-2',n:2,ch:4,t:'المية بتجري',href:'../amma-phys-4-2/',key:'amma-phys-4-2-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'هادي ولا ملخبط؟',ico:'sailboat'},{t:'اللي داخل = اللي خارج',ico:'link'},{t:'القطر مش المساحة',ico:'target'},{t:'كام في الثانية؟',ico:'stopwatch'},{t:'رحلة الدم',ico:'heart'},{t:'شوف وفسّر',ico:'glasses'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'4-3',n:3,ch:4,t:'اللزوجة',href:'../amma-phys-4-3/',key:'amma-phys-4-3-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'مين بيعاند؟',ico:'trophy'},{t:'طبقة فوق طبقة',ico:'book'},{t:'القوة محتاجة كام؟',ico:'puzzle'},{t:'رقم لكل سائل',ico:'testtube'},{t:'اللزوجة حوالينا',ico:'gear'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'5-1',n:1,ch:5,t:'الضغط',href:'../amma-phys-5-1/',key:'amma-phys-5-1-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'مسمار ولا عشرين؟',ico:'target'},{t:'نصيب كل متر',ico:'scale'},{t:'فخ السنتيمتر المربع',ico:'ruler'},{t:'اقلب الصندوق',ico:'package'},{t:'اعكس القانون',ico:'gear'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'5-2',n:2,ch:5,t:'تحت المية',href:'../amma-phys-5-2/',key:'amma-phys-5-2-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'كل ما تنزل',ico:'goggles'},{t:'شكل الإناء بيخدعك',ico:'testtube'},{t:'عمود المية',ico:'ruler'},{t:'والهوا كمان بيضغط',ico:'cloud'},{t:'السد والغواص',ico:'building'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'5-3',n:3,ch:5,t:'أنبوبة حرف U',href:'../amma-phys-5-3/',key:'amma-phys-5-3-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'صب الزيت',ico:'testtube'},{t:'الخط السحري',ico:'scale'},{t:'قانون الأنبوبة',ico:'link'},{t:'معمل الكثافة النسبية',ico:'magnifier'},{t:'اقرا الرسمة',ico:'chart'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'5-4',n:4,ch:5,t:'بارومتر ومانومتر',href:'../amma-phys-5-4/',key:'amma-phys-5-4-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'بحر من الهوا',ico:'cloud'},{t:'أنبوبة تورشيلي',ico:'ruler'},{t:'نفس الضغط بأسامي كتير',ico:'globe'},{t:'المانومتر',ico:'gear'},{t:'أجهزة ومسائل',ico:'heart'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'5-5',n:5,ch:5,t:'باسكال',href:'../amma-phys-5-5/',key:'amma-phys-5-5-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'زقّة بتوصل لكل حتة',ico:'testtube'},{t:'إيد ترفع عربية',ico:'biceps'},{t:'فخ القطر',ico:'target'},{t:'مافيش حاجة ببلاش',ico:'scale'},{t:'باسكال في الشارع',ico:'car'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'6-1',n:1,ch:6,t:'جوه الغاز',href:'../amma-phys-6-1/',key:'amma-phys-6-1-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'رقصة الدخان',ico:'magnifier'},{t:'تلات طباع',ico:'atom'},{t:'مسافات فاضية',ico:'cloud'},{t:'مين بيخبط؟',ico:'collision'},{t:'تلات حاجات',ico:'gear'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'6-2',n:2,ch:6,t:'بويل',href:'../amma-phys-6-2/',key:'amma-phys-6-2-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'اضغط المكبس',ico:'construction'},{t:'احسبها',ico:'scale'},{t:'الخط المستقيم',ico:'chart'},{t:'جهاز بويل',ico:'testtube'},{t:'بويل في الشارع',ico:'globe'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'6-3',n:3,ch:6,t:'شارل',href:'../amma-phys-6-3/',key:'amma-phys-6-3-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'سخّن وشوف',ico:'thermometer'},{t:'كل الغازات زي بعض',ico:'testtube'},{t:'الواحد على 273',ico:'magnifier'},{t:'ترمومتر كلفن',ico:'thermometer'},{t:'الحجم ÷ T',ico:'scale'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'6-4',n:4,ch:6,t:'قانون الضغط',href:'../amma-phys-6-4/',key:'amma-phys-6-4-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'الإناء المقفول',ico:'lock'},{t:'دورق وزئبق',ico:'testtube'},{t:'جهاز جولي',ico:'wrench'},{t:'الصفر تاني!',ico:'chart'},{t:'الضغط ÷ T',ico:'scale'},{t:'بشكل الامتحان',ico:'clipboard'}]},
+ {id:'6-5',n:5,ch:6,t:'القانون العام',href:'../amma-phys-6-5/',key:'amma-phys-6-5-v1',col:'#1677c4',dark:'#0f5c99',levels:[{t:'إيه اللي ثابت؟',ico:'key'},{t:'الكل بيتغير',ico:'gear'},{t:'م.ض.د',ico:'target'},{t:'الفقاعة',ico:'cloud'},{t:'غازين في إناء',ico:'puzzle'},{t:'بشكل الامتحان',ico:'clipboard'}]}
 ];
 /* 6 chapters of the book; the split into 22 lessons is ours */
 const CHAPTERS=[
- {n:1,ord:'الفصل ١',t:'القياس الفيزيائي',total:3,rest:[['1-2','القدمة والخطأ'],['1-3','الأبعاد']]},
- {n:2,ord:'الفصل ٢',t:'الحركة في خط مستقيم',total:3,rest:[['2-1','ارسم الرحلة'],['2-2','متوسطة ولحظية'],['2-3','العجلة']]},
- {n:3,ord:'الفصل ٣',t:'القوة والحركة',total:3,rest:[['3-1','من غير قوة'],['3-2','القوة بتعمل عجلة'],['3-3','فعل ورد فعل']]},
- {n:4,ord:'الفصل ٤',t:'الموائع المتحركة',total:3,rest:[['4-1','الكثافة'],['4-2','المية بتجري'],['4-3','اللزوجة']]},
- {n:5,ord:'الفصل ٥',t:'الموائع الساكنة',total:5,rest:[['5-1','الضغط'],['5-2','تحت المية'],['5-3','أنبوبة حرف U'],['5-4','بارومتر ومانومتر'],['5-5','باسكال']]},
- {n:6,ord:'الفصل ٦',t:'قوانين الغازات',total:5,rest:[['6-1','جوه الغاز'],['6-2','بويل'],['6-3','شارل'],['6-4','قانون الضغط'],['6-5','القانون العام']]}];
+ {n:1,ord:'الفصل ١',t:'القياس الفيزيائي',total:3,rest:[]},
+ {n:2,ord:'الفصل ٢',t:'الحركة في خط مستقيم',total:3,rest:[]},
+ {n:3,ord:'الفصل ٣',t:'القوة والحركة',total:3,rest:[]},
+ {n:4,ord:'الفصل ٤',t:'الموائع المتحركة',total:3,rest:[]},
+ {n:5,ord:'الفصل ٥',t:'الموائع الساكنة',total:5,rest:[]},
+ {n:6,ord:'الفصل ٦',t:'قوانين الغازات',total:5,rest:[]}];
 const FORMULAS=T('<p class="frm">⟨1 mm = 10^-3 m⟩ &nbsp; ⟨1 cm = 10^-2 m⟩</p><p class="frm">⟨1 µm = 10^-6 m⟩ &nbsp; ⟨1 nm = 10^-9 m⟩</p><p class="frm">⟨1 km = 10^3 m⟩ &nbsp; ⟨1 Mm = 10^6 m⟩ &nbsp; ⟨1 Gm = 10^9 m⟩</p><p class="frm">وحدة أصغر، عدد أكبر</p><p class="frm">⟨V<sub>ol</sub> = L<sub>1</sub> × L<sub>2</sub> × L<sub>3</sub>⟩</p>');
 const lnum=id=>'<bdi dir="ltr">'+id+'</bdi>';
 /* chevron (▾/▴) drawn in CSS; chapters, lessons and the coming-soon list open and close */
