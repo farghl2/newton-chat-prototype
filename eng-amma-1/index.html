@@ -514,6 +514,8 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .jpara{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;font-size:16px;line-height:1.8;text-align:left}
 .jpara mark{padding:1px 3px;border-radius:5px;color:inherit}.jpara .j{background:color-mix(in srgb,#1677c4 20%,transparent)}.jpara .r{background:color-mix(in srgb,#ff8a00 22%,transparent)}.jpara .e{background:color-mix(in srgb,#22a95a 22%,transparent)}
 .jta{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;font:600 15px Nunito,sans-serif;background:var(--panel);color:var(--ink);resize:vertical;text-align:left}
+.screen>textarea.jta{flex:none;min-height:128px}
+.whys .tok.used{visibility:visible;border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.whys .tok:disabled.used:not(.good){border-color:var(--no);box-shadow:0 0 0 2px var(--no) inset}
 .jck{display:flex;flex-wrap:wrap;gap:6px}.jck span{padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mut);font:700 12.5px Cairo,sans-serif}.jck span.on{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
 .jck.en span{font-family:Nunito,sans-serif}
 /* speaking */
@@ -1054,7 +1056,7 @@ const LV=[
   {k:'rapid',words:['enhance','yields','milestone','collaboration','capacity','annual']},
   {k:'cards',chat:[['n','و٤ تعبيرات هتحتاجهم في الكلام والكتابة.']],words:['play a vital role in','stand shoulder to shoulder','build bridges between','see eye to eye on']},
   {k:'rapid',words:['play a vital role in','stand shoulder to shoulder','build bridges between','see eye to eye on','enhance','milestone','capacity']},
-  {k:'build',si:3,extra:['on','in'],chat:[['n','ابني جملة بالتعبير.']]},
+  {k:'build',si:3,extra:['at','in'],chat:[['n','ابني جملة بالتعبير.']]},
   {k:'build',si:5,extra:['to','with']}
  ]},
  {t:'جمل قصيرة',sub:'Short sentences',ico:'{il:ear}',sc:[
@@ -1064,7 +1066,7 @@ const LV=[
   {k:'sent',i:2,mode:'meaning'},
   {k:'sent',i:4,mode:'gap',gap:'irrigation',pool:['funding','hybrid','rural']},
   {k:'sent',i:3,mode:'meaning'},
-  {k:'build',si:1,listen:1,extra:['are','with'],chat:[['n','آخر واحدة: اسمع ورتّب الجملة من غير ما تشوفها مكتوبة.']]}
+  {k:'build',si:1,listen:1,extra:['are','for'],chat:[['n','آخر واحدة: اسمع ورتّب الجملة من غير ما تشوفها مكتوبة.']]}
  ]},
  {t:'القطعة السهلة',sub:'Easy version',ico:'{il:book}',sc:[
   {k:'read',passage:'simple',arAlways:1,chat:[['n','دي نسخة سهلة من نصوص الكتاب، جملها قصيرة وبكلماتك. لو وقفت عند جملة، دوس «المعنى بالعربي».']],q:{t:'mcq',q:'What is the text mainly about?',opts:['How Egypt and African countries help each other','How to travel to Kenya','Why Europe is important'],a:0,why:'القطعة كلها عن التعاون: طرق، وتجارة، وطب، وزراعة، وتعليم.'}},
@@ -1115,7 +1117,7 @@ const LV=[
   {k:'find',script:'summer',mode:'sentence',task:'Tap the topic sentence of the SECOND body paragraph.',hint:'أول جملة في الفقرة التانية: بتبدأ بكلمة ربط.',targets:[4],why:'<span class="en q" dir="ltr">“In addition, summer is a great time for outdoor activities.”</span>'},
   {k:'order',title:'رتّب الـ essay',chat:[['n','تمرين الكتاب: رتّب الجمل عشان تعمل essay كامل.']],labels:['Hook','Thesis','Body 1','Body 2','Conclusion'],items:['My dog is not only my best friend but also a loyal protector of my home.','Dogs are great pets for many reasons.','First, dogs are excellent companions. They are always happy to see you.','Another reason is that dogs can protect your home from strangers.','In conclusion, dogs make wonderful pets because they offer companionship and protection.'],why:'Hook يشد، وبعده الـ thesis، وبعدين First ثم Another reason، وفي الآخر In conclusion.'},
   {k:'frame',id:'thesis',title:'رأيك في جملة (thesis)',hint:'رأي + سببين.',parts:['I strongly believe that cooperation between Egypt and Africa is important because ',{ph:'it creates jobs'},' and ',{ph:'it improves healthcare'},'.'],checks:[['كلمة من الوحدة',HASW(1)]],min:2,model:'I strongly believe that cooperation between Egypt and Africa is important because it boosts economic growth and it improves healthcare across the continent.'},
-  {k:'write',id:'intro',chat:[['n','آخر درجة: مقدمة بتاعتك (hook + thesis). الكتاب بيطلب essay كامل، إحنا هنبدأ بالمقدمة بس.']],title:'اكتب مقدمة الـ essay',q:'Write the introduction of an essay: "Why is cooperation between Egypt and African countries important?"',min:30,max:80,starters:['Did you know that','Egypt is Africa\'s gateway.','I strongly believe that','because'],checks:WCHECK,tips:{'بداية تشد القارئ (Hook)':'ابدأ بسؤال أو معلومة: Did you know that Egypt is Africa\'s gateway?','رأي واضح (I strongly believe…)':'ضيف جملة فيها I strongly believe that…','سبب (because…)':'كمّل رأيك بـ because…'},model:'Did you know that Egypt is Africa\'s northeastern gateway? Because of its strategic location, Egypt has a special role on the continent. I strongly believe that cooperation between Egypt and African countries is important because it boosts trade, creates jobs and improves healthcare for millions of people.'}
+  {k:'write',id:'intro',chat:[['n','آخر درجة: مقدمة بتاعتك (hook + thesis). الكتاب بيطلب essay كامل، إحنا هنبدأ بالمقدمة بس.']],title:'اكتب مقدمة الـ essay',q:'Write the introduction of an essay: "Why is cooperation between Egypt and African countries important?"',min:30,max:80,starters:['Did you know that','Egypt is Africa\'s gateway.','I strongly believe that','because'],checks:WCHECK,tips:{'بداية تشد القارئ (Hook)':'ابدأ بسؤال أو معلومة: Did you know that Egypt is Africa\'s gateway?','رأي واضح (I strongly believe…)':'ضيف جملة فيها I strongly believe that…','سبب (because…)':'كمّل رأيك بـ because…','كلمتين من الوحدة':'زي partnership أو boost أو stability.'},model:'Did you know that Egypt is Africa\'s northeastern gateway? Because of its strategic location, Egypt has a special role on the continent. I strongly believe that cooperation between Egypt and African countries is important because it boosts trade, creates jobs and improves healthcare for millions of people.'}
  ]},
  {t:'بشكل الامتحان',sub:'Exam practice',ico:'{il:clipboard-check}',exam:1,sc:[
   {k:'examstart'},
@@ -1398,8 +1400,8 @@ K.keypad=(s,ui)=>{
 };
 
 /* 'قولها بالبلدي': flip a formal question to plain Egyptian Arabic (numbers stay the same) */
-function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const b=el('button','link blb','{i:message-circle} قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
- b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=deco(plain?ar:fus);t.classList.toggle('plain',plain);b.innerHTML=icx(plain?'{i:book-open} رجّعها فصحى':'{i:message-circle} قولها بالبلدي')};t.after(b)}
+function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const was=t.innerHTML;const b=el('button','link blb','{i:message-circle} قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
+ b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=plain?deco(ar):was;t.dir=plain?'rtl':'';t.classList.toggle('plain',plain);b.innerHTML=icx(plain?'{i:book-open} رجّعها فصحى':'{i:message-circle} قولها بالبلدي')};t.after(b)}
 
 /* 'فكّ المسألة': under each slot, pick its number from the problem (the number lights up in the text), then pick what's asked */
 K.decode=(s,ui)=>{
@@ -1504,7 +1506,7 @@ K.sketch=(s,ui)=>{
 K.examstart=(s,ui)=>{
  ui.add(el('div','chat',`<div class="msg n"><div class="av">${AV.n.svg}</div><div class="b"><span class="who">نوري</span>أسئلة بنفس شكل الامتحان. تحب تتدرّب إزاي؟</div></div>`));
  const box=ui.add(el('div','opts'));let sel=null;
- [['{i:graduation-cap} زي الامتحان بالظبط','١٠ دقايق، فصحى بس، من غير قاموس ولا «قولها بالبلدي»'],['{i:dumbbell} تدريب','من غير وقت، وكل المساعدات موجودة']].forEach(([t,d],i)=>{const b=el('button','opt',`<span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span>`);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+ [['{i:graduation-cap} زي الامتحان بالظبط','١٠ دقايق، إنجليزي بس، من غير قاموس ولا «قولها بالبلدي»'],['{i:dumbbell} تدريب','من غير وقت، وكل المساعدات موجودة']].forEach(([t,d],i)=>{const b=el('button','opt',`<span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span>`);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
  button('ابدأ',()=>{S.cur.real=sel===0;if(S.cur.real)S.cur.t0=Date.now();save();next()},false);
 };
 const EXAM_MIN=10;let tmrI=null;
@@ -2261,7 +2263,7 @@ K.better=(s,ui)=>{
  ui.task('أنهي إجابة أحسن؟','اقرا الإجابتين واختار الأقوى.');ui.add(el('div','task enq',EN(s.q)));
  const box=ui.add(el('div','btr'));let pick=null,why=null;
  s.ans.forEach((a,k)=>{const b=el('button','btrc',`<small>${k?'B':'A'}</small><span class="en" dir="ltr">${a}</span>`);b.type='button';b.onclick=()=>{if(pick!=null&&box.dataset.done)return;SFX.sel();pick=k;box.querySelectorAll('.btrc').forEach(x=>x.classList.toggle('on',x===b));stepWhy()};box.append(b)});
- const wb=ui.add(el('div','chips'));wb.hidden=true;
+ const wb=ui.add(el('div','chips whys'));wb.hidden=true;
  const stepWhy=()=>{wb.hidden=false;if(wb.childElementCount)return;wb.before(el('p','task','ليه؟'));s.whys.forEach((w,k)=>{const c=el('button','tok',w);c.type='button';c.onclick=()=>{SFX.tok(k);why=k;wb.querySelectorAll('.tok').forEach(x=>x.classList.toggle('used',x===c));go.disabled=false};wb.append(c)})};
  button('تحقّق',()=>{box.dataset.done=1;const ok=pick===s.best&&why===s.why;box.querySelectorAll('.btrc').forEach((x,k)=>{x.disabled=true;x.classList.add(k===s.best?'good':'bad')});wb.querySelectorAll('.tok').forEach((x,k)=>{x.disabled=true;if(k===s.why)x.classList.add('good')});
   grade(s,ok,s.expl,`${s.best?'B':'A'}: ${s.whys[s.why]}`)},false)};
@@ -2295,7 +2297,7 @@ K.write=(s,ui)=>{
  button(s.btn||'خلّصت',()=>{const t=ta.value,res=runChecks(t,s.checks),miss=res.filter(r=>!r[1]),n=wc(t);
   if(round===0&&(miss.length||n<s.min)){round++;SFX.no();sheetTip(ui,n<s.min?`زوّد شوية: محتاج ${f(s.min,0)} كلمة على الأقل.`:`مراجعة واحدة: ${miss[0][0]}. ${s.tips&&s.tips[miss[0][0]]||''}`);go.innerHTML=icx('عدّلت، تحقّق تاني');return}
   ta.disabled=true;S.writing=S.writing||{};S.writing[LESSON_ID+':'+(s.id||'w')]=t;save();const ok=!miss.length&&n>=s.min;
-  grade(s,ok,`${ok?'Paragraph كامل!':'كتبت paragraph بنفسك، وده أهم حاجة. المرة الجاية خلّي الـ checklist كلها تنوّر.'}<br><small>نموذج:</small> ${EN(s.model)}`,null)},false);upd()};
+  grade(s,ok,`${ok?'كتابة كاملة!':'كتبت بنفسك، وده أهم حاجة. المرة الجاية خلّي الـ checklist كلها تنوّر.'}<br><small>نموذج:</small> ${EN(s.model)}`,null)},false);upd()};
 
 /* ============ speaking screens ============ */
 /* a recorder shared by the speaking screens: returns {start, stop, on} and gives back an <audio> and a transcript (if the browser can) */
@@ -2500,6 +2502,7 @@ K.trans=(s,ui)=>{
 const normEn=t=>' '+t.toLowerCase().replace(/[’‘`]/g,"'")
  .replace(/\b(i)'m\b/g,'$1 am').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\b(he|she|it|that|there)'s\b/g,'$1 is')
  .replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bdon't\b/g,'do not').replace(/\bdoesn't\b/g,'does not')
+ .replace(/\b(had|did|has|have|was|were|would|could|should)n't\b/g,'$1 not').replace(/\bwon't\b/g,'will not').replace(/\b(can't|cannot)\b/g,'can not')
  .replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
 const rwOk=(s,t)=>s.ans.some(a=>normEn(a)===normEn(t));
 K.rewrite=(s,ui)=>{
@@ -2542,11 +2545,16 @@ const LESSON_ID='1';
 /* ============ course map (Duolingo-style): one winding path, each lesson is a unit with a banner ============
    progress of the other lessons is read from their own saved state; tapping one of their levels opens that lesson at that level */
 const COURSE=[
- {id:'1',n:1,t:'Egypt-Africa Cooperation',href:'../eng-amma-1/',key:'eng-amma-1-v1',col:'#8e3c9e',dark:'#6d2b7a',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'The book\'s listening',ico:'headphones'},{t:'Grammar',ico:'wrench'},{t:'Essay steps',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]}
+ {id:'1',n:1,t:'Egypt-Africa Cooperation',href:'../eng-amma-1/',key:'eng-amma-1-v1',col:'#8e3c9e',dark:'#6d2b7a',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'The book\'s listening',ico:'headphones'},{t:'Grammar',ico:'wrench'},{t:'Essay steps',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'2',n:2,t:'Startups & Young Entrepreneurs',href:'../eng-amma-2/',key:'eng-amma-2-v1',col:'#c2410c',dark:'#8f2f08',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'The book\'s listening',ico:'headphones'},{t:'Grammar',ico:'wrench'},{t:'Email steps',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'3',n:3,t:'Sustainable Development Goals (SDGs)',href:'../eng-amma-3/',key:'eng-amma-3-v1',col:'#17803d',dark:'#0f5a2a',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'The book\'s listening',ico:'headphones'},{t:'Grammar',ico:'wrench'},{t:'Blog post steps',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'4',n:4,t:'Natural Disasters',href:'../eng-amma-4/',key:'eng-amma-4-v1',col:'#0e6f8a',dark:'#084a5c',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'The book\'s listening',ico:'headphones'},{t:'Grammar',ico:'wrench'},{t:'Report steps',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'5',n:5,t:'Media Manipulation',href:'../eng-amma-5/',key:'eng-amma-5-v1',col:'#c2255c',dark:'#8f1842',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'The book\'s listening',ico:'headphones'},{t:'Grammar',ico:'wrench'},{t:'Opinion essay steps',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'6',n:6,t:'Soft Skills vs. Hard Skills',href:'../eng-amma-6/',key:'eng-amma-6-v1',col:'#3b5bdb',dark:'#2a429c',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'The book\'s listening',ico:'headphones'},{t:'Grammar',ico:'wrench'},{t:'Descriptive essay steps',ico:'pencil'},{t:'Exam practice',ico:'clipboard'}]}
 ];
 /* General Secondary (الثانوية العامة), Grade 11, term 1: 6 units, a review after units 3 and 6, and the set novel later */
 const CHAPTERS=[
- {n:1,ord:'Term 1',t:'Grade 11 English • الثانوية العامة',total:6,rest:[['2','Startups & Young Entrepreneurs'],['3','Sustainable Development Goals (SDGs)'],['R1','Review 1 (Units 1–3)'],['4','Natural Disasters'],['5','Media Manipulation'],['6','Soft Skills vs. Hard Skills'],['R2','Review 2 (Units 4–6)']]}];
+ {n:1,ord:'Term 1',t:'Grade 11 English • الثانوية العامة',total:6,rest:[['R1','Review 1 (Units 1–3)'],['R2','Review 2 (Units 4–6)']]}];
 const lnum=id=>'<bdi dir="ltr">'+id+'</bdi>';
 /* chevron (▾/▴) drawn in CSS; chapters, lessons and the coming-soon list open and close */
 const chapHead=(c,done,open,onT)=>{const live=COURSE.some(x=>(x.ch||1)===c.n);const h=el('button','chap'+(live?'':' locked')+(open?' open':''),`<small class="en" dir="ltr">${c.ord}</small><b class="en" dir="ltr">${c.t}</b><span>${live?`${f(done,0)} من ${f(c.total,0)} وحدات خلصت`:`${f(c.total,0)} درس • قريباً`}</span><i class="chev"></i>`);h.type='button';h.setAttribute('aria-expanded',String(!!open));if(onT)h.onclick=()=>{SFX.tap();onT()};return h};
@@ -2577,7 +2585,7 @@ function home(){
   lessons.forEach(u=>{
    const ui2=COURSE.indexOf(u),st=unitState(u),prevDone=ui2===0||unitDone(COURSE[ui2-1]),isThis=u===THIS,isF=u===F,lv=st?.lv||{},doneN=u.levels.filter((_,l)=>lv[l]?.done).length,locked=u.soon||(!prevDone&&!isThis&&!doneN),lOpen=MAPOPEN.l.has(u.id);
    const sec=el('section','lsn'+(lOpen?' open':''));sec.style.setProperty('--uc',u.col);sec.style.setProperty('--ud',u.dark);
-   const ban=el('div','unit'+(locked?' locked':'')+(lOpen?' open':''),`<div><small>Unit ${lnum(u.id)}${isThis?' • إنت هنا':''}</small><b class="en" dir="ltr">${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span><i class="chev"></i>`);
+   const ban=el('div','unit'+(locked?' locked':'')+(lOpen?' open':''),`<div><small><bdi dir="ltr">Unit ${u.id}</bdi>${isThis?' • إنت هنا':''}</small><b class="en" dir="ltr">${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span><i class="chev"></i>`);
    ban.setAttribute('role','button');ban.tabIndex=0;ban.setAttribute('aria-expanded',String(lOpen));
    ban.onclick=e=>{if(e.target.closest('.jump'))return;SFX.tap();toggle(MAPOPEN.l,u.id)};ban.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ban.click()}};
    if(!u.soon&&!isThis&&!prevDone&&!doneN){const j=el('a','jump','اقفز هنا');j.href=u.href;ban.append(j)}
@@ -2636,7 +2644,7 @@ function levelEnd(){
  const all=LV.every((_,l)=>S.lv[l]?.done);
  button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
 }
-function finale(){(window.track||function(){})('lesson_complete');
+function finale(){clearInterval(tmrI);$('#tmr').hidden=true;(window.track||function(){})('lesson_complete');
  top.hidden=false;top.classList.add('home');hud();const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
  const sc=el('section','screen',`<div class="hero" style="gap:10px"><h1>خلّصت الدرس! {il:trophy}</h1>
   <div class="stat"><div><small>النجوم</small><b style="color:#fcc419">${f(total,0)}/${f(LV.length*3,0)}</b></div><div><small>نقاط الخبرة</small><b style="color:var(--acc)">${f(S.xp,0)}</b></div></div>

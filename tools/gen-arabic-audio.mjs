@@ -145,6 +145,8 @@ const NATHR={
  'بِالعِلْم والمَالِ يَبني النّاسُ مُلكهم لَم يُبْنَ مُلْكٌ عَلى جَهلٍ وإِقْلالِ':'بِالْعِلْمِ وَالْمَالِ يَبْنِي النَّاسُ مُلْكَهُمُو، لَمْ يُبْنَ مُلْكُنْ عَلَى جَهْلِنْ وَإِقْلَالِي.',
  'لا تقطعَنْ ذَنَبَ الأفْعَى وتُرسِلَها إن كنت شهمًا فأتْبِع رأسَهَا الذَّنَبَا':'لَا تَقْطَعَنْ ذَنَبَ الْأَفْعَى وَتُرْسِلَهَا، إِنْ كُنْتَ شَهْمَنْ فَأَتْبِعْ رَأْسَهَا الذَّنَبَا.'
 };
+/* lessons from unit 2 on keep their own marks in tools/arabic-say/<lesson>.mjs: export const SAY={},NAHW={},NATHR={},WORDS={},SKIP=[] */
+const own=path.join(ROOT,'tools/arabic-say',lesson+'.mjs');if(fs.existsSync(own)){const m=await import(own);Object.assign(SAY,m.SAY);Object.assign(NAHW,m.NAHW);Object.assign(NATHR,m.NATHR);Object.assign(WORD,m.WORDS)}
 const jobs=new Map(),add=(src,text,rate,kind)=>{const k=key(src);const old=jobs.get(k);if(old&&old.text!==text)throw new Error(`two texts, one key: ${old.text} / ${text}`);jobs.set(k,{text,rate,kind,src})};
 const TX=new Map([...Object.entries(NATHR),...Object.entries(NAHW)].map(([t,p])=>[key(t),p]));
 const said=x=>{const p=TX.get(key(x));if(!p)throw new Error('no marks for '+x);return p};

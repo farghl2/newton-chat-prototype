@@ -514,6 +514,8 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .jpara{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px;font-size:16px;line-height:1.8;text-align:left}
 .jpara mark{padding:1px 3px;border-radius:5px;color:inherit}.jpara .j{background:color-mix(in srgb,#1677c4 20%,transparent)}.jpara .r{background:color-mix(in srgb,#ff8a00 22%,transparent)}.jpara .e{background:color-mix(in srgb,#22a95a 22%,transparent)}
 .jta{width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;font:600 15px Nunito,sans-serif;background:var(--panel);color:var(--ink);resize:vertical;text-align:left}
+.screen>textarea.jta{flex:none;min-height:128px}
+.whys .tok.used{visibility:visible;border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.whys .tok:disabled.used:not(.good){border-color:var(--no);box-shadow:0 0 0 2px var(--no) inset}
 .jck{display:flex;flex-wrap:wrap;gap:6px}.jck span{padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--mut);font:700 12.5px Cairo,sans-serif}.jck span.on{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
 .jck.en span{font-family:Nunito,sans-serif}
 /* speaking */
@@ -1169,8 +1171,8 @@ K.keypad=(s,ui)=>{
 };
 
 /* 'قولها بالبلدي': flip a formal question to plain Egyptian Arabic (numbers stay the same) */
-function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const b=el('button','link blb','{i:message-circle} قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
- b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=deco(plain?ar:fus);t.classList.toggle('plain',plain);b.innerHTML=icx(plain?'{i:book-open} رجّعها فصحى':'{i:message-circle} قولها بالبلدي')};t.after(b)}
+function bl(ui,fus,ar){const t=ui.sc.querySelector('.task');let plain=false;const was=t.innerHTML;const b=el('button','link blb','{i:message-circle} قولها بالبلدي');b.type='button';b.style.cssText='padding:0 2px;align-self:flex-start';
+ b.onclick=()=>{SFX.tap();plain=!plain;t.innerHTML=plain?deco(ar):was;t.dir=plain?'rtl':'';t.classList.toggle('plain',plain);b.innerHTML=icx(plain?'{i:book-open} رجّعها فصحى':'{i:message-circle} قولها بالبلدي')};t.after(b)}
 
 /* 'فكّ المسألة': under each slot, pick its number from the problem (the number lights up in the text), then pick what's asked */
 K.decode=(s,ui)=>{
@@ -1275,7 +1277,7 @@ K.sketch=(s,ui)=>{
 K.examstart=(s,ui)=>{
  ui.add(el('div','chat',`<div class="msg n"><div class="av">${AV.n.svg}</div><div class="b"><span class="who">نوري</span>أسئلة بنفس شكل الامتحان. تحب تتدرّب إزاي؟</div></div>`));
  const box=ui.add(el('div','opts'));let sel=null;
- [['{i:graduation-cap} زي الامتحان بالظبط','١٠ دقايق، فصحى بس، من غير قاموس ولا «قولها بالبلدي»'],['{i:dumbbell} تدريب','من غير وقت، وكل المساعدات موجودة']].forEach(([t,d],i)=>{const b=el('button','opt',`<span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span>`);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
+ [['{i:graduation-cap} زي الامتحان بالظبط','١٠ دقايق، إنجليزي بس، من غير قاموس ولا «قولها بالبلدي»'],['{i:dumbbell} تدريب','من غير وقت، وكل المساعدات موجودة']].forEach(([t,d],i)=>{const b=el('button','opt',`<span><b>${t}</b><br><small style="color:var(--mut)">${d}</small></span>`);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{SFX.sel();sel=i;box.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));go.disabled=false};box.append(b)});
  button('ابدأ',()=>{S.cur.real=sel===0;if(S.cur.real)S.cur.t0=Date.now();save();next()},false);
 };
 const EXAM_MIN=10;let tmrI=null;
@@ -2101,7 +2103,7 @@ function home(){
   lessons.forEach(u=>{
    const ui2=COURSE.indexOf(u),st=unitState(u),prevDone=ui2===0||unitDone(COURSE[ui2-1]),isThis=u===THIS,isF=u===F,lv=st?.lv||{},doneN=u.levels.filter((_,l)=>lv[l]?.done).length,locked=u.soon||(!prevDone&&!isThis&&!doneN),lOpen=MAPOPEN.l.has(u.id);
    const sec=el('section','lsn'+(lOpen?' open':''));sec.style.setProperty('--uc',u.col);sec.style.setProperty('--ud',u.dark);
-   const ban=el('div','unit'+(locked?' locked':'')+(lOpen?' open':''),`<div><small>Lesson ${lnum(u.id)}${isThis?' • إنت هنا':''}</small><b class="en" dir="ltr">${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span><i class="chev"></i>`);
+   const ban=el('div','unit'+(locked?' locked':'')+(lOpen?' open':''),`<div><small><bdi dir="ltr">Lesson ${u.id}</bdi>${isThis?' • إنت هنا':''}</small><b class="en" dir="ltr">${u.t}</b><span class="ubar"><i style="width:${doneN/u.levels.length*100}%"></i></span></div><span class="ucount">${u.soon?'قريباً':`${f(doneN,0)}/${f(u.levels.length,0)}`}</span><i class="chev"></i>`);
    ban.setAttribute('role','button');ban.tabIndex=0;ban.setAttribute('aria-expanded',String(lOpen));
    ban.onclick=e=>{if(e.target.closest('.jump'))return;SFX.tap();toggle(MAPOPEN.l,u.id)};ban.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ban.click()}};
    if(!u.soon&&!isThis&&!prevDone&&!doneN){const j=el('a','jump','اقفز هنا');j.href=u.href;ban.append(j)}
@@ -2160,7 +2162,7 @@ function levelEnd(){
  const all=LV.every((_,l)=>S.lv[l]?.done);
  button(all?'شوف النتيجة':'رجوع للخريطة',()=>{SFX.tap();all?finale():home()});
 }
-function finale(){(window.track||function(){})('lesson_complete');
+function finale(){clearInterval(tmrI);$('#tmr').hidden=true;(window.track||function(){})('lesson_complete');
  top.hidden=false;top.classList.add('home');hud();const total=Object.values(S.lv).reduce((a,v)=>a+(v.stars||0),0);
  const sc=el('section','screen',`<div class="hero" style="gap:10px"><h1>خلّصت الدرس! {il:trophy}</h1>
   <div class="stat"><div><small>النجوم</small><b style="color:#fcc419">${f(total,0)}/${f(LV.length*3,0)}</b></div><div><small>نقاط الخبرة</small><b style="color:var(--acc)">${f(S.xp,0)}</b></div></div>
