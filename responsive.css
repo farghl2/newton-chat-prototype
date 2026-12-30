@@ -5,6 +5,10 @@
    home     tablet/laptop: cards side by side */
 
 /* ============ lessons ============ */
+/* an answer the lesson has hidden (already used, or a wrong one taken away) really goes: .opt{display:flex} used to win over the hidden attribute */
+#stage .opt[hidden],#stage .opts[hidden],#stage .chips[hidden]{display:none}
+/* exam clock and a four-digit score together: keep the top bar inside a narrow phone */
+@media(max-width:430px){#app>.top:has(#tmr:not([hidden])){gap:5px}#app>.top:has(#tmr:not([hidden])) .ib{width:36px}}
 @media(min-width:600px){
  #app{max-width:none;border:0;--w:660px}
  #app>.top{padding-inline:max(14px,calc((100% - var(--t,var(--w)))/2))}
