@@ -49,6 +49,18 @@
 }
 @media(hover:hover){#stage .opt:not(:disabled):not(.good):not(.bad):hover{border-color:var(--info)}}
 
+/* the lesson map: «كل المواد» sits in the top bar, in the empty place of the ✕, so it stays in view while the map scrolls */
+#stage>.cmap{animation:cmapin .3s}@keyframes cmapin{from{opacity:0}}/* fades only: a moving map would carry the fixed button with it */
+#stage .hubl{position:fixed;display:inline-flex;align-items:center;text-decoration:none;z-index:6;top:max(10px,env(safe-area-inset-top));inset-inline-start:max(14px,calc((100% - var(--t,var(--w,560px)))/2));height:42px;margin:0;padding:0 14px 0 16px;gap:9px;
+ border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--panel);color:var(--ink);font:400 18px/1 Lalezar,Cairo,sans-serif;white-space:nowrap}
+#stage .hubl::before{content:"";box-sizing:content-box;border:solid currentColor;transform:rotate(-45deg);width:9px;height:9px;border-width:0 3px 3px 0;color:var(--acc)}
+#stage .hubl:active{transform:translateY(2px);border-bottom-width:2px;height:40px}
+@media(prefers-reduced-motion:reduce){#stage>.cmap{animation:none}}
+@media(hover:hover){#stage .hubl:hover{border-color:var(--info)}}
+@media(max-width:350px){#stage .hubl{padding:0 10px;font-size:16px;gap:7px}
+ .top.home{gap:4px}.top.home .ib{width:34px;min-width:0;padding-inline:0}}
+@media(max-height:520px) and (min-width:600px){#stage .hubl{top:4px;height:38px}}
+
 /* the installed app: there 100dvh can come out taller than what is visible, which put the main button under the phone's own bar
    (the page does not scroll, so it could not be reached). Tied to the edges of the window, the button always stays in view */
 @media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){
