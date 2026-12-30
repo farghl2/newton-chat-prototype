@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#1677c4">
 <title>Privacy Policy · Nouri</title>
 <meta name="description" content="How nouri.farghl.com uses Google Analytics, Microsoft Clarity and Google AdSense, what is stored on your device, and the choices you have.">
-<script>try{const t=localStorage.getItem('lesson-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script>{let t;try{t=localStorage.getItem('lesson-theme')}catch{}document.documentElement.dataset.theme=t||'light'}</script>
 <style>
 :root{--bg:#ffffff;--ink:#16212b;--mut:#5c6b77;--line:#e4e8ec;--link:#1667b0;--soft:#f4f6f8}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1720;--ink:#e8eef3;--mut:#9aabb8;--line:#25323e;--link:#6db3f2;--soft:#16212c}}
@@ -38,7 +38,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-si
 <main>
  <a class="back" href="../">← Back to lessons</a>
  <h1>Privacy Policy</h1>
- <p class="meta">Effective 28 December 2026</p>
+ <p class="meta">Effective 30 December 2026</p>
  <p class="intro">This policy explains what information is collected when you use the interactive lessons at <b>nouri.farghl.com</b> ("Nouri", "we"), how it is used, and the choices you have. The site is run by Islam Farghl.</p>
 
  <nav aria-label="Contents"><b>Contents</b><ol>
@@ -78,6 +78,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-si
 
  <section id="device"><h2>5. Data stored on your device</h2>
   <p>The lessons save your progress (levels completed, points, the last lesson you opened, the days you studied and your light or dark theme) in your browser's local storage. This data stays on your device and is not sent to us. Clearing this site's data in your browser removes it.</p>
+  <p><b>Daily reminder (optional).</b> If you agree to a daily reminder, our reminder server, hosted by Cloudflare, stores three things: the notification address your browser creates for this device, the time of the next reminder, and how many reminders in a row went by without a visit. It does not store your name or your progress. The words of the reminder are chosen on your device. The reminder is delivered through your browser maker's notification service, such as Google's. You can stop it at any time from the bottom of the home page, which removes the address from our server. If you block notifications in your browser instead, the address is deleted once the notification service reports it as closed. If you do not come back, reminders stop after 14 days and the address is deleted.</p>
  </section>
 
  <section id="children"><h2>6. Children</h2>

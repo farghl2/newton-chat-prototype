@@ -5,7 +5,7 @@
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1677c4">
-<script>try{const t=localStorage.getItem('lesson-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script>{let t;try{t=localStorage.getItem('lesson-theme')}catch{}document.documentElement.dataset.theme=t||'light'}</script>
 <title>العربي ١-٢ — من تجارب الحياة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -551,7 +551,7 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 @media(prefers-reduced-motion:reduce){.card.clu p,.mrw .on,.card.vbal{animation:none}}
 </style>
 <link rel="stylesheet" href="../responsive.css">
-<script src="../analytics.js"></script>
+<script src="../analytics.js"></script><script src="../remind.js" defer></script><script src="../app.js" defer></script>
 <script src="../ads.js"></script>
 </head>
 <body>

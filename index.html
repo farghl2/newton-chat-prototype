@@ -8,7 +8,7 @@
 <title>ذاكر مع نوري • تانية ثانوي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&display=swap" rel="stylesheet">
-<script>try{const t=localStorage.getItem('lesson-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script>{let t;try{t=localStorage.getItem('lesson-theme')}catch{}document.documentElement.dataset.theme=t||'light'}</script>
 <style>
 :root{--bg:#fbfaf6;--panel:#fff;--ink:#14232e;--mut:#5f6f7a;--line:#e3e7ea;--soft:#eef3f6;--band:#e3f0fb;--nile:#1677c4;--niled:#0f5c99;--sun:#ff8a00;--sund:#c96b00;--ok:#22a95a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b24;--panel:#172632;--ink:#eef3f6;--mut:#9fb1bd;--line:#26394a;--soft:#1d2f3d;--band:#132a3c}}
@@ -148,6 +148,11 @@ body.obon{overflow:hidden}
 :root[data-theme=dark] .meet b,:root[data-theme=dark] .meet .ar{color:#6db7f2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .meet b,:root:not([data-theme=light]) .meet .ar{color:#6db7f2}}
 .ob .meet{margin-top:18px}
+.remind{display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:12px 14px}.remind[hidden]{display:none}
+.remind .nf{flex:none;width:72px;height:72px}.remind .nf svg{width:100%;height:100%}.remind .tx{flex:1;min-width:0}
+.remind b{display:block;font:400 20px/1.35 Lalezar,Cairo,sans-serif}.remind p{color:var(--mut);font-size:13.5px}
+.rb{display:flex;gap:8px;margin-top:8px}.rb button{border-radius:14px;padding:6px 18px;font:400 18px Lalezar,Cairo,sans-serif;cursor:pointer}
+.rb .yes{border:0;border-bottom:4px solid var(--niled);background:var(--nile);color:#fff}.rb .no{border:2px solid var(--line);background:none;color:var(--mut)}
 .foots{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px}button.foot{background:none;border:0;cursor:pointer;padding:0}
 .tour{z-index:30;text-align:center}.tour .obq{outline:none}.tour .nf{width:132px;height:132px;margin:4px auto 0;flex:none}.tour .nf svg{width:100%;height:100%}
 .tour .obh{font-size:15.5px;margin-bottom:14px}.tour .obgo{margin-top:auto;flex:none}
@@ -163,7 +168,8 @@ body.obon{overflow:hidden}
 @media(max-height:620px){.tour .nf{width:92px;height:92px}.tl>div{padding:7px 12px}.tf{margin:8px 0}}
 </style>
 <link rel="stylesheet" href="responsive.css">
-<script src="analytics.js"></script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="assets/app/icon-192.png"><link rel="apple-touch-icon" href="assets/app/icon-192.png">
+<script src="analytics.js"></script><script src="remind.js"></script><script src="app.js"></script>
 <script src="ads.js"></script>
 </head>
 <body>
@@ -181,11 +187,13 @@ body.obon{overflow:hidden}
   <section class="today"><div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"/></svg><div class="c"><b id="tdx">0</b><small id="tdg">من ٣٠</small></div></div>
    <div class="tdx"><h3 id="tdh">هدف النهارده</h3><p id="tdp"></p><div class="week" id="week"></div></div></section>
   <a class="mis" id="mis"></a>
+  <section class="remind" id="install" aria-live="polite" hidden></section>
+  <section class="remind" id="remind" aria-live="polite" hidden></section>
   <h2>المواد</h2>
   <button class="plan" id="plan" type="button"></button>
   <div class="tiles" id="tiles"></div>
   <div class="soonrow" id="soon"></div>
-  <div class="foots"><button class="foot" id="meet2" type="button" hidden>نوري ده إيه؟</button><a class="foot" href="privacy/">سياسة الخصوصية</a></div>
+  <div class="foots"><button class="foot" id="meet2" type="button" hidden>نوري ده إيه؟</button><button class="foot" id="installb" type="button" hidden>ثبّت نوري</button><button class="foot" id="remindb" type="button" hidden></button><a class="foot" href="privacy/">سياسة الخصوصية</a></div>
  </main>
  <div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-labelledby="obq"></div>
 </div>
@@ -364,6 +372,12 @@ for(const S of SUBJ){const box=tiles;const Ls=S.lessons,dn=Ls.filter(lessonDone)
 let ac=null;const tap=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(660,ac.currentTime);o.frequency.exponentialRampToValueAtTime(990,ac.currentTime+.08);g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.16);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.17)}catch{}};
 document.querySelectorAll('a.mis,a.tile').forEach(a=>a.addEventListener('click',e=>{tap();if(!RM){e.preventDefault();setTimeout(()=>location.href=a.href,140)}}));
 document.getElementById('theme').onclick=()=>{tap();const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('lesson-theme',r.dataset.theme)}catch{}};
+
+/* the daily reminder (remind.js): offered after the first finished level */
+const LEVELS=ALLS.reduce((n,S)=>n+S.lessons.reduce((k,L)=>{const s=st(L);return k+(s&&s.lv?L.lv.filter((_,i)=>s.lv[i]&&s.lv[i].done).length:0)},0),0);
+if(window.REMIND)REMIND.home({box:document.getElementById('remind'),link:document.getElementById('remindb'),face:m=>face('n',m),names:Object.fromEntries(ALLS.flatMap(S=>S.lessons.map(L=>[L.href.replace('/',''),L.lv.map(x=>x[0])]))),levels:LEVELS});
+/* the installable site (app.js) */
+if(window.INSTALL)INSTALL.home({box:document.getElementById('install'),link:document.getElementById('installb'),face:m=>face('n',m),levels:LEVELS});
 
 /* ============ «نوري ده إيه؟»: four short cards, one of them is a question to play ============ */
 const INTRO=(()=>{const T=document.getElementById('tour'),app=document.querySelector('.app'),big=document.getElementById('meet'),small=document.getElementById('meet2'),KEY='intro-seen';
