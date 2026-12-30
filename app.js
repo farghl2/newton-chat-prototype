@@ -7,6 +7,8 @@
   var ROOT = new URL('.', document.currentScript.src).href, LS = 'install', ask = null, box, link, o, T = function (n) { (window.track || function () {})(n); };
   var get = function () { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }, set = function (v) { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) {} };
   var app = matchMedia('(display-mode: standalone)').matches;
+  /* Android: keep the installed app above the phone's navigation bar. With viewport-fit=cover the page may be drawn behind it, over the main button */
+  if (app && /Android/i.test(navigator.userAgent)) { var vp = document.querySelector('meta[name=viewport]'); if (vp) vp.content = vp.content.replace(/,?\s*viewport-fit=cover/, ''); }
   if ('serviceWorker' in navigator) window.addEventListener('load', function () {
     navigator.serviceWorker.register(ROOT + 'sw.js').catch(function () {});
     navigator.serviceWorker.ready.then(function (reg) {

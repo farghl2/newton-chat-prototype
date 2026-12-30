@@ -49,6 +49,13 @@
 }
 @media(hover:hover){#stage .opt:not(:disabled):not(.good):not(.bad):hover{border-color:var(--info)}}
 
+/* the installed app: there 100dvh can come out taller than what is visible, which put the main button under the phone's own bar
+   (the page does not scroll, so it could not be reached). Tied to the edges of the window, the button always stays in view */
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){
+ #app{position:fixed;inset:0;height:auto}
+ .ob{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
+
 /* ============ home page ============ */
 .app .ob,.tour{box-shadow:0 0 0 100vmax var(--bg)}
 @media(min-width:760px){
