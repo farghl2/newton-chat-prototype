@@ -571,7 +571,7 @@ button.chap{display:block;width:100%;border:0;background:none;color:inherit;font
 .artrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 .shelf{display:flex;flex-direction:column;gap:6px;margin-top:-136px;padding:0 50px 10px;position:relative}.shelf span{display:flex;justify-content:space-around;height:40px;align-items:flex-end}.shelf .i3{width:34px;height:34px}
 .evl{display:flex;flex-direction:column;gap:6px}.evr{position:relative;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:var(--soft);overflow:hidden}.evr .bar{position:absolute;inset:0 auto 0 0;width:var(--w);background:color-mix(in srgb,#22a95a 22%,transparent)}.evr>*{position:relative}.evr small{color:var(--mut);margin-inline-start:auto;font-size:12px}
-.lad{display:flex;flex-direction:column-reverse;gap:5px}.lad .ls{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-radius:12px;color:#fff}.lad .l0{background:#7fb6e6;margin-inline-end:36%}.lad .l1{background:#4f97d4;margin-inline-end:24%}.lad .l2{background:#2a7fc6;margin-inline-end:12%}.lad .l3{background:#ff8a00}.lad small{opacity:.9}
+.lad{display:flex;flex-direction:column-reverse;gap:5px}.lad .ls{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-radius:12px;color:#fff}.artsvg{direction:ltr}.lad .ls{gap:8px}.lad .ls b{white-space:nowrap}@media(max-width:350px){.lad .ls{margin-inline-end:0!important;padding:7px 9px}.lad .ls b{font-size:13px}.lad small{font-size:11px}}.lad .l0{background:#4a90cc;margin-inline-end:18%}.lad .l1{background:#3a86cb;margin-inline-end:12%}.lad .l2{background:#2a7fc6;margin-inline-end:6%}.lad .l3{background:#ff8a00}.lad small{opacity:.9}
 .sortc{padding:16px 14px;border-radius:16px;border:2px solid var(--line);background:var(--panel);text-align:center;min-height:86px;transition:border-color .2s}.sortc p{margin:4px 0 0;font:700 16px/1.5 Nunito,Cairo,sans-serif}.sortc small{color:var(--mut)}.sortc.good{border-color:#22a95a}.sortc.bad{border-color:#e5484d;animation:shk .35s}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .sortb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sortb.two{grid-template-columns:1fr 1fr}.sbk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--panel);color:var(--ink);font:700 14px Cairo,sans-serif;cursor:pointer}.sbk .cnt{font-size:12px;color:var(--mut)}
@@ -2067,7 +2067,7 @@ const ART={
  /* structural barriers on the road to a healthy choice */
  barriers:`<svg viewBox="0 0 320 120" class="artsvg" role="img" aria-label="structural barriers">
   <path d="M10 92 H310" stroke="#8a99a4" stroke-width="6" stroke-linecap="round"/>
-  ${[['No safe parks',80],['Low income',160],['Junk food ads',240]].map(([t,x])=>`<g><rect x="${x-34}" y="46" width="68" height="40" rx="6" fill="#e5484d"/><path d="M${x-34} 56 l14 -10 M${x-14} 56 l14 -10 M${x+6} 56 l14 -10 M${x+26} 56 l8 -6" stroke="#fff" stroke-width="5"/><text x="${x}" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${t}</text></g>`).join('')}
+  ${[['No safe parks',80],['Low income',160],['Junk food ads',240]].map(([t,x])=>`<g><rect x="${x-39}" y="46" width="78" height="40" rx="6" fill="#e5484d"/><path d="M${x-34} 56 l14 -10 M${x-14} 56 l14 -10 M${x+6} 56 l14 -10 M${x+26} 56 l8 -6" stroke="#fff" stroke-width="5"/><text x="${x}" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${t}</text></g>`).join('')}
   <text x="300" y="112" text-anchor="end" font-size="12" font-weight="800" fill="#178a47">healthy choice →</text>
  </svg><div class="artrow">${I3('person','sm')}<span>عايز يختار صح، بس فيه حواجز في الطريق مش بإيده.</span></div>`,
  /* a nudge: the healthy choice at eye level */
@@ -2141,7 +2141,7 @@ K.frame=(s,ui)=>{
 K.write=(s,ui)=>{
  ui.task(s.title||'اكتب الـ paragraph بتاعك',s.hint);ui.add(el('div','task enq',EN(s.q)));
  if(s.starters)ui.add(el('div','chips en strt',s.starters.map(x=>`<button type="button" class="tok">${x}</button>`).join(''))).querySelectorAll('.tok').forEach(b=>b.onclick=()=>{SFX.tok(0);ta.value+=(ta.value&&!/\s$/.test(ta.value)?' ':'')+b.textContent+' ';ta.focus();upd()});
- const ta=ui.add(el('textarea','jta en'));ta.setAttribute('dir','ltr');ta.rows=7;ta.placeholder=s.ph||'I believe that …';
+ const ta=ui.add(el('textarea','jta en'));ta.setAttribute('dir','ltr');ta.rows=7;ta.placeholder=s.ph||(s.starters&&s.starters[0]?s.starters[0]+' …':'I believe that …');
  const meta=ui.add(el('div','wmeta'));const ck=ui.add(el('div','jck'));let round=0;
  const upd=()=>{const t=ta.value,n=wc(t);meta.innerHTML=`<b>${f(n,0)}</b> كلمة <small>(المطلوب ${f(s.min,0)}${s.max?' – '+f(s.max,0):''})</small>`;meta.classList.toggle('ok',n>=s.min);ckList(ck,runChecks(t,s.checks));go.disabled=n<Math.ceil(s.min*.6)};ta.oninput=upd;
  button(s.btn||'خلّصت',()=>{const t=ta.value,res=runChecks(t,s.checks),miss=res.filter(r=>!r[1]),n=wc(t);
@@ -2179,7 +2179,7 @@ K.speak3=(s,ui)=>{
   const clock=el('div','sp3t',fmt(sec));const rec=el('button','spkrec','<span class="dot"></span><b>ابدأ</b>');rec.type='button';const out=el('div','spkout');area.append(clock,rec,out);
   const lk=el('div','jck en');lk.dir='ltr';lk.innerHTML=s.look.map(w=>`<span data-w="${w}">${w}</span>`).join('');area.append(el('small','muted','اللي قلته من دول هينوّر:'),lk);
   const light=t=>{const v=t.toLowerCase();lk.querySelectorAll('span').forEach(x=>{if(v.includes(x.dataset.w))x.classList.add('on')})};
-  const R=recorder((a,txt)=>{clearInterval(timer);rec.classList.remove('on');rec.disabled=true;out.innerHTML='';if(a)out.append(a);if(txt){const p=el('p','spktx en',txt);p.dir='ltr';out.append(p)}
+  const R=recorder((a,txt)=>{clearInterval(timer);rec.classList.remove('on');rec.disabled=true;rec.style.display='none';out.innerHTML='';if(a)out.append(a);if(txt){const p=el('p','spktx en',txt);p.dir='ltr';out.append(p)}
     const said=[...lk.querySelectorAll('span.on')].map(x=>x.dataset.w),missing=s.look.filter(w=>!said.includes(w));
     if(round===0){const tip=missing.length?`المرة الجاية حاول تقول: ${EN(missing.slice(0,2).join('، '))}`:'ممتاز! المرة الجاية قول نفس الكلام أسرع.';sheetTip(ui,tip)}
     round++;if(round<T.length)button(`المرة ${['','التانية','التالتة'][round]}`,talk,true);else{area.append(el('p','hint','خلّصت ٣ مرات! لاحظ إنك كل مرة بقيت أسرع وأوضح.'));const m=el('button','chipb','اسمع إجابة نموذجية');m.type='button';const mt=el('p','spkmodel en',s.model);mt.dir='ltr';mt.hidden=true;m.onclick=()=>{SFX.tap();AUD.model(LV.flatMap(L=>L.sc).filter(x=>x.k==='speak'||x.k==='speak3').indexOf(s),s.model);mt.hidden=false};area.append(m,mt);ui.done()}},light);
@@ -2190,7 +2190,8 @@ K.speak3=(s,ui)=>{
 /* ============ 3D: the balance of responsibility ============ */
 /* tap a factor, choose the pan (the person or society); the beam tilts. The 2D fallback is the same sort task. */
 const balance3=(s,ui)=>{
- ui.mission(s.title||'مين المسؤول؟ حط كل عامل في الكفة الصح','كفة «الفرد» = حاجة في إيد الشخص • كفة «المجتمع» = حاجة برّه إيده');
+ /* s.bk=[[key,label,icon],[key,label,icon]] names the two pans; without it: the person / society */
+ ui.mission(s.title||'مين المسؤول؟ حط كل عامل في الكفة الصح',s.bk?'دوس على الكفة المناسبة لكل نشاط، وراقب الميزان بيميل لفين.':'كفة «الفرد» = حاجة في إيد الشخص • كفة «المجتمع» = حاجة برّه إيده');
  const p=ui.play('','tall');
  const w=world3(p,{bg:'#e7f1f8',cam:[0,3.2,7.4],look:[0,1.3,0],fov:40,onfit:(a,c)=>{const k=a<1.1?1.45:1;c.position.set(0,3.2*k,7.4*k);c.lookAt(0,1.3,0)}}),sc=w.sc;
  const wood=M3('#b07a45'),dark=M3('#6b4a2b'),metal=M3('#c9ced6',{metalness:.4,roughness:.4});
@@ -2200,18 +2201,18 @@ const balance3=(s,ui)=>{
  const pans=[-2.05,2.05].map((x,k)=>{const g=new THREE.Group();g.position.set(x,0,0);beam.add(g);const lm=new THREE.LineBasicMaterial({color:C3('#6b4a2b')});
   [[-.45,0],[.45,0],[0,.4],[0,-.4]].forEach(([dx,dz])=>line3([new THREE.Vector3(0,0,0),new THREE.Vector3(dx,-1.05,dz)],lm,g));
   const pan=new THREE.Group();pan.position.y=-1.1;g.add(pan);mesh3(new THREE.CylinderGeometry(.62,.5,.1,28),k?M3('#ff8a00'):M3('#1677c4'),pan,0,0,0);return{g,pan,n:0}});
- const tg=tags3(p,w.cam);const t0=tg.add('الفرد','big').at(-2.05,.5,0),t1=tg.add('المجتمع والبيئة','big').at(2.05,.5,0);
+ const tg=tags3(p,w.cam);const t0=tg.add(s.bk?s.bk[0][1]:'الفرد','big').at(-2.05,.5,0),t1=tg.add(s.bk?s.bk[1][1]:'المجتمع والبيئة','big').at(2.05,.5,0);
  let ang=0,target=0;w.each(dt=>{ang+=(target-ang)*Math.min(1,dt*4);beam.rotation.z=ang;pans.forEach(q=>q.g.rotation.z=-ang);
   const wp=new THREE.Vector3();pans[0].pan.getWorldPosition(wp);t0.at(wp.x,wp.y-.45,wp.z);pans[1].pan.getWorldPosition(wp);t1.at(wp.x,wp.y-.45,wp.z);tg.upd()});
  const card=ui.add(el('div','sortc')),row=ui.add(el('div','sortb two'));let i=0,miss=0;const order=shuffle(s.items.map((_,k)=>k));const cols=['#1677c4','#ff8a00'];
  const drop=k=>{const q=pans[k],n=q.n++,b=box3(.36,.22,.36,M3(cols[k]),q.pan,((n%3)-1)*.38,.16+Math.floor(n/3)*.24,0);b.position.y+=1.2;const y1=b.position.y-1.2;w.each(dt=>{if(b.position.y>y1)b.position.y=Math.max(y1,b.position.y-dt*5)});target=Math.max(-.35,Math.min(.35,(pans[0].n-pans[1].n)*.09))};
- const sides=[['me','على الفرد'],['soc','على المجتمع']];
+ const sides=s.bk||[['me','على الفرد'],['soc','على المجتمع']];
  sides.forEach(([key,l],k)=>{const b=el('button','sbk',`<b>${l}</b>`);b.type='button';b.style.borderColor=cols[k];b.onclick=()=>{if(i>=order.length)return;const it=s.items[order[i]];
   if(it[1]===key){SFX.snap();drop(k);card.classList.add('good');i++;setTimeout(draw,450)}else{SFX.no();miss++;card.classList.add('bad');sheetTip(ui,it[2]);setTimeout(()=>card.classList.remove('bad'),500)}};row.append(b)});
  const draw=()=>{if(i>=order.length){card.innerHTML=`<p>${s.end||'الميزان قرّب يتوازن: المسؤولية مشتركة.'}</p>`;row.querySelectorAll('button').forEach(b=>b.disabled=true);grade(s,miss<=1,s.why||'',null);return}
   const it=s.items[order[i]];card.classList.remove('good','bad');card.innerHTML=`<small>${f(i+1,0)} / ${f(order.length,0)}</small><p class="en" dir="ltr">${it[0]}</p>`};
- button('حط العوامل الأول',()=>{},false);draw()};
-const balance2=(s,ui)=>K.sort(Object.assign({},s,{buckets:[['me','الفرد','person'],['soc','المجتمع والبيئة','house']],title:s.title||'مين المسؤول؟'}),ui);
+ button(s.bk?'وزّع الأنشطة الأول':'حط العوامل الأول',()=>{},false);draw()};
+const balance2=(s,ui)=>K.sort(Object.assign({},s,{buckets:s.bk||[['me','الفرد','person'],['soc','المجتمع والبيئة','house']],title:s.title||'مين المسؤول؟'}),ui);
 K.balance=with3D(balance3,balance2);
 
 /* build from two short sentences (sentence combining) */
@@ -2309,15 +2310,17 @@ const LESSON_ID='1.3';
 const COURSE=[
  {id:'1.1',n:1,t:'Social Media and Self-Image',href:'../eng-1-1/',key:'eng-1-1-v3',col:'#0b84a5',dark:'#086a85',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s listening',ico:'headphones'},{t:'Bias & hedging',ico:'magnifier'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]},
  {id:'1.2',n:2,t:'Exploring Modern Lifestyles',href:'../eng-1-2/',key:'eng-1-2-v2',col:'#22a95a',dark:'#178a47',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Grammar',ico:'wrench'},{t:'Paragraph steps',ico:'pencil'},{t:'Write & speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]},
- {id:'1.3',n:3,t:'Whose Responsibility Is It?',href:'../eng-1-3/',key:'eng-1-3-v1',col:'#ff8a00',dark:'#c96b00',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Think & judge',ico:'scale'},{t:'Writing steps',ico:'pencil'},{t:'Speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]}
+ {id:'1.3',n:3,t:'Whose Responsibility Is It?',href:'../eng-1-3/',key:'eng-1-3-v1',col:'#ff8a00',dark:'#c96b00',levels:[{t:'Words 1',ico:'books'},{t:'Words 2',ico:'books'},{t:'Words 3',ico:'puzzle'},{t:'Short sentences',ico:'ear'},{t:'Easy version',ico:'book'},{t:'Long sentences',ico:'link'},{t:'The book\'s text',ico:'magnifier'},{t:'Think & judge',ico:'scale'},{t:'Writing steps',ico:'pencil'},{t:'Speak',ico:'mic'},{t:'Exam practice',ico:'clipboard'}]},
+ {id:'1.4',n:4,t:"Understanding Mental Health",href:'../eng-1-4/',key:'eng-1-4-v1',col:'#8b5cf6',dark:'#6d3fd6',levels:[{t:"Words 1",ico:'books'},{t:"Words 2",ico:'books'},{t:"Words 3",ico:'puzzle'},{t:"Short sentences",ico:'ear'},{t:"Easy version",ico:'book'},{t:"Long sentences",ico:'link'},{t:"Listening",ico:'headphones'},{t:"Grammar: If",ico:'wrench'},{t:"Writing steps",ico:'pencil'},{t:"Speak",ico:'mic'},{t:"Exam practice",ico:'clipboard'}]},
+ {id:'2.1',n:1,ch:2,t:"Screen Time and Young People",href:'../eng-2-1/',key:'eng-2-1-v1',col:'#0e7c7b',dark:'#095655',levels:[{t:"Words 1",ico:'books'},{t:"Words 2",ico:'books'},{t:"Words 3",ico:'puzzle'},{t:"Short sentences",ico:'ear'},{t:"Easy version",ico:'book'},{t:"Long sentences",ico:'link'},{t:"Listening",ico:'headphones'},{t:"Think & judge",ico:'scale'},{t:"Writing steps",ico:'pencil'},{t:"Present",ico:'mic'},{t:"Exam practice",ico:'clipboard'}]}
 ];
 /* the book: الفصل الأول (الميكانيكا) 1-1 … 1-12, الفصل الثاني (الحركة الاهتزازية والموجات) 2-1 … 2-11 */
 const CHAPTERS=[
- {n:1,ord:'Concept 1',t:'Well-being • Living Well in a Complex World',total:4,rest:[['1.4','Understanding Mental Health']]},
- {n:2,ord:'Concept 2',t:'Experiences • Leisure Time',total:4,rest:[['2.1','Screen Time and Young People'],['2.2','Creative Arts as Leisure Activities'],['2.3','Sport and Physical Activity as Leisure'],['2.4','Not Exactly a Relaxing Day'],['A','Consolidation Review A']]},
- {n:3,ord:'Concept 3',t:'Identity • Echoes of the Past',total:4,rest:[['3.1','Sites of Memory'],['3.2','The Museum as a Storyteller'],['3.3','The Viral Past'],['3.4','Social Media and Historical Events']]},
- {n:4,ord:'Concept 4',t:'Consumption and Choice • The Power of Choice',total:4,rest:[['4.1','Food Waste'],['4.2','Beyond the Brand'],['4.3','Digital Consumption'],['4.4','Black Friday and Sales Culture'],['B','Consolidation Review B']]},
- {n:5,ord:'Concept 5',t:'Sharing the Planet • The Greenhouse Effect',total:4,rest:[['5.1','The Climate Crisis'],['5.2','Renewable Energy'],['5.3','Greening Projects in Egypt'],['5.4','Individual and Collective Actions']]}];
+ {n:1,ord:'Concept 1',t:'Well-being • Living Well in a Complex World',total:4,rest:[]},
+ {n:2,ord:'Concept 2',t:'Experiences • Leisure Time',total:4,rest:[['A','Consolidation Review A']]},
+ {n:3,ord:'Concept 3',t:'Identity • Echoes of the Past',total:4,rest:[]},
+ {n:4,ord:'Concept 4',t:'Consumption and Choice • The Power of Choice',total:4,rest:[['B','Consolidation Review B']]},
+ {n:5,ord:'Concept 5',t:'Sharing the Planet • The Greenhouse Effect',total:4,rest:[]}];
 const lnum=id=>'<bdi dir="ltr">'+id+'</bdi>';
 /* chevron (▾/▴) drawn in CSS; chapters, lessons and the coming-soon list open and close */
 const chapHead=(c,done,open,onT)=>{const live=COURSE.some(x=>(x.ch||1)===c.n);const h=el('button','chap'+(live?'':' locked')+(open?' open':''),`<small class="en" dir="ltr">${c.ord}</small><b class="en" dir="ltr">${c.t}</b><span>${live?`${f(done,0)} من ${f(c.total,0)} دروس خلصت`:`${f(c.total,0)} درس • قريباً`}</span><i class="chev"></i>`);h.type='button';h.setAttribute('aria-expanded',String(!!open));if(onT)h.onclick=()=>{SFX.tap();onT()};return h};

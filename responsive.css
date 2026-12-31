@@ -87,3 +87,5 @@
 @media(min-width:900px) and (max-height:720px){#stage>.screen:not(:has(>.play:not([hidden])))>.keys:not(.k5){grid-template-columns:repeat(6,1fr)}}
 /* very narrow phones */
 @media(max-width:340px){#stage .sec{padding:0 9px}}
+/* true / false / not given: the row keeps its own height (it used to stretch to the bottom of the screen) */
+.screen>.tfseg{flex:none}
