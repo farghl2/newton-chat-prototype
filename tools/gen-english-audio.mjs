@@ -88,7 +88,7 @@ let made = 0, skipped = 0;
 for (const j of jobs) {
   const f = path.join(out, j.file);
   if (fs.existsSync(f) && fs.statSync(f).size > 800 && (!j.times || fs.existsSync(path.join(out, j.times)))) { skipped++; continue; }
-  const text = j.sentences ? j.sentences.join(' ') : j.text;
+  const text = j.sentences ? j.sentences.map(x => /[.,!?…:;]["”’']?$/.test(x.trim()) ? x : x + '.').join(' ') : j.text; // a headline has no full stop: add one for the voice, so it pauses
   const {buf, words} = await synth(j.v, text, !!j.sentences);
   fs.writeFileSync(f, buf); made++;
   if (j.sentences) fs.writeFileSync(path.join(out, j.times), JSON.stringify({starts: sentenceStarts(j.sentences, words), dur: +(buf.length * 8 / 48000).toFixed(2)}));
