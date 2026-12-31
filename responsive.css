@@ -89,3 +89,5 @@
 @media(max-width:340px){#stage .sec{padding:0 9px}}
 /* true / false / not given: the row keeps its own height (it used to stretch to the bottom of the screen) */
 .screen>.tfseg{flex:none}
+/* long English words (recommendation, intermittency) stay inside word cards and buttons on 320px phones */
+@media(max-width:340px){.vcard{padding-inline:5px}.vcard .vw{font-size:15px}.mtw,.mtm{font-size:12.5px;padding-inline:6px}.opts.g2>.opt{padding-inline:7px}.opts.g2>.opt .en{font-size:13.5px}}
