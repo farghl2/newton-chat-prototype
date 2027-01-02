@@ -23,7 +23,7 @@
   /* which lesson this page is: "lesson-1-3" → physics 1-3, "eng-1-2" → english 1.2, home page → "home".
      The other subjects are found by the start of the folder name and keep the folder as the lesson ("math-1-1" → math, math-1-1).
      A new subject needs a line in SUBJECTS. */
-  var SUBJECTS = {'eng-amma': 'english_amma', 'prog': 'programming', 'math': 'math', 'amma-pure': 'math_pure', 'amma-app': 'math_app', 'ar-amma': 'arabic_amma', 'ar-amma-story': 'arabic_amma', 'ar-bac': 'arabic_bac', 'ar-bac-adab': 'arabic_bac', 'amma-chem': 'chemistry_amma', 'amma3-chem': 'chemistry_sec3', 'amma3-pure': 'math_pure_sec3', 'amma3-phys': 'physics_sec3', 'amma-phys': 'physics_amma'};
+  var SUBJECTS = {'eng-amma': 'english_amma', 'prog': 'programming', 'math': 'math', 'amma-pure': 'math_pure', 'amma-app': 'math_app', 'ar-amma': 'arabic_amma', 'ar-amma-story': 'arabic_amma', 'ar-bac': 'arabic_bac', 'ar-bac-adab': 'arabic_bac', 'amma-chem': 'chemistry_amma', 'amma3-chem': 'chemistry_sec3', 'amma3-app': 'math_app_sec3', 'amma3-pure': 'math_pure_sec3', 'amma3-phys': 'physics_sec3', 'amma-phys': 'physics_amma'};
   var folder = (location.pathname.match(/\/([^/]+)\/(?:index\.html)?$/) || [])[1] || '';
   var m = folder.match(/^(lesson|eng)-(\d+)-(\d+)$/);
   var other = SUBJECTS[folder.replace(/(-\d+)+$/, '')];
